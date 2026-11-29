@@ -143,6 +143,13 @@ const nextConfig: NextConfig = {
         source: "/preflight/:path*",
         headers: preflightHeaders,
       },
+      // v38: the email signature source page and its images live under
+      // /signature. They are for pasting into mail clients, not for
+      // search engines.
+      {
+        source: "/signature/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };
