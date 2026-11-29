@@ -114,7 +114,8 @@ export type SimResult = {
   reorderCoverDays: number;
 };
 
-export function simulate(c: Controls): SimResult {
+export function simulate(c: Controls, cur: Currency = "INR"): SimResult {
+  const money = (n: number) => fmtMoney(n, cur);
   const price = UNIT_PRICE * (1 + c.pricePct / 100);
   const demandFactor = (1 + c.pricePct / 100) ** -ELASTICITY;
   const dailyAvg = BASE_UNITS * 0.95 * demandFactor;
@@ -152,8 +153,8 @@ export function simulate(c: Controls): SimResult {
       kind: "stockout",
       text:
         from === to
-          ? `Day ${from + 1}: nothing left to sell. ${fmtINR(lost)} of demand missed.`
-          : `Days ${from + 1} to ${to + 1}: nothing left to sell. ${fmtINR(lost)} of demand missed.`,
+          ? `Day ${from + 1}: nothing left to sell. ${money(lost)} of demand missed.`
+          : `Days ${from + 1} to ${to + 1}: nothing left to sell. ${money(lost)} of demand missed.`,
     });
     stockoutRun = null;
   };
@@ -164,13 +165,13 @@ export function simulate(c: Controls): SimResult {
     // Fixed costs on the first working day of each month.
     if (d % 30 === 0) {
       payments += PAYROLL + OVERHEADS;
-      events.push({ day: d, kind: "payroll", text: `Day ${d + 1}: payroll and overheads, ${fmtINR(PAYROLL + OVERHEADS)}.` });
+      events.push({ day: d, kind: "payroll", text: `Day ${d + 1}: payroll and overheads, ${money(PAYROLL + OVERHEADS)}.` });
     }
 
     // Supplier invoices that fall due today.
     payments += supplierDue[d];
     if (d === LEGACY_DUE_DAY) {
-      events.push({ day: d, kind: "due", text: `Day ${d + 1}: ${fmtINR(OPEN_STOCK * UNIT_COST)} due to the supplier for the stock on hand at the start.` });
+      events.push({ day: d, kind: "due", text: `Day ${d + 1}: ${money(OPEN_STOCK * UNIT_COST)} due to the supplier for the stock on hand at the start.` });
     }
 
     // Supplier delivery lands before trade opens.
@@ -181,7 +182,7 @@ export function simulate(c: Controls): SimResult {
       events.push({
         day: d,
         kind: "delivery",
-        text: `Day ${d + 1}: ${fmt(openPO.qty)} units arrive${lateNote}. ${fmtINR(openPO.qty * UNIT_COST)} due to the supplier on day ${d + SUPPLIER_TERMS + 1}.`,
+        text: `Day ${d + 1}: ${fmt(openPO.qty)} units arrive${lateNote}. ${money(openPO.qty * UNIT_COST)} due to the supplier on day ${d + SUPPLIER_TERMS + 1}.`,
       });
       if (c.supplierLate > 0) lateKnown = true;
       openPO = null;
@@ -190,7 +191,7 @@ export function simulate(c: Controls): SimResult {
     // The big order books on its day.
     if (c.bigOrder && d === BIG_DAY) {
       bigRemaining = BIG_UNITS;
-      events.push({ day: d, kind: "big", text: `Day ${d + 1}: a single order for ${fmt(BIG_UNITS)} units, worth ${fmtINR(BIG_UNITS * price)}.` });
+      events.push({ day: d, kind: "big", text: `Day ${d + 1}: a single order for ${fmt(BIG_UNITS)} units, worth ${money(BIG_UNITS * price)}.` });
     }
 
     // Regular trade.
@@ -308,6 +309,24 @@ export function simulate(c: Controls): SimResult {
 
 // ---------- formatting ----------
 
+// v39: the forecaster runs in rupees internally and can show its numbers
+// in dirhams for UAE visitors. The conversion is presentation only: the
+// demo's numbers are simulated either way, and a fixed rate keeps the
+// picture identical in both currencies.
+export type Currency = "INR" | "AED";
+export const INR_PER_AED = 24;
+
+export function fmtMoney(n: number, cur: Currency = "INR"): string {
+  if (cur === "INR") return fmtINR(n);
+  const v = n / INR_PER_AED;
+  const sign = v < 0 ? "-" : "";
+  const a = Math.abs(v);
+  if (a >= 1e6) return `${sign}AED ${trim((a / 1e6).toFixed(2))}M`;
+  if (a >= 1e5) return `${sign}AED ${Math.round(a / 1e3)}K`;
+  if (a >= 1e4) return `${sign}AED ${trim((a / 1e3).toFixed(1))}K`;
+  return `${sign}AED ${Math.round(a).toLocaleString("en-US")}`;
+}
+
 export function fmt(n: number): string {
   return Math.round(n).toLocaleString("en-IN");
 }
@@ -325,9 +344,9 @@ function trim(s: string): string {
   return s.replace(/\.0+$/, "").replace(/(\.\d*[1-9])0+$/, "$1");
 }
 
-export function fmtDelta(n: number): string {
+export function fmtDelta(n: number, cur: Currency = "INR"): string {
   if (Math.abs(n) < 500) return "no change";
-  return `${n > 0 ? "+" : "-"}${fmtINR(Math.abs(n))}`;
+  return `${n > 0 ? "+" : "-"}${fmtMoney(Math.abs(n), cur)}`;
 }
 
 export function fmtPct(n: number, digits = 1): string {
@@ -342,7 +361,8 @@ export type Action = {
   text: string;
 };
 
-export function narrate(c: Controls, r: SimResult): Action[] {
+export function narrate(c: Controls, r: SimResult, cur: Currency = "INR"): Action[] {
+  const money = (n: number) => fmtMoney(n, cur);
   const out: Action[] = [];
 
   // Stock planner.
@@ -364,17 +384,17 @@ export function narrate(c: Controls, r: SimResult): Action[] {
   if (r.minCash < 0) {
     out.push({
       kind: "warn",
-      text: `Cash projector. The account goes to ${fmtINR(r.minCash)} on day ${r.minCashDay + 1}. It asks for a short credit line or an advance before that week, not after.`,
+      text: `Cash projector. The account goes to ${money(r.minCash)} on day ${r.minCashDay + 1}. It asks for a short credit line or an advance before that week, not after.`,
     });
   } else if (r.minCash < PAYROLL + OVERHEADS) {
     out.push({
       kind: "cash",
-      text: `Cash projector. Lowest point ${fmtINR(r.minCash)} on day ${r.minCashDay + 1}. Covered, but thin. It flags the week and lists the three invoices to chase first.`,
+      text: `Cash projector. Lowest point ${money(r.minCash)} on day ${r.minCashDay + 1}. Covered, but thin. It flags the week and lists the three invoices to chase first.`,
     });
   } else {
     out.push({
       kind: "ok",
-      text: `Cash projector. Lowest point ${fmtINR(r.minCash)} on day ${r.minCashDay + 1}. Comfortable through the window.`,
+      text: `Cash projector. Lowest point ${money(r.minCash)} on day ${r.minCashDay + 1}. Comfortable through the window.`,
     });
   }
 
@@ -384,28 +404,28 @@ export function narrate(c: Controls, r: SimResult): Action[] {
       kind: "cash",
       text:
         r.bigPaidDay !== null
-          ? `Cash projector. The big order is worth ${fmtINR(r.bigValue)} and pays on day ${r.bigPaidDay + 1}. Stock for it is bought weeks earlier. It suggests a 30% advance, ${fmtINR(advance)}, in the account before anything ships.`
+          ? `Cash projector. The big order is worth ${money(r.bigValue)} and pays on day ${r.bigPaidDay + 1}. Stock for it is bought weeks earlier. It suggests a 30% advance, ${money(advance)}, in the account before anything ships.`
           : `Cash projector. The big order cannot be fully shipped inside ninety days at the current stock position. It suggests a split delivery and a 30% advance.`,
     });
   }
 
   // Price.
   if (c.pricePct !== 0) {
-    const base = simulate({ ...c, pricePct: 0 });
+    const base = simulate({ ...c, pricePct: 0 }, cur);
     const unitsPct = ((r.unitsSold - base.unitsSold) / base.unitsSold) * 100;
     const salesPct = ((r.revenue - base.revenue) / base.revenue) * 100;
     out.push({
       kind: "price",
-      text: `Demand model. Prices ${fmtPct(c.pricePct, 0)}: units ${fmtPct(unitsPct)}, sales ${fmtPct(salesPct)}, gross margin ${fmtDelta(r.grossMargin - base.grossMargin)} over ninety days.`,
+      text: `Demand model. Prices ${fmtPct(c.pricePct, 0)}: units ${fmtPct(unitsPct)}, sales ${fmtPct(salesPct)}, gross margin ${fmtDelta(r.grossMargin - base.grossMargin, cur)} over ninety days.`,
     });
   }
 
   // Collections.
   if (c.collectionDays !== DEFAULTS.collectionDays) {
-    const base = simulate({ ...c, collectionDays: DEFAULTS.collectionDays });
+    const base = simulate({ ...c, collectionDays: DEFAULTS.collectionDays }, cur);
     out.push({
       kind: "cash",
-      text: `Cash projector. Customers paying in ${c.collectionDays} days instead of ${DEFAULTS.collectionDays}: ${fmtDelta(r.endCash - base.endCash)} in the account on day 90.`,
+      text: `Cash projector. Customers paying in ${c.collectionDays} days instead of ${DEFAULTS.collectionDays}: ${fmtDelta(r.endCash - base.endCash, cur)} in the account on day 90.`,
     });
   }
 

@@ -12,6 +12,7 @@
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isUaeHost } from "@/lib/region";
 import {
   FORCED_COOKIE,
   HOOK_COOKIE,
@@ -30,6 +31,13 @@ function newSessionId(): string {
 }
 
 export function proxy(request: NextRequest) {
+  // v39: deeperdesigns.studio is the UAE home of this site. Its root
+  // serves /uae; the address bar keeps showing the .studio root. The
+  // hero hook rotation is an India homepage concern and is skipped.
+  if (isUaeHost(request.headers.get("host"))) {
+    return NextResponse.rewrite(new URL("/uae", request.url));
+  }
+
   const existingSession = request.cookies.get(SESSION_COOKIE)?.value;
   const sessionId = existingSession || newSessionId();
 

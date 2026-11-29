@@ -49,6 +49,9 @@ type EventName =
   // demo for the audit. Both custom. Neither may ever fire Lead.
   | "LabView"
   | "LabAuditCTAClick"
+  // v39: a call to action on the UAE home (deeperdesigns.studio). Custom;
+  // never fires Lead.
+  | "UaeCTAClick"
   // v29: Preflight. PreflightView is custom and fires once on page load.
   // Purchase is standard: the fulfilment routine fires it server-side
   // first, and the thank-you page echoes it with the same event_id (the
@@ -482,6 +485,10 @@ export function trackLabView(system: string): void {
 
 export function trackLabAuditCTAClick(system: string, cta: "audit" | "whatsapp"): void {
   trackEvent("LabAuditCTAClick", { system, cta });
+}
+
+export function trackUaeCTAClick(cta: "audit" | "whatsapp" | "call" | "lab"): void {
+  trackEvent("UaeCTAClick", { cta, source: "uae" });
 }
 
 // ---------- v29: Preflight ----------
