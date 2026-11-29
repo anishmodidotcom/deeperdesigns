@@ -29,14 +29,26 @@ const KINDS_WITH_WORK: SegmentKind[] = SEGMENT_KINDS.filter((k) =>
   SHOWCASES.some((s) => (s.segments ?? []).includes(k)),
 );
 
+// v36: the count line above the grid is derived from the list, so it can
+// never disagree with the eyebrow or with the number of cards rendered.
+const COUNT_WORDS = [
+  "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+  "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+  "Seventeen", "Eighteen", "Nineteen", "Twenty", "Twenty-one", "Twenty-two",
+  "Twenty-three", "Twenty-four", "Twenty-five", "Twenty-six", "Twenty-seven",
+  "Twenty-eight", "Twenty-nine", "Thirty",
+];
+const countInWords = (n: number) => COUNT_WORDS[n] ?? String(n);
+
 export default function HomeGallery() {
   const [objectives, setObjectives] = useState<string[]>([]);
   const [industries, setIndustries] = useState<string[]>([]);
-  // v31: the grid opens on the kind-of-business axis with every B2B kind
-  // selected, so the first thing a manufacturer or a trader sees is work
-  // for a business like theirs. The consumer studies are one click away:
-  // clearing a chip, or picking an industry, brings them back.
-  const [kinds, setKinds] = useState<string[]>(KINDS_WITH_WORK);
+  // v36: the grid opens with no filter selected. v31 pre-selected every
+  // B2B kind, which dimmed twenty of the twenty-four cards to 18% opacity
+  // with pointer-events off before the visitor had touched anything, so
+  // the grid read as dull and unclickable. The B2B studies still lead
+  // because they sit first in SHOWCASES; the chips stay one click away.
+  const [kinds, setKinds] = useState<string[]>([]);
 
   const toggle = (list: string[], set: (v: string[]) => void, val: string) => {
     set(list.includes(val) ? list.filter(x => x !== val) : [...list, val]);
@@ -81,7 +93,7 @@ export default function HomeGallery() {
             letterSpacing: "0.08em",
           }}
         >
-          Twenty-four systems built. Filter by the kind of business you run.
+          {countInWords(SHOWCASES.length)} systems built. Filter by the kind of business you run.
         </p>
 
         {/* Filter rows */}
@@ -197,7 +209,7 @@ type="button"                   key={i}
               {filtered.length} {filtered.length === 1 ? "tool" : "tools"}
             </p>
             <button
-type="button"               onClick={() => { setObjectives([]); setIndustries([]); }}
+type="button"               onClick={() => { setObjectives([]); setIndustries([]); setKinds([]); }}
               style={{ fontSize: "13px", color: "var(--accent)" }}
             >
               Clear filters
