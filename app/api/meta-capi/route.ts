@@ -58,6 +58,9 @@ const ALLOWED_EVENTS = new Set([
   "AuditQuestionClick",
   "PartnerEnquiry",
   "SoftwareIndexView",
+  // v38: Systems Lab.
+  "LabView",
+  "LabAuditCTAClick",
   // v29: Preflight. Purchase is a standard event and is fired server-side
   // first by the fulfilment routine, then echoed by the browser on the
   // thank-you page under the same event_id so Meta deduplicates.
@@ -91,6 +94,8 @@ const ALLOWED_CUSTOM_KEYS = new Set([
   // this list the browser leg would carry the parameter and the CAPI
   // mirror would not, and hook performance would read wrong.
   "hero_hook",
+  // v38: which Lab system an event belongs to.
+  "system",
   // v29: Purchase carries a real money value, which Meta reads off
   // custom_data rather than the event root.
   "value",

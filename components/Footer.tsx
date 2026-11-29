@@ -8,6 +8,7 @@ const EXPLORE = [
   // v30: segments before industries, and the audit replaces the teardown.
   { href: "/software#by-kind-of-business", label: "By kind of business" },
   { href: "/software#by-industry", label: "Browse by industry" },
+  { href: "/lab", label: "Systems Lab" },
   { href: "/trust", label: "Trust and support" },
   { href: "/audit", label: "Free audit" },
   { href: "/community", label: "Community" },

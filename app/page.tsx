@@ -14,6 +14,7 @@ import HomeProof from "./_home/HomeProof";
 import HomeHowItWorks from "./_home/HomeHowItWorks";
 import HomeOutcomes from "./_home/HomeOutcomes";
 import HomeFounderQuote from "./_home/HomeFounderQuote";
+import HomeLab from "./_home/HomeLab";
 import HomeStudioMind from "./_home/HomeStudioMind";
 import HomeBrings from "./_home/HomeBrings";
 import HomeStack from "./_home/HomeStack";
@@ -78,7 +79,8 @@ export default async function Home() {
       <HomeFounderQuote />
       {/* v37: the 24-card concept gallery and the "currently building"
           strip are retired. The four real systems are the proof strip
-          above; the Systems Lab takes over the demo role when it ships. */}
+          above. v38: the Systems Lab takes the demo role in this slot. */}
+      <HomeLab />
       <HomeStudioMind />
       <HomeBrings />
       <HomeHowItWorks />
