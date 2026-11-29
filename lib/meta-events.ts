@@ -37,9 +37,8 @@ type EventName =
   // index. All custom. None of them may ever fire Lead.
   // v30: the teardown and the audit are the same offer described two
   // ways, so the teardown events are retired in favour of the audit
-  // ones. TeardownRequest is kept in the union for thirty days only so
-  // anything already in flight still type-checks; nothing fires it.
-  | "TeardownRequest"
+  // ones. v36: TeardownRequest left the union once its thirty-day
+  // grace period closed on 7 Oct 2026.
   | "AuditFormStart"
   | "AuditRequest"
   | "AuditQuestionClick"
