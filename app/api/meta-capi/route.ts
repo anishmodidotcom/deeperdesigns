@@ -49,11 +49,10 @@ const ALLOWED_EVENTS = new Set([
   "LeadFormStart",
   "CommunityFormStart",
   "CommunityJoin",
-  // v26: teardown and partner offers, plus the software index.
-  // v30: TeardownRequest is retained for thirty days so any beacon
-  // already in flight from a cached page is accepted rather than
-  // rejected. Nothing fires it any more; remove it after that.
-  "TeardownRequest",
+  // v26: audit and partner offers, plus the software index.
+  // v36: TeardownRequest removed. v30 retired the teardown events in
+  // favour of the audit ones and kept the name on the allowlist for
+  // thirty days; that window closed on 7 Oct 2026.
   "AuditFormStart",
   "AuditRequest",
   "AuditQuestionClick",
