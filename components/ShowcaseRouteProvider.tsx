@@ -11,26 +11,6 @@ import { ShowcaseProvider } from "@/components/ShowcaseContext";
 const INDUSTRY_BY_SLUG: Record<string, string> = {
   "maplelens":        "Furniture Maker",
   "deeper-content":   "Deeper Designs",
-  "anvaya":        "Ayurvedic D2C",
-  "bharat-steel":     "B2B Industrial",
-  "meera-wellness":   "Wellness Studio",
-  "zaatar-republic":  "QSR Chain",
-  "studio-noor":      "Interior Design",
-  "smilefirst":       "Dental Clinic",
-  "autharo":       "Used-Car Lot",
-  "stumpvision":      "Coaching Academy",
-  "oud-and-ember":    "Perfume Atelier",
-  "nestworks":         "Coworking Space",
-  "malabar-spice":    "Heritage Exporter",
-  "pawstay":          "Pet Boarding",
-  "sahaja-farms":     "Organic Farm",
-  "karan-legal":      "Legal Practice",
-  "zara-fitness":     "Fitness Creator",
-  "earth-and-fire":   "Ceramics Studio",
-  "kadak-chai":       "Craft Tea Brand",
-  "nomad-trails":     "Trek Outfit",
-  "sugar-lane":       "Home Bakery",
-  "slateway":       "Tutoring Practice",
 };
 
 const LIVE_PRODUCTS = new Set<string>(["maplelens", "deeper-content"]);

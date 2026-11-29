@@ -1,41 +1,27 @@
 # Deeper Designs
 
-> Custom tools that think, decide, and answer like the founder would. We sit with ambitious Indian businesses, find the bottleneck, build the fix. From ₹25,000.
+> Strategy first. Technology where it creates leverage. We sit with owner-led businesses in India and the UAE, find the number worth moving, and build the system that moves it. Prototypes from ₹25,000.
 
 ## Studio
 
 - [About](https://www.deeperdesigns.in/about): Studio philosophy and founder voice
-- [Services](https://www.deeperdesigns.in/services): Productised offers and pricing tiers
-- [Process](https://www.deeperdesigns.in/process): How we work, WhatsApp to ship
+- [Services](https://www.deeperdesigns.in/services): Offers and pricing
+- [Process](https://www.deeperdesigns.in/process): How we work, from the first call to a running system
+- [Free audit](https://www.deeperdesigns.in/audit): A 30-minute call that ends in a number, not a pitch
+- [Software](https://www.deeperdesigns.in/software): Every kind of business software and what it costs
+- [Trust](https://www.deeperdesigns.in/trust): Ownership, data, and the written protocol behind every build
 - [Colophon](https://www.deeperdesigns.in/colophon): Build stack and AI co-worker disclosure
 
 ## Live products
 
-- [Maple Lens](https://www.deeperdesigns.in/work/maplelens): Workshop phone photo to catalog studio shot in 30 seconds. Live and paid.
-- [Deeper Content (CGE)](https://www.deeperdesigns.in/work/deeper-content): Brand-consistent social creative engine that reasons before it generates. Live at cge.deeperdesigns.in.
+- [Maple Lens](https://www.deeperdesigns.in/work/maplelens): Client build for a furniture maker. One phone photo of a piece becomes a catalogue shot. Live and in use.
+- [Deeper Content](https://www.deeperdesigns.in/work/deeper-content): A content engine that learns a brand and writes posts that sound like it. Live at cge.deeperdesigns.in.
+- [Outpost](https://www.deeperdesigns.in/work/outpost): Finds the businesses that need you and starts the conversation. Live at outpost.deeperdesigns.in.
+- [Oviya Studio](https://www.deeperdesigns.in/work/oviya-studio): One product photo becomes a magazine-grade shoot. Live at oviyastudio.com.
 
-## Showcases (concept builds)
+## Industries
 
-- [Anvaya Skincare](https://www.deeperdesigns.in/work/anvaya): Skin advisor for an Ayurvedic skincare brand
-- [Bharat Steel](https://www.deeperdesigns.in/work/bharat-steel): Inventory brain for a steel trader
-- [Meera Wellness](https://www.deeperdesigns.in/work/meera-wellness): Wellness hub for a yoga studio
-- [Zaatar Republic](https://www.deeperdesigns.in/work/zaatar-republic): Ops dashboard for a QSR chain
-- [Studio Noor](https://www.deeperdesigns.in/work/studio-noor): Client portal for an interior studio
-- [SmileFirst](https://www.deeperdesigns.in/work/smilefirst): Patient flow manager for a dental clinic
-- [Autharo Motors](https://www.deeperdesigns.in/work/autharo): Pricing engine for a used-car lot
-- [StumpVision](https://www.deeperdesigns.in/work/stumpvision): Academy platform for a cricket coaching centre
-- [Oud and Ember](https://www.deeperdesigns.in/work/oud-and-ember): Fragrance finder for a perfume atelier
-- [Nestworks](https://www.deeperdesigns.in/work/nestworks): Member hub for a coworking space
-- [Malabar Spice House](https://www.deeperdesigns.in/work/malabar-spice): Brand site for a heritage spice exporter
-- [PawStay](https://www.deeperdesigns.in/work/pawstay): Parent portal for a dog boarding facility
-- [Sahaja Farms](https://www.deeperdesigns.in/work/sahaja-farms): Farm dashboard for an organic CSA
-- [Karan Legal](https://www.deeperdesigns.in/work/karan-legal): Lead qualifier for an independent lawyer
-- [Zara Fitness](https://www.deeperdesigns.in/work/zara-fitness): Training platform for a fitness creator
-- [Earth and Fire](https://www.deeperdesigns.in/work/earth-and-fire): Product builder for a ceramics studio
-- [Kadak Chai](https://www.deeperdesigns.in/work/kadak-chai): Brand world for a craft chai company
-- [Nomad Trails](https://www.deeperdesigns.in/work/nomad-trails): Trip companion for a Himalayan trek outfit
-- [Sugar Lane](https://www.deeperdesigns.in/work/sugar-lane): Order studio for a home bakery
-- [Slateway Tutoring](https://www.deeperdesigns.in/work/slateway): Parent portal for a tutoring practice
+- [By industry](https://www.deeperdesigns.in/software#by-industry): Thirteen industry pages, each with working demos of the systems that business runs on
 
 ## Contact
 

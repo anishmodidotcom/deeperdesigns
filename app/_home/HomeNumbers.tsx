@@ -1,18 +1,17 @@
 // v28 Part 6: the numbers strip. Only genuinely countable figures, each
-// checked against the codebase before shipping:
-//   24  showcase entries in lib/showcases.ts, and 24 dirs under app/work
-//    4  entries carrying a liveUrl (Outpost, Oviya Studio, Deeper Content,
-//       Maple Lens)
+// checked against the codebase before shipping.
+// v37: "24 builds shipped" counted the concept studies, which are retired
+// in v37 as invented-name demos. What remains countable:
+//   10  years of business strategy behind the studio (app/about: "A decade
+//       in business strategy"; the brochure carries the same figure)
+//    4  entries carrying a liveUrl in lib/showcases.ts (Outpost, Oviya
+//       Studio, Deeper Content, Maple Lens), and 4 dirs under app/work
 //   13  industries with live: true in lib/industries.ts
-// v28.1: the fourth slot ("7 days to a small build") is removed. A bare 7
-// beside a hero that guarantees 30 days invites a question, and it read
-// closer to a promise than the three counted figures beside it. Speed stays
-// where it is framed properly, in the how-it-works step, unchanged.
 //
 // No percentages, no client counts, no savings claims, no growth figures.
 
 const NUMBERS = [
-  { value: "24", label: "builds shipped" },
+  { value: "10", label: "years in business strategy" },
   { value: "4", label: "live products running" },
   { value: "13", label: "industries covered" },
 ];

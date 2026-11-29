@@ -13,8 +13,8 @@ const LINKS = [
     label: "Our four live products",
   },
   {
-    href: "/work/anvaya",
-    label: "The builds we are proud of",
+    href: "/software",
+    label: "Every kind of business software",
   },
   {
     href: "/about",
