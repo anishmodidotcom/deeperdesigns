@@ -146,9 +146,22 @@ const nextConfig: NextConfig = {
       // v38: the email signature source page and its images live under
       // /signature. They are for pasting into mail clients, not for
       // search engines.
+      // v38.2: images that are shown inside email have to load from a
+      // mail client's origin, and the catch-all's Cross-Origin-Resource-
+      // Policy of same-site blocks exactly that: Gmail's signature editor
+      // showed the photo and the old monogram as broken images. These two
+      // paths hold only public brand images meant to be embedded
+      // elsewhere, so they opt out to cross-origin. Nothing else changes.
       {
         source: "/signature/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+        ],
+      },
+      {
+        source: "/brand/:path*",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }],
       },
     ];
   },
