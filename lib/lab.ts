@@ -3,8 +3,7 @@
 // audit. Nothing here names a business: every system is labelled as a demo
 // and runs on generated numbers.
 //
-// One flagship is live per release until all five are built; the rest are
-// listed as next so the hub tells the truth about what can be tried today.
+// v41: all five flagships are open, and ten small tools sit under them.
 
 export type LabSystem = {
   slug: string;
@@ -16,6 +15,8 @@ export type LabSystem = {
   // The room accent, used for the card edge and the flow packets.
   accent: string;
   status: "live" | "next";
+  // The button that opens it.
+  cta: string;
 };
 
 export const LAB_SYSTEMS: LabSystem[] = [
@@ -26,38 +27,43 @@ export const LAB_SYSTEMS: LabSystem[] = [
     tryIt: "Raise prices, make a supplier late, land a big order, change payment terms. Watch stock and cash move.",
     accent: "#C9921F",
     status: "live",
+    cta: "Open the forecaster",
   },
   {
     slug: "sales-desk",
     name: "Autonomous sales desk",
     line: "Agents research the lead, draft the quote and follow up. A person steps in only when it is time to negotiate.",
-    tryIt: "Drop in an enquiry and watch the desk work it.",
+    tryIt: "Watch four enquiries worked before eleven, then set the terms on the one that needs you.",
     accent: "#7C6CFF",
-    status: "next",
+    status: "live",
+    cta: "Open the sales desk",
   },
   {
     slug: "control-tower",
     name: "Agent control tower",
     line: "Every AI agent in the company: what it can reach, what it did today, and what is waiting for a human yes.",
-    tryIt: "Approve, hold or revoke, and see the log update.",
+    tryIt: "Approve, hold, pause or revoke, and watch the log record it with your name.",
     accent: "#E5484D",
-    status: "next",
+    status: "live",
+    cta: "Open the control tower",
   },
   {
     slug: "command-centre",
     name: "Multi-branch command centre",
     line: "Every outlet live, anomalies flagged as they happen, each issue routed to the person who can fix it.",
-    tryIt: "Watch a branch drift and see who gets the message.",
+    tryIt: "Make a store drift and see who gets the message, with the numbers in it.",
     accent: "#2A9D8F",
-    status: "next",
+    status: "live",
+    cta: "Open the command centre",
   },
   {
     slug: "academy",
     name: "Academy OS",
     line: "Enquiry to enrolment, learning, tests, certificates and payments, in one system an institute can run itself.",
-    tryIt: "Follow one student from first message to certificate.",
+    tryIt: "Follow one student from the parent's first message to the certificate.",
     accent: "#D97706",
-    status: "next",
+    status: "live",
+    cta: "Open Academy OS",
   },
 ];
 
