@@ -255,6 +255,14 @@ export default function Nav() {
             >
               Trust
             </Link>
+            {/* v38: the Systems Lab, working demos with live controls. */}
+            <Link
+              href="/lab"
+              className="text-sm transition-colors duration-200"
+              style={{ color: linkColor, transition: "color 300ms" }}
+            >
+              Lab
+            </Link>
 
             {/* Browse by industry: opens a panel listing all verticals. */}
             <div ref={industriesRef} style={{ position: "relative" }}>
@@ -531,6 +539,9 @@ type="button"               aria-label="Close menu"
             </Link>
             <Link href="/trust" onClick={() => setOpen(false)}>
               Trust
+            </Link>
+            <Link href="/lab" onClick={() => setOpen(false)}>
+              Lab
             </Link>
             <Link href="/audit" onClick={() => setOpen(false)}>
               Free audit

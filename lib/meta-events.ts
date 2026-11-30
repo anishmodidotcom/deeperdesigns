@@ -44,6 +44,11 @@ type EventName =
   | "AuditQuestionClick"
   | "PartnerEnquiry"
   | "SoftwareIndexView"
+  // v38: the Systems Lab. LabView fires once per system page (and once
+  // for the hub, system "lab"); LabAuditCTAClick when a visitor leaves a
+  // demo for the audit. Both custom. Neither may ever fire Lead.
+  | "LabView"
+  | "LabAuditCTAClick"
   // v29: Preflight. PreflightView is custom and fires once on page load.
   // Purchase is standard: the fulfilment routine fires it server-side
   // first, and the thank-you page echoes it with the same event_id (the
@@ -467,6 +472,16 @@ export function trackPartnerEnquiry(args: {
 // so we learn which categories actually pull interest.
 export function trackSoftwareIndexView(category: string): void {
   trackEvent("SoftwareIndexView", { category });
+}
+
+// ---------- v38: Systems Lab ----------
+
+export function trackLabView(system: string): void {
+  trackEvent("LabView", { system });
+}
+
+export function trackLabAuditCTAClick(system: string, cta: "audit" | "whatsapp"): void {
+  trackEvent("LabAuditCTAClick", { system, cta });
 }
 
 // ---------- v29: Preflight ----------
