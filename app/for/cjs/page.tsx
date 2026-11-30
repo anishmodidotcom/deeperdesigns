@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { renderSerif } from "@/components/industry/text";
+import { Be_Vietnam_Pro, Roboto, Roboto_Mono } from "next/font/google";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
+import BuyDesk from "./BuyDesk";
 import LandedCost from "./LandedCost";
+
+// v2 (30 Nov, Anish's notes): the page wears CJS's own brand: Be Vietnam
+// Pro and Roboto from their site, their navy and blue, their logo small in
+// the prepared-for line. The hero opens on a running buy desk.
+const display = Be_Vietnam_Pro({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--cj-display" });
+const body = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--cj-body" });
+const mono = Roboto_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--sk-mono" });
 
 // Lead demo for CJS (OS Brain spec, 30 Nov 2026, approved by Anish). A
 // one-page concept prepared for one warm lead and sent to them directly:
@@ -71,29 +79,29 @@ const SYSTEMS = [
 ];
 
 const MAP_VARS = {
-  "--sm-accent": "#2747C9",
+  "--sm-accent": "#1F64D6",
   "--sm-gold": "#9A5B00",
   "--sm-ok": "#12703B",
   "--sm-red": "#A3261A",
   "--sm-node": "#FFFFFF",
   "--sm-node-stroke": "#CDD2D6",
-  "--sm-node-lit": "#101418",
+  "--sm-node-lit": "#0B2340",
   "--sm-agent": "#FFFFFF",
-  "--sm-agent-stroke": "rgba(39,71,201,0.32)",
-  "--sm-agent-lit": "#E7ECFB",
+  "--sm-agent-stroke": "rgba(31,100,214,0.35)",
+  "--sm-agent-lit": "#E8F0FD",
   "--sm-wait-fill": "#FBF0DE",
-  "--sm-text": "#101418",
+  "--sm-text": "#0B2340",
   "--sm-sub": "#4B535B",
   "--sm-line": "rgba(16,20,24,0.16)",
-  "--sm-frame": "rgba(39,71,201,0.035)",
-  "--sm-frame-stroke": "rgba(39,71,201,0.30)",
-  "--sm-frame-label": "#2747C9",
+  "--sm-frame": "rgba(93,151,239,0.06)",
+  "--sm-frame-stroke": "rgba(31,100,214,0.35)",
+  "--sm-frame-label": "#1F64D6",
   "--sm-icon": "#3A4046",
   "--sm-tower": "#FFFFFF",
   "--sm-tower-border": "#CDD2D6",
-  "--sm-tower-text": "#101418",
+  "--sm-tower-text": "#0B2340",
   "--sm-tower-muted": "#4B535B",
-  "--sm-tower-agent": "#2747C9",
+  "--sm-tower-agent": "#1F64D6",
   "--sm-tower-rule": "rgba(16,20,24,0.07)",
 };
 
@@ -114,27 +122,41 @@ const NUMBERS = [
 
 export default function CjsDemo() {
   return (
-    <main id="main" className="sk cj" data-theme="light">
+    <main id="main" className={`sk cj ${display.variable} ${body.variable} ${mono.variable}`} data-theme="light">
       <section className="sk-hero">
         <div className="container sk-wrap">
-          <p className="sk-for">Prepared for CJS by Deeper Designs</p>
-          <h1 className="sk-h1">{renderSerif("Landed cost moves with crude, freight and the rupee. {serif}The buy decision should move with it.{/serif}")}</h1>
-          <p className="sk-lead">
-            A concept for CJS: one system that tells procurement when to buy, turns every enquiry into a quote in
-            minutes, and flags stock before it ties up a credit line.
+          <p className="sk-for">
+            <span>Prepared for</span>
+            <img src="/for/cjs/logo.png" alt="CJS Specialty Chemicals" width={212} height={35} />
+            <span>by Deeper Designs</span>
           </p>
-          <div className="sk-hero-row">
-            <a className="sk-btn sk-btn-main" href="#try">
-              Move the market yourself
-            </a>
-            <p className="sk-sample">Concept demo with sample data.</p>
+          <div className="sk-hero-grid">
+            <h1 className="sk-h1">
+              Landed cost moves with crude, freight and the rupee.{" "}
+              <span className="sk-accent">The buy decision should move with it.</span>
+            </h1>
+            <div>
+              <p className="sk-lead">
+                A concept for CJS: one system that tells procurement when to buy, turns every enquiry into a quote in
+                minutes, and flags stock before it ties up a credit line.
+              </p>
+              <div className="sk-hero-row">
+                <a className="sk-btn sk-btn-main" href="#try">
+                  Move the market yourself
+                </a>
+                <p className="sk-sample">Concept demo with sample data.</p>
+              </div>
+            </div>
           </div>
+          <BuyDesk />
         </div>
       </section>
 
       <section className="sk-section">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("One system, many agents, {serif}built around how your desk already runs.{/serif}")}</h2>
+          <h2 className="sk-h2">
+            One system, many agents, <span className="sk-accent">built around how your desk already runs.</span>
+          </h2>
           <p className="sk-body">
             Prices, enquiries and stock already live in your price lists, inboxes, phones and Tally. Each agent is a
             feature of the same system: one works out landed cost, one calls the timing, one matches and quotes, one
@@ -156,7 +178,9 @@ export default function CjsDemo() {
 
       <section className="sk-section" id="try">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Move crude, freight and the rupee. {serif}Watch the call change.{/serif}")}</h2>
+          <h2 className="sk-h2">
+            Move crude, freight and the rupee. <span className="sk-accent">Watch the call change.</span>
+          </h2>
           <p className="sk-body">The signal compares today's landed cost with the month's average. Sample prices throughout.</p>
           <LandedCost />
         </div>
@@ -164,7 +188,9 @@ export default function CjsDemo() {
 
       <section className="sk-section">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Three systems, {serif}one desk.{/serif}")}</h2>
+          <h2 className="sk-h2">
+            Three systems, <span className="sk-accent">one desk.</span>
+          </h2>
           <ul className="sk-nums cj-systems">
             {SYSTEMS.map((n) => (
               <li key={n.name}>
@@ -253,9 +279,62 @@ export default function CjsDemo() {
         .sk-close { padding-bottom: 96px; }
         .sk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-        .cj { --sk-bg: #F2F3EF; --sk-paper: #FFFFFF; --sk-ink: #101418; --sk-muted: #4B535B; --sk-dim: #59616A; --sk-rule: #CDD2D6; --sk-heat: #2747C9; --sk-heat-soft: #E7ECFB; --cj-buy: #12703B; --cj-buy-soft: #E2F2E8; --cj-wait: #9A5B00; --cj-wait-soft: #FBF0DE; }
-        .cj .sk-btn-main { background: #101418; }
-        .cj-systems li { border-top-color: #101418; }
+        .cj { --sk-bg: #FFFFFF; --sk-paper: #F7FAFE; --sk-ink: #0B2340; --sk-muted: #44546A; --sk-dim: #5A6A80; --sk-rule: #D6DFEA; --sk-heat: #1F64D6; --sk-heat-soft: #E8F0FD; --cj-buy: #12703B; --cj-buy-soft: #E2F2E8; --cj-wait: #9A5B00; --cj-wait-soft: #FBF0DE; font-family: var(--cj-body), system-ui, sans-serif; }
+        .cj .sk-h1, .cj .sk-h2, .cj h3 { font-family: var(--cj-display), system-ui, sans-serif; }
+        .cj .sk-btn-main { background: #003060; color: #FFFFFF; }
+        .cj .sk-btn-main:hover { background: #0B3F7A; }
+        .cj-systems li { border-top-color: #5D97EF; }
+        .cj .sk-nums li { border-top-color: #003060; }
+        .sk-for { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 500; }
+        .sk-for img { height: 35px; width: auto; display: block; }
+        .sk-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-bottom: 32px; }
+        .cj .sk-hero { padding: 20px 0 24px; }
+        .cj .sk-h1 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; margin: 0; color: #003060; }
+        .cj .sk-h2 { font-weight: 700; letter-spacing: -0.025em; color: #003060; }
+        .sk-accent { color: #1F64D6; }
+        .cj .sk-lead { font-size: 17px; max-width: 520px; margin-bottom: 22px; }
+
+        /* Buy desk, the hero */
+        .bd { background: #061A30; color: #EAF1FB; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px -28px rgba(0,48,96,0.55); }
+        .bd-top { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; gap: 12px; }
+        .bd-title { display: flex; align-items: center; gap: 10px; font-size: 14px; flex-wrap: wrap; }
+        .bd-title strong { font-family: var(--cj-display), system-ui, sans-serif; font-weight: 700; }
+        .bd-sub { color: #8FA6C4; font-size: 12px; }
+        .bd-tag { font-size: 11px; color: #8FA6C4; border: 1px solid rgba(143,166,196,0.35); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+        .bd-live { width: 8px; height: 8px; border-radius: 50%; background: #5A6A80; }
+        .bd-live.is-on { background: #5D97EF; animation: bdLive 1.6s ease-out infinite; }
+        @keyframes bdLive { 0% { box-shadow: 0 0 0 0 rgba(93,151,239,0.6); } 100% { box-shadow: 0 0 0 10px rgba(93,151,239,0); } }
+        .bd-market { margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+        .bd-market > div { background: #0A2442; padding: 12px 14px; }
+        .bd-market dt { font-size: 11px; color: #8FA6C4; margin-bottom: 4px; }
+        .bd-market dd { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+        .bd-v { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        .bd-d { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 12px; color: #8FA6C4; }
+        .bd-d.is-up, .bd-diff.is-up, .bd-foot .is-up { color: #FFB27A; }
+        .bd-d.is-down, .bd-diff.is-down, .bd-foot .is-down { color: #7FD8A6; }
+        .bd-unit { font-size: 11px; color: #6F86A6; }
+        .bd-table { border-radius: 12px; overflow: hidden; background: #0A2442; }
+        .bd-table table { width: 100%; border-collapse: collapse; }
+        .bd-table th { text-align: left; font-weight: 400; font-size: 11px; color: #8FA6C4; padding: 12px 14px 8px; }
+        .bd-table td { padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+        .bd-table tr { transition: background 400ms; }
+        .bd-table .num { text-align: right; }
+        .bd-table tr.is-buy td { background: rgba(30,138,82,0.08); }
+        .bd-spark { width: 22%; }
+        .bd-name strong { display: block; font-size: 14px; font-weight: 500; }
+        .bd-name small { font-size: 11.5px; color: #8FA6C4; }
+        .bd-price { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .bd-diff { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .bd-spark svg { width: 100%; height: 28px; display: block; }
+        .bd-line { fill: none; stroke: #5D97EF; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+        .bd-avg { stroke: rgba(234,241,251,0.3); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+        .bd-sig { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; white-space: nowrap; animation: bdSig 500ms cubic-bezier(0.16,1,0.3,1); }
+        @keyframes bdSig { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+        .bd-sig.is-buy { background: #1E8A52; color: #FFFFFF; }
+        .bd-sig.is-need { background: rgba(234,241,251,0.12); color: #EAF1FB; }
+        .bd-sig.is-wait { background: #B86A00; color: #FFFFFF; }
+        .bd-foot { margin: 12px 4px 0; font-size: 13px; color: #B9C9DE; }
+        .bd-foot strong { color: #EAF1FB; font-weight: 500; }
 
         /* Landed cost desk */
         .lc { display: grid; gap: 22px; }
@@ -270,7 +349,7 @@ export default function CjsDemo() {
         .lc-controls { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 16px; padding: 22px; display: grid; gap: 22px; }
         .lc-slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
         .lc-slider-head label { font-size: 16px; font-weight: 600; }
-        .lc-slider-head output { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 18px; font-weight: 600; color: var(--sk-ink); }
+        .lc-slider-head output { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 18px; font-weight: 600; color: var(--sk-ink); }
         .lc-track { position: relative; height: 28px; }
         .lc-track input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; position: relative; z-index: 2; cursor: pointer; }
         .lc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--sk-heat) var(--p), var(--sk-rule) var(--p)); }
@@ -285,7 +364,7 @@ export default function CjsDemo() {
         .lc-out.sig-buy { border-top-color: var(--cj-buy); }
         .lc-out.sig-wait { border-top-color: var(--cj-wait); }
         .lc-out-label { font-size: 14px; color: var(--sk-dim); margin: 0 0 6px; }
-        .lc-out-big { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -0.02em; margin: 0; line-height: 1.05; font-variant-numeric: tabular-nums; }
+        .lc-out-big { font-family: var(--sk-mono), ui-monospace, monospace; font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -0.02em; margin: 0; line-height: 1.05; font-variant-numeric: tabular-nums; }
         .lc-out-big span { font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 18px; font-weight: 500; color: var(--sk-dim); letter-spacing: 0; }
         .lc-out-avg { font-size: 14px; color: var(--sk-muted); margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
         .lc-signal { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 14px; border-radius: 12px; background: #F2F3EF; }
@@ -298,10 +377,14 @@ export default function CjsDemo() {
         .lc-reason, .lc-lot { font-size: 15px; line-height: 1.55; color: var(--sk-muted); margin: 14px 0 0; }
         .lc-break { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--sk-rule); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
         .lc-break dt { font-size: 12.5px; color: var(--sk-dim); }
-        .lc-break dd { margin: 2px 0 0; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 14px; }
+        .lc-break dd { margin: 2px 0 0; font-family: var(--sk-mono), ui-monospace, monospace; font-size: 14px; }
         .lc-note { font-size: 13px; color: var(--sk-dim); margin: 0; }
 
         @media (max-width: 899px) {
+          .sk-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+          .bd-market { grid-template-columns: 1fr; }
+          .bd-hide { display: none; }
+          .bd-table th, .bd-table td { padding-left: 10px; padding-right: 10px; }
           .sk-nums { grid-template-columns: 1fr; }
           .lc-grid { grid-template-columns: 1fr; }
         }
@@ -313,6 +396,7 @@ export default function CjsDemo() {
           .lc-signal-flag { justify-self: start; }
         }
         @media (prefers-reduced-motion: reduce) {
+          .bd-sig, .bd-live.is-on { animation: none; }
           .lc-out, .lc-signal-flag { transition: none; }
         }
       `}</style>
