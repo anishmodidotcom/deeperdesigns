@@ -2,9 +2,11 @@ import { renderSerif } from "@/components/industry/text";
 
 // v28 Part 4: the homepage had no section linking the industry pages at
 // all, so there was no existing "links to industries" block to extend. The
-// segment line lands here, directly under what we build and never touch,
+// segment line lands here, directly under what we build and what we connect,
 // which is the closest thing on the page to "what kind of business are
 // you". Flagged in the PR.
+// v42: Anish's rule, 1 Dec: we replace what should be replaced and connect
+// what works. Every "we never replace" line is gone from this section.
 // v26 Part 2: the honest split. Sits after the products-as-proof strip.
 // Plain and unglamorous on purpose: this is a trust section, not a feature
 // grid. No icons, no cards, no bento.
@@ -75,7 +77,7 @@ export default function HomeBuildIntegrate() {
             maxWidth: "880px",
           }}
         >
-          {renderSerif("What we build, {serif}and what we never touch.{/serif}")}
+          {renderSerif("What we build, {serif}and what we connect.{/serif}")}
         </h2>
         <p
           style={{
@@ -86,27 +88,15 @@ export default function HomeBuildIntegrate() {
             margin: "0 0 48px",
           }}
         >
-          Some things are worth building for you. Some things already work and
-          should be left alone. Here is the honest split.
+          We replace what should be replaced and connect what works. Here is the
+          usual split.
         </p>
 
         <div className="bi-grid">
           <Column heading="We build" items={WE_BUILD} />
-          <Column heading="We integrate, never replace" items={WE_INTEGRATE} />
+          <Column heading="We connect what works" items={WE_INTEGRATE} />
         </div>
 
-        <p
-          style={{
-            marginTop: "48px",
-            fontSize: "17px",
-            lineHeight: 1.6,
-            color: "var(--fg)",
-            maxWidth: "680px",
-          }}
-        >
-          Anyone who offers to replace your Tally is selling you a problem you
-          do not have.
-        </p>
       </div>
       <style>{`
         .bi-grid {
