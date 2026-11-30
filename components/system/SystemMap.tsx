@@ -40,6 +40,12 @@ type Props = {
   title: string;
   systemLabel?: string;
   towerNote?: string;
+  // v40: lead demos restyle the map. Any --sm-* variable can be set here
+  // (accent, gold, ok, node, text and so on), and the two column captions
+  // and the tower name can be renamed for the business.
+  vars?: Record<string, string>;
+  captions?: [string, string];
+  towerName?: string;
 };
 
 type Pt = [number, number];
@@ -60,7 +66,7 @@ type Layout = {
 const GAP = 1500;
 const STATUS_TEXT = { done: "Done", waiting: "Waiting for you", flagged: "Flagged" } as const;
 
-function wideLayout(tools: MapNode[], agents: MapNode[], people: MapNode[]): Layout {
+function wideLayout(tools: MapNode[], agents: MapNode[], people: MapNode[], caps: [string, string]): Layout {
   const top = 34;
   const tH = 52, tG = 14, tW = 196;
   const aH = 40, aG = 10, aW = 300;
@@ -98,14 +104,14 @@ function wideLayout(tools: MapNode[], agents: MapNode[], people: MapNode[]): Lay
     rects,
     kinds,
     captions: [
-      { x: 0, y: 14, text: "What you already run", anchor: "start" },
-      { x: 1000, y: 14, text: "Your people", anchor: "end" },
+      { x: 0, y: 14, text: caps[0], anchor: "start" },
+      { x: 1000, y: 14, text: caps[1], anchor: "end" },
     ],
     frameLabel: [fX + (fW - aW) / 2, fTop + 28],
   };
 }
 
-function narrowLayout(tools: MapNode[], agents: MapNode[], people: MapNode[]): Layout {
+function narrowLayout(tools: MapNode[], agents: MapNode[], people: MapNode[], caps: [string, string]): Layout {
   const W = 360;
   const rects = new Map<string, Rect>();
   const kinds = new Map<string, "tool" | "agent" | "person">();
@@ -142,8 +148,8 @@ function narrowLayout(tools: MapNode[], agents: MapNode[], people: MapNode[]): L
     rects,
     kinds,
     captions: [
-      { x: 0, y: 12, text: "What you already run", anchor: "start" },
-      { x: 0, y: pTop - 12, text: "Your people", anchor: "start" },
+      { x: 0, y: 12, text: caps[0], anchor: "start" },
+      { x: 0, y: pTop - 12, text: caps[1], anchor: "start" },
     ],
     frameLabel: [14, fTop + 25],
   };
@@ -230,9 +236,23 @@ function planRoute(route: MapRoute, L: Layout): Plan | null {
 
 type LogEntry = { key: number; route: number; fresh: boolean };
 
-export default function SystemMap({ tools, agents, people, routes, title, systemLabel = "One system, many agents", towerNote }: Props) {
-  const wide = useMemo(() => wideLayout(tools, agents, people), [tools, agents, people]);
-  const narrow = useMemo(() => narrowLayout(tools, agents, people), [tools, agents, people]);
+const DEFAULT_CAPS: [string, string] = ["What you already run", "Your people"];
+
+export default function SystemMap({
+  tools,
+  agents,
+  people,
+  routes,
+  title,
+  systemLabel = "One system, many agents",
+  towerNote,
+  vars,
+  captions = DEFAULT_CAPS,
+  towerName = "Agent Control Tower",
+}: Props) {
+  const [capA, capB] = captions;
+  const wide = useMemo(() => wideLayout(tools, agents, people, [capA, capB]), [tools, agents, people, capA, capB]);
+  const narrow = useMemo(() => narrowLayout(tools, agents, people, [capA, capB]), [tools, agents, people, capA, capB]);
   const plans = useMemo(
     () => ({ h: routes.map((r) => planRoute(r, wide)), v: routes.map((r) => planRoute(r, narrow)) }),
     [routes, wide, narrow],
@@ -457,13 +477,13 @@ export default function SystemMap({ tools, agents, people, routes, title, system
   };
 
   return (
-    <div className="sm" ref={rootRef}>
+    <div className="sm" ref={rootRef} style={vars as React.CSSProperties | undefined}>
       {renderSvg(wide, "h")}
       {renderSvg(narrow, "v")}
 
       <div className="sm-tower" aria-hidden="true">
         <div className="sm-tower-head">
-          <span className="sm-tower-name">Agent Control Tower</span>
+          <span className="sm-tower-name">{towerName}</span>
           <span className="sm-tower-sub">Every agent, every action, every approval, on one screen.</span>
         </div>
         <ol className="sm-log">
@@ -493,52 +513,61 @@ export default function SystemMap({ tools, agents, people, routes, title, system
       </ul>
 
       <style>{`
-        .sm { --sm-accent: #7C6CFF; --sm-gold: #C9921F; --sm-ok: #25D366; --sm-red: #E5484D; position: relative; }
+        .sm {
+          --sm-accent: #7C6CFF; --sm-gold: #C9921F; --sm-ok: #25D366; --sm-red: #FF8A8E;
+          --sm-node: #121214; --sm-node-stroke: rgba(255,255,255,0.13); --sm-node-lit: rgba(255,255,255,0.55);
+          --sm-agent: #15141C; --sm-agent-stroke: rgba(124,108,255,0.34); --sm-agent-lit: #1E1A36;
+          --sm-wait-fill: #1A160D; --sm-text: #ECEAE4; --sm-sub: #8A8A94; --sm-line: rgba(255,255,255,0.10);
+          --sm-frame: rgba(124,108,255,0.035); --sm-frame-stroke: rgba(124,108,255,0.32); --sm-frame-label: #A99FFF;
+          --sm-icon: rgba(255,255,255,0.7); --sm-tower: #0E0E11; --sm-tower-border: rgba(255,255,255,0.08);
+          --sm-tower-text: #F5F5F5; --sm-tower-muted: #A8A8A8; --sm-tower-agent: #C9C2FF; --sm-tower-rule: rgba(255,255,255,0.04);
+          position: relative;
+        }
         .sm-v { display: none !important; }
         @media (max-width: 639px) {
           .sm-h { display: none !important; }
           .sm-v { display: block !important; }
         }
-        .sm-cap { font: 500 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.14em; fill: #8A8A94; }
-        .sm-frame { fill: rgba(124,108,255,0.035); stroke: rgba(124,108,255,0.32); stroke-width: 1; }
-        .sm-frame-label { font: 500 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.14em; fill: #A99FFF; }
-        .sm-line { fill: none; stroke: rgba(255,255,255,0.10); stroke-width: 1; }
+        .sm-cap { font: 500 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.14em; fill: var(--sm-sub); }
+        .sm-frame { fill: var(--sm-frame); stroke: var(--sm-frame-stroke); stroke-width: 1; }
+        .sm-frame-label { font: 500 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.14em; fill: var(--sm-frame-label); }
+        .sm-line { fill: none; stroke: var(--sm-line); stroke-width: 1; }
         .sm-pk { fill: var(--sm-accent); }
         .sm-pk-wait { fill: var(--sm-gold); }
 
         .sm-node rect { transition: stroke 220ms ease, fill 220ms ease, stroke-width 220ms ease; }
-        .sm-tool rect { fill: #121214; stroke: rgba(255,255,255,0.13); stroke-width: 1; }
-        .sm-tool.is-lit rect { stroke: rgba(255,255,255,0.55); }
-        .sm-agent rect { fill: #15141C; stroke: rgba(124,108,255,0.34); stroke-width: 1; }
+        .sm-tool rect { fill: var(--sm-node); stroke: var(--sm-node-stroke); stroke-width: 1; }
+        .sm-tool.is-lit rect { stroke: var(--sm-node-lit); }
+        .sm-agent rect { fill: var(--sm-agent); stroke: var(--sm-agent-stroke); stroke-width: 1; }
         .sm-agent .sm-dot { fill: var(--sm-accent); opacity: 0.55; transition: opacity 220ms ease; }
-        .sm-agent.is-lit rect { fill: #1E1A36; stroke: var(--sm-accent); stroke-width: 1.5; }
+        .sm-agent.is-lit rect { fill: var(--sm-agent-lit); stroke: var(--sm-accent); stroke-width: 1.5; }
         .sm-agent.is-lit .sm-dot { opacity: 1; }
-        .sm-person rect { fill: #121214; stroke: rgba(255,255,255,0.15); stroke-width: 1; }
+        .sm-person rect { fill: var(--sm-node); stroke: var(--sm-node-stroke); stroke-width: 1; }
         .sm-person.is-lit rect { stroke: var(--sm-accent); stroke-width: 1.5; }
-        .sm-person.is-wait rect { stroke: var(--sm-gold); stroke-width: 1.5; fill: #1A160D; }
-        .sm-icon { fill: none; stroke: rgba(255,255,255,0.7); stroke-width: 1.4; }
-        .sm-t { font: 500 14px var(--font-geist-sans), system-ui, sans-serif; fill: #ECEAE4; }
+        .sm-person.is-wait rect { stroke: var(--sm-gold); stroke-width: 1.5; fill: var(--sm-wait-fill); }
+        .sm-icon { fill: none; stroke: var(--sm-icon); stroke-width: 1.4; }
+        .sm-t { font: 500 14px var(--font-geist-sans), system-ui, sans-serif; fill: var(--sm-text); }
         .sm-t-s { font-size: 12px; }
-        .sm-sub { font: 400 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.06em; fill: #8A8A94; }
+        .sm-sub { font: 400 10px var(--font-geist-mono), ui-monospace, monospace; letter-spacing: 0.06em; fill: var(--sm-sub); }
         .sm-sub-s { font-size: 9px; letter-spacing: 0.02em; }
 
-        .sm-tower { margin-top: 28px; border: 1px solid var(--border); border-radius: 16px; background: #0E0E11; overflow: hidden; }
-        .sm-tower-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
-        .sm-tower-name { font-size: 14px; font-weight: 600; color: var(--fg); }
-        .sm-tower-sub { font-size: 13px; color: var(--fg-muted); }
+        .sm-tower { margin-top: 28px; border: 1px solid var(--sm-tower-border); border-radius: 16px; background: var(--sm-tower); overflow: hidden; }
+        .sm-tower-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 20px; border-bottom: 1px solid var(--sm-tower-border); }
+        .sm-tower-name { font-size: 14px; font-weight: 600; color: var(--sm-tower-text); }
+        .sm-tower-sub { font-size: 13px; color: var(--sm-tower-muted); }
         .sm-log { list-style: none; margin: 0; padding: 6px 0; display: grid; grid-template-rows: repeat(4, 44px); }
         .sm-log li { display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 16px; padding: 0 20px; font-size: 14px; min-width: 0; }
-        .sm-log li + li { border-top: 1px solid rgba(255,255,255,0.04); }
-        .sm-log-agent { color: #C9C2FF; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .sm-log-act { color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .sm-log li + li { border-top: 1px solid var(--sm-tower-rule); }
+        .sm-log-agent { color: var(--sm-tower-agent); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sm-log-act { color: var(--sm-tower-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
         .sm-st { font-size: 12px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
         .sm-st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
         .sm-st-done { color: var(--sm-ok); }
         .sm-st-waiting { color: var(--sm-gold); }
-        .sm-st-flagged { color: #FF8A8E; }
+        .sm-st-flagged { color: var(--sm-red); }
         .sm-log li.is-new { animation: smIn 420ms cubic-bezier(0.16,1,0.3,1); }
-        @keyframes smIn { from { opacity: 0; transform: translateY(-8px); background: rgba(124,108,255,0.10); } to { opacity: 1; transform: none; background: transparent; } }
-        .sm-note { font-size: 12.5px; color: var(--fg-dim); margin: 12px 0 0; }
+        @keyframes smIn { from { opacity: 0; transform: translateY(-8px); background: color-mix(in srgb, var(--sm-accent) 12%, transparent); } to { opacity: 1; transform: none; background: transparent; } }
+        .sm-note { font-size: 12.5px; color: var(--sm-sub); margin: 12px 0 0; }
 
         @media (max-width: 639px) {
           .sm-log { grid-template-rows: repeat(4, 80px); }
