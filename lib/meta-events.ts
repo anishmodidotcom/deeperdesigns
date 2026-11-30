@@ -434,13 +434,16 @@ export function trackCommunityJoin(args: {
 
 // v30: the free audit, which replaces the teardown. Confirmed submission
 // only, mirroring the community pattern exactly. Never fires Lead.
+// v43: region ("ae" or "in") tells a UAE request from an India one in
+// Events Manager. Both events carry it.
 export function trackAuditRequest(args: {
   email?: string;
   phone?: string;
+  region: "ae" | "in";
 }): void {
   trackEvent(
     "AuditRequest",
-    { source_page: "/audit", source: "audit" },
+    { source_page: "/audit", source: "audit", region: args.region },
     { em: args.email, ph: args.phone },
   );
 }
@@ -448,8 +451,8 @@ export function trackAuditRequest(args: {
 // v30: fired once when the audit form's first screen submits, the step
 // between arriving and confirming. Mirrors LeadFormStart, and like it is
 // custom so it never counts as a Lead.
-export function trackAuditFormStart(): void {
-  trackEvent("AuditFormStart", { source_page: "/audit", source: "audit" });
+export function trackAuditFormStart(region: "ae" | "in"): void {
+  trackEvent("AuditFormStart", { source_page: "/audit", source: "audit", region });
 }
 
 // v30: which of the seven questions on the homepage band pulls. The slug
