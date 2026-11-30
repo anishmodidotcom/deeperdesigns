@@ -6,10 +6,11 @@ import {
   BIG_DAY,
   BIG_UNITS,
   DAYS,
+  type Currency,
   DEFAULTS,
   fmt,
   fmtDelta,
-  fmtINR,
+  fmtMoney,
   narrate,
   simulate,
   type Action,
@@ -39,11 +40,13 @@ function same(a: Controls, b: Controls) {
   return a.pricePct === b.pricePct && a.supplierLate === b.supplierLate && a.bigOrder === b.bigOrder && a.collectionDays === b.collectionDays;
 }
 
-export default function Forecaster() {
+export default function Forecaster({ currency = "INR" }: { currency?: Currency }) {
   const [c, setC] = useState<Controls>(DEFAULTS);
-  const result = useMemo(() => simulate(c), [c]);
-  const base = useMemo(() => simulate(DEFAULTS), []);
-  const actions = useMemo(() => narrate(c, result), [c, result]);
+  const result = useMemo(() => simulate(c, currency), [c, currency]);
+  const base = useMemo(() => simulate(DEFAULTS, currency), [currency]);
+  const actions = useMemo(() => narrate(c, result, currency), [c, result, currency]);
+  const money = (n: number) => fmtMoney(n, currency);
+  const delta = (n: number) => fmtDelta(n, currency);
   const changed = !same(c, DEFAULTS);
 
   const weeks = useMemo(() => {
@@ -62,15 +65,15 @@ export default function Forecaster() {
   }, [result]);
 
   const kpis = [
-    { label: "Sales, ninety days", value: fmtINR(result.revenue), sub: changed ? `${fmtDelta(result.revenue - base.revenue)} vs a quiet quarter` : `${fmt(result.unitsSold)} units` },
+    { label: "Sales, ninety days", value: money(result.revenue), sub: changed ? `${delta(result.revenue - base.revenue)} vs a quiet quarter` : `${fmt(result.unitsSold)} units` },
     {
       label: "Lowest cash",
-      value: fmtINR(result.minCash),
+      value: money(result.minCash),
       sub: `on day ${result.minCashDay + 1}`,
       tone: result.minCash < 0 ? "warn" : undefined,
     },
-    { label: "Days out of stock", value: String(result.stockoutDays), sub: result.stockoutDays > 0 ? `${fmtINR(result.lostRevenue)} of demand missed` : "none in the window", tone: result.stockoutDays > 0 ? "warn" : undefined },
-    { label: "Cash on day 90", value: fmtINR(result.endCash), sub: changed ? `${fmtDelta(result.endCash - base.endCash)} vs a quiet quarter` : `${fmtINR(result.receivablesAtEnd)} still with customers` },
+    { label: "Days out of stock", value: String(result.stockoutDays), sub: result.stockoutDays > 0 ? `${money(result.lostRevenue)} of demand missed` : "none in the window", tone: result.stockoutDays > 0 ? "warn" : undefined },
+    { label: "Cash on day 90", value: money(result.endCash), sub: changed ? `${delta(result.endCash - base.endCash)} vs a quiet quarter` : `${money(result.receivablesAtEnd)} still with customers` },
   ];
 
   return (
@@ -163,7 +166,7 @@ export default function Forecaster() {
 
         {/* Charts */}
         <div className="fc-plot">
-          <Charts result={result} reorderCoverDays={result.reorderCoverDays} />
+          <Charts result={result} reorderCoverDays={result.reorderCoverDays} currency={currency} />
         </div>
       </div>
 
@@ -204,10 +207,10 @@ export default function Forecaster() {
             {weeks.map((w) => (
               <tr key={w.week}>
                 <td>{w.week}</td>
-                <td>{fmtINR(w.sales)}</td>
+                <td>{money(w.sales)}</td>
                 <td>{w.cover < 0.5 ? "none" : `${w.cover.toFixed(0)} days`}</td>
                 <td>{w.lost > 0 ? `${fmt(w.lost)} units` : "none"}</td>
-                <td>{fmtINR(w.cash)}</td>
+                <td>{money(w.cash)}</td>
               </tr>
             ))}
           </tbody>

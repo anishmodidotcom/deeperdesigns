@@ -61,6 +61,8 @@ const ALLOWED_EVENTS = new Set([
   // v38: Systems Lab.
   "LabView",
   "LabAuditCTAClick",
+  // v39: UAE home.
+  "UaeCTAClick",
   // v29: Preflight. Purchase is a standard event and is fired server-side
   // first by the fulfilment routine, then echoed by the browser on the
   // thank-you page under the same event_id so Meta deduplicates.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import FlowStage from "@/components/lab/FlowStage";
 import LabAnalytics from "@/components/lab/LabAnalytics";
@@ -8,6 +9,7 @@ import { FORECASTER_CAPTIONS, FORECASTER_EDGES, FORECASTER_NODES } from "@/compo
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
 import { LAB_DEMO_NOTE, labSystem } from "@/lib/lab";
+import { regionFor } from "@/lib/region";
 
 // v38: the first Lab flagship. Opens on the flow, then hands over the
 // controls. Every number on the page is generated in the browser from the
@@ -44,7 +46,15 @@ const LD = {
   isPartOf: { "@type": "Organization", name: "Deeper Designs", url: "https://www.deeperdesigns.in" },
 };
 
-export default function ForecasterPage() {
+// v39: UAE visitors (the .studio host, or ?region=ae) see the same demo
+// in dirhams. Reading the host makes this page render per request.
+export default async function ForecasterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ region?: string }>;
+}) {
+  const region = regionFor((await headers()).get("host"), (await searchParams).region);
+  const currency = region === "ae" ? "AED" : "INR";
   return (
     <main id="main" style={{ paddingTop: "120px" }}>
       <StructuredData data={LD} />
@@ -90,7 +100,7 @@ export default function ForecasterPage() {
             Four things that actually happen to a business like this. The sales, the stock and the cash answer
             together, and the system writes down what it would do about it.
           </p>
-          <Forecaster />
+          <Forecaster currency={currency} />
         </div>
       </section>
 

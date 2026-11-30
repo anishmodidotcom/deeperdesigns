@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
-import { DAYS, fmtINR, type SimEvent, type SimResult } from "./sim";
+import { type Currency, DAYS, fmtMoney, INR_PER_AED, type SimEvent, type SimResult } from "./sim";
 
 // v38: the forecaster's three small multiples on one shared day axis.
 // Sales, stock cover and cash are three measures with three scales, so
@@ -31,6 +31,7 @@ const WARN = "#E5484D";
 type Props = {
   result: SimResult;
   reorderCoverDays: number;
+  currency?: Currency;
 };
 
 // A scale with round steps: the step is 1, 2, 2.5 or 5 times a power of
@@ -48,12 +49,31 @@ function niceScale(lo: number, hi: number, maxTicks = 4): { min: number; max: nu
   return { min, max, ticks };
 }
 
-function compactINR(n: number): string {
-  if (n === 0) return "₹0";
-  return fmtINR(n);
+// Axis ticks. Rupee ticks keep the lakh and crore notation; dirham ticks
+// drop the currency code (the panel title and tooltip carry it) so they
+// fit the axis gutter.
+function compactMoney(n: number, cur: Currency): string {
+  if (cur === "INR") return n === 0 ? "₹0" : fmtMoney(n, "INR");
+  const v = n / INR_PER_AED;
+  if (v === 0) return "0";
+  const sign = v < 0 ? "-" : "";
+  const a = Math.abs(v);
+  if (a >= 1e6) return `${sign}${(a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (a >= 1e3) return `${sign}${Math.round(a / 1e3)}K`;
+  return `${sign}${Math.round(a)}`;
 }
 
-export default function Charts({ result, reorderCoverDays }: Props) {
+// A nice scale chosen in the display currency, returned in rupees so the
+// rest of the chart keeps one unit for positioning.
+function niceScaleIn(lo: number, hi: number, maxTicks: number, cur: Currency) {
+  const div = cur === "AED" ? INR_PER_AED : 1;
+  const s = niceScale(lo / div, hi / div, maxTicks);
+  return { min: s.min * div, max: s.max * div, ticks: s.ticks.map((t) => t * div) };
+}
+
+export default function Charts({ result, reorderCoverDays, currency = "INR" }: Props) {
+  const money = (n: number) => fmtMoney(n, currency);
+  const tickMoney = (n: number) => compactMoney(n, currency);
   const [hover, setHover] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -62,14 +82,14 @@ export default function Charts({ result, reorderCoverDays }: Props) {
   const bandW = PLOT_W / DAYS;
 
   // Panel scales.
-  const salesScale = useMemo(() => niceScale(0, Math.max(...days.map((x) => x.revenue)), 3), [days]);
+  const salesScale = useMemo(() => niceScaleIn(0, Math.max(...days.map((x) => x.revenue)), 3, currency), [days, currency]);
   const coverScale = useMemo(
     () => niceScale(0, Math.max(reorderCoverDays, ...days.map((x) => x.coverDays)) * 1.05, 3),
     [days, reorderCoverDays],
   );
   const cashScale = useMemo(
-    () => niceScale(Math.min(0, ...days.map((x) => x.cash)), Math.max(...days.map((x) => x.cash)), 4),
-    [days],
+    () => niceScaleIn(Math.min(0, ...days.map((x) => x.cash)), Math.max(...days.map((x) => x.cash)), 4, currency),
+    [days, currency],
   );
   const salesMax = salesScale.max;
   const coverMax = coverScale.max;
@@ -201,8 +221,8 @@ export default function Charts({ result, reorderCoverDays }: Props) {
         ))}
 
         {/* Panel 1: sales per day, bars. */}
-        {panelTitle(0, "Sales per day", SERIES.sales)}
-        {gridFor(0, 0, salesMax, salesScale.ticks, compactINR)}
+        {panelTitle(0, currency === "AED" ? "Sales per day, AED" : "Sales per day", SERIES.sales)}
+        {gridFor(0, 0, salesMax, salesScale.ticks, tickMoney)}
         {days.map((x, i) => {
           const h = (x.revenue / salesMax) * PANEL_H;
           const bw = Math.max(2, bandW - 2);
@@ -265,8 +285,8 @@ export default function Charts({ result, reorderCoverDays }: Props) {
         ))}
 
         {/* Panel 3: cash, area. */}
-        {panelTitle(2, "Cash in the bank", SERIES.cash)}
-        {gridFor(2, cashMin, cashMax, cashScale.ticks, compactINR)}
+        {panelTitle(2, currency === "AED" ? "Cash in the bank, AED" : "Cash in the bank", SERIES.cash)}
+        {gridFor(2, cashMin, cashMax, cashScale.ticks, tickMoney)}
         {cashMin < 0 ? <line x1={ML} x2={W - MR} y1={zeroY} y2={zeroY} stroke="rgba(255,255,255,0.35)" strokeWidth="1" /> : null}
         <path d={cashArea} fill={SERIES.cash} opacity="0.12" />
         <path d={cashLine} fill="none" stroke={SERIES.cash} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
@@ -292,7 +312,7 @@ export default function Charts({ result, reorderCoverDays }: Props) {
         {result.events
           .filter((e) => e.kind === "big")
           .map((e) => (
-            <g key={`big-${e.day}`} transform={`translate(${xFor(e.day)} ${top(0) - 2})`}>
+            <g key={`big-${e.day}`} transform={`translate(${xFor(e.day)} ${top(0) + PANEL_H + 9})`}>
               <path d="M 0 -6 L 5 0 L 0 6 L -5 0 Z" fill={SERIES.sales} />
               <title>{e.text}</title>
             </g>
@@ -324,10 +344,10 @@ export default function Charts({ result, reorderCoverDays }: Props) {
             <foreignObject x={tipX} y={top(0)} width="236" height={PANEL_H * 2 + PANEL_GAP}>
               <div className="fc-tip">
                 <div className="fc-tip-day">Day {hover + 1}</div>
-                <div className="fc-tip-row"><span style={{ background: SERIES.sales }} />Sales <b>{fmtINR(hv.revenue)}</b></div>
+                <div className="fc-tip-row"><span style={{ background: SERIES.sales }} />Sales <b>{money(hv.revenue)}</b></div>
                 <div className="fc-tip-row"><span style={{ background: SERIES.stock }} />Stock cover <b>{hv.coverDays < 0.5 ? "none" : `${hv.coverDays.toFixed(0)} days`}</b></div>
-                <div className="fc-tip-row"><span style={{ background: SERIES.cash }} />Cash <b>{fmtINR(hv.cash)}</b></div>
-                {hv.lost > 0 ? <div className="fc-tip-note">Missed {fmtINR(hv.lost * result.unitPrice)} of demand</div> : null}
+                <div className="fc-tip-row"><span style={{ background: SERIES.cash }} />Cash <b>{money(hv.cash)}</b></div>
+                {hv.lost > 0 ? <div className="fc-tip-note">Missed {money(hv.lost * result.unitPrice)} of demand</div> : null}
                 {hvEvents.slice(0, 3).map((e) => (
                   <div key={e.text} className="fc-tip-note">{e.text.replace(/^Day \d+: /, "")}</div>
                 ))}
