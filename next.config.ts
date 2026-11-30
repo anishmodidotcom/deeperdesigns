@@ -104,10 +104,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/teardown", destination: "/audit", permanent: true },
-      { source: "/work/veda-glow", destination: "/work/anvaya", permanent: true },
-      { source: "/work/brightpath", destination: "/work/slateway", permanent: true },
-      { source: "/work/autobazaar", destination: "/work/autharo", permanent: true },
-      { source: "/work/hivedesk", destination: "/work/nestworks", permanent: true },
+      // v37: the twenty concept studies are retired. Their pages, and the
+      // four pre-v32.1 slugs that pointed at them, go to /software, the
+      // page that answers the same question with what is real.
+      ...[
+        "veda-glow", "brightpath", "autobazaar", "hivedesk",
+        "anvaya", "autharo", "bharat-steel", "earth-and-fire",
+        "kadak-chai", "karan-legal", "malabar-spice", "meera-wellness",
+        "nestworks", "nomad-trails", "oud-and-ember", "pawstay",
+        "sahaja-farms", "slateway", "smilefirst", "studio-noor",
+        "stumpvision", "sugar-lane", "zaatar-republic", "zara-fitness",
+      ].map((slug) => ({
+        source: `/work/${slug}`,
+        destination: "/software",
+        permanent: true,
+      })),
     ];
   },
 
