@@ -12,8 +12,8 @@
 // Each entry's own `build` line is specific and does the job alone. A short
 // closing line per group, in the page template, replaces it.
 //
-// `integrateOnly` marks the five entries that say plainly we do not rebuild
-// the thing (Tally, e-invoicing, e-way bills, GST filing, enterprise ERP).
+// `integrateOnly` marks the five entries that we connect to rather than
+// rebuild (Tally, e-invoicing, e-way bills, GST filing, enterprise ERP).
 // Those get no closing line at all; their existing text stands alone.
 
 export const SOFTWARE_GROUPS = [
@@ -85,7 +85,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     costAnchor:
       "TallyPrime is a one-time licence plus an annual renewal for updates.",
     build:
-      "We do not replace this. Your accountant knows Tally and Tally works. We build the tools that sit on top of it and feed it clean data.",
+      "Tally works and your accountant knows it, so we connect to it and build the tools that feed it clean data. We replace what should be replaced and connect what works.",
     integrateOnly: true,
     related: ["billing-invoicing", "gst-returns", "dashboards"],
     segments: ["traders", "importers"],

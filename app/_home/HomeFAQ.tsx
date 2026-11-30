@@ -18,7 +18,7 @@ const QA = [
   // v40 (Block A, W7): three ownership answers the site did not give.
   {
     q: "I already pay for Zoho or Vyapar and run Tally. Do I throw it out?",
-    a: "No. We connect to what works and replace only what does not. Anyone who offers to replace your Tally is selling you a problem you do not have.",
+    a: "Only what should go. We replace what should be replaced and connect what works. In the free audit we tell you which is which.",
   },
   {
     q: "Is AI-built software safe and reliable?",
