@@ -294,3 +294,31 @@ a.pf-link-underline {
   margin-block: -16px;
   margin-inline: -3px;
 }
+
+/* v40: scroll-driven entrances. Pure CSS on the scroll timeline: no
+   observer, no script per frame. Browsers without scroll timelines, and
+   anyone who asks for reduced motion, see the content as it is. Headings
+   rise a little; the system maps settle into place. Kept small on
+   purpose so the page stays quiet. */
+@keyframes sdRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sdSettle {
+  from { opacity: 0.3; transform: translateY(36px) scale(0.965); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-rise {
+      animation: sdRise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 80%;
+    }
+    .sd-settle {
+      animation: sdSettle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}

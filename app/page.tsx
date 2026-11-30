@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
-import { HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
+import { HOOK_FORCED_HEADER, HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
+import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
+import HomeSystem from "./_home/HomeSystem";
 import Scenarios from "@/components/Scenarios";
 import HomeOwnership from "./_home/HomeOwnership";
 import HomeBuildIntegrate from "./_home/HomeBuildIntegrate";
@@ -30,7 +32,20 @@ export const metadata: Metadata = {
   title: "Deeper Designs · Software that quietly runs your business",
   description:
     "We build working tools for how your business actually runs. Enquiries answered, follow-ups that never slip, payments chased without you. From ₹25,000.",
-  alternates: { canonical: "https://www.deeperdesigns.in/" },
+  // v40: the India home's one home is .in. Once deeperdesigns.studio is
+  // live, hreflang points UAE searchers at its root.
+  alternates: {
+    canonical: "https://www.deeperdesigns.in/",
+    ...(UAE_DOMAIN_LIVE
+      ? {
+          languages: {
+            "en-IN": "https://www.deeperdesigns.in/",
+            "en-AE": `${UAE_ORIGIN}/`,
+            "x-default": "https://www.deeperdesigns.in/",
+          },
+        }
+      : {}),
+  },
   openGraph: {
     title: "Deeper Designs · Software that quietly runs your business",
     siteName: "Deeper Designs",
@@ -52,15 +67,20 @@ export const metadata: Metadata = {
 // chosen H1 already in the HTML, which is what keeps the rotation free
 // of layout shift. Noted in the PR.
 export default async function Home() {
-  const hook = normaliseHook((await headers()).get(HOOK_HEADER)) ?? 1;
+  const h = await headers();
+  const hook = normaliseHook(h.get(HOOK_HEADER)) ?? 1;
+  const forced = h.get(HOOK_FORCED_HEADER) === "1";
   return (
     <main id="main">
-      <HomeHero hook={hook} />
+      <HomeHero hook={hook} forced={forced} />
       {/* v30 part 2: the question band sits directly under the hero, with
           the seven segments promoted beneath it. */}
       <HomeQuestionBand />
+      {/* v40: one system, many agents. The answer to the question band,
+          drawn as the thing we build. */}
+      <HomeSystem />
       {/* v26: the ownership layer, directly beneath the untouched hero. */}
-      <HomeOwnership />
+      <HomeOwnership hook={hook} />
       {/* v27: why a build can cost a fraction, placed before the confusion
           block so the claim above it is answered immediately. */}
       <HomeArchitecture />

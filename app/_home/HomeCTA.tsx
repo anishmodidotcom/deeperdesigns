@@ -14,7 +14,7 @@ export default function HomeCTA() {
             column is set on the block inside it, so the left edge
             sits at 128 at 1440 like every other section. */}
         <div style={{ maxWidth: "880px" }}>
-        <h2 style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "32px" }}>
+        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "32px" }}>
           What could you build next?
         </h2>
         {/* v27: the supporting line is replaced with the approved voice

@@ -11,6 +11,18 @@ export const UAE_HOSTS = ["deeperdesigns.studio", "www.deeperdesigns.studio"] as
 export const UAE_ORIGIN = "https://www.deeperdesigns.studio";
 export const IN_ORIGIN = "https://www.deeperdesigns.in";
 
+// v40: the domain plan (Anish, 30 Nov 2026). deeperdesigns.in stays
+// primary: Indian pages, Indian documents and all email. deeperdesigns.
+// studio serves the UAE and global pages (/uae at its root), the Gulf
+// brochure and UAE ads, and is where the cold-email domains redirect.
+// Every page has one home:
+//   /uae          home is the .studio root (canonical already says so)
+//   everything else  home is .in, whichever host served it
+// Flip this to true once the domain is bought, added to Vercel and
+// resolving. It turns on the .in /uae redirect to the .studio root and
+// the en-AE hreflang on the India home.
+export const UAE_DOMAIN_LIVE = false;
+
 export function isUaeHost(host: string | null | undefined): boolean {
   if (!host) return false;
   const h = host.toLowerCase().split(":")[0];

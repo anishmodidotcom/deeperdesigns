@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Suspense } from "react";
+import { regionFor } from "@/lib/region";
 import LeadForm from "../start-your-study/LeadForm";
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
@@ -90,6 +92,17 @@ const GOOD_FIT = [
   "Ready to hand the AI question to someone who will carry it.",
 ];
 
+// v40 (Block A, W11): Dubai visitors arrive from deeperdesigns.studio or
+// with ?region=ae. They see "free AI audit" and a fit list written for
+// the UAE; India copy is unchanged.
+const GOOD_FIT_AE = [
+  "Owner-led businesses in Dubai and across the UAE.",
+  "Real estate, professional services, trading, clinics, logistics, retail and F&B.",
+  "Running on WhatsApp, a CRM, accounts software and spreadsheets.",
+  "Teams or suppliers split between Dubai and India.",
+  "Ready to hand the AI question to someone who will carry it.",
+];
+
 const NOT_FIT = [
   "You want a report and not a system. We build what we recommend.",
   "You want everything automated because it can be. We build what pays.",
@@ -111,7 +124,15 @@ const sectionLabel: React.CSSProperties = {
   margin: "0 0 28px",
 };
 
-export default function AuditPage() {
+export default async function AuditPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ region?: string | string[] }>;
+}) {
+  const sp = await searchParams;
+  const host = (await headers()).get("host");
+  const ae =
+    regionFor(host, typeof sp.region === "string" ? sp.region : undefined) === "ae";
   return (
     <main id="main" style={{ paddingTop: "120px" }}>
       <StructuredData data={AUDIT_LD} />
@@ -120,7 +141,7 @@ export default function AuditPage() {
       <section style={{ paddingBlock: "40px 72px" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
           <p className="mono" style={eyebrow}>
-            The free audit
+            {ae ? "The free AI audit" : "The free audit"}
           </p>
           <h1
             style={{
@@ -146,7 +167,9 @@ export default function AuditPage() {
               maxWidth: "620px",
             }}
           >
-            A free initial business audit. A number, not a pitch.
+            {ae
+              ? "A free AI audit. A number, not a pitch."
+              : "A free initial business audit. A number, not a pitch."}
           </p>
         </div>
       </section>
@@ -228,7 +251,7 @@ export default function AuditPage() {
             <FitColumn
               title="A good fit"
               accent="var(--dd-indigo, #7C6CFF)"
-              items={GOOD_FIT}
+              items={ae ? GOOD_FIT_AE : GOOD_FIT}
             />
             <FitColumn
               title="Not the right fit"
@@ -261,8 +284,21 @@ export default function AuditPage() {
       {/* The form */}
       <section style={{ paddingBlock: "56px 96px", borderTop: "1px solid var(--border)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
+          {/* v40 (Block A, W6): one line above the form. */}
+          <p
+            style={{
+              fontFamily: "var(--font-instrument-serif), Georgia, serif",
+              fontStyle: "italic",
+              fontSize: "clamp(22px, 2.4vw, 28px)",
+              lineHeight: 1.3,
+              margin: "0 0 32px",
+              textWrap: "pretty",
+            }}
+          >
+            Thirty minutes. The person who builds it is on the call.
+          </p>
           {/* The note field prefills from ?q=, which LeadForm reads on the
-              client. Suspense keeps the page prerenderable. */}
+              client. */}
           <Suspense fallback={null}>
             <LeadForm variant="audit" />
           </Suspense>

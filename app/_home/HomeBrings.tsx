@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const CARDS = [
   { n: "01", t: "Taste",     sub: "AI makes rough drafts. We ship work you would actually pay for." },
-  { n: "02", t: "Judgment",  sub: "Ten years of running businesses tells us what's worth building." },
+  { n: "02", t: "Judgment",  sub: "Ten years of running businesses tells us what is worth building." },
   { n: "03", t: "Fit",       sub: "Tools that fit how your business actually works. Not the other way." },
   { n: "04", t: "Ownership", sub: "Everything we build is yours. Handed over, explained, built to grow." },
 ];
@@ -28,8 +28,8 @@ export default function HomeBrings() {
   return (
     <section ref={ref} style={{ padding: "calc(var(--section-py) * 0.6) 0" }}>
       <div className="container">
-        <h2 style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "48px", maxWidth: "880px" }}>
-          What we bring that AI alone doesn&apos;t.
+        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "48px", maxWidth: "880px" }}>
+          What we bring that AI alone does not.
         </h2>
         <div className="brings-grid">
           {CARDS.map((c, i) => (

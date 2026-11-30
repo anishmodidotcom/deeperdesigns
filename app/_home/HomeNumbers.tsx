@@ -1,18 +1,21 @@
+import CountUp from "@/components/CountUp";
+
 // v28 Part 6: the numbers strip. Only genuinely countable figures, each
 // checked against the codebase before shipping.
 // v37: "24 builds shipped" counted the concept studies, which are retired
 // in v37 as invented-name demos. What remains countable:
 //   10  years of business strategy behind the studio (app/about: "A decade
 //       in business strategy"; the brochure carries the same figure)
-//    4  entries carrying a liveUrl in lib/showcases.ts (Outpost, Oviya
-//       Studio, Deeper Content, Maple Lens), and 4 dirs under app/work
+//    3  products still running (Outpost, Oviya Studio, Deeper Content).
+//       v40: Maple Lens is a build we made for a client whose engagement
+//       has ended, so it no longer counts as live.
 //   13  industries with live: true in lib/industries.ts
 //
 // No percentages, no client counts, no savings claims, no growth figures.
 
 const NUMBERS = [
   { value: "10", label: "years in business strategy" },
-  { value: "4", label: "live products running" },
+  { value: "3", label: "live products running" },
   { value: "13", label: "industries covered" },
 ];
 
@@ -32,7 +35,7 @@ export default function HomeNumbers() {
                   lineHeight: 1,
                 }}
               >
-                {n.value}
+                <CountUp value={Number(n.value)} />
               </dt>
               <dd
                 className="mono"

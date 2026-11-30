@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const META = [
-  { k: "Status", v: "Live, paid product" },
+  { k: "Status", v: "Client build, delivered" },
   { k: "Built in", v: "Six weeks plus polish" },
   { k: "Serving", v: "Indian furniture makers" },
   { k: "Year", v: "2026" },
@@ -66,7 +66,7 @@ export default function BuildNote() {
             maxWidth: 780,
           }}
         >
-          Built from photo to catalogue by Deeper Designs. Live, paid, and running.
+          Built from photo to catalogue by Deeper Designs, for one client.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -86,8 +86,7 @@ export default function BuildNote() {
               use it every week", which claimed a reach this build does not
               have. Replaced with the approved client-build framing; the
               rest of the sentence is unchanged and still accurate. */}
-          We designed it, built it, and shipped it. Built for one client,
-          live and working since. It is tuned for low-light workshop photos,
+          We designed it, built it, and shipped it for one client. It is tuned for low-light workshop photos,
           Indian interiors, and the exact ratios a marketplace listing
           needs.
         </motion.p>

@@ -81,7 +81,7 @@ export default function Hero() {
             background: "var(--page-accent)",
           }}
         />
-        01 · LIVE PRODUCT · FURNITURE MAKERS
+        01 · CLIENT BUILD · FURNITURE MAKERS
       </motion.p>
 
       <motion.h1
@@ -119,7 +119,7 @@ export default function Hero() {
             overstated reach. This is one client build. */}
         A furniture maker shoots one phone photo and gets back a catalogue
         shot. No studio, no shoot day, no forty thousand rupee invoice.
-        Built for one client, live and working since.
+        A build we made for one client.
       </motion.p>
 
       <motion.div

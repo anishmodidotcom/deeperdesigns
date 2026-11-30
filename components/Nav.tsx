@@ -8,6 +8,7 @@ import {
   trackWhatsAppOpenedFromShowcase,
 } from "@/lib/meta-events";
 import { useShowcaseContext } from "@/components/ShowcaseContext";
+import { useUaeVisitor } from "@/components/RegionAuditLink";
 import {
   INDIA_PHONE,
   INDIA_PHONE_TEL,
@@ -20,6 +21,10 @@ import { SEGMENTS } from "@/lib/segments";
 export default function Nav() {
   const pathname = usePathname() ?? "";
   const ctx = useShowcaseContext();
+  // v40 (Block A, W11): Dubai copy says "free AI audit".
+  const uae = useUaeVisitor();
+  const auditHref = uae ? "/audit?region=ae" : "/audit";
+  const auditLabel = uae ? "Free AI audit" : "Free audit";
   const [onLight, setOnLight] = useState(false);
   const [open, setOpen] = useState(false);
   // "Browse by industry" dropdown (desktop) + mobile section toggle.
@@ -443,11 +448,11 @@ export default function Nav() {
             {/* v30: the audit is the front door, so it sits beside the
                 strategy call rather than being buried in the footer. */}
             <Link
-              href="/audit"
+              href={auditHref}
               className="text-sm transition-colors duration-200"
               style={{ color: linkColor, transition: "color 300ms" }}
             >
-              Free audit
+              {auditLabel}
             </Link>
             <Link
               href="/start-your-study"
@@ -543,8 +548,8 @@ type="button"               aria-label="Close menu"
             <Link href="/lab" onClick={() => setOpen(false)}>
               Lab
             </Link>
-            <Link href="/audit" onClick={() => setOpen(false)}>
-              Free audit
+            <Link href={auditHref} onClick={() => setOpen(false)}>
+              {auditLabel}
             </Link>
             <button
               type="button"

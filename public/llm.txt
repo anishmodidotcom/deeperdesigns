@@ -14,7 +14,7 @@
 
 ## Live products
 
-- [Maple Lens](https://www.deeperdesigns.in/work/maplelens): Client build for a furniture maker. One phone photo of a piece becomes a catalogue shot. Live and in use.
+- [Maple Lens](https://www.deeperdesigns.in/work/maplelens): Client build for a furniture maker. One phone photo of a piece becomes a catalogue shot. Delivered; the engagement has ended.
 - [Deeper Content](https://www.deeperdesigns.in/work/deeper-content): A content engine that learns a brand and writes posts that sound like it. Live at cge.deeperdesigns.in.
 - [Outpost](https://www.deeperdesigns.in/work/outpost): Finds the businesses that need you and starts the conversation. Live at outpost.deeperdesigns.in.
 - [Oviya Studio](https://www.deeperdesigns.in/work/oviya-studio): One product photo becomes a magazine-grade shoot. Live at oviyastudio.com.

@@ -15,9 +15,22 @@ const QA = [
     q: "Is this complicated to use?",
     a: "If you can use WhatsApp, you can use what we build. We build for owners and their staff, not for engineers.",
   },
+  // v40 (Block A, W7): three ownership answers the site did not give.
+  {
+    q: "I already pay for Zoho or Vyapar and run Tally. Do I throw it out?",
+    a: "No. We connect to what works and replace only what does not. Anyone who offers to replace your Tally is selling you a problem you do not have.",
+  },
   {
     q: "Is AI-built software safe and reliable?",
     a: "Nothing we ship runs on raw AI output. Every system has checks, and anything sensitive waits for a human yes before it acts. We trust these systems enough to run our own companies on them.",
+  },
+  {
+    q: "What if the AI company you use shuts down or gets expensive?",
+    a: "Any provider can be switched. A provider change is a configuration, not a rebuild.",
+  },
+  {
+    q: "What if you disappear?",
+    a: "You own the code and the data, documented and handed over whenever you ask. Exit paths are built in from day one.",
   },
   {
     q: "Is AI not just hype right now?",
@@ -53,7 +66,7 @@ export default function HomeFAQ() {
             column is set on the block inside it, so the left edge
             sits at 128 at 1440 like every other section. */}
         <div style={{ maxWidth: "880px" }}>
-        <h2 style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "64px" }}>
+        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "64px" }}>
           Straight answers{" "}
           <span
             style={{

@@ -66,8 +66,9 @@ export const SHOWCASES: Showcase[] = [
     cardLabel: "Brand and catalogue system for a furniture maker",
     cardDescription: "Turns workshop photos into catalog-ready studio shots.",
     outcome: "Built to replace the studio shoot entirely.",
-    live: true,
-    liveUrl: "https://maplelens.vercel.app/app",
+    // v40: a build we made; the client engagement has ended, so it is no
+    // longer presented as a live product and the app link is withdrawn.
+    live: false,
   },
   {
     number: "02",

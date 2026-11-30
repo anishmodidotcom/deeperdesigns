@@ -16,6 +16,7 @@ import { isUaeHost } from "@/lib/region";
 import {
   FORCED_COOKIE,
   HOOK_COOKIE,
+  HOOK_FORCED_HEADER,
   HOOK_HEADER,
   SESSION_COOKIE,
   hookForSession,
@@ -50,6 +51,7 @@ export function proxy(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(HOOK_HEADER, String(hook));
+  if (fromQuery ?? fromCookie) requestHeaders.set(HOOK_FORCED_HEADER, "1");
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
 

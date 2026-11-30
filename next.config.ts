@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "./lib/region";
 
 // Content-Security-Policy.
 //
@@ -104,6 +105,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/teardown", destination: "/audit", permanent: true },
+      // v40: once deeperdesigns.studio is live, /uae on the India host
+      // goes to its one home, the .studio root.
+      ...(UAE_DOMAIN_LIVE
+        ? [
+            {
+              source: "/uae",
+              has: [{ type: "host" as const, value: "(www\\.)?deeperdesigns\\.in" }],
+              destination: `${UAE_ORIGIN}/`,
+              permanent: true,
+            },
+          ]
+        : []),
       // v37: the twenty concept studies are retired. Their pages, and the
       // four pre-v32.1 slugs that pointed at them, go to /software, the
       // page that answers the same question with what is real.

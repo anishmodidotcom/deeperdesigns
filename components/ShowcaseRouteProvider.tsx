@@ -13,7 +13,8 @@ const INDUSTRY_BY_SLUG: Record<string, string> = {
   "deeper-content":   "Deeper Designs",
 };
 
-const LIVE_PRODUCTS = new Set<string>(["maplelens", "deeper-content"]);
+// v40: Maple Lens left this set when the engagement ended.
+const LIVE_PRODUCTS = new Set<string>(["deeper-content"]);
 
 // Mounted once at the layout level. Reads the current pathname; if the
 // URL is /work/<slug>, publishes the showcase context so sitewide

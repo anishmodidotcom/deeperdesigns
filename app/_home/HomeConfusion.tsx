@@ -79,6 +79,23 @@ export default function HomeConfusion() {
             )}
           </h2>
 
+          {/* v40 (Block A, W5): the line that says what handing it over
+              means, directly under the heading. */}
+          <p
+            style={{
+              fontSize: "clamp(19px, 0.6vw + 15px, 22px)",
+              lineHeight: 1.55,
+              color: "var(--fg)",
+              margin: "0 0 20px",
+              maxWidth: "760px",
+              textWrap: "pretty",
+            }}
+          >
+            You hand them the responsibility. We take the AI the same way. We
+            decide what to build, build it, write down how it runs, and stand
+            behind it.
+          </p>
+
           <p
             style={{
               fontSize: "18px",
