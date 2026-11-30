@@ -109,10 +109,6 @@ const GROUP_PROMPT: Record<SoftwareGroupId, string> = {
   specialist: "If nobody has built this for you properly, talk to us.",
 };
 
-function joinNames(names: string[]): string {
-  if (names.length === 1) return names[0];
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
 
 export default async function SoftwarePage({
   params,
@@ -204,7 +200,9 @@ export default async function SoftwarePage({
           </SectionLabel>
           {item.incumbents ? (
             <p style={{ fontSize: "19px", lineHeight: 1.6, color: "var(--fg)", margin: 0 }}>
-              Well-known options include {joinNames(item.incumbents)}.{" "}
+              {/* v44: Anish's rule, 1 Dec: no software or tool names in
+                  copy. The named options stay in lib/software.ts as the
+                  record; the page shows the cost only. */}
               {item.costAnchor}
             </p>
           ) : (
@@ -236,8 +234,8 @@ export default async function SoftwarePage({
                 marginTop: "20px",
               }}
             >
-              {item.price.vendor}, {item.price.plan}: {item.price.rate}. Checked
-              on {item.price.source}, {item.price.verifiedOn}.
+              One well-known option's public list price: {item.price.rate}.
+              Checked on its own pricing page, {item.price.verifiedOn}.
             </p>
           ) : (
             <p

@@ -95,7 +95,7 @@ export default function CostCalculator() {
       <div className="calc-out" aria-live="polite">
         <div>
           <p className="calc-out-label">
-            Rented, {row.vendor} {row.plan}, over {safeYears}{" "}
+            Rented {row.category}, over {safeYears}{" "}
             {safeYears === 1 ? "year" : "years"}
           </p>
           <p className="calc-out-value">{formatInr(rented)}</p>

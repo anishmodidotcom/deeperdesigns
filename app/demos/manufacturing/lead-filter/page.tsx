@@ -23,14 +23,14 @@ type Lead = {
   active?: boolean;
 };
 const LEADS: Lead[] = [
-  { name: "Sundaram Metals", need: "MS pipes, 12 ton", source: "IndiaMART", score: 92, status: "Pinged to rep", active: true },
-  { name: "Apex Build Co", need: "TMT bars, bulk", source: "TradeIndia", score: 88, status: "Verified" },
-  { name: "(unverified)", need: "price only", source: "JustDial", score: 14, status: "Junk" },
-  { name: "Reliance Infra (?)", need: "catalogue req", source: "IndiaMART", score: 71, status: "Checking" },
-  { name: "(student project)", need: "sample rates", source: "JustDial", score: 9, status: "Junk" },
+  { name: "Sundaram Metals", need: "MS pipes, 12 ton", source: "B2B portal", score: 92, status: "Pinged to rep", active: true },
+  { name: "Apex Build Co", need: "TMT bars, bulk", source: "Trade portal", score: 88, status: "Verified" },
+  { name: "(unverified)", need: "price only", source: "Directory", score: 14, status: "Junk" },
+  { name: "Raghav Infra (?)", need: "catalogue req", source: "B2B portal", score: 71, status: "Checking" },
+  { name: "(student project)", need: "sample rates", source: "Directory", score: 9, status: "Junk" },
   { name: "Gokul Traders", need: "GI sheets, monthly", source: "WhatsApp", score: 84, status: "Verified" },
-  { name: "(competitor)", need: "full price list", source: "IndiaMART", score: 6, status: "Junk" },
-  { name: "Nexus Fabricators", need: "angles + channels", source: "TradeIndia", score: 79, status: "Verified" },
+  { name: "(competitor)", need: "full price list", source: "B2B portal", score: 6, status: "Junk" },
+  { name: "Nexus Fabricators", need: "angles + channels", source: "Trade portal", score: 79, status: "Verified" },
 ];
 
 function scoreTone(s: number) {

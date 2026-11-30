@@ -3,7 +3,7 @@ import type { FlowEdge, FlowNode } from "@/components/lab/FlowStage";
 // v38: the forecaster's flow. Four places the numbers already live, three
 // agents that read them every night, three people who get the answer.
 export const FORECASTER_NODES: FlowNode[] = [
-  { id: "tally", label: "Tally", sub: "invoices and ledgers", col: 0 },
+  { id: "tally", label: "Books", sub: "invoices and ledgers", col: 0 },
   { id: "orders", label: "Order book", sub: "WhatsApp and email", col: 0 },
   { id: "bank", label: "Bank feed", sub: "receipts and payments", col: 0 },
   { id: "stock", label: "Stock sheet", sub: "warehouse count", col: 0 },

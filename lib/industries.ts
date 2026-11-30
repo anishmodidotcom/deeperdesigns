@@ -176,13 +176,13 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "THE BLIND SPEND",
         title: "You can't trace it",
-        body: "Meta reports one number. Shopify another. Your accountant a third. You scale on ROAS and still can't say what a sale truly costs after returns and shipping.",
+        body: "The ad platform reports one number. Your store another. Your accountant a third. You scale on ROAS and still can't say what a sale truly costs after returns and shipping.",
         stat: "real CM2 unknown on most orders",
       },
       {
         label: "THE LOST REGULAR",
         title: "You bought them once",
-        body: "A happy customer ordered in March. No reason to return was ever sent. So you go back to Meta and pay full price to acquire someone you already had.",
+        body: "A happy customer ordered in March. No reason to return was ever sent. So you go back to the ad platforms and pay full price to acquire someone you already had.",
         stat: "re-buying customers you already own",
       },
     ],
@@ -212,7 +212,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "THEY RETURN",
         title: "Repeat without re-buying",
-        body: "Past buyers get the right nudge at the right time, tied to what they bought. Repeat revenue you don't pay Meta for.",
+        body: "Past buyers get the right nudge at the right time, tied to what they bought. Repeat revenue without paying twice for the same customer.",
         stat: "win-back running on its own",
       },
     ],
@@ -251,7 +251,7 @@ export const INDUSTRIES: Industry[] = [
         bullets: [
           "<b>CM1 and CM2</b> on every order, live",
           "<b>RTO by pincode</b>, so you flag or pre-pay the worst zones",
-          "Channel truth across <b>Meta, Shopify and marketplaces</b> in one view",
+          "Channel truth across <b>ads, your store and marketplaces</b> in one view",
           "An alert when a <b>winning product turns unprofitable</b>",
         ],
       },
@@ -337,7 +337,7 @@ export const INDUSTRIES: Industry[] = [
         tag: "Profit Command",
       },
       {
-        quote: "I was paying Meta to win back customers who already loved us.",
+        quote: "I was paying for ads to win back customers who already loved us.",
         persona: "Founder, supplements brand",
         tag: "Win-Back Flows",
       },
@@ -499,7 +499,7 @@ export const INDUSTRIES: Industry[] = [
         headline: "Every lead called back {serif}before it goes cold.{/serif}",
         body: "A voice agent reaches each new enquiry within a minute, qualifies it, and books the visit. You see one inbox, every portal, every call logged.",
         bullets: [
-          "Unified inbox across <b>99acres, MagicBricks, Housing, WhatsApp</b>",
+          "Unified inbox across <b>every listing portal and WhatsApp</b>",
           "A voice agent that <b>qualifies budget, BHK and timeline</b>",
           "Site visit <b>booked and confirmed</b> automatically",
           "The <b>hot leads surfaced</b> to you first",
@@ -701,7 +701,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "THE LATE FEE",
         title: "Chased one by one",
-        body: "Fees come in late, by cash and screenshot, reconciled by hand against an Excel sheet. Reminders go out when someone remembers to send them.",
+        body: "Fees come in late, by cash and screenshot, reconciled by hand against a spreadsheet. Reminders go out when someone remembers to send them.",
         stat: "around 40% of fees late",
       },
       {
@@ -1183,7 +1183,7 @@ export const INDUSTRIES: Industry[] = [
     heroEyebrowNote: "One of 13 industries we build for",
     heroHeadline: "You pay a fourth to aggregators {serif}and still reconcile by hand.{/serif}",
     heroSub:
-      "Swiggy and Zomato take their cut, your food looks worse online than it tastes, and every night ends with you matching payouts on a calculator. We build the screen that checks every rupee and the channel that takes orders without the commission.",
+      "The delivery apps take their cut, your food looks worse online than it tastes, and every night ends with you matching payouts on a calculator. We build the screen that checks every rupee and the channel that takes orders without the commission.",
 
     meta: {
       title: "For Restaurants and F&B · Deeper Designs",
@@ -1211,7 +1211,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "THE COMMISSION",
         title: "A fourth of every order, gone",
-        body: "Every Swiggy and Zomato order hands over 22 to 25%. And you have no direct line to the customer who just ordered your best dish.",
+        body: "Every delivery-app order hands over 22 to 25%. And you have no direct line to the customer who just ordered your best dish.",
         stat: "a quarter of revenue, to the aggregator",
       },
       {
@@ -1241,7 +1241,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "PAYOUTS CHECKED",
         title: "Every rupee, matched",
-        body: "Swiggy, Zomato and direct settlements reconciled automatically. Shortfalls and wrong charges flagged before you lose them.",
+        body: "Delivery-app and direct settlements reconciled automatically. Shortfalls and wrong charges flagged before you lose them.",
         stat: "every payout, verified",
       },
       {
@@ -1275,9 +1275,9 @@ export const INDUSTRIES: Industry[] = [
         shotH: 900,
         demoUrl: "app.tindahouse.in/payouts",
         headline: "Check every aggregator payout {serif}before you lose it.{/serif}",
-        body: "Swiggy, Zomato and direct orders reconciled in one screen. Short settlements, wrong commissions and ghost refunds flagged automatically.",
+        body: "Delivery-app and direct orders reconciled in one screen. Short settlements, wrong commissions and ghost refunds flagged automatically.",
         bullets: [
-          "Swiggy and Zomato payouts <b>matched to orders</b>",
+          "Delivery-app payouts <b>matched to orders</b>",
           "Shortfalls and wrong charges <b>flagged</b>",
           "Direct, dine-in and aggregator revenue <b>in one view</b>",
           "The nightly reconciliation, <b>handled for you</b>",
@@ -1700,14 +1700,14 @@ export const INDUSTRIES: Industry[] = [
 
     heroEyebrow: "FOR MANUFACTURERS AND DISTRIBUTORS",
     heroEyebrowNote: "One of 13 industries we build for",
-    heroHeadline: "IndiaMART sends 50 leads. {serif}45 are junk.{/serif}",
+    heroHeadline: "The portals send 50 leads. {serif}45 are junk.{/serif}",
     heroSub:
       "You chase all fifty, quote on WhatsApp, lose the file, and the real buyer goes cold while you sort the noise. We build the system that finds the five, quotes in seconds, and follows up on its own.",
 
     meta: {
       title: "For Manufacturers and Distributors · Deeper Designs",
       description:
-        "IndiaMART sends fifty leads and forty-five are junk. We build the system that finds the five, quotes in seconds, and follows up on its own.",
+        "The lead portals send fifty leads and forty-five are junk. We build the system that finds the five, quotes in seconds, and follows up on its own.",
     },
 
     statPanel: {
@@ -1719,18 +1719,18 @@ export const INDUSTRIES: Industry[] = [
       rows: [
         { k: "Portal leads that are junk", v: "most of them" },
         { k: "Time to send a quotation", v: "a day or more" },
-        { k: "Distributor orders tracked on Excel", v: "still" },
+        { k: "Distributor orders tracked on spreadsheets", v: "still" },
       ],
     },
 
-    nowHeadline: "You make a real product. {serif}The selling runs on Excel.{/serif}",
+    nowHeadline: "You make a real product. {serif}The selling runs on spreadsheets.{/serif}",
     nowIntro:
       "B2B manufacturing still runs on portals, phone calls and spreadsheets. Here is where the orders quietly leak.",
     nowItems: [
       {
         label: "THE JUNK LEAD",
         title: "Fifty enquiries, five are real",
-        body: "IndiaMART and JustDial dump fifty leads on you. Most are price-checkers, students, competitors. You burn the day calling all of them and the real buyer waits.",
+        body: "The lead portals dump fifty leads on you. Most are price-checkers, students, competitors. You burn the day calling all of them and the real buyer waits.",
         stat: "most portal leads are junk",
       },
       {
@@ -1742,7 +1742,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "THE EXCEL DISTRIBUTOR",
         title: "Two hundred relationships in a sheet",
-        body: "Orders, credit, dispatch, all in one Excel that one person guards. A reorder gets missed, a payment slips, and nobody sees it until month end.",
+        body: "Orders, credit, dispatch, all in one spreadsheet that one person guards. A reorder gets missed, a payment slips, and nobody sees it until month end.",
         stat: "distributor orders, untracked",
       },
       {
@@ -1778,7 +1778,7 @@ export const INDUSTRIES: Industry[] = [
       {
         label: "EVERY ORDER VISIBLE",
         title: "Distributors, off the spreadsheet",
-        body: "Orders, credit and dispatch in one portal, reorders and payments chased automatically. The Excel that one person guarded becomes a system everyone can see.",
+        body: "Orders, credit and dispatch in one portal, reorders and payments chased automatically. The spreadsheet that one person guarded becomes a system everyone can see.",
         stat: "the sales floor, finally visible",
       },
     ],
@@ -1796,7 +1796,7 @@ export const INDUSTRIES: Industry[] = [
         headline: "Find the five real buyers, {serif}ignore the forty-five.{/serif}",
         body: "Every enquiry from every portal is verified and scored, so your rep is pinged about the serious buyers in seconds and never burns a day on junk.",
         bullets: [
-          "Leads from <b>IndiaMART, JustDial, TradeIndia, WhatsApp</b>, unified",
+          "Leads from <b>every portal, the website and WhatsApp</b>, unified",
           "<b>OTP and intent verified</b>, junk killed at the door",
           "Hot buyers <b>pinged to the rep in seconds</b>",
           "Source and quality, <b>measured</b>",
@@ -1885,7 +1885,7 @@ export const INDUSTRIES: Industry[] = [
     personas: [
       {
         quote:
-          "IndiaMART sends me fifty enquiries and forty-five are time-wasters. I chase them anyway.",
+          "The portals send me fifty enquiries and forty-five are time-wasters. I chase them anyway.",
         persona: "Industrial components maker",
         tag: "Lead Filter",
       },
@@ -1896,7 +1896,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         quote:
-          "My whole distributor network lives in one Excel sheet that only my manager understands.",
+          "My whole distributor network lives in one spreadsheet that only my manager understands.",
         persona: "FMCG distributor",
         tag: "Distributor Portal",
       },
@@ -3243,7 +3243,7 @@ export const INDUSTRIES: Industry[] = [
     heroEyebrowNote: "One of 13 industries we build for",
     heroHeadline: "OTAs take a fifth of every booking {serif}and own your guest.{/serif}",
     heroSub:
-      "Booking.com and the rest take their cut, your photos do not do the property justice, and the guest who loved their stay belongs to the platform, not to you. We build the direct-booking engine and the concierge that brings them back.",
+      "The booking sites take their cut, your photos do not do the property justice, and the guest who loved their stay belongs to the platform, not to you. We build the direct-booking engine and the concierge that brings them back.",
 
     meta: {
       title: "For Hotels and Hospitality · Deeper Designs",
