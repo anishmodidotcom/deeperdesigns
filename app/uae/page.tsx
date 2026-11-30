@@ -7,7 +7,12 @@ import { renderSerif } from "@/components/industry/text";
 import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
 import { isUaeHost, IN_ORIGIN, UAE_ORIGIN } from "@/lib/region";
-import { UAE_PRICES, UAE_PRICES_APPROVED } from "@/lib/uae-prices";
+import {
+  UAE_INVOICING_ENTITY,
+  UAE_PRICES_APPROVED,
+  UAE_QUOTE_LINE,
+  UAE_SITE_PRICES,
+} from "@/lib/uae-prices";
 import { AuditButton, CallButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 // v39: the UAE home. Served at the root of deeperdesigns.studio by the
@@ -46,6 +51,7 @@ const LD = {
   name: "Deeper Designs",
   url: `${UAE_ORIGIN}/`,
   areaServed: { "@type": "Country", name: "United Arab Emirates" },
+  legalName: UAE_INVOICING_ENTITY,
   telephone: "+971586268178",
   description: DESCRIPTION,
 };
@@ -358,8 +364,10 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Fixed prices, {serif}in dirhams.{/serif}")}</h2>
           <p className="uae-body">A fraction of a Dubai agency quote, and agreed in writing before we start.</p>
+          {/* v40: the site shows three "from" prices; the full list is for
+              proposals (lib/uae-prices.ts). */}
           <ul className="uae-prices">
-            {UAE_PRICES.map((p) => (
+            {UAE_SITE_PRICES.map((p) => (
               <li key={p.name}>
                 <div>
                   <h3>{p.name}</h3>
@@ -369,6 +377,8 @@ export default async function UaeHome() {
               </li>
             ))}
           </ul>
+          <p className="uae-quote">{UAE_QUOTE_LINE}</p>
+          <p className="uae-fine">Invoiced by {UAE_INVOICING_ENTITY}.</p>
         </div>
       </section>
 
@@ -477,6 +487,7 @@ export default async function UaeHome() {
         .uae-prices li { display: grid; grid-template-columns: 1fr auto; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
         .uae-prices h3 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
         .uae-prices p { font-size: 14px; line-height: 1.55; color: var(--fg-muted); margin: 0; max-width: 620px; }
+        .uae-quote { font-size: 17px; color: var(--fg); margin: 24px 0 0; }
         .uae-price { font-size: 18px !important; font-weight: 500; color: var(--uae-gold) !important; white-space: nowrap; text-align: right; }
 
         .uae-founder { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
 import { HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
+import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
 import HomeSystem from "./_home/HomeSystem";
 import Scenarios from "@/components/Scenarios";
@@ -31,7 +32,20 @@ export const metadata: Metadata = {
   title: "Deeper Designs · Software that quietly runs your business",
   description:
     "We build working tools for how your business actually runs. Enquiries answered, follow-ups that never slip, payments chased without you. From ₹25,000.",
-  alternates: { canonical: "https://www.deeperdesigns.in/" },
+  // v40: the India home's one home is .in. Once deeperdesigns.studio is
+  // live, hreflang points UAE searchers at its root.
+  alternates: {
+    canonical: "https://www.deeperdesigns.in/",
+    ...(UAE_DOMAIN_LIVE
+      ? {
+          languages: {
+            "en-IN": "https://www.deeperdesigns.in/",
+            "en-AE": `${UAE_ORIGIN}/`,
+            "x-default": "https://www.deeperdesigns.in/",
+          },
+        }
+      : {}),
+  },
   openGraph: {
     title: "Deeper Designs · Software that quietly runs your business",
     siteName: "Deeper Designs",
