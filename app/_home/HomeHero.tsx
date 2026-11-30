@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { renderSerif } from "@/components/industry/text";
 import { WHATSAPP_HREF } from "@/lib/contact";
-import { HERO_SUBLINE, hookLine } from "@/lib/hero-hooks";
+import { HERO_SUBLINE } from "@/lib/hero-hooks";
+import RotatingHook from "./RotatingHook";
 
 // v22: fixed, outcome-first headline. The rotating what-if mechanic is
 // retired (mid-fade ghosting, and the audit wanted one clear promise).
@@ -40,7 +40,7 @@ const AMBIENT: AmbientItem[] = [
   { slug: "maplelens",       bottom: "32%",right: "36%", width: 240, rotate: -1, opacity: 0.10, delay: 2.2 },
 ];
 
-export default function HomeHero({ hook }: { hook: number }) {
+export default function HomeHero({ hook, forced = false }: { hook: number; forced?: boolean }) {
   const layerRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -111,7 +111,7 @@ export default function HomeHero({ hook }: { hook: number }) {
             marginInline: "auto",
           }}
         >
-          {renderSerif(hookLine(hook))}
+          <RotatingHook start={hook} hold={forced} />
         </h1>
         <p style={{ fontSize: "clamp(16px, 1.4vw, 20px)", color: "var(--fg-muted)", maxWidth: "680px", marginInline: "auto", marginBottom: "48px" }}>
           {HERO_SUBLINE}

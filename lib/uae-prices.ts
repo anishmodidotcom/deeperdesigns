@@ -16,13 +16,14 @@
 // full list is for proposals. Nothing reaches production until Anish
 // picks an option: the page is noindex until UAE_PRICES_APPROVED.
 
-export const UAE_PRICES_APPROVED = false;
+// Approved by Anish, 30 Nov 2026: option B.
+export const UAE_PRICES_APPROVED = true;
 
-/** Which list is live once approved. "B" is DD Brain's recommendation. */
+/** Which list is live. Anish chose B on 30 Nov 2026. */
 export const UAE_PRICE_OPTION: "A" | "B" = "B";
 
-/** Every UAE client is invoiced by the India company for now. */
-export const UAE_INVOICING_ENTITY = "Deeper Designs Private Limited";
+// Invoicing entity: decided when the first UAE client closes (Anish,
+// 30 Nov 2026), so it is not stated on the site.
 
 export type UaePrice = {
   id: string;
@@ -68,4 +69,6 @@ export const UAE_SITE_PRICES: UaePrice[] = ["prototype", "single", "einvoice"].m
   return { ...p, price: FROM[UAE_PRICE_OPTION][id] };
 });
 
-export const UAE_QUOTE_LINE = "Everything else: a fixed quote in writing after the free AI audit.";
+// Anish's rule: whatever we build should save the client money within the
+// first year. This line sits under the three "from" prices.
+export const UAE_QUOTE_LINE = "Every build is scoped to pay for itself within the first year. The free AI audit gives you the number.";

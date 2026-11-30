@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
-import { HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
+import { HOOK_FORCED_HEADER, HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
 import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
 import HomeSystem from "./_home/HomeSystem";
@@ -67,10 +67,12 @@ export const metadata: Metadata = {
 // chosen H1 already in the HTML, which is what keeps the rotation free
 // of layout shift. Noted in the PR.
 export default async function Home() {
-  const hook = normaliseHook((await headers()).get(HOOK_HEADER)) ?? 1;
+  const h = await headers();
+  const hook = normaliseHook(h.get(HOOK_HEADER)) ?? 1;
+  const forced = h.get(HOOK_FORCED_HEADER) === "1";
   return (
     <main id="main">
-      <HomeHero hook={hook} />
+      <HomeHero hook={hook} forced={forced} />
       {/* v30 part 2: the question band sits directly under the hero, with
           the seven segments promoted beneath it. */}
       <HomeQuestionBand />

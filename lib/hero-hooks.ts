@@ -25,6 +25,8 @@ export const HERO_HOOKS = [
   // h5: new. Replaces "Strategy first. Technology where it creates
   // leverage.", which now lives in the copy bank rather than the hero.
   "The software big companies pay crores for {serif}can now be built for you.{/serif}",
+  // h6: back in the rotation at Anish's request (30 Nov 2026).
+  "Strategy first. {serif}Technology where it creates leverage.{/serif}",
 ] as const;
 
 export const HERO_SUBLINE =
@@ -47,6 +49,10 @@ export const HOOK_COOKIE = "dd_hook_n";
 export const FORCED_COOKIE = "dd_hook_forced";
 
 export const HOOK_HEADER = "x-dd-hero-hook";
+
+/** Set when the line came from ?h= (or its session cookie): an ad's
+ *  message match, so the hero holds that line instead of rotating. */
+export const HOOK_FORCED_HEADER = "x-dd-hero-forced";
 
 // FNV-1a, 32-bit. Small, stable, and dependency-free; this picks a
 // headline, so it does not need to be a cryptographic hash.

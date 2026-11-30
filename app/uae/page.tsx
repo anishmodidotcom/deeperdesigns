@@ -8,7 +8,6 @@ import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
 import { isUaeHost, IN_ORIGIN, UAE_ORIGIN } from "@/lib/region";
 import {
-  UAE_INVOICING_ENTITY,
   UAE_PRICES_APPROVED,
   UAE_QUOTE_LINE,
   UAE_SITE_PRICES,
@@ -51,7 +50,6 @@ const LD = {
   name: "Deeper Designs",
   url: `${UAE_ORIGIN}/`,
   areaServed: { "@type": "Country", name: "United Arab Emirates" },
-  legalName: UAE_INVOICING_ENTITY,
   telephone: "+971586268178",
   description: DESCRIPTION,
 };
@@ -378,7 +376,6 @@ export default async function UaeHome() {
             ))}
           </ul>
           <p className="uae-quote">{UAE_QUOTE_LINE}</p>
-          <p className="uae-fine">Invoiced by {UAE_INVOICING_ENTITY}.</p>
         </div>
       </section>
 
