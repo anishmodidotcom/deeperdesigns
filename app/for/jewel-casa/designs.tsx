@@ -110,7 +110,9 @@ export function similarity(q: Query, d: Design): number {
 
 // ---------- drawing ----------
 
-const GOLD = "#D4AF5A";
+// Lines take the colour of whatever holds the drawing, so the same sheet
+// reads on a cream catalogue card or on a dark photo.
+const GOLD = "currentColor";
 const FILL: Record<Stone, string> = {
   ruby: "#B8343F",
   emerald: "#2C8A66",
@@ -175,7 +177,7 @@ function Jhumka({ d }: { d: Pick<Design, "motif" | "stones" | "n" | "size"> }) {
     <path
       key="dome"
       d={`M${100 - w} ${rim} C${100 - w} ${top + 10} ${100 - w * 0.55} ${top} 100 ${top} C${100 + w * 0.55} ${top} ${100 + w} ${top + 10} ${100 + w} ${rim} Z`}
-      fill="rgba(212,175,90,0.06)"
+      fill="currentColor" fillOpacity={0.07}
       stroke={GOLD}
       strokeWidth={1.4}
     />,
@@ -238,11 +240,11 @@ function Arc({ d, long }: { d: Pick<Design, "motif" | "stones" | "n" | "size">; 
   const px = 100;
   const py = cy + ry + 4;
   if (d.motif === "temple" || d.motif === "peacock") {
-    els.push(<path key="cp" d={`M${px - 14} ${py + 20} L${px - 14} ${py} Q${px} ${py - 16} ${px + 14} ${py} L${px + 14} ${py + 20} Z`} fill="rgba(212,175,90,0.06)" stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<path key="cp" d={`M${px - 14} ${py + 20} L${px - 14} ${py} Q${px} ${py - 16} ${px + 14} ${py} L${px + 14} ${py + 20} Z`} fill="currentColor" fillOpacity={0.07} stroke={GOLD} strokeWidth={1.3} />);
     els.push(stoneAt(main, px, py + 6, 5, "cps"));
     els.push(stoneAt(accent, px, py + 16, 2.6, "cps2"));
   } else {
-    els.push(<path key="cp" d={`M${px} ${py - 6} c-12 12 -12 24 0 30 c12 -6 12 -18 0 -30 Z`} fill="rgba(212,175,90,0.06)" stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<path key="cp" d={`M${px} ${py - 6} c-12 12 -12 24 0 30 c12 -6 12 -18 0 -30 Z`} fill="currentColor" fillOpacity={0.07} stroke={GOLD} strokeWidth={1.3} />);
     els.push(stoneAt(d.motif === "kundan" ? "kundan" : main, px, py + 12, 5, "cps"));
   }
   for (let i = -1; i <= 1; i++) {
@@ -259,7 +261,7 @@ function Kada({ d }: { d: Pick<Design, "motif" | "stones" | "n" | "size"> }) {
   const els = [];
   els.push(<ellipse key="o" cx={100} cy={92} rx={rx} ry={ry} fill="none" stroke={GOLD} strokeWidth={1.4} />);
   els.push(<ellipse key="i" cx={100} cy={90} rx={rx - 10} ry={ry - 9} fill="none" stroke={GOLD} strokeWidth={0.9} />);
-  els.push(<path key="side" d={`M${100 - rx} 92 L${100 - rx} ${92 + depth} A${rx} ${ry} 0 0 0 ${100 + rx} ${92 + depth} L${100 + rx} 92`} fill="rgba(212,175,90,0.06)" stroke={GOLD} strokeWidth={1.4} />);
+  els.push(<path key="side" d={`M${100 - rx} 92 L${100 - rx} ${92 + depth} A${rx} ${ry} 0 0 0 ${100 + rx} ${92 + depth} L${100 + rx} 92`} fill="currentColor" fillOpacity={0.07} stroke={GOLD} strokeWidth={1.4} />);
   const n = d.n;
   for (let i = 0; i < n; i++) {
     const t = 0.1 + (i / (n - 1)) * 0.8;
@@ -311,10 +313,10 @@ function Pendant({ d }: { d: Pick<Design, "motif" | "stones" | "n" | "size"> }) 
       els.push(<line key={`f${i}`} x1={100} y1={112} x2={r2(100 + Math.cos(a) * 46)} y2={r2(112 + Math.sin(a) * 46)} stroke={GOLD} strokeWidth={0.8} />);
       els.push(stoneAt(i % 2 ? d.stones[1] ?? d.stones[0] : d.stones[0], 100 + Math.cos(a) * 46, 112 + Math.sin(a) * 46, 3, `fs${i}`));
     }
-    els.push(<path key="body" d="M100 82 c-10 10 -12 26 0 40 c12 -14 10 -30 0 -40 Z" fill="rgba(212,175,90,0.08)" stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<path key="body" d="M100 82 c-10 10 -12 26 0 40 c12 -14 10 -30 0 -40 Z" fill="currentColor" fillOpacity={0.09} stroke={GOLD} strokeWidth={1.3} />);
     els.push(stoneAt(d.stones[0], 100, 104, 4, "bs"));
   } else {
-    els.push(<path key="body" d="M100 62 c-26 26 -30 58 0 76 c30 -18 26 -50 0 -76 Z" fill="rgba(212,175,90,0.06)" stroke={GOLD} strokeWidth={1.4} />);
+    els.push(<path key="body" d="M100 62 c-26 26 -30 58 0 76 c30 -18 26 -50 0 -76 Z" fill="currentColor" fillOpacity={0.07} stroke={GOLD} strokeWidth={1.4} />);
     els.push(<path key="inner" d="M100 72 c-18 20 -21 44 0 57 c21 -13 18 -37 0 -57 Z" fill="none" stroke={GOLD} strokeWidth={0.7} />);
     els.push(stoneAt(d.stones[0], 100, 110, 11, "cs"));
     const halo = d.stones[1] ?? d.stones[0];
@@ -337,12 +339,12 @@ function Mangalsutra({ d }: { d: Pick<Design, "motif" | "stones" | "n" | "size">
     }
   }
   if (d.motif === "vati") {
-    els.push(<circle key="v1" cx={88} cy={140} r={11} fill="rgba(212,175,90,0.08)" stroke={GOLD} strokeWidth={1.3} />);
-    els.push(<circle key="v2" cx={112} cy={140} r={11} fill="rgba(212,175,90,0.08)" stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<circle key="v1" cx={88} cy={140} r={11} fill="currentColor" fillOpacity={0.09} stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<circle key="v2" cx={112} cy={140} r={11} fill="currentColor" fillOpacity={0.09} stroke={GOLD} strokeWidth={1.3} />);
     els.push(<path key="v1i" d="M80 140 Q88 146 96 140" fill="none" stroke={GOLD} strokeWidth={0.8} />);
     els.push(<path key="v2i" d="M104 140 Q112 146 120 140" fill="none" stroke={GOLD} strokeWidth={0.8} />);
   } else {
-    els.push(<path key="p" d="M100 122 l14 16 l-14 22 l-14 -22 Z" fill="rgba(212,175,90,0.06)" stroke={GOLD} strokeWidth={1.3} />);
+    els.push(<path key="p" d="M100 122 l14 16 l-14 22 l-14 -22 Z" fill="currentColor" fillOpacity={0.07} stroke={GOLD} strokeWidth={1.3} />);
     els.push(stoneAt("diamond", 100, 140, 6, "pd"));
   }
   return <g>{els}</g>;
