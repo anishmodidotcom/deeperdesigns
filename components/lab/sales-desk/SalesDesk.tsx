@@ -121,7 +121,8 @@ export default function SalesDesk({ currency = "INR" }: { currency?: Currency })
     setActive(i);
     setChain(keepChain);
     setStatus((s) => {
-      const next = [...s];
+      // An enquiry left half-worked goes back to new.
+      const next = s.map((x, j) => (j !== i && x === "working" ? "new" : x));
       if (next[i] === "yours-sent") return next;
       next[i] = reduced ? (target.outcome === "auto" ? "sent" : "you") : "working";
       return next;
