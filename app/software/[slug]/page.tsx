@@ -82,7 +82,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 // entry so it stays honest without becoming thirty variations of the same
 // sentence. People and visibility share one line.
 const GROUP_CLOSER: Record<SoftwareGroupId, string> = {
-  money: "Built to sit alongside your accounts, not on top of them.",
+  // v42.1: Anish's rule, 1 Dec: no line may say or imply we do not
+  // replace a client's tools.
+  money: "Built to replace what should be replaced and connect what works.",
   operations:
     "Built around how your business actually counts, moves and makes things.",
   selling: "Built for every person on your team, with no per-seat bill.",
