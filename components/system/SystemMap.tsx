@@ -133,15 +133,20 @@ function narrowLayout(tools: MapNode[], agents: MapNode[], people: MapNode[], ca
     kinds.set(n.id, "agent");
   });
   const pTop = fTop + frameH + 46;
-  const pW = 112, pH = 56;
-  const pGap = (W - people.length * pW) / Math.max(1, people.length - 1);
+  // Up to three people sit in one row; four or more wrap into two columns.
+  const pCols = people.length <= 3 ? people.length : 2;
+  const pW = pCols === 2 ? 172 : 112;
+  const pH = pCols === 2 ? 50 : 56;
+  const pRows = Math.ceil(people.length / pCols);
+  const pGap = pCols > 1 ? (W - pCols * pW) / (pCols - 1) : 0;
   people.forEach((n, i) => {
-    rects.set(n.id, { x: i * (pW + pGap), y: pTop, w: pW, h: pH });
+    const c = i % pCols, r = Math.floor(i / pCols);
+    rects.set(n.id, { x: c * (pW + pGap), y: pTop + r * (pH + 10), w: pW, h: pH });
     kinds.set(n.id, "person");
   });
   return {
     W,
-    H: pTop + pH + 4,
+    H: pTop + pRows * pH + (pRows - 1) * 10 + 4,
     dir: "v",
     speed: 230,
     frame: { x: 0, y: fTop, w: W, h: frameH },
@@ -168,10 +173,15 @@ function curve(a: Pt, b: Pt, dir: "h" | "v"): Seg {
   return { p0: a, p1: [a[0], a[1] + dy], p2: [b[0], b[1] - dy], p3: b };
 }
 
+// Rounded so the server and the browser print the same path text, which
+// keeps hydration quiet.
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
 function segD(s: Seg, first: boolean): string {
-  const m = first ? `M ${s.p0[0]} ${s.p0[1]} ` : "";
-  if (s.p1 && s.p2) return `${m}C ${s.p1[0]} ${s.p1[1]}, ${s.p2[0]} ${s.p2[1]}, ${s.p3[0]} ${s.p3[1]}`;
-  return `${m}L ${s.p3[0]} ${s.p3[1]}`;
+  const m = first ? `M ${r1(s.p0[0])} ${r1(s.p0[1])} ` : "";
+  if (s.p1 && s.p2)
+    return `${m}C ${r1(s.p1[0])} ${r1(s.p1[1])}, ${r1(s.p2[0])} ${r1(s.p2[1])}, ${r1(s.p3[0])} ${r1(s.p3[1])}`;
+  return `${m}L ${r1(s.p3[0])} ${r1(s.p3[1])}`;
 }
 
 function segLen(s: Seg): number {
@@ -225,7 +235,7 @@ function planRoute(route: MapRoute, L: Layout): Plan | null {
   const lens = segs.map(segLen);
   const total = lens.reduce((s, x) => s + x, 0);
   const cum = (n: number) => lens.slice(0, n).reduce((s, x) => s + x, 0) / total;
-  const dur = Math.min(3.6, Math.max(1.9, total / L.speed));
+  const dur = Math.round(Math.min(3.6, Math.max(1.9, total / L.speed)) * 100) / 100;
   return {
     d: segs.map((s, i) => segD(s, i === 0)).join(" "),
     segs,
