@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import { renderSerif } from "@/components/industry/text";
+import { IBM_Plex_Mono, Montserrat } from "next/font/google";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
+import OpsBoard from "./OpsBoard";
 import Tracker from "./Tracker";
+
+// v2 (30 Nov, Anish's notes): the page now wears Speed Kitchen's own
+// brand: Montserrat, their orange and the teal from their mark, their logo
+// small in the prepared-for line. The hero opens on a live ops board.
+const display = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--sk-font" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--sk-mono" });
 
 // Lead demo for Speed Kitchen (OS Brain spec, 30 Nov 2026, approved by
 // Anish). A one-page concept prepared for one warm lead and sent to them
@@ -51,30 +58,30 @@ const ROUTES: MapRoute[] = [
 ];
 
 const MAP_VARS = {
-  "--sm-accent": "#C23E15",
-  "--sm-gold": "#94600A",
-  "--sm-ok": "#157A61",
-  "--sm-red": "#A3261A",
-  "--sm-node": "#FAFAF7",
-  "--sm-node-stroke": "#C8CED3",
-  "--sm-node-lit": "#14171A",
+  "--sm-accent": "#E8901A",
+  "--sm-gold": "#C2410C",
+  "--sm-ok": "#328C81",
+  "--sm-red": "#B3261E",
+  "--sm-node": "#FFFFFF",
+  "--sm-node-stroke": "#E4E1DA",
+  "--sm-node-lit": "#1C1C1C",
   "--sm-agent": "#FFFFFF",
-  "--sm-agent-stroke": "rgba(194,62,21,0.35)",
-  "--sm-agent-lit": "#FCE9E1",
-  "--sm-wait-fill": "#FBF1DC",
-  "--sm-text": "#14171A",
-  "--sm-sub": "#59616A",
-  "--sm-line": "rgba(20,23,26,0.16)",
-  "--sm-frame": "rgba(194,62,21,0.04)",
-  "--sm-frame-stroke": "rgba(194,62,21,0.30)",
-  "--sm-frame-label": "#C23E15",
-  "--sm-icon": "#3A4046",
-  "--sm-tower": "#FAFAF7",
-  "--sm-tower-border": "#C8CED3",
-  "--sm-tower-text": "#14171A",
-  "--sm-tower-muted": "#4A5158",
-  "--sm-tower-agent": "#C23E15",
-  "--sm-tower-rule": "rgba(20,23,26,0.07)",
+  "--sm-agent-stroke": "rgba(232,144,26,0.45)",
+  "--sm-agent-lit": "#FDF1DE",
+  "--sm-wait-fill": "#FBE7DC",
+  "--sm-text": "#1C1C1C",
+  "--sm-sub": "#5E5E5E",
+  "--sm-line": "rgba(28,28,28,0.16)",
+  "--sm-frame": "rgba(50,140,129,0.05)",
+  "--sm-frame-stroke": "rgba(50,140,129,0.40)",
+  "--sm-frame-label": "#2B7A70",
+  "--sm-icon": "#3A3A3A",
+  "--sm-tower": "#FFFFFF",
+  "--sm-tower-border": "#E4E1DA",
+  "--sm-tower-text": "#1C1C1C",
+  "--sm-tower-muted": "#4A4A4A",
+  "--sm-tower-agent": "#B86E05",
+  "--sm-tower-rule": "rgba(28,28,28,0.07)",
 };
 
 const NUMBERS = [
@@ -94,27 +101,40 @@ const NUMBERS = [
 
 export default function SpeedKitchenDemo() {
   return (
-    <main id="main" className="sk" data-theme="light">
+    <main id="main" className={`sk ${display.variable} ${mono.variable}`} data-theme="light">
       <section className="sk-hero">
         <div className="container sk-wrap">
-          <p className="sk-for">Prepared for Speed Kitchen by Deeper Designs</p>
-          <h1 className="sk-h1">{renderSerif("The first message is quick. {serif}The fix on the ground is not.{/serif}")}</h1>
-          <p className="sk-lead">
-            A concept for how every complaint from a brand partner, a chef or a customer could be confirmed, sent to
-            the right person at the right kitchen, and closed, with everyone able to see where it stands without asking.
+          <p className="sk-for">
+            <span>Prepared for</span>
+            <img src="/for/speed-kitchen/logo.png" alt="Speed Kitchen" width={143} height={46} />
+            <span>by Deeper Designs</span>
           </p>
-          <div className="sk-hero-row">
-            <a className="sk-btn sk-btn-main" href="#try">
-              Raise a test complaint
-            </a>
-            <p className="sk-sample">Concept demo with sample data.</p>
+          <div className="sk-hero-grid">
+            <h1 className="sk-h1">
+              The first message is quick. <span className="sk-accent">The fix on the ground is not.</span>
+            </h1>
+            <div>
+              <p className="sk-lead">
+                A concept for how every complaint from a brand partner, a chef or a customer is confirmed, sent to the
+                right person at the right kitchen and closed, with everyone able to see where it stands without asking.
+              </p>
+              <div className="sk-hero-row">
+                <a className="sk-btn sk-btn-main" href="#try">
+                  Raise a test complaint
+                </a>
+                <p className="sk-sample">Concept demo with sample data.</p>
+              </div>
+            </div>
           </div>
+          <OpsBoard />
         </div>
       </section>
 
       <section className="sk-section">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("One system, many agents, {serif}built around how your kitchens already run.{/serif}")}</h2>
+          <h2 className="sk-h2">
+            One system, many agents, <span className="sk-accent">built around how your kitchens already run.</span>
+          </h2>
           <p className="sk-body">
             Complaints arrive where they already do. Each agent is a feature of the same system: one reads and
             confirms, one routes, one keeps the partner posted, one watches for repeats, and anything above the repair
@@ -136,7 +156,9 @@ export default function SpeedKitchenDemo() {
 
       <section className="sk-section" id="try">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Raise a complaint. {serif}Watch it close.{/serif}")}</h2>
+          <h2 className="sk-h2">
+            Raise a complaint. <span className="sk-accent">Watch it close.</span>
+          </h2>
           <p className="sk-body">Times run on a sample clock. Nothing you type leaves this page.</p>
           <Tracker />
         </div>
@@ -184,17 +206,22 @@ export default function SpeedKitchenDemo() {
 
       <style>{`
         .sk {
-          --sk-bg: #E8EBED; --sk-paper: #FAFAF7; --sk-ink: #14171A; --sk-muted: #4A5158; --sk-dim: #59616A;
-          --sk-rule: #C8CED3; --sk-heat: #C23E15; --sk-heat-soft: #FCE9E1; --sk-ok: #157A61; --sk-ok-soft: #E1F2EC;
-          --sk-wait: #94600A; --sk-wait-soft: #FBF1DC;
+          --sk-bg: #FBFAF7; --sk-paper: #FFFFFF; --sk-ink: #1C1C1C; --sk-muted: #4A4A4A; --sk-dim: #6B6B6B;
+          --sk-rule: #E4E1DA; --sk-heat: #E8901A; --sk-heat-text: #B86E05; --sk-heat-soft: #FDF1DE; --sk-ok: #328C81; --sk-ok-soft: #E3F1EF;
+          --sk-wait: #C2410C; --sk-wait-soft: #FBE7DC;
           background: var(--sk-bg); color: var(--sk-ink); padding-top: 96px; min-height: 100vh;
+          font-family: var(--sk-font), system-ui, sans-serif;
         }
         .sk .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
         .sk-wrap { max-width: 1120px; }
-        .sk-hero { padding: 48px 0 24px; }
-        .sk-for { font-size: 14px; color: var(--sk-dim); margin: 0 0 20px; }
-        .sk-h1 { font-size: clamp(38px, 7vw, 76px); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 980px; }
-        .sk-lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--sk-muted); margin: 0 0 28px; max-width: 680px; }
+        .sk-hero { padding: 20px 0 24px; }
+        .sk-for { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 500; color: var(--sk-dim); margin: 0 0 20px; }
+        .sk-for img { height: 46px; width: auto; display: block; }
+        .sk-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-bottom: 32px; }
+        .sk-h1 { font-size: clamp(34px, 4.4vw, 58px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
+        .sk-accent { color: var(--sk-heat); }
+        .sk-h2 .sk-accent { color: var(--sk-heat-text); }
+        .sk-lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--sk-muted); margin: 0 0 22px; max-width: 520px; }
         .sk-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
         .sk-sample { font-size: 13px; color: var(--sk-dim); margin: 0; padding: 6px 10px; border: 1px dashed var(--sk-rule); border-radius: 8px; background: rgba(255,255,255,0.4); }
         .sk-sample-end { display: inline-block; margin-top: 32px; }
@@ -202,22 +229,74 @@ export default function SpeedKitchenDemo() {
         .sk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 160ms ease, background 160ms ease; }
         .sk-btn:active { transform: scale(0.98); }
         .sk-btn:focus-visible { outline: 2px solid var(--sk-heat); outline-offset: 3px; }
-        .sk-btn-main { background: var(--sk-ink); color: #FFFFFF; }
-        .sk-btn-main:hover { background: #2A2F34; }
+        .sk-btn { font-weight: 600; }
+        .sk-btn-main { background: var(--sk-heat); color: #1C1C1C; }
+        .sk-btn-main:hover { background: #F2A027; }
         .sk-btn-wa { background: #25D366; color: #0B2416; }
         .sk-btn-line { border: 1px solid var(--sk-ink); color: var(--sk-ink); }
 
         .sk-section { padding: clamp(56px, 9vw, 112px) 0 0; }
-        .sk-h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 860px; }
+        .sk-h2 { font-size: clamp(26px, 3.6vw, 42px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 16px; max-width: 880px; }
         .sk-body { font-size: 16.5px; line-height: 1.6; color: var(--sk-muted); margin: 0 0 32px; max-width: 680px; }
 
         .sk-nums { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-        .sk-nums li { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 14px; padding: 22px; border-top: 4px solid var(--sk-heat); }
-        .sk-nums h3 { font-size: 19px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
+        .sk-nums li { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 14px; padding: 22px; border-top: 4px solid var(--sk-ok); }
+        .sk-nums h3 { font-size: 18px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
         .sk-nums p { font-size: 15px; line-height: 1.55; color: var(--sk-muted); margin: 0; }
         .sk-nums-note { margin-top: 24px; }
         .sk-close { padding-bottom: 96px; }
         .sk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        /* Ops board, the hero */
+        .ob { background: #17191B; color: #F4F2EE; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px -28px rgba(28,28,28,0.45); }
+        .ob .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .ob-top { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; }
+        .ob-title { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+        .ob-title strong { font-weight: 700; letter-spacing: -0.01em; }
+        .ob-sub { color: #9A9690; font-size: 12px; }
+        .ob-live { width: 8px; height: 8px; border-radius: 50%; background: #6B6B6B; }
+        .ob-live.is-on { background: #3FB6A6; animation: obLive 1.6s ease-out infinite; }
+        @keyframes obLive { 0% { box-shadow: 0 0 0 0 rgba(63,182,166,0.6); } 100% { box-shadow: 0 0 0 10px rgba(63,182,166,0); } }
+        .ob-clock { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 15px; color: #F2A027; font-variant-numeric: tabular-nums; }
+        .ob-kpis { margin: 0 0 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+        .ob-kpis > div { background: #1F2224; padding: 12px 14px; }
+        .ob-kpis dt { font-size: 11px; color: #9A9690; margin-bottom: 4px; }
+        .ob-kpis dd { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        .ob-kpis .is-wait dd { color: #FF8A5B; }
+        .ob-main { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 14px; }
+        .ob-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-content: start; }
+        .ob-k { position: relative; aspect-ratio: 1.1; border-radius: 8px; background: #23272A; border: 1px solid rgba(255,255,255,0.06); padding: 6px; display: flex; flex-direction: column; justify-content: space-between; transition: background 300ms, border-color 300ms; }
+        .ob-k-n { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 10px; color: #9A9690; }
+        .ob-k::after { content: ""; position: absolute; right: 6px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #3FB6A6; }
+        .ob-k.is-open { background: rgba(242,160,39,0.16); border-color: rgba(242,160,39,0.5); }
+        .ob-k.is-open::after { background: #F2A027; }
+        .ob-k.is-wait { background: rgba(255,106,61,0.18); border-color: rgba(255,106,61,0.6); }
+        .ob-k.is-wait::after { background: #FF6A3D; }
+        .ob-k.is-pulse { animation: obPulse 900ms ease-out; }
+        @keyframes obPulse { 0% { box-shadow: 0 0 0 0 rgba(242,160,39,0.7); } 100% { box-shadow: 0 0 0 10px rgba(242,160,39,0); } }
+        .ob-k-flag { align-self: flex-start; font-size: 9px; font-weight: 700; background: #F4F2EE; color: #1C1C1C; border-radius: 3px; padding: 0 4px; }
+        .ob-left { display: flex; flex-direction: column; gap: 14px; }
+        .ob-teams { background: #1F2224; border-radius: 10px; padding: 12px 14px; }
+        .ob-teams-h { margin: 0 0 8px; font-size: 11px; color: #9A9690; }
+        .ob-team { display: grid; grid-template-columns: 96px 1fr 22px; gap: 10px; align-items: center; font-size: 12px; color: #D6D2CB; padding: 3px 0; }
+        .ob-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .ob-bar span { display: block; height: 100%; background: #3FB6A6; border-radius: 3px; }
+        .ob-team-n { font-family: var(--sk-mono), ui-monospace, monospace; text-align: right; color: #F4F2EE; }
+        .ob-feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-height: 100%; }
+        .ob-feed li { background: #1F2224; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; animation: obIn 420ms cubic-bezier(0.16,1,0.3,1); }
+        .ob-feed li.is-wait { border-color: rgba(255,106,61,0.6); }
+        @keyframes obIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .ob-feed-top { display: flex; gap: 8px; align-items: center; font-family: var(--sk-mono), ui-monospace, monospace; font-size: 11px; color: #9A9690; }
+        .ob-k-tag { color: #F2A027; }
+        .ob-age { margin-left: auto; color: #F4F2EE; font-variant-numeric: tabular-nums; }
+        .ob-issue { margin: 4px 0 2px; font-size: 14px; font-weight: 600; }
+        .ob-who { margin: 0 0 8px; font-size: 12px; color: #B7B2AA; }
+        .ob-steps { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 3px; align-items: center; }
+        .ob-steps span { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); transition: background 400ms; }
+        .ob-steps span.is-done { background: #3FB6A6; }
+        .ob-steps span.is-now { background: #F2A027; }
+        .ob-steps em { font-style: normal; font-size: 11px; color: #F4F2EE; margin-left: 8px; white-space: nowrap; }
+        .ob-note { margin: 12px 4px 0; font-size: 11px; color: #8A8680; }
 
         /* Tracker */
         .trk { display: grid; gap: 28px; }
@@ -233,7 +312,7 @@ export default function SpeedKitchenDemo() {
         .trk-go { min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--sk-heat); color: #FFFFFF; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; white-space: nowrap; }
 
         .trk-stage { scroll-margin-top: 88px; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
-        .trk-slip { position: sticky; top: 96px; background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 6px 6px 0 0; padding: 18px 18px 26px; font-family: var(--font-geist-mono), ui-monospace, monospace; box-shadow: 0 1px 0 rgba(20,23,26,0.04); animation: skPrint 520ms cubic-bezier(0.16,1,0.3,1); }
+        .trk-slip { position: sticky; top: 96px; background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 6px 6px 0 0; padding: 18px 18px 26px; font-family: var(--sk-mono), ui-monospace, monospace; box-shadow: 0 1px 0 rgba(20,23,26,0.04); animation: skPrint 520ms cubic-bezier(0.16,1,0.3,1); }
         @keyframes skPrint { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
         .trk-slip-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--sk-dim); border-bottom: 1px dashed var(--sk-rule); padding-bottom: 10px; margin-bottom: 12px; }
         .trk-slip-status { font-weight: 600; padding: 2px 8px; border-radius: 4px; }
@@ -258,7 +337,7 @@ export default function SpeedKitchenDemo() {
         .trk-step.is-flag .trk-dot { border-color: var(--sk-ink); background: var(--sk-ink); }
         .trk-step-head { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 4px; }
         .trk-step-title { font-size: 16px; font-weight: 600; }
-        .trk-time { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; color: var(--sk-dim); }
+        .trk-time { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 13px; color: var(--sk-dim); }
         .trk-step-body { font-size: 15px; line-height: 1.55; color: var(--sk-muted); margin: 0; }
         .trk-approve { scroll-margin-bottom: 96px; margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px; border-radius: 12px; background: var(--sk-wait-soft); border: 1px solid rgba(148,96,10,0.3); }
         .trk-approve-yes { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--sk-wait); color: #FFFFFF; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; animation: skPulse 1.6s ease-in-out infinite; }
@@ -270,7 +349,7 @@ export default function SpeedKitchenDemo() {
         .trk-board-head p { font-size: 14px; color: var(--sk-muted); margin: 0 0 16px; }
         .trk-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
         .trk-k { position: relative; aspect-ratio: 1.15; border-radius: 10px; border: 1px solid var(--sk-rule); background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 8px; transition: background 240ms ease, border-color 240ms ease; }
-        .trk-k-n { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 13px; color: var(--sk-ink); }
+        .trk-k-n { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 13px; color: var(--sk-ink); }
         .trk-k::after { content: ""; position: absolute; right: 8px; top: 9px; width: 8px; height: 8px; border-radius: 50%; }
         .trk-k.tone-clear::after { background: var(--sk-ok); }
         .trk-k.tone-open { background: var(--sk-heat-soft); border-color: rgba(194,62,21,0.35); }
@@ -283,6 +362,9 @@ export default function SpeedKitchenDemo() {
         .trk-board-detail { font-size: 14px; color: var(--sk-muted); margin: 14px 0 0; min-height: 2.8em; }
 
         @media (max-width: 899px) {
+          .sk-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+          .ob-main { grid-template-columns: 1fr; }
+          .ob-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .sk-nums { grid-template-columns: 1fr; }
           .trk-stage { grid-template-columns: 1fr; }
           .trk-slip { position: relative; top: 0; }
@@ -299,6 +381,7 @@ export default function SpeedKitchenDemo() {
           .sk-actions .sk-btn { width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
+          .ob-feed li, .ob-k.is-pulse, .ob-live.is-on { animation: none; }
           .trk-slip, .trk-step { animation: none; }
           .trk-approve-yes { animation: none; }
         }
