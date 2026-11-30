@@ -88,8 +88,7 @@ export default function HomeBuildIntegrate() {
             margin: "0 0 48px",
           }}
         >
-          We replace what should be replaced and connect what works. Here is the
-          usual split.
+          We replace what should be replaced and connect what works.
         </p>
 
         <div className="bi-grid">
