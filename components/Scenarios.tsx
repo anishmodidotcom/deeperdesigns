@@ -15,12 +15,12 @@ const SCENARIOS = [
   {
     icon: <IconPhone />,
     lead: "Five thousand dormant customers",
-    body: "A trader with around five thousand past buyers and no capacity to call them. An AI calling agent works the list and hands anyone interested to a person. Transcripts reviewed, conversion tested against list quality before scaling.",
+    body: "A trader with around five thousand past buyers and no capacity to call them. A system works the list by phone and hands anyone interested to a person. Transcripts reviewed, conversion tested against list quality before scaling.",
   },
   {
     icon: <IconCamera />,
     lead: "Catalogue photography without the shoot",
-    body: "A furniture maker needed catalogue-grade imagery for every piece. One phone photo now becomes a studio shot. What began as a service became Maple Lens, a working product.",
+    body: "A furniture maker needed catalogue-grade imagery for every piece. One phone photo now becomes a studio shot. What began as a service became Maple Lens, a full product we built for that one client.",
   },
   {
     icon: <IconShirt />,

@@ -12,11 +12,18 @@ const LINES = [
   "You own the software and the data. We hand over everything.",
 ];
 
-export default function HomeOwnership() {
+// v40: hero line 5 is this section's heading word for word, so a visitor
+// who lands on ?h=5 gets the second line here instead of the same
+// sentence twice.
+const HEADING = "The software big companies pay crores for {serif}can now be built for you.{/serif}";
+const HEADING_WHEN_HERO = "The next level runs on systems {serif}you have not built yet.{/serif}";
+
+export default function HomeOwnership({ hook }: { hook?: number }) {
   return (
     <section style={{ padding: "calc(var(--section-py) * 0.6) 0" }}>
       <div className="container">
         <h2
+          className="sd-rise"
           style={{
             fontSize: "var(--fs-h1)",
             fontWeight: 500,
@@ -26,9 +33,7 @@ export default function HomeOwnership() {
             maxWidth: "880px",
           }}
         >
-          {renderSerif(
-            "The software big companies pay crores for {serif}can now be built for you.{/serif}",
-          )}
+          {renderSerif(hook === 5 ? HEADING_WHEN_HERO : HEADING)}
         </h2>
         <p
           style={{

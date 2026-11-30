@@ -1,6 +1,7 @@
 import TrackedEmailLink from "@/components/TrackedEmailLink";
 import { INDIA_PHONE, INDIA_PHONE_TEL, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE, UAE_PHONE_TEL } from "@/lib/contact";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
+import RegionAuditLink from "@/components/RegionAuditLink";
 
 const EXPLORE = [
   { href: "/software", label: "Software index" },
@@ -36,11 +37,15 @@ export default function Footer() {
               Explore
             </p>
             <div className="flex flex-col">
-              {EXPLORE.map((l) => (
-                <a key={l.href} href={l.href} className="text-base dd-tap-row">
-                  {l.label}
-                </a>
-              ))}
+              {EXPLORE.map((l) =>
+                l.href === "/audit" ? (
+                  <RegionAuditLink key={l.href} className="text-base dd-tap-row" />
+                ) : (
+                  <a key={l.href} href={l.href} className="text-base dd-tap-row">
+                    {l.label}
+                  </a>
+                ),
+              )}
             </div>
           </div>
           <div>

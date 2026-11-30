@@ -16,7 +16,7 @@ export default function HomeArchitecture() {
   return (
     <section style={{ padding: "calc(var(--section-py) * 0.6) 0" }}>
       <div className="container">
-        <h2
+        <h2 className="sd-rise"
           style={{
             fontSize: "var(--fs-h1)",
             fontWeight: 500,

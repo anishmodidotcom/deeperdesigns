@@ -54,7 +54,7 @@ export default function HomeOutcomes() {
   return (
     <section id="outcomes" ref={sectionRef} style={{ padding: "var(--section-py) 0" }}>
       <div className="container">
-        <h2 style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", maxWidth: "880px", marginBottom: "64px" }}>
+        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", maxWidth: "880px", marginBottom: "64px" }}>
           Which system would you build first?
         </h2>
         <div className="outcomes-grid">

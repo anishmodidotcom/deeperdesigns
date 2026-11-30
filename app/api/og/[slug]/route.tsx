@@ -51,7 +51,7 @@ function showcaseCard(slug: string): CardInput | null {
   const s = SHOWCASES.find((x) => x.slug === slug);
   if (!s) return null;
   return {
-    eyebrow: s.live ? "LIVE PRODUCT" : "CONCEPT BUILD",
+    eyebrow: s.live ? "LIVE PRODUCT" : "CLIENT BUILD",
     headline: s.cardLabel,
     tagline: s.outcome,
     url: `deeperdesigns.in/work/${slug}`,

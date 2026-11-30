@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
 import { HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
+import HomeSystem from "./_home/HomeSystem";
 import Scenarios from "@/components/Scenarios";
 import HomeOwnership from "./_home/HomeOwnership";
 import HomeBuildIntegrate from "./_home/HomeBuildIntegrate";
@@ -59,8 +60,11 @@ export default async function Home() {
       {/* v30 part 2: the question band sits directly under the hero, with
           the seven segments promoted beneath it. */}
       <HomeQuestionBand />
+      {/* v40: one system, many agents. The answer to the question band,
+          drawn as the thing we build. */}
+      <HomeSystem />
       {/* v26: the ownership layer, directly beneath the untouched hero. */}
-      <HomeOwnership />
+      <HomeOwnership hook={hook} />
       {/* v27: why a build can cost a fraction, placed before the confusion
           block so the claim above it is answered immediately. */}
       <HomeArchitecture />

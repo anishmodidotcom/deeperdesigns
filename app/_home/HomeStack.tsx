@@ -42,11 +42,11 @@ export default function HomeStack() {
   return (
     <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>
       <div className="container">
-        <h2 style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "16px" }}>
+        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "16px" }}>
           What we build with.
         </h2>
         <p style={{ fontSize: "17px", color: "var(--fg-muted)", marginBottom: "12px", maxWidth: "640px" }}>
-          The tools change every month. The judgment doesn&apos;t.
+          The tools change every month. The judgment does not.
         </p>
         {/* v22.1: the plain-language translation, directly above the wall. */}
         <p style={{ fontSize: "17px", color: "var(--fg-muted)", marginBottom: "64px", maxWidth: "640px" }}>

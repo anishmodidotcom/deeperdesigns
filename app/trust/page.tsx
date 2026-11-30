@@ -42,7 +42,7 @@ const SECTIONS = [
   },
   {
     label: "We run our own on it",
-    body: "Outpost, Oviya Studio, Deeper Content and Maple Lens are our own products, live, running on the same stack we build yours on. If it were fragile, we would be the first to know.",
+    body: "Outpost, Oviya Studio and Deeper Content are our own products, live, running on the same stack we build yours on. If it were fragile, we would be the first to know.",
   },
 ];
 

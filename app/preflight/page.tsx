@@ -506,7 +506,7 @@ const STUDIO_POINTS = [
   },
   {
     icon: <IconLayers />,
-    text: "We run four live products of our own: Outpost, Oviya Studio, Deeper Content and Maple Lens. Preflight was run against our own products before it was sold to anyone.",
+    text: "We run three live products of our own: Outpost, Oviya Studio and Deeper Content. Preflight was run against our own products before it was sold to anyone.",
   },
   {
     icon: <IconShield />,

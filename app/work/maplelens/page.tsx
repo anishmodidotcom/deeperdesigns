@@ -21,11 +21,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Maple Lens · Live Product · Deeper Designs",
+  title: "Maple Lens · Client Build · Deeper Designs",
   description:
     "The client build that started it. A photo tool for Indian furniture makers: one phone photo becomes a catalogue-ready shot, no studio needed.",
   openGraph: {
-    title: "Maple Lens · Live Product · Deeper Designs",
+    title: "Maple Lens · Client Build · Deeper Designs",
     siteName: "Deeper Designs",
     description:
       "The client build that started it. A photo tool for Indian furniture makers: one phone photo becomes a catalogue-ready shot, no studio needed.",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maple Lens · Live Product · Deeper Designs",
+    title: "Maple Lens · Client Build · Deeper Designs",
     description:
       "The client build that started it. A photo tool for Indian furniture makers: one phone photo becomes a catalogue-ready shot, no studio needed.",
     images: ["/api/og/maplelens"],
@@ -92,7 +92,7 @@ export default function MapleLensPage() {
       <FloatingCTA />
       <EditorialPullQuote
         quote="The shoot used to take a day, cost forty thousand, and still not look like the catalog needed it to."
-        attribution="MAPLE LENS · LIVE BUILD"
+        attribution="MAPLE LENS · CLIENT BUILD"
         accent="var(--page-accent-maplelens)"
       />
       <NextProject />

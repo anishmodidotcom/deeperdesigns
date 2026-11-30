@@ -53,7 +53,7 @@ const FOUNDER_POINTS = [
   {
     icon: <IconLayers />,
     lead: "From advising to building",
-    body: 'The advice used to end at "here is what to do." Now the same team builds the system that does it. Four live products prove it: Outpost, Oviya Studio, Deeper Content and Maple Lens.',
+    body: 'The advice used to end at "here is what to do." Now the same team builds the system that does it. Three live products prove it: Outpost, Oviya Studio and Deeper Content.',
   },
   {
     icon: <IconPeople />,

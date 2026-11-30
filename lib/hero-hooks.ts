@@ -12,15 +12,19 @@
 // The serif markers are read by renderSerif in components/industry/text.
 
 export const HERO_HOOKS = [
-  "Your business is a set of systems. {serif}We build the ones you have been missing.{/serif}",
-  "Build the next level's systems {serif}before the revenue arrives.{/serif}",
-  // The brief marks "the second sentence" for this line. Its three
-  // sentences are two beats, and the payoff is the last one, which is
-  // what carries the italic on lines 1 and 5 too. Flagged in the PR:
-  // moving it to "A lawyer for the contracts." is a one-token change.
+  // v40 (DD Marketing Block A, W1): numbered to match the ad sheet, so
+  // ?h=N in an ad lands on line N of that sheet.
+  // h1: sharpened.
+  "Your business runs on systems. Some you built. Some you never got to. {serif}We build those.{/serif}",
+  // h2: kept. The payoff sentence carries the italic, as on h1 and h5.
   "A CA for the books. A lawyer for the contracts. {serif}Now someone for the AI.{/serif}",
+  // h3: kept.
   "Ten subscriptions that almost fit, {serif}or one system built around how you actually work.{/serif}",
-  "Strategy first. {serif}Technology where it creates leverage.{/serif}",
+  // h4: kept, locked line. Never an ad destination.
+  "Build the next level's systems {serif}before the revenue arrives.{/serif}",
+  // h5: new. Replaces "Strategy first. Technology where it creates
+  // leverage.", which now lives in the copy bank rather than the hero.
+  "The software big companies pay crores for {serif}can now be built for you.{/serif}",
 ] as const;
 
 export const HERO_SUBLINE =

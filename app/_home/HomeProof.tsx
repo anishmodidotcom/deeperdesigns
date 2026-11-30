@@ -32,9 +32,12 @@ const PRODUCTS = [
     // overlapped Oviya Studio. Both now say the same thing: Maple Lens is
     // the client build that proved the idea, Oviya Studio is the product
     // built from it.
-    line: "The client build that started it: a furniture maker shoots one phone photo and gets back a catalogue shot. Live and in use.",
+    // v40 (Block A, W10): the engagement has ended, so Maple Lens is shown
+    // as a build we made, not a live product.
+    line: "The client build that started it: a furniture maker shoots one phone photo and gets back a catalogue shot. The idea now runs as Oviya Studio.",
     href: "/work/maplelens",
     accent: "#C8956D",
+    badge: "BUILD",
   },
   // v30 part 9: Preflight, the fifth product. It is sold rather than run
   // for a client, which is why it links to its own page and not /work.
@@ -54,7 +57,7 @@ export default function HomeProof() {
   return (
     <section style={{ padding: "var(--section-py) 0" }}>
       <div className="container">
-        <h2
+        <h2 className="sd-rise"
           style={{
             fontSize: "var(--fs-h2)",
             fontWeight: 500,
@@ -76,7 +79,7 @@ export default function HomeProof() {
           </span>
         </h2>
         <p style={{ fontSize: "17px", color: "var(--fg-muted)", margin: "0 0 40px", maxWidth: "600px" }}>
-          Not slides. Not demos. Live products, built here, running right now.
+          Not slides. Not demos. Products built here, three of them running right now.
         </p>
 
         <div className="hproof-grid">
@@ -84,7 +87,14 @@ export default function HomeProof() {
             <Reveal key={p.name} delay={(i % 5) * 60}>
               <Link href={p.href} className="hproof-card" style={{ ["--card-accent" as string]: p.accent }}>
                 <p className="hproof-live">
-                  <span aria-hidden style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--dd-accent-signal)", boxShadow: "0 0 6px var(--dd-accent-signal)", display: "inline-block" }} />
+                  <span
+                    aria-hidden
+                    style={
+                      p.badge === "BUILD"
+                        ? { width: 6, height: 6, borderRadius: "50%", background: "#808080", display: "inline-block" }
+                        : { width: 6, height: 6, borderRadius: "50%", background: "var(--dd-accent-signal)", boxShadow: "0 0 6px var(--dd-accent-signal)", display: "inline-block" }
+                    }
+                  />
                   {p.badge ?? "LIVE"}
                 </p>
                 <p className="hproof-name">{p.name}</p>

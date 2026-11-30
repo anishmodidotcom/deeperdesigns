@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 const LINKS = [
   {
-    href: "/work/maplelens",
-    label: "Our four live products",
+    href: "/work/deeper-content",
+    label: "Our live products",
   },
   {
     href: "/software",

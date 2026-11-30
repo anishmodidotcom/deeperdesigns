@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Image from "next/image";
-import FlowStage, { type FlowEdge, type FlowNode } from "@/components/lab/FlowStage";
+import AgentShelf from "@/components/system/AgentShelf";
+import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { renderSerif } from "@/components/industry/text";
 import { StructuredData } from "@/components/StructuredData";
+import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
 import { isUaeHost, IN_ORIGIN, UAE_ORIGIN } from "@/lib/region";
 import { UAE_PRICES, UAE_PRICES_APPROVED } from "@/lib/uae-prices";
 import { AuditButton, CallButton, LabLink, WhatsAppLink } from "./UaeLinks";
@@ -48,32 +50,83 @@ const LD = {
   description: DESCRIPTION,
 };
 
-// The flow under the hero: what a business already runs, including a
-// Chamber agent, feeding the system we build, which briefs its people.
-const NODES: FlowNode[] = [
-  { id: "wa", label: "WhatsApp", sub: "enquiries and orders", col: 0 },
-  { id: "crm", label: "CRM", sub: "leads and customers", col: 0 },
-  { id: "books", label: "Accounts", sub: "invoices and ledgers", col: 0 },
-  { id: "hub", label: "Chamber agent", sub: "one ready-made task", col: 0 },
-  { id: "sales", label: "Sales desk", col: 1 },
-  { id: "match", label: "Invoice matcher", col: 1 },
-  { id: "gate", label: "Approval gate", col: 1 },
-  { id: "owner", label: "Owner", sub: "one morning brief", col: 2 },
-  { id: "team", label: "Sales team", sub: "warm leads only", col: 2 },
-  { id: "acc", label: "Accounts", sub: "exceptions only", col: 2 },
+// v40: the hero map. What a business already runs, a Chamber agent
+// included, feeding one system with named agents inside it, which hands
+// each result to the person who needs it. Built on the Dubai playbook:
+// one system, many agents, and the owner's approval points.
+const TOOLS: MapNode[] = [
+  { id: "wa", label: "WhatsApp", sub: "enquiries, orders" },
+  { id: "crm", label: "CRM", sub: "leads, customers" },
+  { id: "hub", label: "Chamber agent", sub: "one ready-made task" },
+  { id: "acc", label: "Accounts", sub: "invoices, ledgers" },
+  { id: "bank", label: "Bank", sub: "payments in" },
 ];
-const EDGES: FlowEdge[] = [
-  { from: "wa", to: "sales", delay: 0 },
-  { from: "crm", to: "sales", delay: 1.1 },
-  { from: "hub", to: "sales", delay: 2.0 },
-  { from: "books", to: "match", delay: 0.5 },
-  { from: "hub", to: "match", delay: 1.5 },
-  { from: "sales", to: "gate", delay: 2.4 },
-  { from: "match", to: "gate", delay: 0.9 },
-  { from: "sales", to: "team", delay: 1.7 },
-  { from: "gate", to: "owner", delay: 0.3 },
-  { from: "match", to: "acc", delay: 2.2 },
-  { from: "gate", to: "acc", delay: 1.3 },
+const AGENTS: MapNode[] = [
+  { id: "frontdesk", label: "WhatsApp Front Desk" },
+  { id: "score", label: "Lead Scorer" },
+  { id: "proposal", label: "Proposal Writer" },
+  { id: "approve", label: "Approval Desk" },
+  { id: "match", label: "Invoice Matcher" },
+  { id: "collect", label: "Collections Chaser" },
+  { id: "einv", label: "E-invoice Readiness Check" },
+  { id: "brief", label: "Owner's Morning Brief" },
+];
+const PEOPLE: MapNode[] = [
+  { id: "sales", label: "Sales team", sub: "warm leads only" },
+  { id: "owner", label: "Owner", sub: "one morning brief" },
+  { id: "accounts", label: "Accounts", sub: "exceptions only" },
+];
+const ROUTES: MapRoute[] = [
+  { from: "wa", via: ["frontdesk"], to: "sales", status: "done", action: "Answered a new enquiry after hours and booked a call for sales." },
+  { from: "crm", via: ["score"], to: "sales", status: "done", action: "Moved a returning buyer to the top of today's call list." },
+  { from: "crm", via: ["proposal", "approve"], to: "owner", status: "waiting", action: "Holding a proposal below your margin floor until you approve it." },
+  { from: "hub", via: ["match"], to: "accounts", status: "done", action: "Matched a supplier invoice from the Chamber agent to its purchase order." },
+  { from: "acc", via: ["collect"], to: "accounts", status: "flagged", action: "Sent reminders on overdue invoices and flagged one dispute for accounts." },
+  { from: "acc", via: ["einv"], to: "owner", status: "flagged", action: "Found invoices missing a TRN, ahead of the e-invoicing go-live." },
+  { from: "bank", via: ["brief"], to: "owner", status: "done", action: "Sent the morning brief: cash, orders and what needs you today." },
+];
+
+// v40: the four ways in, from the playbook's segments. Each headline is a
+// line from the Dubai copy bank.
+const DOORS = [
+  {
+    title: "You already pay for AI. Now make it run something.",
+    body: "29% of UAE businesses pay for at least one AI tool. Most of it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.",
+    source: { label: "Pemo SME Spend Index, Q3 2026", href: "https://menafn.com/1111963407/The-UAEs-AI-Adoption-Is-A-World-Record-Paying-For-It-Is-Another-Story" },
+  },
+  {
+    title: "Hearing about agents every week? Start with one system that pays for itself.",
+    body: "Real estate, professional services, trading, clinics, logistics, retail and F&B. The free AI audit finds the first build worth doing, and tells you if there is none yet.",
+  },
+  {
+    title: "Your invoices, accounts and payments, finally talking to each other, before 1 July 2027.",
+    body: "Not thinking about AI at all? E-invoicing is the reason to connect what you already run. Appoint a provider by 31 March 2027; go live on 1 July 2027.",
+    link: { label: "See the e-invoicing plan", href: "#einvoicing" },
+  },
+  {
+    title: "Half your team in Dubai, half in India? One system for both.",
+    body: "We work from Dubai and Delhi. One system for both offices, both currencies and both sets of suppliers.",
+  },
+];
+
+// v40: why ready-made agents stall. Sourced, and fair: nothing here names
+// a provider.
+const STALL = [
+  {
+    stat: "Over 40%",
+    text: "of agentic AI projects will be cancelled by the end of 2027, for rising costs, unclear value or weak risk controls.",
+    source: { label: "Gartner, June 2025", href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" },
+  },
+  {
+    stat: "27%",
+    text: "of the 957 applications an enterprise runs on average are connected to each other.",
+    source: { label: "MuleSoft Connectivity Benchmark, 2026", href: "https://www.salesforce.com/news/stories/connectivity-report-announcement-2026/" },
+  },
+  {
+    stat: "About 130",
+    text: "of the thousands of vendors selling agentic AI are the real thing, by Gartner's estimate. The rest are rebranded chatbots and automation.",
+    source: { label: "Gartner, June 2025", href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" },
+  },
 ];
 
 const WHY_NOW = [
@@ -98,11 +151,12 @@ const WHY_NOW = [
 ];
 
 const COMPARE = [
+  { row: "How much it does", theirs: "One task per agent", ours: "Many agents in one system, handing work to each other" },
   { row: "Where it sits", theirs: "Next to your business, waiting to be fed", ours: "Inside it, connected to your WhatsApp, CRM and accounts" },
   { row: "Whose rules", theirs: "The platform's defaults", ours: "Your rules, your approvals, your price list" },
-  { row: "Your data", theirs: "Where the platform keeps it", ours: "With you, and every system can switch AI providers" },
+  { row: "Your data", theirs: "Hosted by the platform, in the UAE", ours: "In your own accounts, and can be stored in the UAE. Every system can switch AI providers" },
   { row: "When something breaks", theirs: "A support queue", ours: "A written protocol for every block, and a person who answers" },
-  { row: "What it costs", theirs: "Free credits, then usage packages", ours: "A fixed price in dirhams, agreed before we start" },
+  { row: "What it costs", theirs: "Free credits, then usage packages", ours: "A fixed price in dirhams, agreed in writing before we start" },
 ];
 
 const EINVOICE = [
@@ -124,37 +178,62 @@ export default async function UaeHome() {
             {renderSerif("Ready-made agents do one task. {serif}We build the system they work in.{/serif}")}
           </h1>
           <p className="uae-lead">
-            Every business in Dubai is being told to adopt AI agents. We connect them to your WhatsApp, your CRM, your
-            accounts and your approvals, so they work the way your business already runs, and your data stays in
-            your control.
+            Every business in Dubai is being told to adopt AI agents. We build one system around how yours already
+            runs, with many agents inside it, connected to your WhatsApp, your CRM, your accounts and your approval
+            rules.
           </p>
           <div className="uae-actions">
             <AuditButton />
             <CallButton />
           </div>
           <p className="uae-fine">
-            A working prototype in as little as seven days. A fixed price in dirhams, agreed in writing before we
-            start.
+            A working prototype in as little as seven days. Fixed price. You own it. No meter running.
           </p>
           <p className="uae-fine uae-fine-link">
             <WhatsAppLink />
           </p>
           <div className="uae-stage">
-            <FlowStage
-              nodes={NODES}
-              edges={EDGES}
-              accent="#7C6CFF"
-              captions={["What you already run", "The system we build", "Your people"]}
-              title="A Chamber agent and your existing tools feed the system we build, which briefs your people"
+            <SystemMap
+              tools={TOOLS}
+              agents={AGENTS}
+              people={PEOPLE}
+              routes={ROUTES}
+              title="Work moves from WhatsApp, the CRM, a Chamber agent, the accounts and the bank, through named agents in one system, to the sales team, the owner and accounts. A proposal below the margin floor waits for the owner."
+              towerNote="A demo. The activity is simulated and no real business is shown."
             />
           </div>
+        </div>
+      </section>
+
+      {/* Four ways in */}
+      <section className="uae-section">
+        <div className="container">
+          <h2 className="uae-h2 sd-rise">{renderSerif("Wherever you are with AI, {serif}there is a first system worth building.{/serif}")}</h2>
+          <ul className="uae-doors">
+            {DOORS.map((d) => (
+              <li key={d.title}>
+                <h3>{d.title}</h3>
+                <p>{d.body}</p>
+                {d.source ? (
+                  <a className="uae-source" href={d.source.href} target="_blank" rel="noopener noreferrer">
+                    Source: {d.source.label}
+                  </a>
+                ) : null}
+                {d.link ? (
+                  <a className="uae-door-link" href={d.link.href}>
+                    {d.link.label}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Why now */}
       <section className="uae-section">
         <div className="container">
-          <h2 className="uae-h2">{renderSerif("The push is real. {serif}So is the deadline.{/serif}")}</h2>
+          <h2 className="uae-h2 sd-rise">{renderSerif("The push is real. {serif}So is the deadline.{/serif}")}</h2>
           <ol className="uae-dates">
             {WHY_NOW.map((w) => (
               <li key={w.date}>
@@ -169,12 +248,27 @@ export default async function UaeHome() {
         </div>
       </section>
 
-      {/* Their agents, our layer */}
+      {/* Why agents stall, and their agents with our layer */}
       <section className="uae-section">
         <div className="container">
-          <h2 className="uae-h2">
-            {renderSerif("Use their agents for the generic work. {serif}Call us for the work that makes you money.{/serif}")}
+          <h2 className="uae-h2 sd-rise">
+            {renderSerif("Most agent projects die for one reason: {serif}nobody connected them to the business.{/serif}")}
           </h2>
+          <ul className="uae-stall">
+            {STALL.map((f) => (
+              <li key={f.stat}>
+                <p className="uae-stall-stat">{f.stat}</p>
+                <p className="uae-stall-text">{f.text}</p>
+                <a className="uae-source" href={f.source.href} target="_blank" rel="noopener noreferrer">
+                  Source: {f.source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="uae-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
+          <h3 className="uae-h3">
+            {renderSerif("Use their agents for the generic work. {serif}Call us for the work that makes you money.{/serif}")}
+          </h3>
           <div className="uae-table-wrap">
             <table className="uae-table">
               <thead>
@@ -206,10 +300,26 @@ export default async function UaeHome() {
         </div>
       </section>
 
-      {/* E-invoicing */}
+      {/* Agents as features */}
       <section className="uae-section">
         <div className="container">
-          <h2 className="uae-h2">{renderSerif("E-invoicing is a systems job {serif}with a fixed date.{/serif}")}</h2>
+          <h2 className="uae-h2 sd-rise">
+            {renderSerif("Many agents. One system. {serif}Built around how your business already runs.{/serif}")}
+          </h2>
+          <p className="uae-body">
+            Every agent is a feature of one system built for your business. They read the same data, hand work to each
+            other, and stop at your approval points. Tap a name to see what it does.
+          </p>
+          <AgentShelf groups={AGENT_GROUPS_AE} />
+          <h3 className="uae-h3 uae-h3-gap">By kind of business</h3>
+          <AgentShelf groups={AGENT_SEGMENTS_AE} accent="#C9921F" />
+        </div>
+      </section>
+
+      {/* E-invoicing */}
+      <section className="uae-section" id="einvoicing">
+        <div className="container">
+          <h2 className="uae-h2 sd-rise">{renderSerif("E-invoicing is a systems job {serif}with a fixed date.{/serif}")}</h2>
           <p className="uae-body">
             Under the UAE mandate, a business under AED 50 million in revenue appoints an accredited provider by 31
             March 2027 and goes live on 1 July 2027. The provider sends the invoices. Getting your invoicing,
@@ -280,10 +390,12 @@ export default async function UaeHome() {
               Anish Modi has spent a decade in business strategy. He is in every engagement, from the first call to
               the system running.
             </p>
+            <p className="uae-pull uae-pull-tight">Strategy first. Sometimes the honest answer is: do not build anything yet.</p>
             <ul className="uae-control">
-              <li>Your data stays with you.</li>
+              <li>Your data stays in your accounts, and can be stored in the UAE.</li>
               <li>Every system can switch AI providers.</li>
               <li>Every block comes with a written protocol.</li>
+              <li>You own the code and the data.</li>
             </ul>
           </div>
         </div>
@@ -294,9 +406,8 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Start with the free AI audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
-            Thirty minutes. You tell us what you want to improve; we tell you which number to move first and what it
-            would take to build the system around how you already work. If building will not pay for itself, we say
-            so.
+            Thirty minutes. The person who builds it is on the call. You tell us what you want to improve; we tell you
+            which number to move first and what it would take. If building will not pay for itself, we say so.
           </p>
           <div className="uae-actions">
             <AuditButton label="Book your free AI audit" />
@@ -375,10 +486,28 @@ export default async function UaeHome() {
         .uae-control li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 2px; background: var(--accent); }
 
         .uae-close { padding-bottom: 40px; }
+
+        .uae-h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; margin: 56px 0 8px; max-width: 900px; }
+        .uae-h3-gap { margin-top: 64px; margin-bottom: 20px; }
+        .uae-pull { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; color: var(--fg); margin: 48px 0 0; max-width: 760px; }
+        .uae-pull-tight { font-size: clamp(20px, 2vw, 26px); margin: 0 0 24px; }
+
+        .uae-doors { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+        .uae-doors li { padding-top: 20px; border-top: 2px solid rgba(124,108,255,0.45); display: flex; flex-direction: column; gap: 10px; }
+        .uae-doors li:nth-child(3) { border-top-color: var(--uae-gold); }
+        .uae-doors h3 { font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 0; max-width: 520px; }
+        .uae-doors p { font-size: 15.5px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 540px; }
+        .uae-door-link { font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+
+        .uae-stall { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+        .uae-stall li { display: flex; flex-direction: column; gap: 10px; }
+        .uae-stall-stat { font-size: clamp(34px, 3.6vw, 48px); font-weight: 500; letter-spacing: -0.025em; line-height: 1; margin: 0; color: var(--fg); }
+        .uae-stall-text { font-size: 15px; line-height: 1.55; color: var(--fg-muted); margin: 0; flex: 1; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
         @media (max-width: 1023px) {
-          .uae-dates, .uae-timeline { grid-template-columns: 1fr; }
+          .uae-dates, .uae-timeline, .uae-stall { grid-template-columns: 1fr; }
+          .uae-doors { grid-template-columns: 1fr; gap: 32px; }
           .uae-founder { grid-template-columns: 1fr; }
           .uae-founder-photo { max-width: 280px; }
         }

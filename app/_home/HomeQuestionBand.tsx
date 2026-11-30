@@ -26,12 +26,13 @@ const SEGMENT_LINKS: { slug: string; label: string }[] = [
 ];
 
 const QUESTIONS: { slug: string; label: string }[] = [
-  { slug: "revenue", label: "How do I increase revenue?" },
-  { slug: "profit", label: "How do I improve profitability?" },
+  // v40 (Block A, W8): ordered by lead quality.
   { slug: "cashflow", label: "How do I fix cash flow?" },
+  { slug: "revenue", label: "How do I increase revenue?" },
+  { slug: "visibility", label: "What is actually happening in my business?" },
   { slug: "time", label: "How do I get my time back?" },
   { slug: "customers", label: "How do I reach and keep more customers?" },
-  { slug: "visibility", label: "What is actually happening in my business?" },
+  { slug: "profit", label: "How do I improve profitability?" },
   { slug: "new", label: "What could we do that we could not before?" },
 ];
 
@@ -52,7 +53,7 @@ export default function HomeQuestionBand() {
           Start here
         </p>
 
-        <h2
+        <h2 className="sd-rise"
           style={{
             fontSize: "var(--fs-h2)",
             fontWeight: 500,
