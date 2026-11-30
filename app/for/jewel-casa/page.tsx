@@ -1,64 +1,56 @@
 import type { Metadata } from "next";
 import { renderSerif } from "@/components/industry/text";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
-import { Billing, Search } from "./Counter";
+import PhotoMatch from "./PhotoMatch";
 
-// Lead demo for Jewel Casa (OS Brain spec, 30 Nov 2026, approved by
-// Anish). A one-page concept prepared for one warm lead and sent to them
-// directly: noindex, not linked from anywhere, not in the sitemap. Sample
-// data only, labelled as such.
+// Lead demo for Jewel Casa (OS Brain spec, 30 Nov 2026; corrected the same
+// day: Jewel Casa now sells Jewel Saathi, its own software for jewellers).
+// The demo is photo-to-design search as a feature of Jewel Saathi. A
+// one-page concept sent to one warm lead directly: noindex, not linked
+// from anywhere, not in the sitemap. Sample designs only, labelled.
 
 export const metadata: Metadata = {
   title: "Prepared for Jewel Casa by Deeper Designs",
-  description: "A concept demo with sample data: try-on, live rate billing, the vault and catalogue search.",
+  description: "A concept demo with sample data: photo-to-design search for Jewel Saathi.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the Jewel Casa demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the Jewel Saathi photo search demo. Can we find thirty minutes?",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
-// The flow: what a jewellery counter already runs, the agents inside one
-// system, and the people who need each result. The last stop is the
-// owner's approval point.
+// The flow: what a jeweller on Jewel Saathi already has, the agents inside
+// the one system, and the people each result is for. The last stop is
+// Jewel Casa's own approval point.
 const TOOLS: MapNode[] = [
-  { id: "ig", label: "Instagram, WhatsApp", sub: "enquiries, photos" },
-  { id: "rate", label: "Gold rate", sub: "today's rate" },
-  { id: "pos", label: "Billing counter", sub: "quotes and bills" },
-  { id: "stock", label: "Stock register", sub: "every tagged piece" },
-  { id: "photos", label: "Phone photos", sub: "new pieces" },
+  { id: "phone", label: "Retailer's phone", sub: "photos customers bring" },
+  { id: "wa", label: "WhatsApp", sub: "customer chats" },
+  { id: "app", label: "Jewel Saathi app", sub: "the retailer's store" },
+  { id: "cat", label: "Design catalogue", sub: "every design, CAD" },
+  { id: "orders", label: "Order management", sub: "orders and dispatch" },
 ];
 const AGENTS: MapNode[] = [
-  { id: "search", label: "Catalogue Search" },
-  { id: "tryon", label: "Try-on Studio" },
-  { id: "billing", label: "Live Rate Billing" },
+  { id: "match", label: "Photo Match" },
+  { id: "replies", label: "WhatsApp Replies" },
+  { id: "desk", label: "Order Desk" },
+  { id: "shots", label: "Model Shots" },
+  { id: "nudge", label: "Reorder Nudge" },
   { id: "approve", label: "Approval Desk" },
-  { id: "vault", label: "The Vault" },
-  { id: "photo", label: "Photo Studio" },
-  { id: "follow", label: "Follow-up Closer" },
 ];
 const PEOPLE: MapNode[] = [
-  { id: "customer", label: "Customer", sub: "sees it on herself" },
-  { id: "counter", label: "Counter staff", sub: "bills in seconds" },
-  { id: "owner", label: "Owner", sub: "approves big discounts" },
-  { id: "stockmgr", label: "Stock manager", sub: "moving and sitting" },
+  { id: "customer", label: "Customer", sub: "sees the match" },
+  { id: "retailer", label: "Retailer", sub: "orders in a tap" },
+  { id: "workshop", label: "Workshop", sub: "makes it" },
+  { id: "owner", label: "Jewel Casa team", sub: "approves custom work" },
 ];
 const ROUTES: MapRoute[] = [
-  { from: "ig", via: ["search", "tryon"], to: "customer", status: "done", action: "Found three light temple necklaces for a wedding and showed them on her photo." },
-  { from: "rate", via: ["billing"], to: "counter", status: "done", action: "Today's rate loaded; every quote and bill at the counter repriced." },
-  { from: "pos", via: ["billing", "approve"], to: "owner", status: "waiting", action: "Making discount above the counter limit. Waiting for your approval." },
-  { from: "stock", via: ["vault"], to: "stockmgr", status: "flagged", action: "Kundan chokers sitting past their window at one store, flagged." },
-  { from: "photos", via: ["photo"], to: "customer", status: "done", action: "Three new pieces shot on a model from phone photos, ready for the catalogue." },
-  { from: "ig", via: ["follow"], to: "counter", status: "done", action: "Followed up a customer who tried bangles on but has not visited yet." },
-];
-
-const SYSTEMS = [
-  { name: "A try-on studio", body: "Customers see pieces on themselves before they visit, from a photo, on the phone they already use." },
-  { name: "Live rate billing", body: "Every quote and bill pulls today's gold rate, with making charges and GST worked out, and the same numbers go to the invoice." },
-  { name: "The vault", body: "Every piece tracked from stock to sale: what is moving, what is sitting, and where." },
-  { name: "Catalogue search", body: "Understands how customers ask, like a light temple necklace for a wedding, and answers with the right pieces." },
-  { name: "Studio photos", body: "Studio-quality product and model photos made with AI from a phone shot, for every new piece." },
+  { from: "phone", via: ["match"], to: "retailer", status: "done", action: "A customer's Instagram screenshot matched to three catalogue designs in two seconds." },
+  { from: "wa", via: ["replies"], to: "customer", status: "done", action: "Customer asked about the match; answered with weight, purity and making time." },
+  { from: "app", via: ["desk"], to: "workshop", status: "done", action: "Order placed from the match; workshop slot booked for nine days." },
+  { from: "cat", via: ["shots"], to: "retailer", status: "done", action: "A plain product photo turned into a model shot for the retailer's WhatsApp catalogue." },
+  { from: "orders", via: ["nudge"], to: "retailer", status: "flagged", action: "A retailer's best-seller is down to its last piece; reorder suggested." },
+  { from: "app", via: ["desk", "approve"], to: "owner", status: "waiting", action: "Retailer wants the match in 18K and lighter. Custom change waiting for your design team." },
 ];
 
 const MAP_VARS = {
@@ -89,9 +81,14 @@ const MAP_VARS = {
 };
 
 const NUMBERS = [
-  { name: "Walk-ins that convert", body: "Customers who tried a piece on before visiting, and how many of them bought. The try-on earns its place or it does not." },
-  { name: "Billing time", body: "From the customer choosing a piece to the bill in hand, with today's rate, making and GST already worked out." },
-  { name: "Stock turn", body: "How fast each kind of piece moves, by store. What is sitting gets flagged while it can still be reworked or moved." },
+  {
+    name: "Time to find a matching design",
+    body: "From the photo a customer brings to a shortlist the retailer can show and price, measured on every search.",
+  },
+  {
+    name: "Retailer reorders",
+    body: "How often a retailer who finds designs this way orders from you again, by retailer and by month.",
+  },
 ];
 
 export default function JewelCasaDemo() {
@@ -100,14 +97,15 @@ export default function JewelCasaDemo() {
       <section className="sk-hero">
         <div className="container sk-wrap">
           <p className="sk-for">Prepared for Jewel Casa by Deeper Designs</p>
-          <h1 className="sk-h1">{renderSerif("Customers decide before they walk in. {serif}The counter should be ready when they do.{/serif}")}</h1>
+          <h1 className="sk-h1">{renderSerif("A customer shows a photo. {serif}Jewel Saathi finds the design.{/serif}")}</h1>
           <p className="sk-lead">
-            A concept for Jewel Casa: customers try pieces on before they visit, every bill pulls today's gold rate, and
-            every piece is tracked from the vault to the sale.
+            A concept for Jewel Saathi. A jeweller on Jewel Saathi picks or uploads the photo a customer brings in, from
+            Instagram, a wedding album or a printout, and the closest designs in the catalogue come back in seconds, with
+            weight, purity and making time. One tap later it is an order with you.
           </p>
           <div className="sk-hero-row">
             <a className="sk-btn sk-btn-main" href="#try">
-              Bill a piece yourself
+              Try a photo
             </a>
             <p className="sk-sample">Concept demo with sample data.</p>
           </div>
@@ -116,11 +114,12 @@ export default function JewelCasaDemo() {
 
       <section className="sk-section">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("One system, many agents, {serif}built around how your counter already runs.{/serif}")}</h2>
+          <h2 className="sk-h2">{renderSerif("One system, many agents, {serif}inside Jewel Saathi.{/serif}")}</h2>
           <p className="sk-body">
-            Enquiries, the gold rate, the billing counter and the stock register already exist. Each agent is a feature
-            of the same system: one finds the piece, one shows it on the customer, one prices it at today's rate, one
-            tracks it in the vault, and any discount above your limit stops for you.
+            The retailer&rsquo;s phone, WhatsApp, the Jewel Saathi app, your design catalogue and order management
+            already exist. Each agent is a feature of the same system: one matches the photo, one answers the customer,
+            one places the order, one turns a plain product photo into a model shot, and any custom change stops for
+            your design team.
           </p>
           <SystemMap
             tools={TOOLS}
@@ -128,48 +127,29 @@ export default function JewelCasaDemo() {
             people={PEOPLE}
             routes={ROUTES}
             vars={MAP_VARS}
-            captions={["What you already run", "Your people"]}
-            towerName="Counter board"
-            title="Instagram and WhatsApp, the gold rate, the billing counter, the stock register and phone photos feed Catalogue Search, the Try-on Studio, Live Rate Billing, the Vault, the Photo Studio and the Follow-up Closer, which serve the customer, counter staff and the stock manager. A discount above the limit waits at the Approval Desk for the owner."
-            towerNote="Sample data. Pieces and events are made up for the demo."
+            captions={["What a jeweller already has", "Who it is for"]}
+            towerName="Saathi board"
+            title="The retailer's phone, WhatsApp, the Jewel Saathi app, the design catalogue and order management feed Photo Match, WhatsApp Replies, the Order Desk, Model Shots and the Reorder Nudge, which serve the customer, the retailer and the workshop. A custom change waits at the Approval Desk for the Jewel Casa team."
+            towerNote="Sample data. Designs and events are made up for the demo."
           />
         </div>
       </section>
 
       <section className="sk-section" id="try">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Bill a piece {serif}at today's rate.{/serif}")}</h2>
-          <p className="sk-body">The rate here is a sample, not today's. Change the weight, purity, making or discount and the bill follows.</p>
-          <Billing />
+          <h2 className="sk-h2">{renderSerif("Pick a customer’s photo. {serif}Watch the match come back.{/serif}")}</h2>
+          <p className="sk-body">
+            Five sample photos and sixteen sample designs. Pick a photo, then send the closest design to the customer or
+            order it, the way a retailer would.
+          </p>
+          <PhotoMatch />
         </div>
       </section>
 
       <section className="sk-section">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Search the way {serif}customers ask.{/serif}")}</h2>
-          <p className="sk-body">Fourteen sample pieces. Type a request in your own words, or tap an example.</p>
-          <Search />
-        </div>
-      </section>
-
-      <section className="sk-section">
-        <div className="container sk-wrap">
-          <h2 className="sk-h2">{renderSerif("Five systems, {serif}one counter.{/serif}")}</h2>
+          <h2 className="sk-h2">The two numbers this moves.</h2>
           <ul className="sk-nums jc-systems">
-            {SYSTEMS.map((n) => (
-              <li key={n.name}>
-                <h3>{n.name}</h3>
-                <p>{n.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="sk-section">
-        <div className="container sk-wrap">
-          <h2 className="sk-h2">The three numbers this system moves.</h2>
-          <ul className="sk-nums">
             {NUMBERS.map((n) => (
               <li key={n.name}>
                 <h3>{n.name}</h3>
@@ -178,8 +158,8 @@ export default function JewelCasaDemo() {
             ))}
           </ul>
           <p className="sk-body sk-nums-note">
-            We measure all three from your own messages for the first two weeks, before we change anything, so the
-            starting line is yours and not ours.
+            We measure both from Jewel Saathi&rsquo;s own searches and orders for the first two weeks, before we change
+            anything, so the starting line is yours and not ours.
           </p>
         </div>
       </section>
@@ -188,8 +168,8 @@ export default function JewelCasaDemo() {
         <div className="container sk-wrap">
           <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
           <p className="sk-body">
-            We would start with the billing counter and your best-selling hundred pieces, then add try-on and search on
-            top of the same catalogue.
+            We would start with photo match on your best-selling designs inside Jewel Saathi, then add WhatsApp replies
+            and model shots on the same catalogue.
           </p>
           <div className="sk-actions">
             <a className="sk-btn sk-btn-wa" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
@@ -200,8 +180,8 @@ export default function JewelCasaDemo() {
             </a>
           </div>
           <p className="sk-sample sk-sample-end">
-            Concept demo with sample data. Pieces, weights, the gold rate and events are made up for the demo; no Jewel
-            Casa data is used.
+            Concept demo with sample data. Designs, weights, photos and counts are drawn for the demo; no Jewel Casa or
+            Jewel Saathi data is used.
           </p>
         </div>
       </section>
@@ -249,71 +229,16 @@ export default function JewelCasaDemo() {
         .jc .sk-btn-line { border-color: rgba(243,237,230,0.5); color: #F3EDE6; }
         .jc .sk-sample { background: rgba(243,237,230,0.04); }
         .jc .sk-h1 { font-weight: 400; }
-        .jc-systems { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .jc-systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .jc-systems li { border-top-color: #D4AF5A; }
-
-        .jc-label { display: block; font-size: 14px; color: var(--sk-dim); margin: 0 0 10px; padding: 0; width: 100%; }
-        .jc-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
-        .jc-chip { min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--sk-rule); background: var(--sk-paper); color: var(--sk-ink); font-size: 14.5px; cursor: pointer; text-align: left; }
-        .jc-chip:hover { border-color: rgba(243,237,230,0.4); }
-        .jc-chip.is-on { border-color: var(--sk-heat); background: var(--sk-heat-soft); }
-        .jc-chip-s { font-size: 13.5px; min-height: 38px; }
-        .jc-chip:focus-visible, .jc-seg:focus-visible, .bl-approve:focus-visible, .sr-go:focus-visible { outline: 2px solid var(--sk-heat); outline-offset: 2px; }
-
-        .bl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-        .bl-form { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 16px; padding: 22px; display: grid; gap: 18px; }
-        .bl-field label, .bl-purity legend { display: block; font-size: 15px; font-weight: 500; margin: 0 0 8px; padding: 0; }
-        .bl-field input[type="number"] { width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--sk-rule); background: #120E10; color: var(--sk-ink); font-size: 17px; font-family: var(--font-geist-mono), ui-monospace, monospace; }
-        .bl-field input[type="number"]:focus { outline: 2px solid var(--sk-heat); outline-offset: 1px; }
-        .bl-field input[type="range"] { width: 100%; accent-color: #D4AF5A; min-height: 28px; }
-        .bl-note { font-size: 12.5px; color: var(--sk-dim); margin: 6px 0 0; }
-        .bl-purity { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-        .bl-purity legend { width: 100%; }
-        .jc-seg { min-width: 64px; min-height: 42px; border-radius: 10px; border: 1px solid var(--sk-rule); background: #120E10; color: var(--sk-ink); font-size: 15px; font-weight: 500; cursor: pointer; }
-        .jc-seg.is-on { border-color: var(--sk-heat); background: var(--sk-heat-soft); color: #F3D995; }
-
-        .bl-slip { background: #F7F2EA; color: #1B1416; border-radius: 6px; padding: 22px; font-family: var(--font-geist-mono), ui-monospace, monospace; position: sticky; top: 96px; border-top: 6px solid #D4AF5A; transition: border-color 240ms ease; }
-        .bl-slip.is-hold { border-top-color: #E39B5C; }
-        .bl-slip-head { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #6E6258; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px dashed #CDBFAF; }
-        .bl-lines { margin: 0; display: grid; gap: 8px; font-size: 14px; }
-        .bl-lines div { display: flex; justify-content: space-between; gap: 12px; }
-        .bl-lines dd { margin: 0; font-variant-numeric: tabular-nums; }
-        .bl-total { display: flex; justify-content: space-between; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid #1B1416; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-        .bl-hold { margin-top: 16px; padding: 12px; border-radius: 10px; background: #FBE6D6; font-family: var(--font-geist-sans), system-ui, sans-serif; }
-        .bl-hold p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: #6A3410; }
-        .bl-approve { min-height: 44px; padding: 0 18px; border-radius: 999px; background: #9A4A12; color: #FFFFFF; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; }
-        .bl-ready { margin: 16px 0 0; font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 14px; color: #2E6B4C; }
-
-        .sr { display: grid; gap: 14px; }
-        .sr-row { display: flex; gap: 8px; }
-        .sr-input { flex: 1; min-width: 0; min-height: 50px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--sk-rule); background: var(--sk-paper); color: var(--sk-ink); font-size: 17px; }
-        .sr-input:focus { outline: 2px solid var(--sk-heat); outline-offset: 1px; }
-        .sr-go { min-height: 50px; padding: 0 22px; border-radius: 12px; background: #D4AF5A; color: #17110A; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; }
-        .sr-examples { display: flex; flex-wrap: wrap; gap: 8px; }
-        .sr-understood { font-size: 14px; color: #F3D995; margin: 4px 0 0; }
-        .sr-results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .sr-results li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 14px; padding: 16px; animation: jcIn 360ms cubic-bezier(0.16,1,0.3,1); }
-        @keyframes jcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-        .sr-glyph { color: #D4AF5A; width: 48px; height: 48px; border-radius: 12px; background: rgba(212,175,90,0.08); display: grid; place-items: center; }
-        .sr-name { font-size: 16px; font-weight: 500; margin: 0 0 2px; }
-        .sr-meta { font-size: 13px; color: var(--sk-dim); margin: 0 0 6px; }
-        .sr-why { font-size: 13px; color: #F3D995; margin: 0; }
-        .sr-empty { grid-column: 1 / -1; display: block !important; color: var(--sk-dim); }
 
         @media (max-width: 899px) {
           .sk-nums, .jc-systems { grid-template-columns: 1fr; }
-          .bl-grid, .sr-results { grid-template-columns: 1fr; }
-          .bl-slip { position: relative; top: 0; }
         }
         @media (max-width: 639px) {
           .sk { padding-top: 72px; }
           .sk-actions .sk-btn { width: 100%; }
-          .bl-form { padding: 18px; }
-          .sr-row { flex-direction: column; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .sr-results li { animation: none; }
-          .bl-slip { transition: none; }
+
         }
       `}</style>
     </main>
