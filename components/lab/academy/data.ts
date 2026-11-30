@@ -66,7 +66,7 @@ export const STAGES: Stage[] = [
       {
         from: "academy",
         at: "Tue 18:44",
-        text: "Booked: Saturday 7 Dec, 10:30, {centre}, with {counsellor}. To change or cancel, use this link: [manage booking]",
+        text: "Booked: Saturday 5 Dec, 10:30, {centre}, with {counsellor}. To change or cancel, use this link: [manage booking]",
       },
       { from: "academy", at: "Fri 18:00", text: "A reminder for tomorrow, 10:30 at the {centre}. Please bring a pencil; the aptitude check takes 25 minutes." },
       { from: "note", at: "Sat 11:20", text: "Counsellor's notes saved: aptitude 34 of 40, strong number sense, geometry needs work. Level 2 recommended." },
@@ -85,7 +85,7 @@ export const STAGES: Stage[] = [
         text: "Thank you for coming in. {counsellor} recommends Level 2. The Saturday 10:00 batch has 4 seats left. Enrol here and we hold the seat for 48 hours: [enrolment form]",
       },
       { from: "parent", at: "Sat 13:05", text: "Done, form filled." },
-      { from: "academy", at: "Sat 13:05", text: "Enrolled. Admission number ADM-26-0412, batch L2-SAT-A, seat 15 of 18. First class Saturday 14 Dec, 10:00." },
+      { from: "academy", at: "Sat 13:05", text: "Enrolled. Admission number ADM-26-0412, batch L2-SAT-A, seat 15 of 18. First class Saturday 12 Dec, 10:00." },
     ],
   },
   {

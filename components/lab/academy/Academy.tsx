@@ -240,7 +240,7 @@ function OsView({ k, shown, done, cur }: { k: string; shown: number; done: boole
       <div className="ac-cal">
         <div className="ac-cal-grid">
           <span />
-          {["Thu 5", "Fri 6", "Sat 7"].map((d) => (
+          {["Thu 3", "Fri 4", "Sat 5"].map((d) => (
             <span key={d} className="ac-cal-day">
               {d} Dec
             </span>
@@ -313,7 +313,7 @@ function OsView({ k, shown, done, cur }: { k: string; shown: number; done: boole
         <tbody>
           <tr className={paid ? "is-new" : ""}>
             <td>1 of 3</td>
-            <td>7 Dec</td>
+            <td>5 Dec</td>
             <td className="num">{L("{m:6000}", cur)}</td>
             <td>
               <span className={`ac-pill${paid ? " is-good" : " is-room"}`}>
