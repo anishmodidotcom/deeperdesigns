@@ -29,9 +29,9 @@ const PRESETS: { label: string; controls: Controls }[] = [
 ];
 
 const ACTION_GLYPH: Record<Action["kind"], { label: string; color: string }> = {
-  plan: { label: "Plan", color: "#2A9D8F" },
+  plan: { label: "Plan", color: "#77FCBB" },
   warn: { label: "Risk", color: "#E5484D" },
-  cash: { label: "Cash", color: "#C9921F" },
+  cash: { label: "Cash", color: "#FF6D31" },
   price: { label: "Price", color: "#5253F9" },
   ok: { label: "Clear", color: "#8A8A94" },
 };
@@ -230,7 +230,7 @@ export default function Forecaster({ currency = "INR" }: { currency?: Currency }
           transition: border-color 200ms, color 200ms, background 200ms;
         }
         .fc-chip:hover { color: var(--fg); border-color: rgba(255,255,255,0.3); }
-        .fc-chip.is-active { background: #C9921F; border-color: #C9921F; color: #0B0A10; }
+        .fc-chip.is-active { background: #FF6D31; border-color: #FF6D31; color: #0B0A10; }
 
         .fc-kpis {
           display: grid;
@@ -266,13 +266,13 @@ export default function Forecaster({ currency = "INR" }: { currency?: Currency }
         .fc-control-value {
           font-family: var(--font-geist-mono), ui-monospace, monospace;
           font-size: 12px;
-          color: #C9921F;
+          color: #FF6D31;
           white-space: nowrap;
         }
         .fc-hint { font-size: 12px; line-height: 1.45; color: var(--fg-dim); margin: 0; }
         .fc-range {
           width: 100%;
-          accent-color: #C9921F;
+          accent-color: #FF6D31;
           height: 24px;
           margin: 0;
           cursor: pointer;
@@ -286,7 +286,7 @@ export default function Forecaster({ currency = "INR" }: { currency?: Currency }
           background: transparent;
           transition: background 200ms, border-color 200ms;
         }
-        .fc-switch.is-on { background: #C9921F; border-color: #C9921F; }
+        .fc-switch.is-on { background: #FF6D31; border-color: #FF6D31; }
         .fc-switch-knob {
           position: absolute;
           top: 3px;

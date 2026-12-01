@@ -19,8 +19,8 @@ const X_AXIS_H = 26;
 
 export const SERIES = {
   sales: "#B1EF4A",
-  stock: "#2A9D8F",
-  cash: "#C9921F",
+  stock: "#77FCBB",
+  cash: "#FF6D31",
 } as const;
 
 const INK = "#E8E6E1";

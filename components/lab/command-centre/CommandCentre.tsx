@@ -25,7 +25,7 @@ import {
 // happened, in numbers, to the one person who can fix it, and marks when
 // they saw it and when it was fixed. The owner gets one message, at close.
 
-const ROOM = "#2A9D8F";
+const ROOM = "#77FCBB";
 const SPEEDS = [
   { label: "Pause", ms: 0 },
   { label: "1×", ms: 520 },
@@ -391,7 +391,7 @@ const CSS = `
 .cc-tile-stats dd { margin: 0; font-size: 12px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 .cc-tile-stats dd.is-bad { color: #F2A3A6; }
 .cc-tile-status { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; color: var(--fg-dim); border-top: 1px solid var(--border); padding-top: 8px; }
-.cc-tile-status i { width: 6px; height: 6px; border-radius: 50%; background: #2A9D8F; flex-shrink: 0; }
+.cc-tile-status i { width: 6px; height: 6px; border-radius: 50%; background: #77FCBB; flex-shrink: 0; }
 .cc-tile.is-issue .cc-tile-status { color: #FFB4B6; }
 .cc-tile.is-issue .cc-tile-status i { background: #E5484D; animation: ccBlink 1s ease-in-out infinite; }
 .cc-tile.is-low .cc-tile-status i { background: #E5A13B; }

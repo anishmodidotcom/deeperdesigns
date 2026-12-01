@@ -13,6 +13,7 @@ export type LabSystem = {
   // What the visitor can do inside it.
   tryIt: string;
   // The room accent, used for the card edge and the flow packets.
+  // v45: drawn from the dd/studio palette (tangerine, sky, lime, mint, lavender).
   accent: string;
   status: "live" | "next";
   // The button that opens it.
@@ -25,7 +26,7 @@ export const LAB_SYSTEMS: LabSystem[] = [
     name: "Demand and cash forecaster",
     line: "The next ninety days of sales, stock and cash on one screen, re-planned the moment something changes.",
     tryIt: "Raise prices, make a supplier late, land a big order, change payment terms. Watch stock and cash move.",
-    accent: "#C9921F",
+    accent: "#FF6D31",
     status: "live",
     cta: "Open the forecaster",
   },
@@ -34,7 +35,7 @@ export const LAB_SYSTEMS: LabSystem[] = [
     name: "Autonomous sales desk",
     line: "Agents research the lead, draft the quote and follow up. A person steps in only when it is time to negotiate.",
     tryIt: "Watch four enquiries worked before eleven, then set the terms on the one that needs you.",
-    accent: "#7C6CFF",
+    accent: "#00BFFF",
     status: "live",
     cta: "Open the sales desk",
   },
@@ -43,7 +44,7 @@ export const LAB_SYSTEMS: LabSystem[] = [
     name: "Agent control tower",
     line: "Every AI agent in the company: what it can reach, what it did today, and what is waiting for a human yes.",
     tryIt: "Approve, hold, pause or revoke, and watch the log record it with your name.",
-    accent: "#E5484D",
+    accent: "#B1EF4A",
     status: "live",
     cta: "Open the control tower",
   },
@@ -52,7 +53,7 @@ export const LAB_SYSTEMS: LabSystem[] = [
     name: "Multi-branch command centre",
     line: "Every outlet live, anomalies flagged as they happen, each issue routed to the person who can fix it.",
     tryIt: "Make a store drift and see who gets the message, with the numbers in it.",
-    accent: "#2A9D8F",
+    accent: "#77FCBB",
     status: "live",
     cta: "Open the command centre",
   },
@@ -61,7 +62,7 @@ export const LAB_SYSTEMS: LabSystem[] = [
     name: "Academy OS",
     line: "Enquiry to enrolment, learning, tests, certificates and payments, in one system an institute can run itself.",
     tryIt: "Follow one student from the parent's first message to the certificate.",
-    accent: "#D97706",
+    accent: "#AAAACD",
     status: "live",
     cta: "Open Academy OS",
   },

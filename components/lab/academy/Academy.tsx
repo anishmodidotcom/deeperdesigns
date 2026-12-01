@@ -11,7 +11,7 @@ import { FUNNEL, L, LEADS, MODULES, type Msg, STAGES, TOPICS } from "./data";
 // window shows what the institute's staff see; the agent named on each
 // stage did the work in between. Plays on its own once in view.
 
-const ROOM = "#D97706";
+const ROOM = "#AAAACD";
 const SUB_MS = 720;
 
 const subsFor = (i: number) => STAGES[i].chat.length * 2 + 3;

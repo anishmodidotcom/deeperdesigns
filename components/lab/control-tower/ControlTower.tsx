@@ -25,7 +25,10 @@ import {
 // person, and what a rule stopped. The day plays on while the section is
 // in view; pause one agent, revoke another, or stop them all.
 
-const ROOM = "#E5484D";
+// v45: the room colour is the dd/studio lime; red stays only for stop,
+// revoke and blocked states.
+const ROOM = "#B1EF4A";
+const DANGER = "#E5484D";
 const STEP_MS = 1500;
 const LOG_MAX = 9;
 
@@ -148,7 +151,7 @@ export default function ControlTower({ currency = "INR" }: { currency?: Currency
   const running = AGENTS.filter((a) => run[a.id] === "on").length;
 
   return (
-    <div className="ct" ref={root} style={{ ["--room" as string]: ROOM }}>
+    <div className="ct" ref={root} style={{ ["--room" as string]: ROOM, ["--danger" as string]: DANGER }}>
       {/* Top strip */}
       <div className="ct-top">
         <dl className="ct-kpis">
@@ -395,11 +398,11 @@ const CSS = `
 .ct-clock { display: flex; align-items: center; gap: 10px; padding: 12px 20px; font-size: 13px; color: var(--fg-muted); }
 .ct-time { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 15px; color: var(--fg); margin-right: 6px; font-variant-numeric: tabular-nums; }
 .ct-live { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-dim); }
-.ct-live[data-on="true"] { background: #2A9D8F; animation: ctLive 1.6s ease-out infinite; }
+.ct-live[data-on="true"] { background: #77FCBB; animation: ctLive 1.6s ease-out infinite; }
 @keyframes ctLive { 0% { box-shadow: 0 0 0 0 rgba(42,157,143,0.6); } 100% { box-shadow: 0 0 0 10px rgba(42,157,143,0); } }
-.ct-kill { padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 1px solid var(--room); color: #FFB4B6; background: color-mix(in srgb, var(--room) 12%, transparent); transition: background 200ms; }
-.ct-kill:hover { background: color-mix(in srgb, var(--room) 22%, transparent); }
-.ct-kill.is-off { border-color: #2A9D8F; color: #7DD3C7; background: rgba(42,157,143,0.12); }
+.ct-kill { padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 1px solid var(--danger); color: #FFB4B6; background: color-mix(in srgb, var(--danger) 12%, transparent); transition: background 200ms; }
+.ct-kill:hover { background: color-mix(in srgb, var(--danger) 22%, transparent); }
+.ct-kill.is-off { border-color: #77FCBB; color: #7DD3C7; background: rgba(42,157,143,0.12); }
 
 .ct-main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
 .ct-roster { padding: 6px 0 14px; border-right: 1px solid var(--border); min-width: 0; overflow-x: auto; }
@@ -415,24 +418,24 @@ const CSS = `
 .ct-agent { padding-left: 20px !important; min-width: 210px; }
 .ct-agent-name { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--fg); font-size: 14px; }
 .ct-agent-rule { display: block; font-size: 12px; color: var(--fg-dim); margin: 3px 0 0 14px; line-height: 1.4; }
-.ct-state { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #2A9D8F; }
+.ct-state { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #77FCBB; }
 .ct-state.is-paused { background: #E5A13B; }
-.ct-state.is-revoked { background: var(--room); }
+.ct-state.is-revoked { background: var(--danger); }
 .ct-cell { text-align: center; }
 .ct-cell-in { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; }
 .ct-dot { display: block; width: 10px; height: 10px; border-radius: 50%; font-style: normal; }
 .ct-dot.is-w { background: var(--fg); }
 .ct-dot.is-r { border: 1.5px solid var(--fg-muted); }
 .ct-dot.is-none { width: 8px; height: 1.5px; border-radius: 1px; background: var(--border-strong); }
-.ct-ping { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #2A9D8F; animation: ctPing 1.1s cubic-bezier(.16,1,.3,1) forwards; pointer-events: none; }
+.ct-ping { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #77FCBB; animation: ctPing 1.1s cubic-bezier(.16,1,.3,1) forwards; pointer-events: none; }
 .ct-ping.is-ask { border-color: #E5A13B; }
-.ct-ping.is-blocked { border-color: var(--room); border-radius: 6px; animation-duration: 1.5s; }
+.ct-ping.is-blocked { border-color: var(--danger); border-radius: 6px; animation-duration: 1.5s; }
 @keyframes ctPing { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 .ct-count { font-variant-numeric: tabular-nums; color: var(--fg-muted); }
 .ct-ctl { white-space: nowrap; text-align: right; padding-right: 16px !important; }
 .ct-ctl button { font-size: 12px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--fg-muted); margin-left: 6px; transition: color 150ms, border-color 150ms; }
 .ct-ctl button:hover { color: var(--fg); border-color: var(--fg-dim); }
-.ct-ctl button.is-danger:hover { color: #FFB4B6; border-color: var(--room); }
+.ct-ctl button.is-danger:hover { color: #FFB4B6; border-color: var(--danger); }
 .ct-legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 20px 0; font-size: 12px; color: var(--fg-dim); }
 .ct-legend span { display: inline-flex; align-items: center; gap: 7px; }
 
@@ -456,7 +459,7 @@ const CSS = `
 .ct-log-body strong { font-weight: 500; color: var(--fg); }
 .ct-log-tag { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; height: fit-content; color: #7DD3C7; background: rgba(42,157,143,0.12); }
 .ct-log li.is-ask .ct-log-tag { color: #F2C27A; background: rgba(229,161,59,0.14); }
-.ct-log li.is-blocked .ct-log-tag { color: #FFB4B6; background: color-mix(in srgb, var(--room) 16%, transparent); }
+.ct-log li.is-blocked .ct-log-tag { color: #FFB4B6; background: color-mix(in srgb, var(--danger) 16%, transparent); }
 .ct-log li.is-you .ct-log-tag { color: var(--fg); background: rgba(255,255,255,0.08); }
 
 @media (max-width: 1180px) {

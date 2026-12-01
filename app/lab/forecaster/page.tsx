@@ -141,7 +141,7 @@ export default async function ForecasterPage({
           font-size: 11px !important;
           letter-spacing: 0.08em;
           color: var(--fg-dim) !important;
-          border-left: 2px solid #C9921F;
+          border-left: 2px solid #FF6D31;
           padding-left: 10px;
         }
         .lab-h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; max-width: 760px; }

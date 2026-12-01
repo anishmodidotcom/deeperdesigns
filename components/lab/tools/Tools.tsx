@@ -356,16 +356,16 @@ const CSS = `
 
 .tl-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
 .tl-months i { height: 10px; border-radius: 2px; background: var(--border-strong); transition: background 300ms; }
-.tl-months i.is-paid { background: #2A9D8F; }
+.tl-months i.is-paid { background: #77FCBB; }
 .tl-bar2 { height: 8px; border-radius: 4px; background: var(--border); display: flex; overflow: hidden; }
 .tl-bar2 span { display: block; height: 100%; background: var(--fg-dim); transition: width 400ms cubic-bezier(.16,1,.3,1); }
 .tl-bar2 span.is-extra { background: #E5484D; }
 .tl-cycle { display: flex; flex-direction: column; gap: 4px; }
 .tl-cycle > div { display: flex; height: 8px; gap: 2px; }
 .tl-cycle span { display: block; height: 100%; border-radius: 2px; transition: width 400ms cubic-bezier(.16,1,.3,1); }
-.tl-cycle .is-stock { background: #C9921F; }
+.tl-cycle .is-stock { background: #FF6D31; }
 .tl-cycle .is-wait { background: #E5484D; }
-.tl-cycle .is-sup { background: #2A9D8F; }
+.tl-cycle .is-sup { background: #77FCBB; }
 .tl-cover { position: relative; height: 8px; border-radius: 4px; background: var(--border); }
 .tl-cover span { display: block; height: 100%; border-radius: 4px; background: var(--accent); transition: width 400ms cubic-bezier(.16,1,.3,1); }
 .tl-cover i { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--fg); transform: translateX(-1px); transition: left 400ms cubic-bezier(.16,1,.3,1); }
@@ -373,8 +373,8 @@ const CSS = `
 .tl-stack span { height: 100%; border-radius: 2px; transition: width 400ms cubic-bezier(.16,1,.3,1); }
 .tl-stack .is-0 { background: #00BFFF; }
 .tl-stack .is-1 { background: #E5484D; }
-.tl-stack .is-2 { background: #C9921F; }
-.tl-stack .is-3 { background: #2A9D8F; }
+.tl-stack .is-2 { background: #FF6D31; }
+.tl-stack .is-3 { background: #77FCBB; }
 .tl-run { width: 100%; height: 48px; display: block; }
 .tl-run line { stroke: var(--border-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .tl-run polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }

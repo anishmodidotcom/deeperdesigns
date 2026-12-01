@@ -8,6 +8,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
 import { LAB_DEMO_NOTE, LAB_SYSTEMS } from "@/lib/lab";
 import { regionFor } from "@/lib/region";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v41: the Systems Lab hub. All five flagships are open, each with a small
 // moving sign of what it does, and ten tools for the owner's own numbers
@@ -47,7 +48,10 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
   const live = LAB_SYSTEMS.filter((s) => s.status === "live");
 
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the Lab hero. */}
+      <Blob tone="cool" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="systems" size="clamp(140px, 22vw, 320px)" style={{ top: 150 }} />
       <StructuredData data={LD} />
       <LabAnalytics system="lab" />
 
@@ -117,7 +121,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
           font-size: 11px !important;
           letter-spacing: 0.08em;
           color: var(--fg-dim) !important;
-          border-left: 2px solid #C9921F;
+          border-left: 2px solid #FF6D31;
           padding-left: 10px;
         }
         .lab-h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; max-width: 760px; }
