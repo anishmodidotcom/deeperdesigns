@@ -466,7 +466,7 @@ export default async function UaeHome() {
         .uae-table thead th:last-child { color: var(--accent); }
         .uae-table tbody th { font-weight: 500; color: var(--fg); width: 22%; }
         .uae-table td { color: var(--fg-muted); }
-        .uae-table td:last-child { color: var(--fg); background: rgba(124,108,255,0.05); }
+        .uae-table td:last-child { color: var(--fg); background: rgba(0, 191, 255,0.05); }
         .uae-package { margin-top: 32px; padding: 28px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 14px; background: var(--bg-elev); max-width: 860px; }
         .uae-package h3 { font-size: 20px; font-weight: 500; margin: 0 0 10px; }
         .uae-package p { font-size: 15px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
@@ -501,7 +501,7 @@ export default async function UaeHome() {
         .uae-pull-tight { font-size: clamp(20px, 2vw, 26px); margin: 0 0 24px; }
 
         .uae-doors { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
-        .uae-doors li { padding-top: 20px; border-top: 2px solid rgba(124,108,255,0.45); display: flex; flex-direction: column; gap: 10px; }
+        .uae-doors li { padding-top: 20px; border-top: 2px solid rgba(0, 191, 255,0.45); display: flex; flex-direction: column; gap: 10px; }
         .uae-doors li:nth-child(3) { border-top-color: var(--uae-gold); }
         .uae-doors h3 { font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 0; max-width: 520px; }
         .uae-doors p { font-size: 15.5px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 540px; }

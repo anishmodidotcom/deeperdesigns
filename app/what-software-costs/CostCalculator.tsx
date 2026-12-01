@@ -139,9 +139,9 @@ export default function CostCalculator() {
           font-family: inherit;
         }
         .calc-field:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 2px;
-          border-color: var(--dd-indigo, #7C6CFF);
+          border-color: var(--dd-indigo, #B1EF4A);
         }
         .calc-out {
           display: grid;

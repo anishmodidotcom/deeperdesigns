@@ -9,7 +9,7 @@ import { AGENTS, type AgentGroup } from "@/lib/agents";
 // reads without a tap, and the line has a fixed height so choosing a
 // different chip never moves the page.
 
-export default function AgentShelf({ groups, accent = "#7C6CFF" }: { groups: AgentGroup[]; accent?: string }) {
+export default function AgentShelf({ groups, accent = "#B1EF4A" }: { groups: AgentGroup[]; accent?: string }) {
   const [picked, setPicked] = useState<Record<string, string>>(() =>
     Object.fromEntries(groups.map((g) => [g.title, g.ids[0]])),
   );

@@ -11,7 +11,7 @@ const PRODUCTS = [
     name: "Outpost",
     line: "Finds the businesses that need you and starts the conversation. Verified contacts, personal outreach, every reply in one inbox.",
     href: "/work/outpost",
-    accent: "#6366F1",
+    accent: "#B1EF4A",
   },
   {
     name: "Oviya Studio",
@@ -23,7 +23,7 @@ const PRODUCTS = [
     name: "Deeper Content",
     line: "A content engine that learns your brand and keeps your pages alive without you writing a word.",
     href: "/work/deeper-content",
-    accent: "#7C6CFF",
+    accent: "#B1EF4A",
   },
   {
     name: "Maple Lens",
@@ -45,7 +45,7 @@ const PRODUCTS = [
     name: "Preflight",
     line: "A launch audit suite for AI-built products. Five protocols you run yourself. Built because we needed it.",
     href: "/preflight",
-    accent: "#7C6CFF",
+    accent: "#B1EF4A",
     // v30.2: five cards badged LIVE against a four-live-products figure
     // read as a miscount. Preflight is the one that is bought rather than
     // run, so it carries DOWNLOAD and the count is right again.

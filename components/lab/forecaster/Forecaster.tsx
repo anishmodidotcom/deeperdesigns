@@ -32,7 +32,7 @@ const ACTION_GLYPH: Record<Action["kind"], { label: string; color: string }> = {
   plan: { label: "Plan", color: "#2A9D8F" },
   warn: { label: "Risk", color: "#E5484D" },
   cash: { label: "Cash", color: "#C9921F" },
-  price: { label: "Price", color: "#7C6CFF" },
+  price: { label: "Price", color: "#5253F9" },
   ok: { label: "Clear", color: "#8A8A94" },
 };
 

@@ -41,7 +41,7 @@ export default function NotFound() {
             fontSize: 12,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "var(--dd-accent-primary, #7C6CFF)",
+            color: "var(--dd-accent-primary, #B1EF4A)",
             margin: 0,
             marginBottom: 32,
           }}
@@ -111,7 +111,7 @@ export default function NotFound() {
                 <span
                   aria-hidden
                   style={{
-                    color: "var(--dd-accent-primary, #7C6CFF)",
+                    color: "var(--dd-accent-primary, #B1EF4A)",
                     fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
                     fontSize: 14,
                   }}
@@ -148,7 +148,7 @@ export default function NotFound() {
 
       <style>{`
         .dd-404-link:hover {
-          color: var(--dd-accent-primary, #7C6CFF) !important;
+          color: var(--dd-accent-primary, #B1EF4A) !important;
         }
       `}</style>
     </main>

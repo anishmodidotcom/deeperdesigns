@@ -112,7 +112,7 @@ const eyebrow: React.CSSProperties = {
   fontSize: "12px",
   letterSpacing: "0.16em",
   textTransform: "uppercase",
-  color: "var(--dd-indigo, #7C6CFF)",
+  color: "var(--dd-indigo, #B1EF4A)",
   margin: "0 0 20px",
 };
 
@@ -202,7 +202,7 @@ export default async function AuditPage({
                   style={{
                     fontSize: "12px",
                     letterSpacing: "0.16em",
-                    color: "var(--dd-indigo, #7C6CFF)",
+                    color: "var(--dd-indigo, #B1EF4A)",
                     margin: "0 0 18px",
                   }}
                 >
@@ -250,7 +250,7 @@ export default async function AuditPage({
           >
             <FitColumn
               title="A good fit"
-              accent="var(--dd-indigo, #7C6CFF)"
+              accent="var(--dd-indigo, #B1EF4A)"
               items={ae ? GOOD_FIT_AE : GOOD_FIT}
             />
             <FitColumn

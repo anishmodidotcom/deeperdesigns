@@ -371,7 +371,7 @@ const CSS = `
 .tl-cover i { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--fg); transform: translateX(-1px); transition: left 400ms cubic-bezier(.16,1,.3,1); }
 .tl-stack { display: flex; height: 8px; gap: 2px; }
 .tl-stack span { height: 100%; border-radius: 2px; transition: width 400ms cubic-bezier(.16,1,.3,1); }
-.tl-stack .is-0 { background: #7C6CFF; }
+.tl-stack .is-0 { background: #00BFFF; }
 .tl-stack .is-1 { background: #E5484D; }
 .tl-stack .is-2 { background: #C9921F; }
 .tl-stack .is-3 { background: #2A9D8F; }

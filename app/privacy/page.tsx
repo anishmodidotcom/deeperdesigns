@@ -122,14 +122,14 @@ function renderWithLinks(text: string): React.ReactNode {
   return parts.map((part, i) => {
     if (part === SUPPORT_EMAIL) {
       return (
-        <a key={i} href={SUPPORT_EMAIL_HREF} style={{ color: "var(--dd-indigo-soft, #818CF8)" }}>
+        <a key={i} href={SUPPORT_EMAIL_HREF} style={{ color: "var(--dd-indigo-soft, #B1EF4A)" }}>
           {part}
         </a>
       );
     }
     if (part === WHATSAPP_NUMBER) {
       return (
-        <a key={i} href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dd-indigo-soft, #818CF8)" }}>
+        <a key={i} href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dd-indigo-soft, #B1EF4A)" }}>
           {part}
         </a>
       );
@@ -170,7 +170,7 @@ export default function PrivacyPolicy() {
             fontSize: 12,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "var(--dd-indigo-soft, #818CF8)",
+            color: "var(--dd-indigo-soft, #B1EF4A)",
             margin: "0 0 32px",
           }}
         >

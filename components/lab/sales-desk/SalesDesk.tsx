@@ -22,7 +22,7 @@ import {
 // On first sight the desk works the whole inbox in order and stops at the
 // contract that needs the owner.
 
-const ROOM = "#7C6CFF";
+const ROOM = "#00BFFF";
 const BEAT = 230;
 const STAGES = [
   { key: "read", name: "Front desk", verb: "Reads the message" },

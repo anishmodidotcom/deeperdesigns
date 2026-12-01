@@ -80,7 +80,7 @@ export default function Colophon() {
             fontSize: 12,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "var(--dd-indigo-soft, #818CF8)",
+            color: "var(--dd-indigo-soft, #B1EF4A)",
             margin: 0,
             marginBottom: 32,
           }}

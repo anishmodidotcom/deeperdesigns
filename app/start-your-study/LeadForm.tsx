@@ -513,7 +513,7 @@ export default function LeadForm({
             style={{
               marginTop: 12,
               width: "100%",
-              background: "var(--dd-indigo, #7C6CFF)",
+              background: "var(--dd-indigo, #B1EF4A)",
               color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
@@ -614,7 +614,7 @@ export default function LeadForm({
             style={{
               marginTop: 12,
               width: "100%",
-              background: "var(--dd-indigo, #7C6CFF)",
+              background: "var(--dd-indigo, #B1EF4A)",
               color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
@@ -707,15 +707,15 @@ export default function LeadForm({
            Uses the indigo accent at 2px with an offset so it reads on the
            near-black background at every field size. */
         .lead-field:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 2px;
-          border-color: var(--dd-indigo, #7C6CFF);
+          border-color: var(--dd-indigo, #B1EF4A);
         }
         .lead-submit:hover { filter: brightness(1.08); }
         .lead-submit:active { transform: translateY(1px); }
         .lead-submit:focus-visible,
         .lead-wa:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 3px;
         }
         .lead-wa:hover { filter: brightness(1.05); }

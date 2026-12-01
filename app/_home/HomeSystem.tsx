@@ -102,7 +102,7 @@ export default function HomeSystem() {
         .hsys-lead { font-size: 19px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 620px; }
         .hsys-pull { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; color: var(--fg); margin: 0; max-width: 460px; }
         .hsys-control { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .hsys-control li { padding-top: 16px; border-top: 2px solid rgba(124,108,255,0.45); }
+        .hsys-control li { padding-top: 16px; border-top: 2px solid rgba(0, 191, 255,0.45); }
         .hsys-control-lead { font-size: 16px; font-weight: 500; color: var(--fg); margin: 0 0 6px; }
         .hsys-control-body { font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); margin: 0; }
         .hsys-shelf { margin-top: clamp(64px, 8vw, 104px); }

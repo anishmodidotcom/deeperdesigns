@@ -18,7 +18,7 @@ const PLOT_W = W - ML - MR;
 const X_AXIS_H = 26;
 
 export const SERIES = {
-  sales: "#7C6CFF",
+  sales: "#B1EF4A",
   stock: "#2A9D8F",
   cash: "#C9921F",
 } as const;
@@ -365,7 +365,7 @@ export default function Charts({ result, reorderCoverDays, currency = "INR" }: P
           .fc-charts svg { min-width: 640px; }
         }
         .fc-svg:focus { outline: none; }
-        .fc-svg:focus-visible { outline: 2px solid #7C6CFF; outline-offset: 4px; border-radius: 6px; }
+        .fc-svg:focus-visible { outline: 2px solid #B1EF4A; outline-offset: 4px; border-radius: 6px; }
         .fc-tip {
           font-family: var(--font-geist-sans), system-ui, sans-serif;
           font-size: 11px;
