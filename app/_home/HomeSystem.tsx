@@ -13,7 +13,7 @@ import { Blob, Ghost } from "@/components/brand/Surfaces";
 const TOOLS: MapNode[] = [
   { id: "wa", label: "WhatsApp", sub: "enquiries, orders" },
   { id: "crm", label: "CRM", sub: "leads, customers" },
-  { id: "xls", label: "Spreadsheets", sub: "price lists, stock" },
+  { id: "xls", label: "Excel", sub: "price lists, stock" },
   { id: "tally", label: "Books", sub: "invoices, ledgers" },
   { id: "bank", label: "Bank", sub: "payments in" },
 ];
@@ -76,7 +76,7 @@ export default function HomeSystem() {
             agents={AGENTS}
             people={PEOPLE}
             routes={ROUTES}
-            title="Work moves from WhatsApp, the CRM, spreadsheets, the books and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
+            title="Work moves from WhatsApp, the CRM, Excel, the books and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
             towerNote="A demo. The activity is simulated and no real business is shown."
           />
         </div>

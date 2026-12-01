@@ -22,8 +22,8 @@ const WE_BUILD = [
 const WE_INTEGRATE = [
   "Your accounting, because your CA already knows it and it works",
   "GST filing and e-invoicing, through authorised providers",
-  "Payments, through regulated payment rails",
-  "WhatsApp, through the official business API",
+  "Payments, through regulated rails like Razorpay",
+  "WhatsApp, through the official Meta API",
   "Statutory payroll filing",
 ];
 

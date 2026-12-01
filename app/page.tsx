@@ -9,6 +9,7 @@ import HomeSystem from "./_home/HomeSystem";
 import Scenarios from "@/components/Scenarios";
 import HomeOwnership from "./_home/HomeOwnership";
 import HomeBuildIntegrate from "./_home/HomeBuildIntegrate";
+import HomeStack from "./_home/HomeStack";
 import HomeArchitecture from "./_home/HomeArchitecture";
 import HomeTrust from "./_home/HomeTrust";
 import HomeNumbers from "./_home/HomeNumbers";
@@ -124,6 +125,10 @@ export default async function Home() {
           <LiveLog title="dd/os · control tower · live log" lines={HOME_LOG} footer="1 approval waiting for you" />
         </div>
       </section>
+      {/* v45: the "What we build with" wall is back (Anish, 1 Dec: the tools we
+          use and build with stay named; only the client's old accounting,
+          billing and ERP software is left unnamed). */}
+      <HomeStack />
       <HomeFAQ />
       <HomeCommunity />
       <HomeCTA />

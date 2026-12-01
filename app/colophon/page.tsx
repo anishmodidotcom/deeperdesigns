@@ -36,7 +36,7 @@ const SECTIONS = [
   },
   {
     heading: "The typography",
-    body: "Geist Sans (display + body) and Geist Mono (eyebrows + labels + status pills), both via next/font/google. Instrument Serif Italic for editorial moments: pull quotes, founder voice, margin annotations. Hierarchy is strict: italic serif carries emotion, mono carries data, sans carries everything else.",
+    body: "Sora for everything people read, Geist Mono for eyebrows, labels, data and the live log, both via next/font/google. One lime slash carries the brand; tangerine, sky and violet carry the tiles. Hierarchy is strict: weight carries emphasis, mono carries data, Sora carries everything else.",
   },
   {
     heading: "The photography",
