@@ -4,14 +4,15 @@ import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
+import { SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
-  description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
+  description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
   alternates: { canonical: "https://www.deeperdesigns.in/services" },
   openGraph: {
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
+    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
     url: "https://www.deeperdesigns.in/services",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Services · Deeper Designs" }],
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
+    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };
@@ -66,11 +67,13 @@ const TIERS: {
     ],
   },
   {
-    name: "Multi-tool system",
+    // Anish, 2 Dec 2026: custom systems are their own offer (was
+    // "Multi-tool system"; same range and examples).
+    name: "Custom system",
     price: "₹2.1L to ₹10L",
     priceFrom: 210000,
     priceTo: 1000000,
-    body: "A portal and a dashboard. A site, a booking flow, and an inventory brain. Multiple parts, designed to work together.",
+    body: SYSTEM_LINE,
     examples: [
       "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to the accounts.",
       "An exporter's document engine: shipping documents generated from data entered once, with obligation dates tracked.",
@@ -142,6 +145,40 @@ export default function Services() {
             Priced like a tool, not a procurement project. No retainers, no subscriptions, no surprise invoices.
           </p>
         </div>
+      </section>
+
+      {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer, in his
+          words, with one plain example per market. */}
+      <section style={{ padding: "0 0 var(--section-py)" }}>
+        <div className="container" style={{ maxWidth: "880px" }}>
+          <p className="dd-label" style={{ marginBottom: "18px" }}>
+            dd/os · custom systems
+          </p>
+          <h2 style={{ fontSize: "var(--fs-h2)", fontWeight: 500, lineHeight: 1.1, margin: "0 0 20px" }}>
+            Custom systems are an offer of their own.
+          </h2>
+          <p style={{ fontSize: "20px", color: "var(--fg)", lineHeight: 1.55, margin: "0 0 32px", textWrap: "pretty" }}>
+            {SYSTEM_LINE}
+          </p>
+          <div className="svc-sys-eg">
+            <div className="dd-tile dd-glass">
+              <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>
+                In India
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.6, margin: 0 }}>{SYSTEM_EXAMPLE_IN}</p>
+            </div>
+            <div className="dd-tile dd-glass">
+              <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>
+                In the UAE
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.6, margin: 0 }}>{SYSTEM_EXAMPLE_AE}</p>
+            </div>
+          </div>
+        </div>
+        <style>{`
+          .svc-sys-eg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          @media (max-width: 767px) { .svc-sys-eg { grid-template-columns: minmax(0, 1fr); } }
+        `}</style>
       </section>
 
       <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>

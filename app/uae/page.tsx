@@ -13,6 +13,7 @@ import {
   UAE_QUOTE_LINE,
   UAE_SITE_PRICES,
 } from "@/lib/uae-prices";
+import { SYSTEM_EXAMPLE_AE, SYSTEM_LINE } from "@/lib/offer";
 import { AuditButton, CallButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 // v39: the UAE home. Served at the root of deeperdesigns.studio by the
@@ -335,7 +336,7 @@ export default async function UaeHome() {
           </p>
           <AgentShelf groups={AGENT_GROUPS_AE} />
           <h3 className="uae-h3 uae-h3-gap">By kind of business</h3>
-          <AgentShelf groups={AGENT_SEGMENTS_AE} accent="#C9921F" />
+          <AgentShelf groups={AGENT_SEGMENTS_AE} accent="#FF6D31" />
         </div>
       </section>
 
@@ -381,6 +382,14 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Typical ranges, {serif}in dirhams.{/serif}")}</h2>
           <p className="uae-body">A fraction of a Dubai agency quote, and agreed in writing before we start.</p>
+          {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer. Quoted
+              after the audit; no range shown until Anish sets one. */}
+          <div className="uae-system dd-glass">
+            <p className="dd-label-sm">Custom system</p>
+            <p className="uae-system-line">{SYSTEM_LINE}</p>
+            <p className="uae-system-eg">{SYSTEM_EXAMPLE_AE}</p>
+            <p className="dd-label-sm">Quoted after the free AI audit</p>
+          </div>
           {/* The site shows three typical ranges (Anish, 2 Dec 2026); the
               full list is for proposals (lib/uae-prices.ts). */}
           <ul className="uae-prices">
@@ -516,6 +525,10 @@ export default async function UaeHome() {
         .uae-prices h3 { font-size: 13px !important; font-family: var(--font-geist-mono); font-weight: 400 !important; letter-spacing: 0.1em !important; text-transform: uppercase; margin: 0 0 8px; }
         .uae-prices p { font-size: 15px; line-height: 1.55; color: var(--muted-80); margin: 0; max-width: 620px; }
         .uae-quote { font-size: 17px; color: var(--fg); margin: 24px 0 0; }
+        .uae-system { display: flex; flex-direction: column; gap: 12px; padding: 28px; margin: 0 0 16px; border-radius: var(--radius-tile); border: 1px solid var(--line-glass); }
+        .uae-system p { margin: 0; }
+        .uae-system-line { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--paper); max-width: 900px; }
+        .uae-system-eg { font-size: 16px; line-height: 1.6; color: var(--muted-80); max-width: 820px; }
         .uae-prices .uae-range { font-size: 11px; color: var(--muted-75); margin: 0 0 6px; }
         .uae-price { font-size: clamp(26px, 2.2vw, 32px) !important; font-weight: 700 !important; letter-spacing: -0.04em; color: var(--paper) !important; white-space: normal; text-wrap: balance; text-align: left; }
 
