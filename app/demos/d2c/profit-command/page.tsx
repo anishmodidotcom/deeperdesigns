@@ -72,8 +72,8 @@ export default function ProfitCommandDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -85,7 +85,7 @@ export default function ProfitCommandDemo() {
         style={{
           width: 220,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -111,7 +111,7 @@ export default function ProfitCommandDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(255,92,56,0.14)" : "transparent",
               }}
             >
@@ -126,7 +126,7 @@ export default function ProfitCommandDemo() {
           </span>
           <div style={{ lineHeight: 1.2 }}>
             <p style={{ margin: 0, fontSize: 12.5 }}>Aarka Skincare</p>
-            <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B" }}>Owner</p>
+            <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C" }}>Owner</p>
           </div>
         </div>
       </aside>
@@ -137,15 +137,15 @@ export default function ProfitCommandDemo() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>Profit Command</h1>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "#A8A8A8", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 999, padding: "4px 11px" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12.5, color: "#BCBCCA", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 999, padding: "4px 11px" }}>
               Aarka Skincare
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" strokeWidth="2.4" aria-hidden><polyline points="6 9 12 15 18 9" /></svg>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#BCBCCA" strokeWidth="2.4" aria-hidden><polyline points="6 9 12 15 18 9" /></svg>
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", background: "#161616", borderRadius: 9, padding: 3, border: "1px solid rgba(255,255,255,0.08)" }}>
+            <div style={{ display: "flex", background: "#15151F", borderRadius: 9, padding: 3, border: "1px solid rgba(255,255,255,0.08)" }}>
               {["7D", "30D", "Quarter"].map((d) => (
-                <span key={d} style={{ fontSize: 12.5, padding: "5px 12px", borderRadius: 7, color: d === "30D" ? "#0A0A0A" : "#A8A8A8", background: d === "30D" ? "#F5F5F5" : "transparent", fontWeight: d === "30D" ? 600 : 400 }}>
+                <span key={d} style={{ fontSize: 12.5, padding: "5px 12px", borderRadius: 7, color: d === "30D" ? "#0B0A10" : "#BCBCCA", background: d === "30D" ? "#F1F1F8" : "transparent", fontWeight: d === "30D" ? 600 : 400 }}>
                   {d}
                 </span>
               ))}
@@ -159,8 +159,8 @@ export default function ProfitCommandDemo() {
         {/* KPI row */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {KPIS.map((k) => (
-            <div key={k.label} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "15px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.1em", color: "#6B6B6B" }}>{k.label}</p>
+            <div key={k.label} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "15px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.1em", color: "#7F7F8C" }}>{k.label}</p>
               <p style={{ margin: "10px 0 5px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 27, fontWeight: 600, letterSpacing: "-0.02em", color: MONEY }}>{k.value}</p>
               <p style={{ margin: 0, fontSize: 12, color: k.up ? GOOD : BAD }}>{k.delta}</p>
             </div>
@@ -170,10 +170,10 @@ export default function ProfitCommandDemo() {
         {/* Two columns */}
         <div style={{ display: "grid", gridTemplateColumns: "1.55fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Chart */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", display: "flex", flexDirection: "column" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
               <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Contribution margin</p>
-              <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>LAST 30 DAYS</p>
+              <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>LAST 30 DAYS</p>
             </div>
             <div style={{ flex: 1, position: "relative" }}>
               <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ width: "100%", height: "100%", display: "block" }}>
@@ -185,8 +185,8 @@ export default function ProfitCommandDemo() {
                 </defs>
                 <path d={area} fill="url(#cmfill)" />
                 <path d={line} fill="none" stroke={ACCENT} strokeWidth="2" vectorEffect="non-scaling-stroke" />
-                <circle cx={dip[0]} cy={dip[1]} r="3.4" fill="#0A0A0A" stroke={BAD} strokeWidth="2" vectorEffect="non-scaling-stroke" />
-                <circle cx={peak[0]} cy={peak[1]} r="3.4" fill="#0A0A0A" stroke={GOOD} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                <circle cx={dip[0]} cy={dip[1]} r="3.4" fill="#0B0A10" stroke={BAD} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                <circle cx={peak[0]} cy={peak[1]} r="3.4" fill="#0B0A10" stroke={GOOD} strokeWidth="2" vectorEffect="non-scaling-stroke" />
               </svg>
               <span style={{ position: "absolute", left: `${(dip[0] / w) * 100}%`, top: `${(dip[1] / h) * 100}%`, transform: "translate(-50%, -150%)", fontSize: 10, color: BAD, fontFamily: "var(--font-geist-mono), monospace", whiteSpace: "nowrap" }}>stockout</span>
               <span style={{ position: "absolute", left: `${(peak[0] / w) * 100}%`, top: `${(peak[1] / h) * 100}%`, transform: "translate(-50%, -150%)", fontSize: 10, color: GOOD, fontFamily: "var(--font-geist-mono), monospace", whiteSpace: "nowrap" }}>sale</span>
@@ -194,16 +194,16 @@ export default function ProfitCommandDemo() {
           </div>
 
           {/* RTO by pincode */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 14px", fontSize: 13.5, fontWeight: 600 }}>RTO by pincode</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               {PINCODES.map((p) => (
                 <div key={p.code} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <div style={{ width: 96, flexShrink: 0 }}>
                     <p style={{ margin: 0, fontSize: 12.5, fontFamily: "var(--font-geist-mono), monospace" }}>{p.code}</p>
-                    <p style={{ margin: 0, fontSize: 10.5, color: "#6B6B6B" }}>{p.city}</p>
+                    <p style={{ margin: 0, fontSize: 10.5, color: "#7F7F8C" }}>{p.city}</p>
                   </div>
-                  <div style={{ flex: 1, height: 7, borderRadius: 999, background: "#161616", overflow: "hidden" }}>
+                  <div style={{ flex: 1, height: 7, borderRadius: 999, background: "#15151F", overflow: "hidden" }}>
                     <div style={{ width: `${p.rto * 2.8}%`, height: "100%", borderRadius: 999, background: p.tone }} />
                   </div>
                   <span style={{ width: 34, textAlign: "right", fontSize: 12.5, color: p.tone, fontFamily: "var(--font-geist-mono), monospace" }}>{p.rto}%</span>
@@ -214,21 +214,21 @@ export default function ProfitCommandDemo() {
         </div>
 
         {/* Product table */}
-        <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 18px" }}>
+        <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 18px" }}>
           <p style={{ margin: "0 0 10px", fontSize: 13.5, fontWeight: 600 }}>Product profitability</p>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>
               <tr style={{ textAlign: "left" }}>
                 {["Product", "Units", "Revenue", "CM2", "Status"].map((th, i) => (
-                  <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#6B6B6B", fontWeight: 500, padding: "0 0 9px", textAlign: i > 0 && i < 4 ? "right" : "left" }}>{th}</th>
+                  <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#7F7F8C", fontWeight: 500, padding: "0 0 9px", textAlign: i > 0 && i < 4 ? "right" : "left" }}>{th}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {PRODUCTS.map((p) => (
                 <tr key={p.name} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <td style={{ fontSize: 13, padding: "9px 0", color: "#F5F5F5" }}>{p.name}</td>
-                  <td style={{ fontSize: 13, textAlign: "right", color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{p.units}</td>
+                  <td style={{ fontSize: 13, padding: "9px 0", color: "#F1F1F8" }}>{p.name}</td>
+                  <td style={{ fontSize: 13, textAlign: "right", color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{p.units}</td>
                   <td style={{ fontSize: 13, textAlign: "right", color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{p.rev}</td>
                   <td style={{ fontSize: 13, textAlign: "right", color: p.tone, fontFamily: "var(--font-geist-mono), monospace" }}>{p.cm2}</td>
                   <td style={{ textAlign: "left", paddingLeft: 24 }}>

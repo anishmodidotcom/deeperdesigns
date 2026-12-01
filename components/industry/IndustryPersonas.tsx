@@ -31,7 +31,7 @@ export default function IndustryPersonas({
               fontSize: "var(--dd-fs-h2, clamp(28px, 3.5vw, 44px))",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
-              color: "var(--dd-text-high, #F5F5F5)",
+              color: "var(--dd-text-high, #F1F1F8)",
               margin: 0,
             }}
           >
@@ -42,7 +42,7 @@ export default function IndustryPersonas({
               marginTop: 18,
               fontSize: 17,
               lineHeight: 1.6,
-              color: "var(--dd-text-mid, #A8A8A8)",
+              color: "var(--dd-text-mid, #BCBCCA)",
             }}
           >
             {intro}
@@ -52,7 +52,7 @@ export default function IndustryPersonas({
           style={{
             margin: "0 0 36px",
             fontSize: 13,
-            color: "var(--dd-text-low, #808080)",
+            color: "var(--dd-text-low, #7F7F8C)",
           }}
         >
           Representative, not specific clients.
@@ -68,7 +68,7 @@ export default function IndustryPersonas({
               transition={{ duration: 0.55, delay: (i % 3) * 0.06, ease: EASE }}
               style={{
                 margin: 0,
-                background: "var(--dd-surface-1, #111111)",
+                background: "var(--dd-surface-1, #15151F)",
                 border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
                 borderRadius: 16,
                 padding: "26px 24px 22px",
@@ -102,7 +102,7 @@ export default function IndustryPersonas({
                   flexWrap: "wrap",
                 }}
               >
-                <span style={{ fontSize: 13, color: "var(--dd-text-mid, #A8A8A8)" }}>
+                <span style={{ fontSize: 13, color: "var(--dd-text-mid, #BCBCCA)" }}>
                   {p.persona}
                 </span>
                 <span

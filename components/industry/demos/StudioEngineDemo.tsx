@@ -12,7 +12,7 @@ export default function StudioEngineDemo() {
         width: "100%",
         borderRadius: 18,
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         padding: 16,
         fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
       }}
@@ -55,7 +55,7 @@ export default function StudioEngineDemo() {
             fontFamily: "var(--font-geist-mono), monospace",
             fontSize: 10,
             letterSpacing: "0.12em",
-            color: "var(--dd-text-low, #808080)",
+            color: "var(--dd-text-low, #7F7F8C)",
           }}
         >
           ONE PHONE PHOTO
@@ -131,8 +131,8 @@ function Pane({
           fontFamily: "var(--font-geist-mono), monospace",
           fontSize: 9.5,
           letterSpacing: "0.12em",
-          color: accentBorder ? "var(--page-accent)" : "var(--dd-text-mid, #A8A8A8)",
-          background: "rgba(10,10,10,0.55)",
+          color: accentBorder ? "var(--page-accent)" : "var(--dd-text-mid, #BCBCCA)",
+          background: "rgba(11, 10, 16,0.55)",
           borderRadius: 999,
           padding: "3px 8px",
           backdropFilter: "blur(4px)",
@@ -144,7 +144,7 @@ function Pane({
         style={{
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           fontSize: 12,
-          color: "var(--dd-text-mid, #A8A8A8)",
+          color: "var(--dd-text-mid, #BCBCCA)",
         }}
       >
         {sub}

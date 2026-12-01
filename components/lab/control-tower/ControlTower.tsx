@@ -447,7 +447,7 @@ const CSS = `
 .ct-ask-what { font-size: 13px; line-height: 1.45; color: var(--fg); margin: 0 0 10px; }
 .ct-ask-btns { display: flex; gap: 6px; }
 .ct-ask-btns button { font-size: 12px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--fg-muted); }
-.ct-ask-btns button.is-yes { background: var(--fg); color: #0A0A0A; border-color: var(--fg); font-weight: 500; }
+.ct-ask-btns button.is-yes { background: var(--fg); color: #0B0A10; border-color: var(--fg); font-weight: 500; }
 .ct-log { padding: 16px 18px; flex: 1; }
 .ct-log ol { list-style: none; margin: 0; padding: 0; }
 .ct-log li { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 12.5px; line-height: 1.45; overflow: hidden; }

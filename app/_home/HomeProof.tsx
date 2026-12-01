@@ -91,7 +91,7 @@ export default function HomeProof() {
                     aria-hidden
                     style={
                       p.badge === "BUILD"
-                        ? { width: 6, height: 6, borderRadius: "50%", background: "#808080", display: "inline-block" }
+                        ? { width: 6, height: 6, borderRadius: "50%", background: "#7F7F8C", display: "inline-block" }
                         : { width: 6, height: 6, borderRadius: "50%", background: "var(--dd-accent-signal)", boxShadow: "0 0 6px var(--dd-accent-signal)", display: "inline-block" }
                     }
                   />

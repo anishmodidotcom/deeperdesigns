@@ -514,7 +514,7 @@ export default function LeadForm({
               marginTop: 12,
               width: "100%",
               background: "var(--dd-indigo, #7C6CFF)",
-              color: "#0A0A0A",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
               padding: "16px 24px",
@@ -615,7 +615,7 @@ export default function LeadForm({
               marginTop: 12,
               width: "100%",
               background: "var(--dd-indigo, #7C6CFF)",
-              color: "#0A0A0A",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
               padding: "16px 24px",
@@ -685,7 +685,7 @@ export default function LeadForm({
                 className="lead-wa"
                 style={{
                   background: "var(--whatsapp, #25D366)",
-                  color: "#0A0A0A",
+                  color: "#0B0A10",
                   fontSize: 16,
                   fontWeight: 600,
                   padding: "16px 28px",
@@ -766,7 +766,7 @@ function FailWhatsAppLink() {
         className="lead-wa"
         style={{
           background: "var(--whatsapp, #25D366)",
-          color: "#0A0A0A",
+          color: "#0B0A10",
           fontSize: 15,
           fontWeight: 600,
           padding: "13px 24px",

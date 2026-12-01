@@ -776,7 +776,7 @@ const CSS = `
 .sd-seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
 .sd-seg button { padding: 9px 0; font-size: 13px; background: transparent; color: var(--fg-muted); border: 0; border-left: 1px solid var(--border-strong); transition: background 200ms, color 200ms; }
 .sd-seg button:first-child { border-left: 0; }
-.sd-seg button.is-on { background: var(--room); color: #0A0A0A; }
+.sd-seg button.is-on { background: var(--room); color: #0B0A10; }
 .sd-tip { border-left: 2px solid var(--room); padding: 2px 0 2px 12px; }
 .sd-tip p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--fg-muted); }
 .sd-tip strong { color: var(--fg); font-weight: 500; }

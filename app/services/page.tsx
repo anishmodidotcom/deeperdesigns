@@ -184,7 +184,7 @@ export default function Services() {
                   fontWeight: 500,
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  // F2: was --dd-text-faint (#3A3A3A, ~1.7:1 on near-black, AA fail). Lifted.
+                  // F2: was --dd-text-faint (#3A3A48, ~1.7:1 on near-black, AA fail). Lifted.
                   color: "var(--dd-eyebrow-on-dark)",
                   marginTop: "24px",
                   marginBottom: "10px",

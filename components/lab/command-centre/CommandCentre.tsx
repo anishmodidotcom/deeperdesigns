@@ -364,7 +364,7 @@ const CSS = `
 .cc-kpis .is-open dd { color: #F2C27A; }
 .cc-speed { display: flex; align-items: center; gap: 4px; padding: 0 16px; margin: 0; border: 0; min-width: 0; }
 .cc-speed button { font-size: 12px; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--fg-muted); }
-.cc-speed button.is-on { background: var(--room); border-color: var(--room); color: #0A0A0A; }
+.cc-speed button.is-on { background: var(--room); border-color: var(--room); color: #0B0A10; }
 
 .cc-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
 .cc-grid-wrap { position: relative; padding: 16px; border-right: 1px solid var(--border); min-width: 0; }
@@ -405,7 +405,7 @@ const CSS = `
 .cc-make-title { font-size: 14px; font-weight: 500; margin: 0 0 10px; }
 .cc-make-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .cc-make select { background: var(--bg); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit; }
-.cc-go { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--room); color: #0A0A0A; border: 0; }
+.cc-go { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--room); color: #0B0A10; border: 0; }
 .cc-go:disabled { opacity: 0.4; }
 .cc-make-note { font-size: 12px; color: var(--fg-dim); margin: 8px 0 0; }
 

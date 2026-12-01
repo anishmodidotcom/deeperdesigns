@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Sora } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -17,8 +17,12 @@ import ShowcaseRouteProvider from "@/components/ShowcaseRouteProvider";
 import SiteChrome from "@/components/SiteChrome";
 import { StructuredData, ORGANIZATION_LD } from "@/components/StructuredData";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// v45: dd/studio. Sora is the one face people read; Geist Mono stays for
+// labels, data and the live log. Instrument Serif and Geist Sans are
+// retired: globals.css points their old variables at Sora, so every
+// component that still names them renders in Sora without an edit.
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,14 +30,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -99,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <ViewTransitions>
       <html
         lang="en"
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+        className={`${sora.variable} ${geistMono.variable}`}
       >
         <body>
           {/* v18.1: dd_visitor_id cookie, set once per browser, BEFORE

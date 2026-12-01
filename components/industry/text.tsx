@@ -38,7 +38,7 @@ export function renderBold(text: string): React.ReactNode {
     i % 2 === 1 ? (
       <span
         key={i}
-        style={{ fontWeight: 500, color: "var(--dd-text-high, #F5F5F5)" }}
+        style={{ fontWeight: 500, color: "var(--dd-text-high, #F1F1F8)" }}
       >
         {part}
       </span>

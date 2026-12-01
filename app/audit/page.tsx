@@ -194,7 +194,7 @@ export default async function AuditPage({
                   padding: "28px",
                   border: "1px solid var(--border)",
                   borderRadius: "16px",
-                  background: "var(--bg-card, #161616)",
+                  background: "var(--bg-card, #15151F)",
                 }}
               >
                 <p
@@ -323,7 +323,7 @@ function FitColumn({
         padding: "clamp(24px,2.4vw,36px)",
         border: "1px solid var(--border)",
         borderRadius: "16px",
-        background: "var(--bg-card, #161616)",
+        background: "var(--bg-card, #15151F)",
       }}
     >
       <p

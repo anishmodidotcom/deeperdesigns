@@ -49,8 +49,8 @@ const ACCENT = "#C85366";
 const pageStyle = {
   "--page-accent": ACCENT,
   "--page-accent-soft": "#E08A98",
-  background: "var(--dd-bg, #0A0A0A)",
-  color: "var(--dd-text-high, #F5F5F5)",
+  background: "var(--dd-bg, #0B0A10)",
+  color: "var(--dd-text-high, #F1F1F8)",
   minHeight: "100vh",
 } as React.CSSProperties;
 
@@ -125,7 +125,7 @@ export default function OviyaStudioPage() {
               maxWidth: 620,
               fontSize: 18,
               lineHeight: 1.6,
-              color: "var(--dd-text-mid, #A8A8A8)",
+              color: "var(--dd-text-mid, #BCBCCA)",
             }}
           >
             One photo of your garment or jewellery becomes a magazine-grade
@@ -185,7 +185,7 @@ export default function OviyaStudioPage() {
                   gap: 14,
                   fontSize: 17,
                   lineHeight: 1.55,
-                  color: "var(--dd-text-high, #F5F5F5)",
+                  color: "var(--dd-text-high, #F1F1F8)",
                 }}
               >
                 <span
@@ -226,7 +226,7 @@ export default function OviyaStudioPage() {
             >
               WHO IT IS FOR
             </p>
-            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F5F5F5)", margin: 0 }}>
+            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F1F1F8)", margin: 0 }}>
               Built for fashion and jewellery brands that live or die on how
               the product looks, and cannot burn a lakh on every shoot.
             </p>
@@ -257,7 +257,7 @@ export default function OviyaStudioPage() {
               className="ov-cta-primary"
               style={{
                 background: "var(--page-accent)",
-                color: "#0A0A0A",
+                color: "#0B0A10",
                 padding: "15px 28px",
                 borderRadius: 999,
                 fontWeight: 600,

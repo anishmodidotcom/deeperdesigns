@@ -61,8 +61,8 @@ export default function PipelineDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -74,7 +74,7 @@ export default function PipelineDemo() {
         style={{
           width: 218,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -100,7 +100,7 @@ export default function PipelineDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(62,123,250,0.16)" : "transparent",
               }}
             >
@@ -115,7 +115,7 @@ export default function PipelineDemo() {
       <div style={{ flex: 1, padding: "22px 26px", overflow: "hidden", display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>Buyer Pipeline</h1>
-          <span style={{ fontSize: 13, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>21 ACTIVE BUYERS · Rs 14.2 Cr IN PLAY</span>
+          <span style={{ fontSize: 13, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>21 ACTIVE BUYERS · Rs 14.2 Cr IN PLAY</span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14, flex: 1, minHeight: 0 }}>
@@ -123,21 +123,21 @@ export default function PipelineDemo() {
             <div key={col.title} style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <span style={{ fontSize: 12.5, fontWeight: 600, color: "#D8D8D8" }}>{col.title}</span>
-                <span style={{ fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>{col.count}</span>
+                <span style={{ fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>{col.count}</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {col.cards.map((c) => (
                   <div
                     key={c.name}
                     style={{
-                      background: c.open ? "#13182A" : "#111111",
+                      background: c.open ? "#13182A" : "#15151F",
                       border: c.open ? `1px solid ${ACCENT}` : "1px solid rgba(255,255,255,0.08)",
                       borderRadius: 11,
                       padding: c.open ? "14px 14px 16px" : "12px 13px",
                     }}
                   >
                     <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>{c.name}</p>
-                    <p style={{ margin: "4px 0 0", fontSize: 11.5, color: "#8A8A8A" }}>{c.cfg}</p>
+                    <p style={{ margin: "4px 0 0", fontSize: 11.5, color: "#7F7F8C" }}>{c.cfg}</p>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 9 }}>
                       <span style={{ fontSize: 12, color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{c.value}</span>
                       {c.tag ? (

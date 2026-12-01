@@ -51,13 +51,13 @@ const RISK = [
 function ChannelGlyph({ channel }: { channel: Order["channel"] }) {
   if (channel === "wa") {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#A8A8A8" aria-hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#BCBCCA" aria-hidden>
         <path d="M12.05 2a9.94 9.94 0 0 0-8.5 15.06L2 22l5.05-1.32A9.94 9.94 0 1 0 12.05 2Zm5.2 13.5c-.22.62-1.3 1.2-1.78 1.24-.46.04-.9.2-3-.62-2.54-1-4.15-3.6-4.28-3.77-.12-.17-1.02-1.36-1.02-2.6 0-1.23.65-1.84.88-2.1.22-.24.48-.3.64-.3h.46c.16 0 .35-.03.54.42.22.52.74 1.8.8 1.93.07.13.1.28.02.45-.42.84-.86.8-.6 1.26.86 1.48 1.72 1.98 3.02 2.64.22.1.35.1.48-.06.13-.16.55-.64.7-.86.14-.22.28-.18.48-.1.2.06 1.28.6 1.5.72.22.1.36.16.42.25.06.1.06.5-.16 1.12Z" />
       </svg>
     );
   }
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" strokeWidth="2" aria-hidden>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#BCBCCA" strokeWidth="2" aria-hidden>
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
     </svg>
   );
@@ -75,8 +75,8 @@ export default function CODConfirmDemo() {
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -88,7 +88,7 @@ export default function CODConfirmDemo() {
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>COD Confirmation</h1>
-          <span style={{ fontSize: 12.5, color: "#A8A8A8", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 999, padding: "4px 11px" }}>Aarka Skincare</span>
+          <span style={{ fontSize: 12.5, color: "#BCBCCA", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 999, padding: "4px 11px" }}>Aarka Skincare</span>
         </div>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12, color: GOOD, fontFamily: "var(--font-geist-mono), monospace" }}>
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: GOOD }} /> CONFIRMING IN REAL TIME
@@ -99,7 +99,7 @@ export default function CODConfirmDemo() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0, borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         {STATS.map((s, i) => (
           <div key={s.label} style={{ padding: "16px 28px", borderLeft: i === 0 ? "none" : "1px solid rgba(255,255,255,0.06)" }}>
-            <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#6B6B6B" }}>{s.label}</p>
+            <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#7F7F8C" }}>{s.label}</p>
             <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em", color: s.tone }}>{s.value}</p>
           </div>
         ))}
@@ -111,7 +111,7 @@ export default function CODConfirmDemo() {
         <div style={{ borderRight: "1px solid rgba(255,255,255,0.08)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "14px 24px 10px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Order queue</p>
-            <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>263 TODAY</p>
+            <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>263 TODAY</p>
           </div>
           <div style={{ flex: 1, overflow: "hidden" }}>
             {ORDERS.map((o) => (
@@ -127,11 +127,11 @@ export default function CODConfirmDemo() {
                   borderLeft: o.selected ? `2px solid ${ACCENT}` : "2px solid transparent",
                 }}
               >
-                <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 12, color: "#A8A8A8", width: 64, flexShrink: 0 }}>{o.id}</span>
+                <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 12, color: "#BCBCCA", width: 64, flexShrink: 0 }}>{o.id}</span>
                 <span aria-hidden style={{ width: 34, height: 34, borderRadius: 7, background: "linear-gradient(150deg, rgba(245,181,68,0.4), rgba(184,85,48,0.5))", flexShrink: 0 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 13.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{o.product}</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#6B6B6B", display: "flex", alignItems: "center", gap: 7 }}>
+                  <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#7F7F8C", display: "flex", alignItems: "center", gap: 7 }}>
                     <ChannelGlyph channel={o.channel} /> {o.city}
                   </p>
                 </div>
@@ -161,14 +161,14 @@ export default function CODConfirmDemo() {
           </div>
 
           {/* Risk check */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "14px 16px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "14px 16px" }}>
             <p style={{ margin: "0 0 12px", fontSize: 12.5, fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: BAD }} /> Risk check
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {RISK.map((r) => (
                 <div key={r.k} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
-                  <span style={{ fontSize: 13, color: "#A8A8A8" }}>{r.k}</span>
+                  <span style={{ fontSize: 13, color: "#BCBCCA" }}>{r.k}</span>
                   <span style={{ fontSize: 12.5, color: r.tone, fontFamily: "var(--font-geist-mono), monospace", textAlign: "right" }}>{r.v}</span>
                 </div>
               ))}

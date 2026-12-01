@@ -55,7 +55,7 @@ export default function BuildRow({
               gap: 12,
             }}
           >
-            <span style={{ color: "var(--dd-text-low, #808080)" }}>
+            <span style={{ color: "var(--dd-text-low, #7F7F8C)" }}>
               {build.index}
             </span>
             <span aria-hidden style={{ width: 24, height: 1, background: "var(--page-accent)" }} />
@@ -78,7 +78,7 @@ export default function BuildRow({
               fontSize: "clamp(26px, 3vw, 38px)",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
-              color: "var(--dd-text-high, #F5F5F5)",
+              color: "var(--dd-text-high, #F1F1F8)",
               margin: 0,
               maxWidth: 460,
             }}
@@ -91,7 +91,7 @@ export default function BuildRow({
               marginTop: 20,
               fontSize: 16.5,
               lineHeight: 1.6,
-              color: "var(--dd-text-mid, #A8A8A8)",
+              color: "var(--dd-text-mid, #BCBCCA)",
               maxWidth: 460,
             }}
           >
@@ -118,7 +118,7 @@ export default function BuildRow({
                   gap: 14,
                   fontSize: 15,
                   lineHeight: 1.5,
-                  color: "var(--dd-text-mid, #A8A8A8)",
+                  color: "var(--dd-text-mid, #BCBCCA)",
                 }}
               >
                 <span

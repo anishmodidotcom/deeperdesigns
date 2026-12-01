@@ -1,38 +1,97 @@
 @import "tailwindcss";
 
+/* v45: dd/studio tokens, copied from the dd/studio Design System
+   (tokens.json). The legacy names below are remapped onto these. */
+:root {
+  --ink: #0B0A10;
+  --ink-deep: #09090D;
+  --tile: #15151F;
+  --tile-75: #15151FBF;
+  --paper: #F1F1F8;
+  --muted-80: #BCBCCA;
+  --muted-75: #AAAACD;
+  --muted-60: #7F7F8C;
+  --lime: #B1EF4A;
+  --tangerine: #FF6D31;
+  --sky: #00BFFF;
+  --violet: #5253F9;
+  --violet-deep: #611BA7;
+  --mint: #77FCBB;
+  --magenta: #E10195;
+  --line: #F1F1F817;
+  --line-chip: #F1F1F81A;
+  --fill-chip: #F1F1F812;
+  --glass-top: #F1F1F821;
+  --glass-bottom: #F1F1F808;
+  --line-glass: #F1F1F82B;
+  --shadow-glass: inset 0 1px 0 #ffffff4d, 0 30px 80px #00000073;
+  --focus-ring: 0 0 0 2px #0B0A10, 0 0 0 4px #B1EF4A;
+  --radius-tile: 28px;
+  --radius-sheet: 30px;
+  --radius-button: 16px;
+  --radius-bar: 8px;
+  --radius-mark: 22%;
+  --radius-pill: 999px;
+  --blur-glass: 22px;
+  --blur-ghost: 5px;
+  --blur-blob: 30px;
+  --blur-blob-wide: 40px;
+  --opacity-grain: 0.22;
+  --opacity-grain-print: 0.18;
+  --opacity-blob: 0.45;
+  --opacity-timestamp: 0.5;
+  --dur-wordmark: 10s;
+  --dur-loader: 1.2s;
+  --dur-shine: 7s;
+  --dur-blob: 14s;
+  --dur-strip: 28s;
+  --dur-log: 16s;
+  --dur-float: 9s;
+  --ease-wordmark: cubic-bezier(.7, 0, .2, 1);
+  --ease-lift: cubic-bezier(.2, .8, .2, 1);
+  /* Retired faces point at Sora. */
+  --font-geist-sans: var(--font-sora);
+  --font-instrument-serif: var(--font-sora);
+  /* Older components name these indigo tokens; they now carry the signal. */
+  --dd-indigo: #B1EF4A;
+  --dd-indigo-soft: #B1EF4A;
+}
+
 :root {
   /* Color palette */
-  --bg: #0A0A0A;
-  --bg-elev: #111111;
-  --bg-card: #161616;
-  --fg: #F5F5F5;
-  --fg-muted: #A8A8A8;
-  /* v25.5: was #6B6B6B, which is 3.72:1 on the near-black background and
+  /* v45: the legacy names now carry the dd/studio palette, so every
+     component reading them changes with no edit. */
+  --bg: #0B0A10;
+  --bg-elev: #15151F;
+  --bg-card: #15151F;
+  --fg: #F1F1F8;
+  --fg-muted: #BCBCCA;
+  /* v25.5: was #7F7F8C, which is 3.72:1 on the near-black background and
      failed AA everywhere it carried real information (the hero price and
      guarantee lines, footer legal, form helper text), all of it at 9px to
-     14px so the large-text exemption never applied. #808080 is 5.01:1 on
+     14px so the large-text exemption never applied. #7F7F8C is 5.01:1 on
      --bg and 4.58:1 on --bg-card, so it passes AA in both places this
      token is used. Raising the token fixes every site at once, with no
      per-component restyling. */
-  --fg-dim: #808080;
-  --accent: #7C6CFF;
-  --accent-dim: #4F46E5;
+  --fg-dim: #7F7F8C;
+  --accent: #B1EF4A;
+  --accent-dim: #5253F9;
   --whatsapp: #25D366;
   --whatsapp-hover: #1FB855;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border: rgba(241, 241, 248, 0.09);
+  --border-strong: rgba(241, 241, 248, 0.17);
 
   /* Brand v1 tokens, used by editorial components (v11+). Legacy
    * --bg / --fg / --accent stay alive for older sections. */
-  --dd-bg: #0A0A0A;
-  --dd-surface: #111111;
-  --dd-surface-2: #161616;
-  --dd-text-high: #F5F5F5;
-  --dd-text-mid: #A8A8A8;
+  --dd-bg: #0B0A10;
+  --dd-surface: #15151F;
+  --dd-surface-2: #15151F;
+  --dd-text-high: #F1F1F8;
+  --dd-text-mid: #BCBCCA;
   /* v25.5: raised alongside --fg-dim, same reason and same value. */
-  --dd-text-low: #808080;
-  --dd-text-faint: #3A3A3A;
-  --dd-accent-primary: #7C6CFF;
+  --dd-text-low: #7F7F8C;
+  --dd-text-faint: #3A3A48;
+  --dd-accent-primary: #B1EF4A;
   --dd-accent-signal: #25D366;
   --dd-bone: #F5F4EF;
 
@@ -41,14 +100,14 @@
      variant). Showcase pages can override per-page via --page-eyebrow
      in their pageStyle when an accent-tinted eyebrow is needed and the
      accent itself passes AA on the page background. */
-  --dd-eyebrow-on-dark: #C8C8C8;
+  --dd-eyebrow-on-dark: #AAAACD;
   --dd-eyebrow-on-light: #4A4A4A;
 
   /* Per-showcase accents, exposed globally so cross-cutting components
    * (gallery hover, etc.) can reference a slug's color without
    * re-reading each work page. Matches brand/v1/tokens.css --dd-acc-*. */
   --page-accent-maplelens:        #C8956D;
-  --page-accent-deeper-content:   #7C6CFF;
+  --page-accent-deeper-content:   #B1EF4A;
   --page-accent-outpost:          #6366F1;
   --page-accent-oviya-studio:     #C4485C;
 
@@ -82,7 +141,10 @@
 html, body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  /* v45: Sora has no italic. Italic text stays upright rather than slanted
+     by the browser. */
+  font-synthesis: none;
   font-size: var(--fs-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -134,7 +196,7 @@ button {
   /* F2 (v16): use --page-eyebrow when a showcase opts in to a calibrated
      contrast-safe value, else fall back to --accent. Default global value
      is a bright neutral that always hits ≥4.5:1 on near-black bg. */
-  color: var(--page-eyebrow, var(--dd-eyebrow-on-dark, #C8C8C8));
+  color: var(--page-eyebrow, var(--dd-eyebrow-on-dark, #AAAACD));
   display: inline-block;
 }
 
@@ -142,11 +204,13 @@ button {
    green, so the site chrome is ink-black + indigo. Genuine in-page
    "WhatsApp us" affordances keep var(--whatsapp). */
 .btn-whatsapp {
-  background: var(--dd-indigo, #7C6CFF);
-  color: #0A0A0A;
+  position: relative;
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
   padding: 14px 24px;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -156,7 +220,9 @@ button {
 .btn-whatsapp:active { transform: translateY(1px); }
 
 .btn-outline {
-  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--glass-top), var(--glass-bottom));
+  border: 1px solid var(--line-glass);
+  font-weight: 600;
   padding: 14px 24px;
   border-radius: 999px;
   display: inline-flex;
@@ -177,8 +243,8 @@ button {
   left: -9999px;
   top: 0;
   z-index: 200;
-  background: var(--accent);
-  color: #0A0A0A;
+  background: var(--lime);
+  color: var(--ink);
   font-size: 15px;
   font-weight: 600;
   padding: 12px 20px;
@@ -194,7 +260,7 @@ button {
 /* v25.5: a global visible focus ring. The site relied entirely on the
    browser default, which is inconsistent on a dark background. */
 :focus-visible {
-  outline: 2px solid var(--dd-indigo-soft, #818CF8);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
@@ -321,4 +387,156 @@ a.pf-link-underline {
       animation-range: entry 0% cover 30%;
     }
   }
+}
+
+/* v45: grain over the whole page, under the content. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--opacity-grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+h1, h2 { text-wrap: balance; }
+
+/* v45: dd/studio surfaces and motion, the same classes as the dd/studio
+   Design System (components/bundle.css). */
+
+
+/* Labels */
+.dd-label { font-family: var(--font-geist-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-75); }
+.dd-label-sm { font-family: var(--font-geist-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-75); }
+.dd-sample { color: var(--lime); }
+
+/* Wordmark: <span class="dd-wm"><span class="L a">deeper</span><span class="L b">dd</span><span class="s">/</span><span class="R a">designs</span><span class="R b">studio</span></span> */
+.dd-wm { display: inline-flex; align-items: flex-end; line-height: 1; white-space: nowrap; font-family: var(--font-sora); font-weight: 700; letter-spacing: -.03em; color: inherit; }
+.dd-wm .s { color: var(--lime); display: inline-block; animation: dd-sl var(--dur-wordmark) ease-in-out infinite; }
+.dd-wm .L, .dd-wm .R { display: inline-block; overflow: hidden; max-width: 0; opacity: 0; }
+.dd-wm .L { direction: rtl; }
+.dd-wm .a { animation: dd-wa var(--dur-wordmark) var(--ease-wordmark) infinite; }
+.dd-wm .b { animation: dd-wb var(--dur-wordmark) var(--ease-wordmark) infinite; }
+@keyframes dd-sl { 0%, 8%, 50%, 58% { transform: scaleY(1.25) skewX(-6deg); } 12%, 46%, 62%, 96% { transform: none; } }
+@keyframes dd-wa { 0% { max-width: 0; opacity: 0; } 10%, 42% { max-width: 8ch; opacity: 1; } 52%, 100% { max-width: 0; opacity: 0; } }
+@keyframes dd-wb { 0%, 52% { max-width: 0; opacity: 0; } 62%, 92% { max-width: 8ch; opacity: 1; } 100% { max-width: 0; opacity: 0; } }
+/* Still versions: deeper/designs (default still) or dd/studio */
+.dd-wm.is-still .s, .dd-wm.is-studio .s { animation: none; }
+.dd-wm.is-still .a, .dd-wm.is-studio .b { animation: none; max-width: none; opacity: 1; }
+.dd-wm.is-still .b, .dd-wm.is-studio .a { display: none; }
+/* On a lime ground the whole mark goes ink */
+.dd-wm.on-lime { color: var(--ink); }
+.dd-wm.on-lime .s { color: var(--ink); }
+
+/* dd/ mark: ink rounded square, paper dd, lime slash */
+.dd-mark { display: inline-flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: var(--radius-mark); background: var(--ink); color: var(--paper); font-family: var(--font-sora); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.dd-mark i, .dd-pill i { font-style: normal; color: var(--lime); }
+/* dd/ pill: the breaker inside the strip */
+.dd-pill { display: inline-flex; align-items: center; justify-content: center; padding: 4px 12px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
+/* Loader: the slash alone, stretching */
+.dd-loader { display: inline-block; font-family: var(--font-sora); font-weight: 700; color: var(--lime); animation: dd-ld var(--dur-loader) ease-in-out infinite; }
+@keyframes dd-ld { 0%, 100% { transform: none; } 50% { transform: scaleY(1.25) skewX(-6deg); } }
+
+/* Buttons */
+.dd-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 18px 26px; border-radius: var(--radius-button); border: 0; font: 700 15px/1.2 var(--font-sora); cursor: pointer; }
+.dd-btn-primary { background: var(--lime); color: var(--ink); border-radius: var(--radius-pill); padding: 12px 20px; }
+.dd-btn-paper { background: var(--paper); color: var(--ink); }
+.dd-btn-ink { background: var(--ink); color: var(--paper); padding: 16px 22px; border-radius: 14px; }
+.dd-btn-glass { color: var(--paper); font-weight: 600; }
+
+/* Chips */
+.dd-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-pill); font-size: 14px; color: var(--paper); background: var(--fill-chip); border: 1px solid var(--line-chip); }
+.dd-chip.is-replaced { text-decoration: line-through; opacity: .6; }
+
+/* Bento */
+.dd-bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 16px; }
+.dd-tile { position: relative; overflow: hidden; border-radius: var(--radius-tile); padding: 28px; background: var(--tile-75); border: 1px solid var(--line); color: var(--paper); transition: transform .5s var(--ease-lift); }
+.dd-tile:hover { transform: translateY(-6px) rotate(-.4deg); }
+.dd-tile-violet { background: linear-gradient(140deg, var(--violet), var(--violet-deep)); }
+.dd-tile-tangerine { background: var(--tangerine); color: var(--ink); }
+.dd-tile-lime { background: var(--lime); color: var(--ink); }
+.dd-tile-sky { background: var(--sky); color: var(--ink); }
+.dd-tile-paper { background: var(--paper); color: var(--ink); }
+.dd-tile-tangerine .dd-label-sm, .dd-tile-lime .dd-label-sm, .dd-tile-sky .dd-label-sm, .dd-tile-paper .dd-label-sm { color: var(--ink); }
+.dd-tile-violet .dd-label-sm { color: var(--paper); }
+@media (max-width: 767px) { .dd-bento { grid-template-columns: 1fr; grid-auto-rows: auto; } .dd-bento > * { grid-column: auto !important; grid-row: auto !important; } }
+
+/* Glass */
+.dd-glass { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--glass-top), var(--glass-bottom)); border: 1px solid var(--line-glass); box-shadow: var(--shadow-glass); backdrop-filter: blur(var(--blur-glass)) saturate(160%); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%); }
+
+/* Shine: a diagonal light band. Add to any positioned, overflow-hidden element. */
+.dd-shine::after { content: ""; position: absolute; inset: -50% -70%; background: linear-gradient(105deg, transparent 44%, #ffffff29 50%, transparent 56%); animation: dd-sh var(--dur-shine) ease-in-out infinite; pointer-events: none; }
+@keyframes dd-sh { 0% { transform: translateX(-45%); } 55%, 100% { transform: translateX(45%); } }
+
+/* Float: glass cards and the sheets stacked behind them. Set --r for the resting tilt. */
+.dd-float { animation: dd-fl var(--dur-float) ease-in-out infinite alternate; }
+.dd-float-2 { animation: dd-fl 12s ease-in-out -3s infinite alternate; }
+.dd-float-3 { animation: dd-fl 7s ease-in-out -5s infinite alternate; }
+@keyframes dd-fl { from { transform: translateY(0) rotate(var(--r, 0deg)); } to { transform: translateY(-28px) rotate(calc(var(--r, 0deg) + 2deg)); } }
+
+/* Scroll-driven entrances (web) */
+.dd-pop { animation: dd-pop linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+@keyframes dd-pop { from { opacity: 0; transform: translateY(80px) scale(.92) rotate(var(--rot, 0deg)); } to { opacity: 1; transform: none; } }
+.dd-weight { animation: dd-wt linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+@keyframes dd-wt { from { font-weight: 200; letter-spacing: .02em; } to { font-weight: 700; letter-spacing: -.05em; } }
+.dd-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: dd-dw linear forwards; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+@keyframes dd-dw { to { stroke-dashoffset: 0; } }
+.dd-grow { transform-origin: bottom; animation: dd-gr linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+@keyframes dd-gr { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
+
+/* Underline: a tangerine hand-drawn stroke under one key phrase */
+.dd-underline { position: relative; display: inline-block; }
+.dd-underline svg { position: absolute; left: -10px; bottom: -24px; width: 105%; overflow: visible; }
+.dd-underline path { stroke: var(--tangerine); stroke-width: 7; stroke-linecap: round; fill: none; }
+
+/* Atmosphere */
+.dd-grain { position: absolute; inset: 0; pointer-events: none; opacity: var(--opacity-grain); mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.dd-ghost { position: absolute; left: 0; white-space: nowrap; font-family: var(--font-sora); font-weight: 800; letter-spacing: -.06em; line-height: .8; pointer-events: none; color: transparent; background: linear-gradient(90deg, #f1f1f81a, #b1ef4a17, #00bfff1a); -webkit-background-clip: text; background-clip: text; filter: blur(var(--blur-ghost)); animation: dd-gx linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+@keyframes dd-gx { from { transform: translateX(12%); } to { transform: translateX(-38%); } }
+.dd-blob { position: absolute; border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%; opacity: var(--opacity-blob); filter: blur(var(--blur-blob)); animation: dd-mo var(--dur-blob) ease-in-out infinite alternate; pointer-events: none; }
+.dd-blob-warm { background: radial-gradient(circle at 30% 30%, var(--tangerine), var(--magenta) 60%, transparent 70%); opacity: .5; }
+.dd-blob-cool { background: radial-gradient(circle at 40% 40%, var(--sky), var(--violet) 65%, transparent 72%); }
+.dd-blob-lime { background: radial-gradient(circle at 40% 40%, var(--lime), var(--violet) 70%, transparent 74%); opacity: .25; filter: blur(var(--blur-blob-wide)); }
+@keyframes dd-mo { 50% { border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%; transform: rotate(25deg) scale(1.08); } }
+
+/* Strip */
+.dd-strip { overflow: hidden; padding: 20px 0; background: var(--lime); color: var(--ink); transform: rotate(-2deg); }
+.dd-strip-track { display: flex; align-items: center; gap: 36px; white-space: nowrap; font: 700 30px/1 var(--font-sora); letter-spacing: -.03em; animation: dd-tk var(--dur-strip) linear infinite; }
+@keyframes dd-tk { to { transform: translateX(-50%); } }
+
+/* Live log */
+.dd-log { border-radius: var(--radius-tile); background: var(--ink-deep); border: 1px solid var(--line); overflow: hidden; }
+.dd-log-head { display: flex; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line-chip); }
+.dd-log-body { height: 300px; overflow: hidden; padding: 0 24px; }
+.dd-log-feed { display: flex; flex-direction: column; gap: 16px; padding-top: 20px; font: 400 15px/1.5 var(--font-geist-mono); animation: dd-fd var(--dur-log) linear infinite; }
+.dd-log-feed time { opacity: var(--opacity-timestamp); margin-right: .6em; }
+.dd-done { color: var(--lime); }
+.dd-waiting { color: var(--tangerine); }
+.dd-flagged { color: var(--sky); }
+.dd-ok { color: var(--mint); }
+@keyframes dd-fd { to { transform: translateY(-50%); } }
+.dd-cursor::after { content: ""; display: inline-block; width: .5em; height: .9em; margin-left: 6px; vertical-align: -.08em; background: var(--lime); animation: dd-bl 1s steps(2) infinite; }
+@keyframes dd-bl { 50% { opacity: 0; } }
+
+/* Still: print, static ads and reduced motion. Everything holds its final state. */
+.dd-still *, .dd-still *::after { animation: none !important; transition: none !important; }
+.dd-still .dd-wm .a { max-width: none; opacity: 1; }
+.dd-still .dd-wm .b { display: none; }
+.dd-still .dd-wm.is-studio .a { display: none; }
+.dd-still .dd-wm.is-studio .b { display: inline-block; max-width: none; opacity: 1; }
+.dd-still .dd-draw { stroke-dashoffset: 0; }
+.dd-still .dd-shine::after { transform: none; background: linear-gradient(105deg, transparent 44%, #ffffff4d 50%, transparent 56%); }
+.dd-still .dd-grain { opacity: var(--opacity-grain-print); }
+.dd-still .dd-log-body { height: auto; }
+.dd-still .dd-log-feed > :nth-child(n+9) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+  .dd-wm .a { max-width: none; opacity: 1; }
+  .dd-wm .b { display: none; }
+  .dd-wm.is-studio .a { display: none; }
+  .dd-wm.is-studio .b { display: inline-block; max-width: none; opacity: 1; }
+  .dd-draw { stroke-dashoffset: 0; }
+  .dd-log-body { height: auto; }
+  .dd-log-feed > :nth-child(n+9) { display: none; }
 }

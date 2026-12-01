@@ -50,7 +50,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
                 style={{
                   margin: "8px 0 0",
                   fontSize: 13,
-                  color: "var(--dd-text-low, #808080)",
+                  color: "var(--dd-text-low, #7F7F8C)",
                 }}
               >
                 {heroEyebrowNote}
@@ -67,7 +67,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
                 fontSize: "var(--dd-fs-h1, clamp(40px, 5vw, 64px))",
                 lineHeight: 1.05,
                 letterSpacing: "-0.02em",
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 margin: 0,
                 maxWidth: 620,
               }}
@@ -84,7 +84,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
                 maxWidth: 540,
                 fontSize: 18,
                 lineHeight: 1.6,
-                color: "var(--dd-text-mid, #A8A8A8)",
+                color: "var(--dd-text-mid, #BCBCCA)",
               }}
             >
               {heroSub}
@@ -116,7 +116,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
                 }}
                 style={{
                   background: "var(--page-accent)",
-                  color: "#0A0A0A",
+                  color: "#0B0A10",
                   padding: "14px 26px",
                   borderRadius: 999,
                   fontWeight: 600,
@@ -133,7 +133,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
                 className="ind-btn-ghost"
                 style={{
                   border: "1px solid var(--dd-border-strong, rgba(255,255,255,0.16))",
-                  color: "var(--dd-text-high, #F5F5F5)",
+                  color: "var(--dd-text-high, #F1F1F8)",
                   padding: "14px 26px",
                   borderRadius: 999,
                   fontSize: 15,
@@ -172,7 +172,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
           transition: border-color 150ms var(--dd-ease-out, ease), background 150ms var(--dd-ease-out, ease);
         }
         .ind-btn-ghost:hover {
-          border-color: var(--dd-text-high, #F5F5F5);
+          border-color: var(--dd-text-high, #F1F1F8);
           background: rgba(255,255,255,0.04);
         }
         .ind-btn-ghost:active { transform: translateY(1px); }
@@ -227,7 +227,7 @@ function StatPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
       style={{
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
         borderRadius: 18,
         padding: "28px 28px 24px",
@@ -238,7 +238,7 @@ function StatPanel({
         style={{
           fontSize: 10.5,
           letterSpacing: "0.12em",
-          color: "var(--dd-text-low, #808080)",
+          color: "var(--dd-text-low, #7F7F8C)",
           margin: 0,
           lineHeight: 1.5,
         }}
@@ -263,7 +263,7 @@ function StatPanel({
           margin: "16px 0 22px",
           fontSize: 14,
           lineHeight: 1.55,
-          color: "var(--dd-text-mid, #A8A8A8)",
+          color: "var(--dd-text-mid, #BCBCCA)",
         }}
       >
         {panel.caption}
@@ -290,7 +290,7 @@ function StatPanel({
             <span
               style={{
                 fontSize: 13.5,
-                color: "var(--dd-text-mid, #A8A8A8)",
+                color: "var(--dd-text-mid, #BCBCCA)",
               }}
             >
               {r.k}
@@ -299,7 +299,7 @@ function StatPanel({
               style={{
                 fontFamily: "var(--font-geist-mono), monospace",
                 fontSize: 12.5,
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 textAlign: "right",
                 whiteSpace: "nowrap",
               }}

@@ -50,8 +50,8 @@ export default function KitchenLineDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -63,7 +63,7 @@ export default function KitchenLineDemo() {
         style={{
           width: 210,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -89,7 +89,7 @@ export default function KitchenLineDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(255,122,26,0.16)" : "transparent",
               }}
             >
@@ -112,13 +112,13 @@ export default function KitchenLineDemo() {
         {/* KPI row */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {[
-            ["CALLS TONIGHT", "38", "#F5F5F5"],
+            ["CALLS TONIGHT", "38", "#F1F1F8"],
             ["ORDERS CAPTURED", "21", MONEY],
             ["TABLES BOOKED", "9", TABLE],
             ["MISSED CALLS", "0", GOOD],
           ].map(([k, v, tone]) => (
-            <div key={k} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+            <div key={k} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 27, fontWeight: 600, letterSpacing: "-0.02em", color: tone as string }}>{v}</p>
             </div>
           ))}
@@ -126,7 +126,7 @@ export default function KitchenLineDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.7fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Call log */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 12px", fontSize: 13.5, fontWeight: 600 }}>Live call log</p>
             <div style={{ display: "flex", flexDirection: "column" }}>
               {CALLS.map((c) => (
@@ -151,7 +151,7 @@ export default function KitchenLineDemo() {
                     <p style={{ margin: 0, fontSize: 12.5, color: "#D8D8D8", fontFamily: "var(--font-geist-mono), monospace" }}>{c.caller}</p>
                     <p style={{ margin: "3px 0 0", fontSize: 10.5, color: c.intent === "Order" ? MONEY : TABLE, letterSpacing: "0.04em", fontFamily: "var(--font-geist-mono), monospace" }}>{c.intent.toUpperCase()}</p>
                   </div>
-                  <p style={{ flex: 1, margin: 0, fontSize: 13, color: "#A8A8A8" }}>{c.detail}</p>
+                  <p style={{ flex: 1, margin: 0, fontSize: 13, color: "#BCBCCA" }}>{c.detail}</p>
                   <span style={{ fontSize: 11.5, color: c.tone, fontFamily: "var(--font-geist-mono), monospace", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
                     {c.live ? <span style={{ width: 6, height: 6, borderRadius: "50%", background: GOOD }} /> : null}
                     {c.status}
@@ -162,7 +162,7 @@ export default function KitchenLineDemo() {
           </div>
 
           {/* Reservations */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 14px", fontSize: 13.5, fontWeight: 600 }}>Tonight&apos;s reservations</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               {RESERVATIONS.map((r) => (
@@ -170,12 +170,12 @@ export default function KitchenLineDemo() {
                   <span style={{ fontSize: 13, color: TABLE, fontFamily: "var(--font-geist-mono), monospace", width: 64, flexShrink: 0 }}>{r.time}</span>
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: 0, fontSize: 13, color: "#D8D8D8" }}>{r.name}</p>
-                    <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#8A8A8A" }}>{r.size}</p>
+                    <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "#7F7F8C" }}>{r.size}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <p style={{ marginTop: 16, fontSize: 11.5, color: "#6B6B6B", lineHeight: 1.5 }}>
+            <p style={{ marginTop: 16, fontSize: 11.5, color: "#7F7F8C", lineHeight: 1.5 }}>
               Every booking taken by the agent while the kitchen kept cooking.
             </p>
           </div>

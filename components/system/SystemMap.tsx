@@ -530,7 +530,7 @@ export default function SystemMap({
           --sm-wait-fill: #1A160D; --sm-text: #ECEAE4; --sm-sub: #8A8A94; --sm-line: rgba(255,255,255,0.10);
           --sm-frame: rgba(124,108,255,0.035); --sm-frame-stroke: rgba(124,108,255,0.32); --sm-frame-label: #A99FFF;
           --sm-icon: rgba(255,255,255,0.7); --sm-tower: #0E0E11; --sm-tower-border: rgba(255,255,255,0.08);
-          --sm-tower-text: #F5F5F5; --sm-tower-muted: #A8A8A8; --sm-tower-agent: #C9C2FF; --sm-tower-rule: rgba(255,255,255,0.04);
+          --sm-tower-text: #F1F1F8; --sm-tower-muted: #BCBCCA; --sm-tower-agent: #C9C2FF; --sm-tower-rule: rgba(255,255,255,0.04);
           position: relative;
         }
         .sm-v { display: none !important; }

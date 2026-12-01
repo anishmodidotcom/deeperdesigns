@@ -230,7 +230,7 @@ export default function Forecaster({ currency = "INR" }: { currency?: Currency }
           transition: border-color 200ms, color 200ms, background 200ms;
         }
         .fc-chip:hover { color: var(--fg); border-color: rgba(255,255,255,0.3); }
-        .fc-chip.is-active { background: #C9921F; border-color: #C9921F; color: #0A0A0A; }
+        .fc-chip.is-active { background: #C9921F; border-color: #C9921F; color: #0B0A10; }
 
         .fc-kpis {
           display: grid;
@@ -297,7 +297,7 @@ export default function Forecaster({ currency = "INR" }: { currency?: Currency }
           background: var(--fg);
           transition: transform 200ms;
         }
-        .fc-switch.is-on .fc-switch-knob { transform: translateX(20px); background: #0A0A0A; }
+        .fc-switch.is-on .fc-switch-knob { transform: translateX(20px); background: #0B0A10; }
         .fc-reset {
           align-self: flex-start;
           font-size: 13px;

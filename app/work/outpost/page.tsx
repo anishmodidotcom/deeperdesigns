@@ -50,8 +50,8 @@ const ACCENT = "#686BF1";
 const pageStyle = {
   "--page-accent": ACCENT,
   "--page-accent-soft": "#8B8DF7",
-  background: "var(--dd-bg, #0A0A0A)",
-  color: "var(--dd-text-high, #F5F5F5)",
+  background: "var(--dd-bg, #0B0A10)",
+  color: "var(--dd-text-high, #F1F1F8)",
   minHeight: "100vh",
 } as React.CSSProperties;
 
@@ -137,7 +137,7 @@ export default function OutpostPage() {
               maxWidth: 620,
               fontSize: 18,
               lineHeight: 1.6,
-              color: "var(--dd-text-mid, #A8A8A8)",
+              color: "var(--dd-text-mid, #BCBCCA)",
             }}
           >
             Finding leads, verifying them, and sending used to mean three
@@ -192,7 +192,7 @@ export default function OutpostPage() {
                   gap: 14,
                   fontSize: 17,
                   lineHeight: 1.55,
-                  color: "var(--dd-text-high, #F5F5F5)",
+                  color: "var(--dd-text-high, #F1F1F8)",
                 }}
               >
                 <span
@@ -223,7 +223,7 @@ export default function OutpostPage() {
         <div className="container" style={{ maxWidth: "var(--dd-container-max, 1280px)" }}>
           <div style={{ maxWidth: 680 }}>
             <h2 className="op-section-label">HOW YOU PAY</h2>
-            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F5F5F5)", margin: 0 }}>
+            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F1F1F8)", margin: 0 }}>
               Two balances, no subscription trap. One lead credit per lead
               sourced, with enrichment and verification included. One email
               credit per send. Credits roll over and never expire. Every
@@ -246,7 +246,7 @@ export default function OutpostPage() {
                   style={{
                     fontSize: 13,
                     letterSpacing: "0.04em",
-                    color: "var(--dd-text-high, #F5F5F5)",
+                    color: "var(--dd-text-high, #F1F1F8)",
                     border: "1px solid var(--dd-border-strong, rgba(255,255,255,0.16))",
                     borderRadius: 999,
                     padding: "9px 16px",
@@ -270,7 +270,7 @@ export default function OutpostPage() {
         <div className="container" style={{ maxWidth: "var(--dd-container-max, 1280px)" }}>
           <div style={{ maxWidth: 680 }}>
             <h2 className="op-section-label">BRING YOUR OWN, OR NOT</h2>
-            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F5F5F5)", margin: 0 }}>
+            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F1F1F8)", margin: 0 }}>
               Connect your own Apollo, FullEnrich, ZeroBounce and Amazon SES
               accounts and Outpost runs on top of them for a small platform
               fee. Or use ours and skip the setup entirely.
@@ -289,7 +289,7 @@ export default function OutpostPage() {
         <div className="container" style={{ maxWidth: "var(--dd-container-max, 1280px)" }}>
           <div style={{ maxWidth: 680 }}>
             <h2 className="op-section-label">YOUR OWN VERSION</h2>
-            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F5F5F5)", margin: 0 }}>
+            <p style={{ fontSize: 19, lineHeight: 1.6, color: "var(--dd-text-high, #F1F1F8)", margin: 0 }}>
               We also build Outpost as your own product: your brand, your
               domain, your workflow, the same engine underneath. Built and run
               by us.
@@ -321,7 +321,7 @@ export default function OutpostPage() {
               className="op-cta-primary"
               style={{
                 background: "var(--page-accent)",
-                color: "#0A0A0A",
+                color: "#0B0A10",
                 padding: "15px 28px",
                 borderRadius: 999,
                 fontWeight: 600,

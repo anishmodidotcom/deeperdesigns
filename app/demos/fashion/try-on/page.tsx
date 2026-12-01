@@ -55,14 +55,14 @@ export default function TryOnDemo() {
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
         {/* toggle */}
-        <div style={{ position: "absolute", top: 12, left: 12, display: "flex", background: "rgba(10,10,10,0.55)", backdropFilter: "blur(8px)", borderRadius: 999, padding: 3 }}>
+        <div style={{ position: "absolute", top: 12, left: 12, display: "flex", background: "rgba(11, 10, 16,0.55)", backdropFilter: "blur(8px)", borderRadius: 999, padding: 3 }}>
           {["Your photo", "On you"].map((t, i) => (
-            <span key={t} style={{ fontSize: 12, fontWeight: 600, padding: "5px 13px", borderRadius: 999, color: i === 1 ? "#0A0A0A" : "#E8DCE3", background: i === 1 ? ACCENT : "transparent" }}>{t}</span>
+            <span key={t} style={{ fontSize: 12, fontWeight: 600, padding: "5px 13px", borderRadius: 999, color: i === 1 ? "#0B0A10" : "#E8DCE3", background: i === 1 ? ACCENT : "transparent" }}>{t}</span>
           ))}
         </div>
         {/* see it move */}
-        <button type="button" style={{ position: "absolute", bottom: 14, left: 14, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12.5, fontWeight: 600, color: "#0A0A0A", background: "#F6EEF2", borderRadius: 999, padding: "8px 14px", border: "none", cursor: "pointer" }}>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+        <button type="button" style={{ position: "absolute", bottom: 14, left: 14, display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12.5, fontWeight: 600, color: "#0B0A10", background: "#F6EEF2", borderRadius: 999, padding: "8px 14px", border: "none", cursor: "pointer" }}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#0B0A10" aria-hidden><path d="M8 5v14l11-7z" /></svg>
           See it move
         </button>
       </div>
@@ -80,7 +80,7 @@ export default function TryOnDemo() {
 
       {/* Actions */}
       <div style={{ padding: "14px 14px 22px", display: "flex", gap: 10 }}>
-        <button type="button" style={{ flex: 1, background: ACCENT, color: "#0A0A0A", fontSize: 15, fontWeight: 600, padding: "14px", borderRadius: 14, border: "none", cursor: "pointer" }}>
+        <button type="button" style={{ flex: 1, background: ACCENT, color: "#0B0A10", fontSize: 15, fontWeight: 600, padding: "14px", borderRadius: 14, border: "none", cursor: "pointer" }}>
           Add to cart
         </button>
         <button type="button" style={{ width: 56, background: "transparent", color: "#25D366", border: "1px solid rgba(37,211,102,0.5)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>

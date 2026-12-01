@@ -473,20 +473,20 @@ const CSS = `
 .ac-step-n { grid-row: 1 / 3; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); font-size: 11px; display: grid; place-items: center; color: var(--fg-dim); font-variant-numeric: tabular-nums; }
 .ac-step-name { font-size: 13px; font-weight: 500; color: var(--fg-muted); }
 .ac-step-agent { font-size: 11px; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ac-steps li.is-done .ac-step-n { background: var(--room); border-color: var(--room); color: #0A0A0A; }
+.ac-steps li.is-done .ac-step-n { background: var(--room); border-color: var(--room); color: #0B0A10; }
 .ac-steps li.is-on .ac-step-n { border-color: var(--room); color: var(--fg); }
 .ac-steps li.is-on .ac-step-name, .ac-steps li.is-done .ac-step-name { color: var(--fg); }
 .ac-ctl { display: flex; align-items: center; gap: 6px; }
 .ac-ctl button { height: 32px; min-width: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--fg-muted); display: grid; place-items: center; padding: 0 10px; font-size: 13px; }
 .ac-ctl button:disabled { opacity: 0.35; }
-.ac-ctl .ac-play { background: var(--room); border-color: var(--room); color: #0A0A0A; font-weight: 500; min-width: 92px; }
+.ac-ctl .ac-play { background: var(--room); border-color: var(--room); color: #0B0A10; font-weight: 500; min-width: 92px; }
 
 .ac-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0; }
 .ac-phone { margin: 20px; border: 1px solid var(--border-strong); border-radius: 26px; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; height: 520px; }
 .ac-phone-top { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
 .ac-phone-top strong { display: block; font-size: 14px; font-weight: 500; }
 .ac-phone-top small { font-size: 11px; color: var(--fg-dim); }
-.ac-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--room); color: #0A0A0A; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+.ac-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--room); color: #0B0A10; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
 .ac-chat { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
 .ac-msg { max-width: 86%; padding: 9px 11px 6px; border-radius: 12px; font-size: 13px; line-height: 1.45; animation: acIn 380ms cubic-bezier(.16,1,.3,1) both; }
 .ac-msg p { margin: 0 0 4px; }
@@ -571,7 +571,7 @@ const CSS = `
 .ac-cert::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(0,0,0,0.18); border-radius: 4px; pointer-events: none; }
 .ac-cert-k { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5A3A; margin: 0 0 14px; }
 .ac-cert-name { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.05; margin: 0 0 6px; }
-.ac-cert-line { font-size: 13px; margin: 0 0 22px; color: #3A3A3A; }
+.ac-cert-line { font-size: 13px; margin: 0 0 22px; color: #3A3A48; }
 .ac-cert-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: #555; border-top: 1px solid rgba(0,0,0,0.15); padding-top: 10px; }
 .ac-cert-code { font-family: var(--font-geist-mono), ui-monospace, monospace; color: #1A1A1A; }
 .ac-stamp { position: absolute; top: 18px; right: 18px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9A5A00; border: 1.5px solid #9A5A00; border-radius: 6px; padding: 4px 8px; transform: rotate(-6deg); animation: acStamp 500ms cubic-bezier(.16,1,.3,1) both; }

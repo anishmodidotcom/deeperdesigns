@@ -62,7 +62,7 @@ export default function HomeStack() {
                 {g.items.map(it => (
                   <div key={it.name} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 16px", border: "1px solid var(--border)", borderRadius: "10px", background: "#FFFFFF" }}>
                     <Image src={it.logo} alt={it.name} width={20} height={20} />
-                    <span style={{ fontSize: "14px", color: "#0A0A0A" }}>{it.name}</span>
+                    <span style={{ fontSize: "14px", color: "#0B0A10" }}>{it.name}</span>
                   </div>
                 ))}
               </div>

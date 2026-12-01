@@ -18,10 +18,10 @@ const ENQ: { name: string; course: string; source: string; stage: Stage; active?
   { name: "Aarav Gupta", course: "JEE 2-Year", source: "Walk-in", stage: { label: "Demo booked", tone: ACCENT }, active: true },
   { name: "Diya Sharma", course: "NEET Dropper", source: "Instagram", stage: { label: "Contacted", tone: MONEY } },
   { name: "Kabir Singh", course: "Foundation IX", source: "Referral", stage: { label: "Admitted", tone: GOOD } },
-  { name: "Ananya Rao", course: "JEE 2-Year", source: "Website", stage: { label: "New", tone: "#8A8A8A" } },
+  { name: "Ananya Rao", course: "JEE 2-Year", source: "Website", stage: { label: "New", tone: "#7F7F8C" } },
   { name: "Vihaan Mehta", course: "NEET 1-Year", source: "Directory", stage: { label: "Contacted", tone: MONEY } },
   { name: "Ishita Nair", course: "Foundation X", source: "Walk-in", stage: { label: "Demo booked", tone: ACCENT } },
-  { name: "Reyansh Jain", course: "JEE Crash", source: "Instagram", stage: { label: "New", tone: "#8A8A8A" } },
+  { name: "Reyansh Jain", course: "JEE Crash", source: "Instagram", stage: { label: "New", tone: "#7F7F8C" } },
 ];
 
 const BATCHES = [
@@ -41,8 +41,8 @@ export default function AdmissionsDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -54,7 +54,7 @@ export default function AdmissionsDemo() {
         style={{
           width: 214,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -80,7 +80,7 @@ export default function AdmissionsDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(240,169,43,0.16)" : "transparent",
               }}
             >
@@ -97,11 +97,11 @@ export default function AdmissionsDemo() {
         <section style={{ width: 430, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.08)", display: "flex", flexDirection: "column", minHeight: 0 }}>
           <div style={{ padding: "20px 22px 12px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>Admissions Desk</h1>
-            <span style={{ fontSize: 12, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>104 OPEN</span>
+            <span style={{ fontSize: 12, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>104 OPEN</span>
           </div>
           <div style={{ padding: "0 22px 12px", display: "flex", gap: 8 }}>
             {["All", "New", "Demo booked", "Admitted"].map((f, i) => (
-              <span key={f} style={{ fontSize: 12, padding: "5px 12px", borderRadius: 999, color: i === 0 ? "#0A0A0A" : "#A8A8A8", background: i === 0 ? "#F5F5F5" : "transparent", border: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)", fontWeight: i === 0 ? 600 : 400, whiteSpace: "nowrap" }}>
+              <span key={f} style={{ fontSize: 12, padding: "5px 12px", borderRadius: 999, color: i === 0 ? "#0B0A10" : "#BCBCCA", background: i === 0 ? "#F1F1F8" : "transparent", border: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)", fontWeight: i === 0 ? 600 : 400, whiteSpace: "nowrap" }}>
                 {f}
               </span>
             ))}
@@ -125,7 +125,7 @@ export default function AdmissionsDemo() {
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ margin: 0, fontSize: 14, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{e.name}</p>
-                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#8A8A8A" }}>{e.course} · {e.source}</p>
+                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#7F7F8C" }}>{e.course} · {e.source}</p>
                 </div>
                 <span style={{ fontSize: 11, color: e.stage.tone, border: `1px solid ${e.stage.tone}`, borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>{e.stage.label}</span>
               </div>
@@ -139,13 +139,13 @@ export default function AdmissionsDemo() {
             <span style={{ width: 46, height: 46, borderRadius: "50%", background: "rgba(240,169,43,0.18)", color: ACCENT, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, fontWeight: 600 }}>AG</span>
             <div>
               <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600 }}>Aarav Gupta</h2>
-              <p style={{ margin: "3px 0 0", fontSize: 13, color: "#8A8A8A" }}>JEE 2-Year · parent +91 99XX 20184</p>
+              <p style={{ margin: "3px 0 0", fontSize: 13, color: "#7F7F8C" }}>JEE 2-Year · parent +91 99XX 20184</p>
             </div>
             <span style={{ marginLeft: "auto", fontSize: 12, color: ACCENT, border: `1px solid ${ACCENT}`, borderRadius: 999, padding: "5px 12px" }}>Demo: Sat 4 PM</span>
           </div>
 
           {/* Follow-up history */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, minHeight: 0 }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, minHeight: 0 }}>
             <p style={{ margin: "0 0 14px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.1em", color: ACCENT }}>FOLLOW-UP HISTORY</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
               {[
@@ -155,13 +155,13 @@ export default function AdmissionsDemo() {
                 ["Reminder queued", "Demo reminder, Sat 9 AM", "Next"],
               ].map(([t, d, day], i) => (
                 <div key={i} style={{ display: "flex", gap: 12 }}>
-                  <span style={{ width: 8, height: 8, marginTop: 5, borderRadius: "50%", background: i === 3 ? "#8A8A8A" : GOOD, flexShrink: 0 }} />
+                  <span style={{ width: 8, height: 8, marginTop: 5, borderRadius: "50%", background: i === 3 ? "#7F7F8C" : GOOD, flexShrink: 0 }} />
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
                       <span style={{ fontSize: 13.5, fontWeight: 600 }}>{t}</span>
-                      <span style={{ fontSize: 11.5, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>{day}</span>
+                      <span style={{ fontSize: 11.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>{day}</span>
                     </div>
-                    <p style={{ margin: "3px 0 0", fontSize: 12.5, color: "#A8A8A8" }}>{d}</p>
+                    <p style={{ margin: "3px 0 0", fontSize: 12.5, color: "#BCBCCA" }}>{d}</p>
                   </div>
                 </div>
               ))}
@@ -169,7 +169,7 @@ export default function AdmissionsDemo() {
           </div>
 
           {/* Batch fill */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 14px", fontSize: 13.5, fontWeight: 600 }}>Batch fill</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {BATCHES.map((b) => {

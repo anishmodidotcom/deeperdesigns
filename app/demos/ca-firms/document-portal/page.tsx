@@ -43,15 +43,15 @@ export default function DocumentPortalDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
         } as React.CSSProperties
       }
     >
-      <aside style={{ width: 214, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 214, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 13.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Mehta &amp; Assoc.</span>
@@ -59,7 +59,7 @@ export default function DocumentPortalDemo() {
         {NAV.map((n, i) => {
           const active = i === 0;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(109,90,207,0.18)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(109,90,207,0.18)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -71,7 +71,7 @@ export default function DocumentPortalDemo() {
         <section style={{ width: 410, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.08)", display: "flex", flexDirection: "column", minHeight: 0 }}>
           <div style={{ padding: "20px 22px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, letterSpacing: "-0.02em" }}>Documents</h1>
-            <span style={{ fontSize: 12, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>112 CLIENTS</span>
+            <span style={{ fontSize: 12, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>112 CLIENTS</span>
           </div>
           <div style={{ flex: 1, overflow: "hidden" }}>
             {CLIENTS.map((c) => {
@@ -82,7 +82,7 @@ export default function DocumentPortalDemo() {
                     <span style={{ fontSize: 14, fontWeight: 600 }}>{c.name}</span>
                     <span style={{ fontSize: 11.5, color: pct === 100 ? GOOD : WAIT, fontFamily: "var(--font-geist-mono), monospace" }}>{c.done}/{c.total}</span>
                   </div>
-                  <p style={{ margin: "3px 0 7px", fontSize: 12, color: "#8A8A8A" }}>{c.filing}</p>
+                  <p style={{ margin: "3px 0 7px", fontSize: 12, color: "#7F7F8C" }}>{c.filing}</p>
                   <div style={{ height: 6, borderRadius: 999, background: "#1B1B1B", overflow: "hidden" }}>
                     <div style={{ width: `${pct}%`, height: "100%", borderRadius: 999, background: pct === 100 ? GOOD : ACCENT }} />
                   </div>
@@ -95,10 +95,10 @@ export default function DocumentPortalDemo() {
         <section style={{ flex: 1, padding: "22px 26px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
             <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600 }}>Sundaram Textiles</h2>
-            <p style={{ margin: "3px 0 0", fontSize: 13, color: "#8A8A8A" }}>GSTR-3B March · due in 4 days</p>
+            <p style={{ margin: "3px 0 0", fontSize: 13, color: "#7F7F8C" }}>GSTR-3B March · due in 4 days</p>
           </div>
 
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1 }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1 }}>
             <p style={{ margin: "0 0 14px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.1em", color: ACCENT }}>REQUEST CHECKLIST</p>
             <div style={{ display: "flex", flexDirection: "column" }}>
               {CHECKLIST.map((c) => (
@@ -117,11 +117,11 @@ export default function DocumentPortalDemo() {
             </div>
           </div>
 
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 18px", display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 18px", display: "flex", alignItems: "center", gap: 12 }}>
             <span style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(37,211,102,0.14)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366" aria-hidden><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Z" /></svg>
             </span>
-            <p style={{ margin: 0, fontSize: 12.5, color: "#A8A8A8" }}>Reminder for bank statement and e-way bill summary sent on WhatsApp, 2nd nudge scheduled tomorrow.</p>
+            <p style={{ margin: 0, fontSize: 12.5, color: "#BCBCCA" }}>Reminder for bank statement and e-way bill summary sent on WhatsApp, 2nd nudge scheduled tomorrow.</p>
           </div>
         </section>
       </div>

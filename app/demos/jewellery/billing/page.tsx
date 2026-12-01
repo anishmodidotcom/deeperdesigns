@@ -30,8 +30,8 @@ export default function BillingDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -43,7 +43,7 @@ export default function BillingDemo() {
         style={{
           width: 210,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -69,7 +69,7 @@ export default function BillingDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(201,162,39,0.16)" : "transparent",
               }}
             >
@@ -91,9 +91,9 @@ export default function BillingDemo() {
               ["GOLD 24K", "Rs 7,838 / g"],
               ["SILVER", "Rs 94.6 / g"],
             ].map(([k, v], i) => (
-              <div key={k} style={{ background: "#111111", border: "1px solid rgba(201,162,39,0.25)", borderRadius: 11, padding: "8px 14px" }}>
-                <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
-                <p style={{ margin: "4px 0 0", fontSize: 14, fontWeight: 600, color: i === 2 ? "#F5F5F5" : MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{v}</p>
+              <div key={k} style={{ background: "#15151F", border: "1px solid rgba(201,162,39,0.25)", borderRadius: 11, padding: "8px 14px" }}>
+                <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
+                <p style={{ margin: "4px 0 0", fontSize: 14, fontWeight: 600, color: i === 2 ? "#F1F1F8" : MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{v}</p>
               </div>
             ))}
             <span style={{ alignSelf: "center", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: GOOD, fontFamily: "var(--font-geist-mono), monospace" }}>
@@ -104,7 +104,7 @@ export default function BillingDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.65fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Item table */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Items</p>
               <span style={{ fontSize: 12, color: ACCENT, border: `1px solid ${ACCENT}`, borderRadius: 999, padding: "3px 11px" }}>+ Add piece</span>
@@ -113,18 +113,18 @@ export default function BillingDemo() {
               <thead>
                 <tr>
                   {["Piece", "Karat", "Gross", "Net", "MC", "Amount"].map((th, i) => (
-                    <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.06em", color: "#6B6B6B", fontWeight: 500, padding: "0 0 9px", textAlign: i === 0 ? "left" : "right" }}>{th}</th>
+                    <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.06em", color: "#7F7F8C", fontWeight: 500, padding: "0 0 9px", textAlign: i === 0 ? "left" : "right" }}>{th}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {ITEMS.map((it) => (
                   <tr key={it.name} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                    <td style={{ fontSize: 13, padding: "11px 0", color: "#F5F5F5" }}>{it.name}</td>
-                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{it.karat}</td>
-                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{it.gross}</td>
-                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{it.net}</td>
-                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{it.mc}</td>
+                    <td style={{ fontSize: 13, padding: "11px 0", color: "#F1F1F8" }}>{it.name}</td>
+                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{it.karat}</td>
+                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{it.gross}</td>
+                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{it.net}</td>
+                    <td style={{ fontSize: 12.5, textAlign: "right", color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{it.mc}</td>
                     <td style={{ fontSize: 12.5, textAlign: "right", color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{it.amount}</td>
                   </tr>
                 ))}
@@ -132,16 +132,16 @@ export default function BillingDemo() {
             </table>
 
             <div style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-              <p style={{ margin: "0 0 10px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#6B6B6B" }}>OLD-GOLD EXCHANGE</p>
+              <p style={{ margin: "0 0 10px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 10, letterSpacing: "0.08em", color: "#7F7F8C" }}>OLD-GOLD EXCHANGE</p>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
-                <span style={{ color: "#A8A8A8" }}>Old 22K returned · 18.20 g net</span>
+                <span style={{ color: "#BCBCCA" }}>Old 22K returned · 18.20 g net</span>
                 <span style={{ color: "#E5847C", fontFamily: "var(--font-geist-mono), monospace" }}>- Rs 1,30,750</span>
               </div>
             </div>
           </div>
 
           {/* Bill summary */}
-          <div style={{ background: "#111111", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
+          <div style={{ background: "#15151F", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
             <p style={{ margin: "0 0 16px", fontSize: 13.5, fontWeight: 600 }}>Bill summary</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 11, flex: 1 }}>
               {[
@@ -152,7 +152,7 @@ export default function BillingDemo() {
                 ["HUID logged", "4 pieces"],
               ].map(([k, v]) => (
                 <div key={k} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                  <span style={{ fontSize: 13, color: "#A8A8A8" }}>{k}</span>
+                  <span style={{ fontSize: 13, color: "#BCBCCA" }}>{k}</span>
                   <span style={{ fontSize: 13, color: k === "HUID logged" ? GOOD : "#E8E8E8", fontFamily: "var(--font-geist-mono), monospace" }}>{v}</span>
                 </div>
               ))}
@@ -163,7 +163,7 @@ export default function BillingDemo() {
                 <span style={{ fontSize: 24, fontWeight: 600, color: MONEY, fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "-0.01em" }}>Rs 2,25,385</span>
               </div>
             </div>
-            <button type="button" style={{ marginTop: 16, width: "100%", background: ACCENT, color: "#0A0A0A", fontSize: 14.5, fontWeight: 600, padding: "13px", borderRadius: 12, border: "none", cursor: "pointer" }}>
+            <button type="button" style={{ marginTop: 16, width: "100%", background: ACCENT, color: "#0B0A10", fontSize: 14.5, fontWeight: 600, padding: "13px", borderRadius: 12, border: "none", cursor: "pointer" }}>
               Generate GST bill
             </button>
           </div>
