@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Deeper Designs · Custom tools for Indian businesses",
-    description: "Custom digital tools and operational systems for ambitious Indian businesses. From ₹25,000.",
+    description: "Custom digital tools and operational systems for ambitious Indian businesses.",
     images: ["/brand/og-deeperdesigns.png"],
   },
   // v30.2: the DD monogram from brand/v1 replaces the set that had been

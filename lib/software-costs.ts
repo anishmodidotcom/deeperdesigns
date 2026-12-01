@@ -8,7 +8,9 @@
 // available were third-party blog claims, which do not meet the bar.
 //
 // Build figures are Deeper Designs' own published tiers from /services, not
-// invented numbers, expressed as ranges.
+// invented numbers, expressed as ranges. Since 2 Dec 2026 they are the
+// services page's "Typical range" (bottom about 30% under our lowest real
+// quote, per Anish's price decision).
 
 export type CostRow = {
   id: string;
@@ -38,7 +40,7 @@ export const COST_ROWS: CostRow[] = [
     source: "zoho.com",
     sourceUrl: "https://www.zoho.com/crm/zohocrm-pricing.html",
     verifiedOn: "2026-08-30",
-    buildLow: 100000,
+    buildLow: 70000,
     buildHigh: 300000,
     buildTier: "Custom build",
   },
@@ -53,7 +55,7 @@ export const COST_ROWS: CostRow[] = [
     sourceUrl:
       "https://www.microsoft.com/en-in/power-platform/products/power-bi/pricing",
     verifiedOn: "2026-08-30",
-    buildLow: 25000,
+    buildLow: 17500,
     buildHigh: 100000,
     buildTier: "Single tool",
   },
@@ -69,7 +71,7 @@ export const COST_ROWS: CostRow[] = [
     source: "greythr.com",
     sourceUrl: "https://www.greythr.com/pricing/",
     verifiedOn: "2026-08-30",
-    buildLow: 100000,
+    buildLow: 70000,
     buildHigh: 300000,
     buildTier: "Custom build",
   },

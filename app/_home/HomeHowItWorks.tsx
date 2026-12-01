@@ -34,7 +34,7 @@ const POINTS = [
   {
     icon: <IconCalculator />,
     lead: "The economics decide the build",
-    body: "If building it will not pay for itself, we tell you, and we do not build it.",
+    body: "Every quote shows how the system pays you back: lower costs, better margins or more revenue.",
   },
   {
     icon: <IconFlask />,

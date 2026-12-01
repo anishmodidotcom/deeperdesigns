@@ -48,9 +48,10 @@ export default function HomeHero({ hook, forced = false }: { hook: number; force
           <p className="dd-label-sm" style={{ marginTop: 28 }}>
             A working prototype in as little as seven days.
           </p>
-          {/* v22.1: the starting price, same quiet treatment. */}
+          {/* Price decision (Anish, 2 Dec 2026): no prices on the home page.
+              The starting price line becomes how every quote is made. */}
           <p className="dd-label-sm" style={{ marginTop: 8 }}>
-            Small tools start at ₹25,000. You get the exact number before we start.
+            Every quote shows how the system pays you back: lower costs, better margins or more revenue.
           </p>
         </div>
         <div className="hero-card">

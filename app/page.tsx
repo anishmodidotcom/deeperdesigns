@@ -32,7 +32,7 @@ import HomeCTA from "./_home/HomeCTA";
 export const metadata: Metadata = {
   title: "Deeper Designs · Software that quietly runs your business",
   description:
-    "We build working tools for how your business actually runs. Enquiries answered, follow-ups that never slip, payments chased without you. From ₹25,000.",
+    "We build working tools for how your business actually runs. Enquiries answered, follow-ups that never slip, payments chased without you.",
   // v40: the India home's one home is .in. Once deeperdesigns.studio is
   // live, hreflang points UAE searchers at its root.
   alternates: {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Deeper Designs · Software that quietly runs your business",
     siteName: "Deeper Designs",
-    description: "Working tools for how your business actually runs. Enquiries answered, follow-ups that never slip. From ₹25,000.",
+    description: "Working tools for how your business actually runs. Enquiries answered, follow-ups that never slip.",
     url: "https://www.deeperdesigns.in/",
     type: "website",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Deeper Designs · Custom tools, built around how your business actually works." }],
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Deeper Designs · Software that quietly runs your business",
-    description: "Working tools for how your business actually runs. Enquiries answered, follow-ups that never slip. From ₹25,000.",
+    description: "Working tools for how your business actually runs. Enquiries answered, follow-ups that never slip.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };

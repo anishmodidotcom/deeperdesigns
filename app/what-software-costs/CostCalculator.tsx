@@ -106,7 +106,7 @@ export default function CostCalculator() {
           <p className="calc-out-value" style={{ color: "var(--accent)" }}>
             {formatInr(row.buildLow)} to {formatInr(row.buildHigh)}
           </p>
-          <p className="calc-out-note">{row.buildTier}, one time</p>
+          <p className="calc-out-note">{row.buildTier}, typical range, one time</p>
         </div>
       </div>
 

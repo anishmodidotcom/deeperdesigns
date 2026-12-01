@@ -12,8 +12,8 @@
 //   SleekFlow, "AI agent cost UAE" (updated 19 Nov 2026): agency-built
 //   agents typically start around AED 55,000.
 //
-// The site shows only three "from" prices and the fixed-quote line; the
-// full list is for proposals. Nothing reaches production until Anish
+// The site shows three "Typical range" prices and the quote line; the full
+// list is for proposals and is unchanged. Nothing reaches production until Anish
 // picks an option: the page is noindex until UAE_PRICES_APPROVED.
 
 // Approved by Anish, 30 Nov 2026: option B.
@@ -58,17 +58,32 @@ const LIST: Record<"A" | "B", UaePrice[]> = {
 /** The full list, for proposals. */
 export const UAE_PRICES: UaePrice[] = LIST[UAE_PRICE_OPTION];
 
-/** What the site shows: three "from" prices. */
+/** What the site shows: three typical ranges.
+ *  Price decision (Anish, 2 Dec 2026): the bottom of each range sits about
+ *  30% under our lowest real quote for that item, rounded down to the
+ *  nearest AED 500, so owners with raw ideas are not scared off; real
+ *  quotes go up from there, never down. The top is the item's list price.
+ *  Option B: prototype 3,000 x 0.7 = 2,100, shown 2,000; single system
+ *  9,500 x 0.7 = 6,650, shown 6,500; e-invoicing readiness 4,500 x 0.7 =
+ *  3,150, shown 3,000. */
 const FROM: Record<"A" | "B", Record<string, string>> = {
-  A: { prototype: "From AED 4,500", single: "From AED 12,000", einvoice: "From AED 7,500" },
-  B: { prototype: "From AED 3,000", single: "From AED 9,500", einvoice: "From AED 4,500" },
+  A: { prototype: "AED 3,000 to 4,500", single: "AED 8,000 to 30,000", einvoice: "AED 5,000 to 7,500" },
+  B: { prototype: "AED 2,000 to 3,000", single: "AED 6,500 to 25,000", einvoice: "AED 3,000 to 4,500" },
+};
+
+// On the site no "starts at" figure sits in the body copy either; the
+// proposal list keeps it.
+const SITE_BODY: Record<string, string> = {
+  einvoice:
+    "Your invoicing and accounting data cleaned, a provider shortlist, and a connection plan. The connection build is quoted separately.",
 };
 
 export const UAE_SITE_PRICES: UaePrice[] = ["prototype", "single", "einvoice"].map((id) => {
   const p = UAE_PRICES.find((x) => x.id === id) as UaePrice;
-  return { ...p, price: FROM[UAE_PRICE_OPTION][id] };
+  return { ...p, price: FROM[UAE_PRICE_OPTION][id], body: SITE_BODY[id] ?? p.body };
 });
 
-// Anish's rule: whatever we build should save the client money within the
-// first year. This line sits under the three "from" prices.
-export const UAE_QUOTE_LINE = "Every build is scoped to pay for itself within the first year. The free AI audit gives you the number.";
+// Anish's philosophy (2 Dec 2026): payback is shown in every quote, not
+// promised. This line sits under the three typical ranges.
+export const UAE_QUOTE_LINE =
+  "Every quote shows how the system pays you back: lower costs, better margins or more revenue. The free AI audit gives you the first number.";

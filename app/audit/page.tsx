@@ -271,8 +271,8 @@ export default async function AuditPage({
               textWrap: "pretty",
             }}
           >
-            If building it will not pay for itself, we tell you. And we do not
-            build it.
+            Every quote shows how the system pays you back: lower costs, better
+            margins or more revenue.
           </p>
         </div>
       </section>

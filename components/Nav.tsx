@@ -704,7 +704,13 @@ type="button"               aria-label="Close menu"
       {/* Mobile media-query toggle stays as a plain <style> block (v12
           pattern: never re-introduce styled-jsx). */}
       <style>{`
-        @media (max-width: 768px) {
+        /* v45: Sora runs wider than the old face. Links never wrap, the
+           gaps tighten on smaller laptops, and below 1260px the menu
+           button takes over, as on a phone, instead of the links
+           breaking onto two or three lines. */
+        .nav-desktop { gap: clamp(16px, 1.5vw, 32px) !important; }
+        .nav-desktop a, .nav-desktop button { white-space: nowrap; }
+        @media (max-width: 1260px) {
           .nav-desktop { display: none !important; }
           /* v28.1: the hamburger was 38px, under the 44px minimum tap
              target, and it is the primary navigation control on a phone.

@@ -100,7 +100,7 @@ const DOORS = [
     source: { label: "Pemo SME Spend Index, Q3 2026", href: "https://menafn.com/1111963407/The-UAEs-AI-Adoption-Is-A-World-Record-Paying-For-It-Is-Another-Story" },
   },
   {
-    title: "Hearing about agents every week? Start with one system that pays for itself.",
+    title: "Hearing about agents every week? Start with one system, and see how it pays you back.",
     body: "Real estate, professional services, trading, clinics, logistics, retail and F&B. The free AI audit finds the first build worth doing, and tells you if there is none yet.",
   },
   {
@@ -379,10 +379,10 @@ export default async function UaeHome() {
       {/* Prices */}
       <section className="uae-section" id="prices">
         <div className="container">
-          <h2 className="uae-h2">{renderSerif("Fixed prices, {serif}in dirhams.{/serif}")}</h2>
+          <h2 className="uae-h2">{renderSerif("Typical ranges, {serif}in dirhams.{/serif}")}</h2>
           <p className="uae-body">A fraction of a Dubai agency quote, and agreed in writing before we start.</p>
-          {/* v40: the site shows three "from" prices; the full list is for
-              proposals (lib/uae-prices.ts). */}
+          {/* The site shows three typical ranges (Anish, 2 Dec 2026); the
+              full list is for proposals (lib/uae-prices.ts). */}
           <ul className="uae-prices">
             {UAE_SITE_PRICES.map((p) => (
               <li key={p.name}>
@@ -390,7 +390,10 @@ export default async function UaeHome() {
                   <h3>{p.name}</h3>
                   <p>{p.body}</p>
                 </div>
-                <p className="uae-price">{p.price}</p>
+                <div>
+                  <p className="dd-label-sm uae-range">Typical range</p>
+                  <p className="uae-price">{p.price}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -433,7 +436,7 @@ export default async function UaeHome() {
           <h2 className="uae-h2">{renderSerif("Start with the free AI audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
             Thirty minutes. The person who builds it is on the call. You tell us what you want to improve; we tell you
-            which number to move first and what it would take. If building will not pay for itself, we say so.
+            which number to move first and what it would take. Every quote shows how the system pays you back: lower costs, better margins or more revenue.
           </p>
           <div className="uae-actions">
             <AuditButton label="Book your free AI audit" />
@@ -513,7 +516,8 @@ export default async function UaeHome() {
         .uae-prices h3 { font-size: 13px !important; font-family: var(--font-geist-mono); font-weight: 400 !important; letter-spacing: 0.1em !important; text-transform: uppercase; margin: 0 0 8px; }
         .uae-prices p { font-size: 15px; line-height: 1.55; color: var(--muted-80); margin: 0; max-width: 620px; }
         .uae-quote { font-size: 17px; color: var(--fg); margin: 24px 0 0; }
-        .uae-price { font-size: clamp(30px, 3vw, 40px) !important; font-weight: 700 !important; letter-spacing: -0.04em; color: var(--paper) !important; white-space: nowrap; text-align: left; }
+        .uae-prices .uae-range { font-size: 11px; color: var(--muted-75); margin: 0 0 6px; }
+        .uae-price { font-size: clamp(26px, 2.2vw, 32px) !important; font-weight: 700 !important; letter-spacing: -0.04em; color: var(--paper) !important; white-space: normal; text-wrap: balance; text-align: left; }
 
         .uae-founder { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; }
         .uae-founder-photo img { width: 100%; height: auto; border-radius: 14px; display: block; filter: grayscale(1); }

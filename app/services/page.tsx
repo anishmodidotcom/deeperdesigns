@@ -7,11 +7,11 @@ import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
-  description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+  description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
   alternates: { canonical: "https://www.deeperdesigns.in/services" },
   openGraph: {
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
     url: "https://www.deeperdesigns.in/services",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Services · Deeper Designs" }],
@@ -20,26 +20,32 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. Typical ranges, and every quote shows how the system pays you back.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };
 
 // v25.5: priceFrom carries the machine-readable number for the JSON-LD
-// Offer. schema.org price must be a number, and the human label ("From
-// ₹25,000", "₹1L to ₹3L") is not one, so the old markup was invalid. The
-// display copy in `price` is unchanged.
+// Offer. schema.org price must be a number, and the human label is not.
+//
+// Price decision (Anish, 2 Dec 2026): each tier shows a "Typical range".
+// The bottom sits about 30% under our lowest real quote for that tier
+// (From ₹25,000, ₹1L, ₹3L, ₹10L), so owners with raw ideas are not scared
+// off; real quotes go up from there, never down. The top is the tier's
+// existing upper figure.
 const TIERS: {
   name: string;
   price: string;
   priceFrom: number;
+  priceTo?: number;
   body: string;
   examples: string[];
 }[] = [
   {
     name: "Single tool",
-    price: "From ₹25,000",
-    priceFrom: 25000,
+    price: "₹17,500 to ₹1L",
+    priceFrom: 17500,
+    priceTo: 100000,
     body: "A quiz. A calculator. A small dashboard. One focused tool that quietly removes a daily headache.",
     examples: [
       "A collections reminder system that chases every unpaid invoice on WhatsApp with the payment link included.",
@@ -49,8 +55,9 @@ const TIERS: {
   },
   {
     name: "Custom build",
-    price: "₹1L to ₹3L",
-    priceFrom: 100000,
+    price: "₹70,000 to ₹3L",
+    priceFrom: 70000,
+    priceTo: 300000,
     body: "Configurators, AI tools, brand sites built to convert. The kind of work that turns visitors into buyers.",
     examples: [
       "A quotation engine for a manufacturer: specification in, branded GST quote out in minutes, with approvals.",
@@ -60,8 +67,9 @@ const TIERS: {
   },
   {
     name: "Multi-tool system",
-    price: "₹3L to ₹10L",
-    priceFrom: 300000,
+    price: "₹2.1L to ₹10L",
+    priceFrom: 210000,
+    priceTo: 1000000,
     body: "A portal and a dashboard. A site, a booking flow, and an inventory brain. Multiple parts, designed to work together.",
     examples: [
       "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to the accounts.",
@@ -71,8 +79,8 @@ const TIERS: {
   },
   {
     name: "Operational redesign",
-    price: "₹10L+",
-    priceFrom: 1000000,
+    price: "₹7L+",
+    priceFrom: 700000,
     body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
     examples: [
       "A manufacturer's enquiry-to-invoice: lead filter, quotation, production job cards, job-work challans, dispatch and collections, with the owner's numbers on one screen.",
@@ -109,6 +117,7 @@ const SERVICES_LD = {
           "@type": "PriceSpecification",
           priceCurrency: "INR",
           minPrice: t.priceFrom,
+          ...(t.priceTo ? { maxPrice: t.priceTo } : {}),
           valueAddedTaxIncluded: false,
         },
       },
@@ -166,12 +175,12 @@ export default function Services() {
                 margin: "0 0 40px",
               }}
             >
-              One price, agreed in writing before we start.
+              One price, agreed in writing before we start. Every quote shows how the system pays you back: lower costs, better margins or more revenue.
             </p>
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
             <AnishNote
-              text="The price ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
+              text="The typical ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
               align="left"
               variant="margin"
             />
@@ -180,6 +189,7 @@ export default function Services() {
             {TIERS.map(t => (
               <div key={t.name} style={{ background: "var(--bg)", padding: "48px 32px" }}>
                 <h3 style={{ fontSize: "var(--fs-h3)", fontWeight: 500, marginBottom: "12px" }}>{t.name}</h3>
+                <p className="dd-label-sm" style={{ margin: "0 0 6px" }}>Typical range</p>
                 <p style={{ fontSize: "28px", color: "var(--accent)", marginBottom: "24px", fontWeight: 500 }}>{t.price}</p>
                 <p style={{ fontSize: "15px", color: "var(--fg-muted)", lineHeight: 1.6 }}>{t.body}</p>
                 <p style={{
