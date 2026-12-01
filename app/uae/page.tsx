@@ -4,6 +4,7 @@ import Image from "next/image";
 import AgentShelf from "@/components/system/AgentShelf";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, ChartCard, Ghost, Strip } from "@/components/brand/Surfaces";
 import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
 import { isUaeHost, IN_ORIGIN, UAE_ORIGIN } from "@/lib/region";
@@ -158,7 +159,7 @@ const COMPARE = [
   { row: "How much it does", theirs: "One task per agent", ours: "Many agents in one system, handing work to each other" },
   { row: "Where it sits", theirs: "Next to your business, waiting to be fed", ours: "Inside it, connected to your WhatsApp, CRM and accounts" },
   { row: "Whose rules", theirs: "The platform's defaults", ours: "Your rules, your approvals, your price list" },
-  { row: "Your data", theirs: "Hosted by the platform, in the UAE", ours: "In your own accounts, and can be stored in the UAE. Every system can switch AI providers" },
+  { row: "Your data", theirs: "Hosted by the platform", ours: "In your own accounts, and can be stored in the UAE. Every system can switch AI providers" },
   { row: "When something breaks", theirs: "A support queue", ours: "A written protocol for every block, and a person who answers" },
   { row: "What it costs", theirs: "Free credits, then usage packages", ours: "A fixed price in dirhams, agreed in writing before we start" },
 ];
@@ -176,7 +177,12 @@ export default async function UaeHome() {
 
       {/* Hero */}
       <section className="uae-hero">
-        <div className="container">
+        {/* v45: dd/studio atmosphere and the floating chart card (Sample data). */}
+        <Blob tone="warm" style={{ width: 560, height: 560, right: -140, top: -160 }} />
+        <Ghost text="systems" size="clamp(160px, 23vw, 330px)" style={{ top: 120 }} />
+        <div className="container" style={{ position: "relative" }}>
+          <div className="uae-hero-grid">
+          <div className="uae-hero-copy">
           <p className="uae-place mono">Dubai and Delhi</p>
           <h1 className="uae-h1">
             {renderSerif("Ready-made agents do one task. {serif}We build the system they work in.{/serif}")}
@@ -196,6 +202,16 @@ export default async function UaeHome() {
           <p className="uae-fine uae-fine-link">
             <WhatsAppLink />
           </p>
+          </div>
+          <div className="uae-hero-card">
+            <ChartCard
+              label="Collected this week"
+              amount="AED 84,200"
+              caption="with nobody chasing a single invoice"
+              approval="Discount 12% on Q-1182"
+            />
+          </div>
+          </div>
           <div className="uae-stage">
             <SystemMap
               tools={TOOLS}
@@ -208,6 +224,9 @@ export default async function UaeHome() {
           </div>
         </div>
       </section>
+
+      {/* v45: the lime strip, straight after the hero. */}
+      <Strip items={["Strategy before software", "Fixed price", "You own the system", "One business OS"]} />
 
       {/* Four ways in */}
       <section className="uae-section">
@@ -424,8 +443,12 @@ export default async function UaeHome() {
       </section>
 
       <style>{`
-        .uae { --uae-gold: #C9921F; }
-        .uae-hero { padding: 40px 0 0; }
+        .uae { --uae-gold: var(--tangerine); }
+        .uae-hero { position: relative; overflow: hidden; padding: 40px 0 0; }
+        .uae-hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+        .uae-hero-copy { flex: 1 1 680px; min-width: 0; }
+        .uae-hero-card { flex: 1 1 360px; min-width: 0; max-width: 470px; }
+        @media (max-width: 767px) { .uae-hero-card { display: none; } }
         .uae-place {
           font-size: 11px;
           letter-spacing: 0.14em;
@@ -434,10 +457,10 @@ export default async function UaeHome() {
           margin: 0 0 24px;
         }
         .uae-h1 {
-          font-size: var(--fs-display);
-          font-weight: 500;
-          line-height: 1.02;
-          letter-spacing: -0.025em;
+          font-size: clamp(44px, 5.4vw, 80px);
+          font-weight: 700;
+          line-height: 0.98;
+          letter-spacing: -0.055em;
           max-width: 1040px;
           margin: 0 0 28px;
         }
@@ -449,11 +472,11 @@ export default async function UaeHome() {
         .uae-stage { margin-top: 64px; }
 
         .uae-section { padding: var(--section-py) 0 0; }
-        .uae-h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 20px; max-width: 900px; }
+        .uae-h2 { font-size: var(--fs-h1); margin: 0 0 20px; max-width: 1000px; }
         .uae-body { font-size: 17px; line-height: 1.65; color: var(--fg-muted); max-width: 720px; margin: 0 0 32px; }
 
-        .uae-dates { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-        .uae-dates li { background: var(--bg-elev); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; }
+        .uae-dates { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .uae-dates li { background: var(--tile-75); border: 1px solid var(--line); border-radius: var(--radius-tile); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
         .uae-date { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin: 0; color: var(--fg); }
         .uae-dates li:last-child .uae-date { color: var(--uae-gold); }
         .uae-date-text { font-size: 15px; line-height: 1.55; color: var(--fg-muted); margin: 0; flex: 1; }
@@ -467,7 +490,7 @@ export default async function UaeHome() {
         .uae-table tbody th { font-weight: 500; color: var(--fg); width: 22%; }
         .uae-table td { color: var(--fg-muted); }
         .uae-table td:last-child { color: var(--fg); background: rgba(0, 191, 255,0.05); }
-        .uae-package { margin-top: 32px; padding: 28px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 14px; background: var(--bg-elev); max-width: 860px; }
+        .uae-package { margin-top: 32px; padding: 28px; border: 1px solid var(--line-glass); border-radius: var(--radius-tile); background: linear-gradient(135deg, var(--glass-top), var(--glass-bottom)); box-shadow: var(--shadow-glass); max-width: 860px; }
         .uae-package h3 { font-size: 20px; font-weight: 500; margin: 0 0 10px; }
         .uae-package p { font-size: 15px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
 
@@ -477,15 +500,20 @@ export default async function UaeHome() {
         .uae-when { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--fg); margin: 0 0 8px; }
         .uae-what { font-size: 15px; line-height: 1.55; color: var(--fg-muted); margin: 0; }
 
-        .uae-lab { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding: 36px; border: 1px solid var(--border); border-left: 3px solid var(--uae-gold); border-radius: 16px; background: var(--bg-elev); }
+        .uae-lab { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding: 36px; border-radius: var(--radius-tile); background: linear-gradient(140deg, var(--violet), var(--violet-deep)); }
+        .uae-lab .uae-body { color: var(--paper); }
         .uae-lab .uae-body { margin-bottom: 0; }
 
-        .uae-prices { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-        .uae-prices li { display: grid; grid-template-columns: 1fr auto; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
-        .uae-prices h3 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
-        .uae-prices p { font-size: 14px; line-height: 1.55; color: var(--fg-muted); margin: 0; max-width: 620px; }
+        .uae-prices { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .uae-prices li { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 14px; padding: 28px; border-radius: var(--radius-tile); border: 1px solid var(--line-glass); background: linear-gradient(135deg, var(--glass-top), var(--glass-bottom)); }
+        .uae-prices li:nth-child(2) { background: linear-gradient(140deg, var(--violet), var(--violet-deep)); border-color: transparent; }
+        .uae-prices li:nth-child(3) { background: var(--tangerine); color: var(--ink); border-color: transparent; }
+        .uae-prices li:nth-child(3) p, .uae-prices li:nth-child(3) .uae-price { color: var(--ink) !important; }
+        .uae-prices li:nth-child(2) p { color: var(--paper); }
+        .uae-prices h3 { font-size: 13px !important; font-family: var(--font-geist-mono); font-weight: 400 !important; letter-spacing: 0.1em !important; text-transform: uppercase; margin: 0 0 8px; }
+        .uae-prices p { font-size: 15px; line-height: 1.55; color: var(--muted-80); margin: 0; max-width: 620px; }
         .uae-quote { font-size: 17px; color: var(--fg); margin: 24px 0 0; }
-        .uae-price { font-size: 18px !important; font-weight: 500; color: var(--uae-gold) !important; white-space: nowrap; text-align: right; }
+        .uae-price { font-size: clamp(30px, 3vw, 40px) !important; font-weight: 700 !important; letter-spacing: -0.04em; color: var(--paper) !important; white-space: nowrap; text-align: left; }
 
         .uae-founder { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; }
         .uae-founder-photo img { width: 100%; height: auto; border-radius: 14px; display: block; filter: grayscale(1); }
@@ -497,19 +525,22 @@ export default async function UaeHome() {
 
         .uae-h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; margin: 56px 0 8px; max-width: 900px; }
         .uae-h3-gap { margin-top: 64px; margin-bottom: 20px; }
-        .uae-pull { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; color: var(--fg); margin: 48px 0 0; max-width: 760px; }
+        .uae-pull { font-weight: 600 !important; letter-spacing: -0.03em; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; color: var(--fg); margin: 48px 0 0; max-width: 760px; }
         .uae-pull-tight { font-size: clamp(20px, 2vw, 26px); margin: 0 0 24px; }
 
-        .uae-doors { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
-        .uae-doors li { padding-top: 20px; border-top: 2px solid rgba(0, 191, 255,0.45); display: flex; flex-direction: column; gap: 10px; }
+        .uae-doors { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .uae-doors li { padding: 28px; border-radius: var(--radius-tile); border: 1px solid var(--line-glass); border-top: 3px solid var(--sky); background: linear-gradient(135deg, var(--glass-top), var(--glass-bottom)); display: flex; flex-direction: column; gap: 10px; }
         .uae-doors li:nth-child(3) { border-top-color: var(--uae-gold); }
-        .uae-doors h3 { font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 0; max-width: 520px; }
+        .uae-doors h3 { font-size: 24px; line-height: 1.15; margin: 0; max-width: 520px; }
         .uae-doors p { font-size: 15.5px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 540px; }
         .uae-door-link { font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 
         .uae-stall { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-        .uae-stall li { display: flex; flex-direction: column; gap: 10px; }
-        .uae-stall-stat { font-size: clamp(34px, 3.6vw, 48px); font-weight: 500; letter-spacing: -0.025em; line-height: 1; margin: 0; color: var(--fg); }
+        .uae-stall li { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: var(--radius-tile); background: var(--tile-75); border: 1px solid var(--line); }
+        .uae-stall-stat { font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 0; color: var(--fg); }
+        .uae-stall li:nth-child(1) .uae-stall-stat { color: var(--lime); }
+        .uae-stall li:nth-child(2) .uae-stall-stat { color: var(--tangerine); }
+        .uae-stall li:nth-child(3) .uae-stall-stat { color: var(--sky); }
         .uae-stall-text { font-size: 15px; line-height: 1.55; color: var(--fg-muted); margin: 0; flex: 1; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
@@ -520,8 +551,7 @@ export default async function UaeHome() {
           .uae-founder-photo { max-width: 280px; }
         }
         @media (max-width: 639px) {
-          .uae-prices li { grid-template-columns: 1fr; gap: 8px; }
-          .uae-price { text-align: left; }
+          .uae-prices { grid-template-columns: 1fr; }
           .uae-lab { padding: 24px; }
         }
       `}</style>

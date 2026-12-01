@@ -5,6 +5,7 @@ import { regionFor } from "@/lib/region";
 import LeadForm from "../start-your-study/LeadForm";
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v30: the free audit. This replaces /teardown, which now permanently
 // redirects here: the teardown and the audit were the same offer
@@ -112,7 +113,7 @@ const eyebrow: React.CSSProperties = {
   fontSize: "12px",
   letterSpacing: "0.16em",
   textTransform: "uppercase",
-  color: "var(--dd-indigo, #B1EF4A)",
+  color: "var(--muted-75)",
   margin: "0 0 20px",
 };
 
@@ -134,21 +135,23 @@ export default async function AuditPage({
   const ae =
     regionFor(host, typeof sp.region === "string" ? sp.region : undefined) === "ae";
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
       <StructuredData data={AUDIT_LD} />
+      {/* v45: dd/studio atmosphere behind the hero. */}
+      <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="answers first" size="clamp(120px, 19vw, 280px)" style={{ top: 140 }} />
 
       {/* Hero */}
-      <section style={{ paddingBlock: "40px 72px" }}>
-        <div className="container" style={{ maxWidth: "880px" }}>
+      <section style={{ position: "relative", paddingBlock: "40px 72px" }}>
+        <div className="container" style={{ maxWidth: "1100px" }}>
           <p className="mono" style={eyebrow}>
             {ae ? "The free AI audit" : "The free audit"}
           </p>
           <h1
             style={{
-              fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
-              fontWeight: 600,
-              fontSize: "clamp(32px, 5vw, 52px)",
-              lineHeight: 1.08,
+              fontWeight: 700,
+              fontSize: "clamp(40px, 5.4vw, 76px)",
+              lineHeight: 0.98,
               letterSpacing: "-0.02em",
               margin: "0 0 24px",
               textWrap: "pretty",
@@ -161,9 +164,9 @@ export default async function AuditPage({
           <p
             style={{
               fontSize: "20px",
-              lineHeight: 1.6,
-              color: "var(--fg-muted)",
-              margin: 0,
+              lineHeight: 1.5,
+              color: "var(--muted-80)",
+              margin: "32px 0 0",
               maxWidth: "620px",
             }}
           >
@@ -187,22 +190,14 @@ export default async function AuditPage({
               gap: "24px",
             }}
           >
-            {STEPS.map((step) => (
-              <div
-                key={step.n}
-                style={{
-                  padding: "28px",
-                  border: "1px solid var(--border)",
-                  borderRadius: "16px",
-                  background: "var(--bg-card, #15151F)",
-                }}
-              >
+            {STEPS.map((step, i) => (
+              <div key={step.n} className="dd-tile dd-glass dd-shine dd-pop">
                 <p
                   className="mono"
                   style={{
                     fontSize: "12px",
-                    letterSpacing: "0.16em",
-                    color: "var(--dd-indigo, #B1EF4A)",
+                    letterSpacing: "0.1em",
+                    color: ["var(--lime)", "var(--tangerine)", "var(--sky)"][i % 3],
                     margin: "0 0 18px",
                   }}
                 >
@@ -210,9 +205,10 @@ export default async function AuditPage({
                 </p>
                 <p
                   style={{
-                    fontSize: "18px",
-                    lineHeight: 1.35,
-                    fontWeight: 500,
+                    fontSize: "26px",
+                    lineHeight: 1.15,
+                    fontWeight: 600,
+                    letterSpacing: "-0.02em",
                     margin: "0 0 12px",
                   }}
                 >
@@ -267,10 +263,10 @@ export default async function AuditPage({
         <div className="container" style={{ maxWidth: "880px" }}>
           <p
             style={{
-              fontFamily: "var(--font-instrument-serif), Georgia, serif",
-              fontStyle: "italic",
-              fontSize: "clamp(26px, 4vw, 40px)",
-              lineHeight: 1.25,
+              fontWeight: 700,
+              letterSpacing: "-0.04em",
+              fontSize: "clamp(30px, 4.4vw, 56px)",
+              lineHeight: 1.02,
               margin: 0,
               textWrap: "pretty",
             }}
@@ -287,10 +283,10 @@ export default async function AuditPage({
           {/* v40 (Block A, W6): one line above the form. */}
           <p
             style={{
-              fontFamily: "var(--font-instrument-serif), Georgia, serif",
-              fontStyle: "italic",
-              fontSize: "clamp(22px, 2.4vw, 28px)",
-              lineHeight: 1.3,
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+              fontSize: "clamp(22px, 2.4vw, 30px)",
+              lineHeight: 1.25,
               margin: "0 0 32px",
               textWrap: "pretty",
             }}
@@ -299,9 +295,11 @@ export default async function AuditPage({
           </p>
           {/* The note field prefills from ?q=, which LeadForm reads on the
               client. */}
-          <Suspense fallback={null}>
+          <div className="dd-tile dd-glass" style={{ padding: "clamp(24px, 3vw, 44px)", maxWidth: 640 }}>
+            <Suspense fallback={null}>
             <LeadForm variant="audit" />
           </Suspense>
+          </div>
         </div>
       </section>
     </main>
@@ -318,14 +316,7 @@ function FitColumn({
   items: string[];
 }) {
   return (
-    <div
-      style={{
-        padding: "clamp(24px,2.4vw,36px)",
-        border: "1px solid var(--border)",
-        borderRadius: "16px",
-        background: "var(--bg-card, #15151F)",
-      }}
-    >
+    <div className="dd-tile dd-pop" style={{ padding: "clamp(24px,2.4vw,36px)" }}>
       <p
         className="mono"
         style={{

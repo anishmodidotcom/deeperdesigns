@@ -892,9 +892,9 @@ function LabeledInput({
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "15px 18px",
-  background: "var(--bg-card)",
+  background: "var(--tile-75)",
   border: "1px solid var(--border-strong)",
-  borderRadius: 12,
+  borderRadius: 16,
   color: "var(--fg)",
   fontSize: 17,
   fontFamily: "inherit",
