@@ -4,6 +4,7 @@ import Link from "next/link";
 import OngoingRelationship from "@/components/OngoingRelationship";
 import Scenarios from "@/components/Scenarios";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v30 part 7: /about becomes the founder page. Strategy first, then the
 // building, with the founder in the middle of it rather than a studio
@@ -84,7 +85,10 @@ const HOW_WE_THINK = [
 
 export default function About() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="cool" style={{ width: 520, height: 520, left: -180, top: -120 }} />
+      <Ghost text="dd/studio" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       {/* Hero */}
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>

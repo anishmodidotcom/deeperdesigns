@@ -32,23 +32,23 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     heading: "The site",
-    body: "A modern web framework, written in TypeScript and deployed on a global hosting network. Design tokens live at /brand/v1/tokens.css. Animation and smooth scrolling run on open-source libraries.",
+    body: "Next.js 16, App Router, deployed on Vercel. Built in TypeScript. Tailwind v4 with custom tokens at /brand/v1/tokens.css. Motion via Motion (formerly Framer Motion) and GSAP where state machines need finer control. Smooth scroll via Lenis.",
   },
   {
     heading: "The typography",
-    body: "One sans for display and body, its mono for eyebrows, labels and status pills, and an italic serif for editorial moments: pull quotes, founder voice, margin annotations. Hierarchy is strict: italic serif carries emotion, mono carries data, sans carries everything else.",
+    body: "Geist Sans (display + body) and Geist Mono (eyebrows + labels + status pills), both via next/font/google. Instrument Serif Italic for editorial moments: pull quotes, founder voice, margin annotations. Hierarchy is strict: italic serif carries emotion, mono carries data, sans carries everything else.",
   },
   {
     heading: "The photography",
-    body: "Hero and showcase photography is AI-generated with image and video models, then graded by hand. No stock photography. Every founder pictured on a showcase page is a composite of the brief we wrote for that page: fictional people in real-feeling environments. Where we use real photography (Anish's portrait, brand v1 monogram), it is labeled in the alt text.",
+    body: "Hero and showcase photography is AI-generated using Nano Banana (Gemini), Veo 3, and Kling, then graded in Photoshop. No stock photography. No Unsplash. Every founder pictured on a showcase page is a composite of the brief we wrote for that page: fictional people in real-feeling environments. Where we use real photography (Anish's portrait, brand v1 monogram), it is labeled in the alt text.",
   },
   {
     heading: "The build process",
-    body: 'We use AI as a co-worker. Most of the code in this repo was written collaboratively with an AI engineering tool. We made every architectural and brand decision. The AI wrote the implementations. We reviewed every PR before merging.\n\nThe Git author log will show many AI commits. We could rewrite history to hide that. We are not going to. AI co-workers are how this studio gets work done at the speed and quality we promise our clients. The repo reflects that honestly.\n\nWhat we do not include in this repo: our positioning playbook (internal), our pricing models (internal), our cost data per asset (internal). Some craft stays inside the workshop.\n\nTwo verification tools were not run in the Signature pass and are accepted as open gaps: a stack classifier (low signal for our purposes) and a performance audit (a useful diagnostic rather than a craft gate). We close them when the tooling is available, not as a blocker.',
+    body: 'We use AI as a co-worker. Most of the code in this repo was written collaboratively with Claude Code, an AI engineering tool made by Anthropic. We made every architectural and brand decision. Claude wrote the implementations. We reviewed every PR before merging.\n\nThe Git author log will show many Claude commits. We could rewrite history to hide that. We are not going to. AI co-workers are how this studio gets work done at the speed and quality we promise our clients. The repo reflects that honestly.\n\nWhat we do not include in this repo: our positioning playbook (internal), our pricing models (internal), our cost data per asset (internal). Some craft stays inside the workshop.\n\nTwo verification tools were not run in the Signature pass and are accepted as open gaps: Impeccable (stack-classifier, low signal for our purposes) and Lighthouse (performance, treated as a useful diagnostic rather than a craft gate). We close them opportunistically when a PSI key or working headless Chromium is available, not as a blocker.',
   },
   {
     heading: "The stack",
-    body: "AI models for strategy, briefs, images and motion. A web framework, global hosting, a database when one is needed, and transactional email.",
+    body: "Claude (strategy + briefs), Gemini (image + brief expansion), Veo 3 (motion), Kling (motion alt), Next.js, Vercel, Supabase (when needed), Resend (email), Tailwind.",
   },
   {
     heading: "Anish Modi",
@@ -158,7 +158,7 @@ export default function Colophon() {
             {idx === 3 ? (
               <div style={{ marginTop: 32 }}>
                 <AnishNote
-                  text="We say the studio is two of us when we count the AI. It is, in practice. The decisions are ours; the typing is shared."
+                  text="We say the studio is two of us when we count Claude. It is, in practice. The decisions are ours; the typing is shared."
                   align="right"
                   variant="inline"
                 />

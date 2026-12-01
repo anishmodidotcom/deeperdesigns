@@ -3,6 +3,7 @@ import AnishNote from "@/components/AnishNote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
@@ -117,7 +118,10 @@ const SERVICES_LD = {
 
 export default function Services() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="systems" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       <StructuredData data={SERVICES_LD} />
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>

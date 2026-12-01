@@ -1,5 +1,3 @@
-// v44: retired from the homepage (Anish, 1 Dec: no software or tool names
-// anywhere in the copy). Kept here, unused, with its logos in /public/logos.
 import Image from "next/image";
 
 // v15 discipline axis, max 3: DESIGN, BUILD, OPS.

@@ -549,3 +549,8 @@ main h1, main h2 { font-weight: 700 !important; letter-spacing: -0.045em !import
 main h3 { font-weight: 700 !important; letter-spacing: -0.03em !important; }
 main p { font-weight: 300; }
 main p strong, main p b { font-weight: 600; }
+
+/* v45: blobs and ghost words always sit behind the content they decorate.
+   main isolates, so they stay above the page background. */
+main { isolation: isolate; }
+.dd-blob, .dd-ghost { z-index: -1; }

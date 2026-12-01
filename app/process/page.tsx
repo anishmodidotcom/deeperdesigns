@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 export const metadata: Metadata = {
   title: "Process · Deeper Designs",
@@ -35,7 +36,10 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="answers first" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
           <p className="eyebrow" style={{ marginBottom: "24px" }}>PROCESS</p>
