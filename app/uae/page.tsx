@@ -403,7 +403,7 @@ export default async function UaeHome() {
         <div className="container uae-founder">
           <div className="uae-founder-photo">
             <Image
-              src="/images/about/anish-modi.webp"
+              src="/images/about/anish-modi-studio.webp"
               alt="Anish Modi, founder of Deeper Designs"
               width={480}
               height={600}

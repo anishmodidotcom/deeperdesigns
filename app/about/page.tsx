@@ -148,14 +148,14 @@ export default function About() {
           </p>
 
           <div className="about-founder-grid">
-            {/* v30.1: the real portrait replaces the v30 placeholder.
-                The source is 1200x1500, already inside the 1600 cap, so
-                it is stored at native size rather than upscaled. */}
+            {/* v45: the final studio portrait from Media Brain's set (1 Dec,
+                01-studio, 4x5 at 1080x1350, stored at native size). The v30.1
+                portrait stays in public/images/about. */}
             <Image
-              src="/images/about/anish-modi.webp"
+              src="/images/about/anish-modi-studio.webp"
               alt="Anish Modi, founder of Deeper Designs"
-              width={1200}
-              height={1500}
+              width={1080}
+              height={1350}
               sizes="(max-width: 768px) 100vw, 320px"
               priority
               style={{
