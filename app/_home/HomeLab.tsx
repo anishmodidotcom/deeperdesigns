@@ -5,6 +5,7 @@ import { labSystem } from "@/lib/lab";
 
 // v38: the homepage door to the Systems Lab, in the slot the concept
 // gallery used to hold. One open system, one button, the flow running.
+// v41: all five systems are open; the button opens the whole lab.
 export default function HomeLab() {
   const s = labSystem("forecaster");
   return (
@@ -17,15 +18,16 @@ export default function HomeLab() {
             </p>
             <h2>Try a system before you talk to us.</h2>
             <p className="home-lab-line">
-              The {s.name.toLowerCase()} is open: the next ninety days of sales, stock and cash on one screen, with
-              controls you can move. Simulated numbers, real logic.
+              Five working systems are open: a ninety-day forecaster, a sales desk that answers enquiries, an agent
+              control tower, a twelve-store command centre and Academy OS. Plus ten small tools for your own numbers.
+              Simulated numbers, real logic.
             </p>
             <div className="home-lab-actions">
-              <Link href={`/lab/${s.slug}`} className="btn-whatsapp">
-                Try the forecaster
+              <Link href="/lab" className="btn-whatsapp">
+                Open the Systems Lab
               </Link>
-              <Link href="/lab" className="btn-outline">
-                See the whole lab
+              <Link href={`/lab/${s.slug}`} className="btn-outline">
+                Try the forecaster
               </Link>
             </div>
           </div>

@@ -13,6 +13,7 @@ import { SEGMENTS } from "@/lib/segments";
 // search engines nothing. Each route now carries the date its content last
 // meaningfully changed, updated by hand when the content changes. Routes
 // added in a release share that release's date.
+const V41 = "2026-11-30";
 const V38 = "2026-11-29";
 const V30 = "2026-09-07";
 const V29_4 = "2026-09-06";
@@ -45,8 +46,12 @@ const CORE: Entry[] = [
   // redirects here and is deliberately absent from the sitemap.
   { path: "/audit", lastModified: V30, changeFrequency: "monthly", priority: 0.9 },
   // v38: the Systems Lab and its first open system.
-  { path: "/lab", lastModified: V38, changeFrequency: "weekly", priority: 0.9 },
+  { path: "/lab", lastModified: V41, changeFrequency: "weekly", priority: 0.9 },
   { path: "/lab/forecaster", lastModified: V38, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/lab/sales-desk", lastModified: V41, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/lab/control-tower", lastModified: V41, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/lab/command-centre", lastModified: V41, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/lab/academy", lastModified: V41, changeFrequency: "monthly", priority: 0.9 },
   { path: "/community", lastModified: V23, changeFrequency: "monthly", priority: 0.8 },
   { path: "/partners", lastModified: V26, changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", lastModified: V16, changeFrequency: "monthly", priority: 0.8 },
