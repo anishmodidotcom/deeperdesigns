@@ -12,12 +12,12 @@ const META = [
 ];
 
 const STACK = [
-  "Next.js",
-  "Gemini · Nano Banana",
-  "Supabase",
-  "Stripe",
-  "Vercel",
-  "Sharp",
+  "Web app",
+  "Image model",
+  "Database",
+  "Payments",
+  "Cloud hosting",
+  "Image processing",
 ];
 
 export default function BuildNote() {

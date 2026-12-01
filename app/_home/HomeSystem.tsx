@@ -12,8 +12,8 @@ import { AGENT_GROUPS_IN } from "@/lib/agents";
 const TOOLS: MapNode[] = [
   { id: "wa", label: "WhatsApp", sub: "enquiries, orders" },
   { id: "crm", label: "CRM", sub: "leads, customers" },
-  { id: "xls", label: "Excel", sub: "price lists, stock" },
-  { id: "tally", label: "Tally", sub: "invoices, ledgers" },
+  { id: "xls", label: "Spreadsheets", sub: "price lists, stock" },
+  { id: "tally", label: "Books", sub: "invoices, ledgers" },
   { id: "bank", label: "Bank", sub: "payments in" },
 ];
 
@@ -39,13 +39,13 @@ const ROUTES: MapRoute[] = [
   { from: "crm", via: ["score"], to: "sales", status: "done", action: "Put a repeat buyer at the top of today's call list." },
   { from: "xls", via: ["quote", "approve"], to: "owner", status: "waiting", action: "Holding a quote below your discount floor until you approve it." },
   { from: "tally", via: ["collect"], to: "accounts", status: "flagged", action: "Sent reminders on overdue invoices and flagged one dispute for accounts." },
-  { from: "bank", via: ["match"], to: "accounts", status: "done", action: "Matched a payment to its invoice and closed it in Tally." },
+  { from: "bank", via: ["match"], to: "accounts", status: "done", action: "Matched a payment to its invoice and closed it in the books." },
   { from: "crm", via: ["follow"], to: "sales", status: "done", action: "Followed up a buyer who went quiet after a quote." },
   { from: "tally", via: ["brief"], to: "owner", status: "done", action: "Sent the morning brief: cash, orders and what needs you today." },
 ];
 
 const CONTROL = [
-  { lead: "Your data stays in your accounts.", body: "Your Tally, your bank, your WhatsApp. The system reads them where they live." },
+  { lead: "Your data stays in your accounts.", body: "Your books, your bank, your WhatsApp. The system reads them where they live." },
   { lead: "Any AI provider can be switched.", body: "A provider change is a configuration, not a rebuild." },
   { lead: "Fixed price. You own it.", body: "No meter running. The code and the data are yours, documented." },
 ];
@@ -71,7 +71,7 @@ export default function HomeSystem() {
             agents={AGENTS}
             people={PEOPLE}
             routes={ROUTES}
-            title="Work moves from WhatsApp, the CRM, Excel, Tally and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
+            title="Work moves from WhatsApp, the CRM, spreadsheets, the books and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
             towerNote="A demo. The activity is simulated and no real business is shown."
           />
         </div>

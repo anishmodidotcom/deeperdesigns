@@ -19,7 +19,7 @@ const ENQ: { name: string; course: string; source: string; stage: Stage; active?
   { name: "Diya Sharma", course: "NEET Dropper", source: "Instagram", stage: { label: "Contacted", tone: MONEY } },
   { name: "Kabir Singh", course: "Foundation IX", source: "Referral", stage: { label: "Admitted", tone: GOOD } },
   { name: "Ananya Rao", course: "JEE 2-Year", source: "Website", stage: { label: "New", tone: "#8A8A8A" } },
-  { name: "Vihaan Mehta", course: "NEET 1-Year", source: "Justdial", stage: { label: "Contacted", tone: MONEY } },
+  { name: "Vihaan Mehta", course: "NEET 1-Year", source: "Directory", stage: { label: "Contacted", tone: MONEY } },
   { name: "Ishita Nair", course: "Foundation X", source: "Walk-in", stage: { label: "Demo booked", tone: ACCENT } },
   { name: "Reyansh Jain", course: "JEE Crash", source: "Instagram", stage: { label: "New", tone: "#8A8A8A" } },
 ];

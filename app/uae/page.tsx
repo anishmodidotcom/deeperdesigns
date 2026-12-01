@@ -54,14 +54,14 @@ const LD = {
   description: DESCRIPTION,
 };
 
-// v40: the hero map. What a business already runs, a Chamber agent
+// v40: the hero map. What a business already runs, a ready-made agent
 // included, feeding one system with named agents inside it, which hands
 // each result to the person who needs it. Built on the Dubai playbook:
 // one system, many agents, and the owner's approval points.
 const TOOLS: MapNode[] = [
   { id: "wa", label: "WhatsApp", sub: "enquiries, orders" },
   { id: "crm", label: "CRM", sub: "leads, customers" },
-  { id: "hub", label: "Chamber agent", sub: "one ready-made task" },
+  { id: "hub", label: "Ready-made agent", sub: "one task" },
   { id: "acc", label: "Accounts", sub: "invoices, ledgers" },
   { id: "bank", label: "Bank", sub: "payments in" },
 ];
@@ -84,7 +84,7 @@ const ROUTES: MapRoute[] = [
   { from: "wa", via: ["frontdesk"], to: "sales", status: "done", action: "Answered a new enquiry after hours and booked a call for sales." },
   { from: "crm", via: ["score"], to: "sales", status: "done", action: "Moved a returning buyer to the top of today's call list." },
   { from: "crm", via: ["proposal", "approve"], to: "owner", status: "waiting", action: "Holding a proposal below your margin floor until you approve it." },
-  { from: "hub", via: ["match"], to: "accounts", status: "done", action: "Matched a supplier invoice from the Chamber agent to its purchase order." },
+  { from: "hub", via: ["match"], to: "accounts", status: "done", action: "Matched a supplier invoice from the ready-made agent to its purchase order." },
   { from: "acc", via: ["collect"], to: "accounts", status: "flagged", action: "Sent reminders on overdue invoices and flagged one dispute for accounts." },
   { from: "acc", via: ["einv"], to: "owner", status: "flagged", action: "Found invoices missing a TRN, ahead of the e-invoicing go-live." },
   { from: "bank", via: ["brief"], to: "owner", status: "done", action: "Sent the morning brief: cash, orders and what needs you today." },
@@ -135,16 +135,16 @@ const STALL = [
 
 const WHY_NOW = [
   {
-    date: "26 October 2026",
-    text: "Dubai Chambers opened the Chamber AI Hub: 22 ready-made agents for compliance, procurement, operations, finance, sales, HR and logistics.",
-    source: "Entrepreneur Middle East",
-    href: "https://mena.entrepreneur.com/business-news/dubai-chambers-unveils-worlds-first-chamber-led-agentic-ai-marketplace",
+    date: "23 April 2026",
+    text: "The UAE Cabinet set a target to run 50% of government sectors and services on agentic AI within two years.",
+    source: "UAE Government Media Office",
+    href: "https://mediaoffice.ae/en/news/2026/april/23-04/mohammed-bin-rashid-chairs-uae-cabinet-meeting",
   },
   {
-    date: "27 November 2026",
-    text: "The UAE launched a national agentic AI project, aiming to move nearly half of federal operations onto agents within two years.",
-    source: "N Globe",
-    href: "https://nglobenews.com/en/article/uae-national-agentic-ai-project-80000-workers-2026-11-27",
+    date: "26 October 2026",
+    text: "Dubai Chambers opened an AI hub with 22 ready-made agents for compliance, procurement, operations, finance, sales, HR and logistics.",
+    source: "Entrepreneur Middle East",
+    href: "https://mena.entrepreneur.com/business-news/dubai-chambers-unveils-worlds-first-chamber-led-agentic-ai-marketplace",
   },
   {
     date: "31 March 2027",
@@ -202,7 +202,7 @@ export default async function UaeHome() {
               agents={AGENTS}
               people={PEOPLE}
               routes={ROUTES}
-              title="Work moves from WhatsApp, the CRM, a Chamber agent, the accounts and the bank, through named agents in one system, to the sales team, the owner and accounts. A proposal below the margin floor waits for the owner."
+              title="Work moves from WhatsApp, the CRM, a ready-made agent, the accounts and the bank, through named agents in one system, to the sales team, the owner and accounts. A proposal below the margin floor waits for the owner."
               towerNote="A demo. The activity is simulated and no real business is shown."
             />
           </div>
@@ -294,11 +294,11 @@ export default async function UaeHome() {
             </table>
           </div>
           <div className="uae-package">
-            <h3>Chamber AI Hub setup, plus the custom layer</h3>
+            <h3>Ready-made agents set up, plus the custom layer</h3>
             <p>
-              We set up the Chamber agents you need on your own data, then build the part that is specific to how you
-              sell, buy and get paid. Their agents do the generic tasks; the layer connects them to the rest of the
-              business.
+              We set up the ready-made agents you need on your own data, then build the part that is specific to how you
+              sell, buy and get paid. The ready-made agents do the generic tasks; the layer connects them to the rest of
+              the business.
             </p>
           </div>
         </div>

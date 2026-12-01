@@ -15,11 +15,11 @@ const MID = "#E0B341";
 
 const NAV = ["Leads", "Listings", "Visits", "Pipeline", "Reports", "Settings"];
 
-type Source = "99acres" | "MagicBricks" | "Housing" | "WhatsApp";
+type Source = "Listing portal" | "Property portal" | "Classifieds" | "WhatsApp";
 const SRC_TONE: Record<Source, string> = {
-  "99acres": "#E0662B",
-  MagicBricks: "#E0B341",
-  Housing: "#2FB46A",
+  "Listing portal": "#E0662B",
+  "Property portal": "#E0B341",
+  Classifieds: "#2FB46A",
   WhatsApp: "#25D366",
 };
 
@@ -32,14 +32,14 @@ const LEADS: {
   hot?: boolean;
   active?: boolean;
 }[] = [
-  { name: "Rohan Mehta", area: "Whitefield, 3BHK", source: "99acres", status: { label: "Called 0:48", tone: GOOD }, hot: true, active: true },
+  { name: "Rohan Mehta", area: "Whitefield, 3BHK", source: "Listing portal", status: { label: "Called 0:48", tone: GOOD }, hot: true, active: true },
   { name: "Priya Nair", area: "HSR Layout, 2BHK", source: "WhatsApp", status: { label: "Qualified", tone: ACCENT }, hot: true },
-  { name: "Imran Shaikh", area: "Sarjapur, Villa", source: "MagicBricks", status: { label: "Visit booked", tone: MONEY } },
-  { name: "Anita Rao", area: "Indiranagar, 3BHK", source: "Housing", status: { label: "Called 1:12", tone: GOOD } },
-  { name: "Vikram Sethi", area: "Koramangala, 2BHK", source: "99acres", status: { label: "Qualified", tone: ACCENT } },
-  { name: "Deepa Iyer", area: "Hebbal, 4BHK", source: "MagicBricks", status: { label: "New", tone: "#8A8A8A" } },
+  { name: "Imran Shaikh", area: "Sarjapur, Villa", source: "Property portal", status: { label: "Visit booked", tone: MONEY } },
+  { name: "Anita Rao", area: "Indiranagar, 3BHK", source: "Classifieds", status: { label: "Called 1:12", tone: GOOD } },
+  { name: "Vikram Sethi", area: "Koramangala, 2BHK", source: "Listing portal", status: { label: "Qualified", tone: ACCENT } },
+  { name: "Deepa Iyer", area: "Hebbal, 4BHK", source: "Property portal", status: { label: "New", tone: "#8A8A8A" } },
   { name: "Karan Malhotra", area: "Whitefield, 3BHK", source: "WhatsApp", status: { label: "Visit booked", tone: MONEY } },
-  { name: "Sneha Pillai", area: "JP Nagar, 2BHK", source: "Housing", status: { label: "New", tone: "#8A8A8A" } },
+  { name: "Sneha Pillai", area: "JP Nagar, 2BHK", source: "Classifieds", status: { label: "New", tone: "#8A8A8A" } },
 ];
 
 function SourceChip({ source }: { source: Source }) {

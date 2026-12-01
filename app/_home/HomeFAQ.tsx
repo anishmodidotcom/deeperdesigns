@@ -17,7 +17,7 @@ const QA = [
   },
   // v40 (Block A, W7): three ownership answers the site did not give.
   {
-    q: "I already pay for Zoho or Vyapar and run Tally. Do I throw it out?",
+    q: "I already pay for software and my accounts run on it. Do I throw it out?",
     a: "Only what should go. We replace what should be replaced and connect what works. In the free audit we tell you which is which.",
   },
   {

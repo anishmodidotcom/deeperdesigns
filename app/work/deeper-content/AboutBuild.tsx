@@ -12,12 +12,12 @@ const META = [
 ];
 
 const STACK = [
-  "Claude (reasoning + brief)",
-  "Gemini (image)",
-  "Veo 3 (video)",
-  "Next.js",
-  "Vercel",
-  "Supabase",
+  "Reasoning model (brief)",
+  "Image model",
+  "Video model",
+  "Web app",
+  "Cloud hosting",
+  "Database",
 ];
 
 const CAPABILITIES = [

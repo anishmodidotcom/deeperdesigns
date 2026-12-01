@@ -63,7 +63,7 @@ const TIERS: {
     priceFrom: 300000,
     body: "A portal and a dashboard. A site, a booking flow, and an inventory brain. Multiple parts, designed to work together.",
     examples: [
-      "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to Tally.",
+      "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to the accounts.",
       "An exporter's document engine: shipping documents generated from data entered once, with obligation dates tracked.",
       "A field sales system with offline order booking, beat plans and a live view of what the team did today.",
     ],
@@ -75,7 +75,7 @@ const TIERS: {
     body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
     examples: [
       "A manufacturer's enquiry-to-invoice: lead filter, quotation, production job cards, job-work challans, dispatch and collections, with the owner's numbers on one screen.",
-      "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to Tally.",
+      "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to the accounts.",
       "A packaging unit's estimation-to-dispatch: per-job costing by material and wastage, a die library, scheduling and invoicing.",
     ],
   },

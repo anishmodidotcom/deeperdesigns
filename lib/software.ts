@@ -83,9 +83,9 @@ export const SOFTWARE: SoftwareCategory[] = [
       verifiedOn: "2026-08-31",
     },
     costAnchor:
-      "TallyPrime is a one-time licence plus an annual renewal for updates.",
+      "Accounting software is usually a one-time licence plus an annual renewal for updates.",
     build:
-      "Tally works and your accountant knows it, so we connect to it and build the tools that feed it clean data. We replace what should be replaced and connect what works.",
+      "Your accounting works and your accountant knows it, so we connect to it and build the tools that feed it clean data. We replace what should be replaced and connect what works.",
     integrateOnly: true,
     related: ["billing-invoicing", "gst-returns", "dashboards"],
     segments: ["traders", "importers"],
@@ -252,7 +252,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     heading: "Job-work and {serif}subcontracting.{/serif}",
     group: "operations",
     does: "Tracks material sent out for processing and what comes back, with GST challans.",
-    categoryState: "Badly served, mostly ERP modules or Excel.",
+    categoryState: "Badly served, mostly ERP modules or spreadsheets.",
     costAnchor: "Rarely available standalone.",
     build:
       "Challans, material sent and returned, conversion charges and reconciliation. This is one of the most Indian problems in manufacturing and one of the worst served.",
@@ -389,7 +389,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     incumbents: ["LoyaltyXpert", "Easyrewardz"],
     costAnchor: "Quote-based.",
     build:
-      "Scheme maths that used to be a monthly Excel argument, calculated automatically and visible to the partner.",
+      "Scheme maths that used to be a monthly spreadsheet argument, calculated automatically and visible to the partner.",
     related: ["distributor-management", "dealer-portals", "receivables"],
     segments: ["distributors", "traders"],
   },
@@ -402,7 +402,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     incumbents: ["AiSensy", "Interakt", "Wati"],
     partialPublicPricing: true,
     costAnchor:
-      "Monthly subscription plus Meta's own per-message fees.",
+      "Monthly subscription plus the platform's own per-message fees.",
     build:
       "We build on the official WhatsApp API through an authorised provider. The assistant is yours and it speaks the way your business speaks.",
     related: ["receivables", "b2b-ordering", "crm"],
@@ -452,7 +452,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     },
     costAnchor: "Priced per viewer, so showing more people costs more.",
     build:
-      "The numbers you check every morning, on one screen, pulled from Tally and everything else you use. This is our most-requested first build.",
+      "The numbers you check every morning, on one screen, pulled from your accounts and everything else you use. This is our most-requested first build.",
     related: ["accounting-gst", "receivables", "inventory"],
     segments: ["manufacturers", "traders", "exporters"],
   },

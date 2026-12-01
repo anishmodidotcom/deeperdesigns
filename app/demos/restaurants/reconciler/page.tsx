@@ -15,17 +15,17 @@ const BAD = "#E5847C";
 const NAV = ["Payouts", "Orders", "Menu", "Direct", "Line", "Reports"];
 
 const CHANNELS = [
-  { name: "Swiggy", expected: "Rs 1,84,200", received: "Rs 1,71,640", delta: "- Rs 12,560", tone: BAD },
-  { name: "Zomato", expected: "Rs 1,62,800", received: "Rs 1,58,900", delta: "- Rs 3,900", tone: BAD },
+  { name: "Delivery app 1", expected: "Rs 1,84,200", received: "Rs 1,71,640", delta: "- Rs 12,560", tone: BAD },
+  { name: "Delivery app 2", expected: "Rs 1,62,800", received: "Rs 1,58,900", delta: "- Rs 3,900", tone: BAD },
   { name: "Direct", expected: "Rs 64,500", received: "Rs 64,500", delta: "Matched", tone: GOOD },
   { name: "Dine-in", expected: "Rs 2,10,300", received: "Rs 2,10,300", delta: "Matched", tone: GOOD },
 ];
 
 const DISPUTES = [
-  { order: "#SW-48213", issue: "Commission charged 25% vs 22% agreed", amount: "Rs 1,840", tone: BAD },
-  { order: "#SW-48119", issue: "Refund deducted, not approved by outlet", amount: "Rs 2,310", tone: BAD },
-  { order: "#ZO-77204", issue: "Order delivered, payout missing", amount: "Rs 690", tone: BAD },
-  { order: "#SW-48022", issue: "Ad fee double-charged", amount: "Rs 1,250", tone: BAD },
+  { order: "#DA1-48213", issue: "Commission charged 25% vs 22% agreed", amount: "Rs 1,840", tone: BAD },
+  { order: "#DA1-48119", issue: "Refund deducted, not approved by outlet", amount: "Rs 2,310", tone: BAD },
+  { order: "#DA2-77204", issue: "Order delivered, payout missing", amount: "Rs 690", tone: BAD },
+  { order: "#DA1-48022", issue: "Ad fee double-charged", amount: "Rs 1,250", tone: BAD },
 ];
 
 export default function ReconcilerDemo() {

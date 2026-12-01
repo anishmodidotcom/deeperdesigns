@@ -58,7 +58,7 @@ export default function QuoteEngineDemo() {
         {/* Spec form */}
         <div style={{ borderRight: "1px solid rgba(255,255,255,0.08)", padding: "20px 22px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
           <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em" }}>New quotation</h1>
-          <p style={{ margin: "-6px 0 0", fontSize: 12.5, color: "#8A8A8A" }}>Sundaram Metals · IndiaMART</p>
+          <p style={{ margin: "-6px 0 0", fontSize: 12.5, color: "#8A8A8A" }}>Sundaram Metals · B2B portal</p>
           {[
             ["BUYER", "Sundaram Metals Pvt Ltd"],
             ["PRODUCT", "MS Pipes, B-class"],
