@@ -159,7 +159,7 @@ const COMPARE = [
   { row: "How much it does", theirs: "One task per agent", ours: "Many agents in one system, handing work to each other" },
   { row: "Where it sits", theirs: "Next to your business, waiting to be fed", ours: "Inside it, connected to your WhatsApp, CRM and accounts" },
   { row: "Whose rules", theirs: "The platform's defaults", ours: "Your rules, your approvals, your price list" },
-  { row: "Your data", theirs: "Hosted by the platform", ours: "In your own accounts, and can be stored in the UAE. Every system can switch AI providers" },
+  { row: "Your data", theirs: "Hosted by the platform", ours: "In your own accounts. Every system can switch AI providers" },
   { row: "When something breaks", theirs: "A support queue", ours: "A written protocol for every block, and a person who answers" },
   { row: "What it costs", theirs: "Free credits, then usage packages", ours: "A fixed price in dirhams, agreed in writing before we start" },
 ];
@@ -418,7 +418,7 @@ export default async function UaeHome() {
             </p>
             <p className="uae-pull uae-pull-tight">Strategy first. Sometimes the honest answer is: do not build anything yet.</p>
             <ul className="uae-control">
-              <li>Your data stays in your accounts, and can be stored in the UAE.</li>
+              <li>Your data stays in your accounts.</li>
               <li>Every system can switch AI providers.</li>
               <li>Every block comes with a written protocol.</li>
               <li>You own the code and the data.</li>

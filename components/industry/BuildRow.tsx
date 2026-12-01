@@ -201,10 +201,13 @@ export default function BuildRow({
       <style>{`
         .ind-build {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 40px;
           align-items: center;
         }
+        /* v45: Sora runs wider than the old face; without a zero minimum a
+           wide demo pushed the single phone column past the screen edge. */
+        .ind-build > * { min-width: 0; }
         .ind-build__demo {
           display: flex;
           justify-content: center;
@@ -253,7 +256,7 @@ export default function BuildRow({
         .ind-build__cta:active { transform: translateY(1px); }
         @media (min-width: 1024px) {
           .ind-build {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 72px;
           }
           .ind-build--flip .ind-build__copy { order: 2; }

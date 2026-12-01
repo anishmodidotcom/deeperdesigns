@@ -109,7 +109,7 @@ export default async function Home() {
       <Scenarios />
       {/* v28: countable figures only, each verified against the repo. */}
       <HomeNumbers />
-      {/* v26: what we build and what we integrate, after the proof strip. */}
+      {/* v26: what we build and what we connect, after the proof strip. */}
       <HomeBuildIntegrate />
       <HomeFounderQuote />
       {/* v37: the 24-card concept gallery and the "currently building"
