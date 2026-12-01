@@ -85,6 +85,10 @@ export default function SegmentPack({
             </Link>
           ))}
         </div>
+        {/* v45 tidy pass: the screens are demos with made-up numbers. */}
+        <p className="dd-label-sm dd-sample" style={{ marginTop: 16 }}>
+          Sample data · made-up businesses
+        </p>
       </div>
 
       <style>{`

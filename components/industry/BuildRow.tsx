@@ -195,6 +195,8 @@ export default function BuildRow({
           ) : Demo ? (
             <Demo />
           ) : null}
+          {/* v45 tidy pass: every number in a demo is made up, so say so. */}
+          <p className="dd-label-sm dd-sample ind-build__sample">Sample data · made-up business</p>
         </motion.div>
       </div>
 
@@ -210,8 +212,12 @@ export default function BuildRow({
         .ind-build > * { min-width: 0; }
         .ind-build__demo {
           display: flex;
-          justify-content: center;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
         }
+        .ind-build__demo > :first-child { max-width: 100%; }
+        .ind-build__sample { margin: 0; }
         .ind-build__cta {
           display: inline-flex;
           align-items: center;

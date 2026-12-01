@@ -554,3 +554,13 @@ main p strong, main p b { font-weight: 600; }
    main isolates, so they stay above the page background. */
 main { isolation: isolate; }
 .dd-blob, .dd-ghost { z-index: -1; }
+
+/* v45 tidy pass: dashboard demos on a phone. The sidebar goes, and the
+   screen keeps a readable desktop width that pans sideways, instead of
+   squeezing every column to one word a line. Chat demos have no sidebar
+   and are untouched. */
+@media (max-width: 767px) {
+  [data-demo-screen]:has(> aside) { overflow: auto !important; }
+  [data-demo-screen] > aside { display: none !important; }
+  [data-demo-screen]:has(> aside) > :not(aside) { min-width: 960px; }
+}
