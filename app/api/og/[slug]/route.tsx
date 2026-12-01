@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 
 const W = 1200;
 const H = 630;
-const BG = "#0A0A0A";
+const BG = "#0B0A10";
 const INDIGO = "#7C6CFF";
 
 type CardInput = {
@@ -77,12 +77,10 @@ async function loadMonogram(): Promise<string> {
   // Read the source SVG, bake in white fill so satori does not depend
   // on currentColor inheritance, then base64-encode for the <img> src.
   // satori's <img> SVG handling is reliable with data:image/svg+xml;base64.
-  const svg = await readFile(
-    join(process.cwd(), "brand/v1/logo/monogram-primary.svg"),
-    "utf8",
-  );
-  const baked = svg.replace(/currentColor/g, "#FAFAFA");
-  return `data:image/svg+xml;base64,${Buffer.from(baked).toString("base64")}`;
+  // v45: the dd/ mark (paper dd, lime slash, ink square) replaces the v1
+  // monogram. It sits beside the fonts so the read stays statically scoped.
+  const svg = await readFile(join(process.cwd(), "og-fonts", "dd-mark.svg"), "utf8");
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
 // v29.4: the path is joined against a static "og-fonts" segment rather
@@ -113,17 +111,13 @@ export async function GET(
 
   // Brand fonts shipped under /og-fonts at the repo root. Read at request
   // time so the OG renderer matches site typography.
-  let fonts: Array<{ name: string; data: ArrayBuffer; weight: 400 | 600; style: "normal" | "italic" }> = [];
+  // v45: Sora, the dd/studio face, as static Light and Bold instances.
+  let fonts: Array<{ name: string; data: ArrayBuffer; weight: 300 | 700; style: "normal" }> = [];
   try {
-    const [sans, sansBold, serif] = await Promise.all([
-      loadFontBuffer("Geist-Regular.ttf"),
-      loadFontBuffer("Geist-SemiBold.ttf"),
-      loadFontBuffer("InstrumentSerif-Italic.ttf"),
-    ]);
+    const [light, bold] = await Promise.all([loadFontBuffer("Sora-Light.ttf"), loadFontBuffer("Sora-Bold.ttf")]);
     fonts = [
-      { name: "Geist", data: sans, weight: 400, style: "normal" },
-      { name: "Geist", data: sansBold, weight: 600, style: "normal" },
-      { name: "Instrument Serif", data: serif, weight: 400, style: "italic" },
+      { name: "Sora", data: light, weight: 300, style: "normal" },
+      { name: "Sora", data: bold, weight: 700, style: "normal" },
     ];
   } catch {
     // Fonts not present; satori will fall back to its bundled defaults.
@@ -142,8 +136,8 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           position: "relative",
-          fontFamily: "Geist",
-          color: "#F5F5F5",
+          fontFamily: "Sora",
+          color: "#F1F1F8",
           padding: 64,
         }}
       >
@@ -170,18 +164,18 @@ export async function GET(
         >
           <img
             src={monogram}
-            width={64}
-            height={32}
+            width={56}
+            height={56}
             alt=""
             style={{ display: "block" }}
           />
           <span
             style={{
-              fontFamily: "Geist",
-              fontWeight: 600,
+              fontFamily: "Sora",
+              fontWeight: 700,
               fontSize: 18,
               letterSpacing: "0.22em",
-              color: "#F5F5F5",
+              color: "#F1F1F8",
               textTransform: "uppercase",
             }}
           >
@@ -203,12 +197,12 @@ export async function GET(
         >
           <div
             style={{
-              fontFamily: "Geist",
-              fontWeight: 600,
+              fontFamily: "Sora",
+              fontWeight: 700,
               fontSize: 80,
               lineHeight: 1.02,
-              letterSpacing: "-0.03em",
-              color: "#F5F5F5",
+              letterSpacing: "-0.045em",
+              color: "#F1F1F8",
               maxWidth: 1000,
               display: "flex",
             }}
@@ -217,9 +211,8 @@ export async function GET(
           </div>
           <div
             style={{
-              fontFamily: "Instrument Serif",
-              fontStyle: "italic",
-              fontWeight: 400,
+              fontFamily: "Sora",
+              fontWeight: 300,
               fontSize: 36,
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
@@ -242,11 +235,11 @@ export async function GET(
         >
           <span
             style={{
-              fontFamily: "Geist",
-              fontWeight: 400,
+              fontFamily: "Sora",
+              fontWeight: 300,
               fontSize: 18,
-              letterSpacing: "0.06em",
-              color: "#A8A8A8",
+              letterSpacing: "0.02em",
+              color: "#BCBCCA",
             }}
           >
             {card.url}
