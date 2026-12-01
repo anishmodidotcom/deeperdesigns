@@ -244,7 +244,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/d2c/profit-command.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.aarka.in/profit",
+        demoUrl: "deeperdesigns.in/demos/d2c/profit-command",
         headline:
           "The one screen that tells you {serif}the truth about each order.{/serif}",
         body: "Not ROAS. Real contribution margin after returns, shipping and fees, broken down by product and by the pincodes quietly eating your profit.",
@@ -263,7 +263,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/d2c/cod-confirm.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.aarka.in/orders/confirm",
+        demoUrl: "deeperdesigns.in/demos/d2c/cod-confirm",
         headline: "Catch the fake order {serif}before the courier moves.{/serif}",
         body: "The cheapest way to cut returns is to never ship the bad ones. An agent confirms every COD order in seconds, on the channel your buyer already lives on.",
         bullets: [
@@ -282,7 +282,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/d2c/studio-engine.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.aarka.in/studio",
+        demoUrl: "deeperdesigns.in/demos/d2c/studio-engine",
         headline: "Stop paying for shoots. {serif}Generate them.{/serif}",
         body: "A phone photo of the product on your packing table becomes a studio shot, a lifestyle scene, an on-model image. The whole catalogue, in an afternoon, in your brand's look.",
         bullets: [
@@ -495,7 +495,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/real-estate/lead-desk.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.anandrealty.in/leads",
+        demoUrl: "deeperdesigns.in/demos/real-estate/lead-desk",
         headline: "Every lead called back {serif}before it goes cold.{/serif}",
         body: "A voice agent reaches each new enquiry within a minute, qualifies it, and books the visit. You see one inbox, every portal, every call logged.",
         bullets: [
@@ -513,7 +513,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/real-estate/listing-studio.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.anandrealty.in/studio",
+        demoUrl: "deeperdesigns.in/demos/real-estate/listing-studio",
         headline: "Make the flat look like {serif}the life someone wants.{/serif}",
         body: "Raw photos become bright, clean and magazine-grade. Empty rooms get furnished virtually in three styles, so buyers picture themselves living there.",
         bullets: [
@@ -550,7 +550,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/real-estate/pipeline.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.anandrealty.in/pipeline",
+        demoUrl: "deeperdesigns.in/demos/real-estate/pipeline",
         headline: "Every buyer, every stage, {serif}nothing in a diary.{/serif}",
         body: "Budget, preference and history in one pipeline. Calls get summarised and filed automatically, and the next follow-up never slips.",
         bullets: [
@@ -757,7 +757,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/coaching/admissions.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.pinnacleclasses.in/admissions",
+        demoUrl: "deeperdesigns.in/demos/coaching/admissions",
         headline: "Every enquiry chased, {serif}every seat filled.{/serif}",
         body: "Each admission enquiry enters a pipeline with automatic WhatsApp follow-up, so no parent is forgotten and the new batch fills on time.",
         bullets: [
@@ -792,7 +792,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/coaching/attendance.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.pinnacleclasses.in/attendance",
+        demoUrl: "deeperdesigns.in/demos/coaching/attendance",
         headline: "Marked once, {serif}the parent knows by lunch.{/serif}",
         body: "Attendance synced the moment it is taken, with an instant alert to the parent of any child who did not show. No more test-day surprises.",
         bullets: [
@@ -810,7 +810,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/coaching/results.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.pinnacleclasses.in/results",
+        demoUrl: "deeperdesigns.in/demos/coaching/results",
         headline: "Report cards and notices, {serif}out the door automatically.{/serif}",
         body: "Marks become clean report cards, schedules and notices reach every parent at once. The institute runs like one ten times its size.",
         bullets: [
@@ -1032,7 +1032,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/clinics/calendar.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sukoonclinic.in/calendar",
+        demoUrl: "deeperdesigns.in/demos/clinics/calendar",
         headline: "A calendar that fills itself {serif}and stays full.{/serif}",
         body: "Reminders confirm every appointment, and a cancellation gets offered to the next patient before the slot goes empty. No-shows stop hurting.",
         bullets: [
@@ -1050,7 +1050,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/clinics/recall.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sukoonclinic.in/recall",
+        demoUrl: "deeperdesigns.in/demos/clinics/recall",
         headline: "The patient you treated once, {serif}back at the right time.{/serif}",
         body: "Follow-ups, check-ups and renewals are recalled automatically on WhatsApp, so patients return instead of drifting to whoever messages them first.",
         bullets: [
@@ -1068,7 +1068,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/clinics/dashboard.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sukoonclinic.in/today",
+        demoUrl: "deeperdesigns.in/demos/clinics/dashboard",
         headline: "The whole day on one screen, {serif}reports out automatically.{/serif}",
         body: "Appointments, payments and revenue at a glance, and lab reports delivered to patients on WhatsApp without a single chasing call.",
         bullets: [
@@ -1273,7 +1273,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/restaurants/reconciler.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.tindahouse.in/payouts",
+        demoUrl: "deeperdesigns.in/demos/restaurants/reconciler",
         headline: "Check every aggregator payout {serif}before you lose it.{/serif}",
         body: "Swiggy, Zomato and direct orders reconciled in one screen. Short settlements, wrong commissions and ghost refunds flagged automatically.",
         bullets: [
@@ -1291,7 +1291,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/restaurants/dish-studio.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.tindahouse.in/studio",
+        demoUrl: "deeperdesigns.in/demos/restaurants/dish-studio",
         headline: "Make the bestseller {serif}look like one.{/serif}",
         body: "A phone photo of the plate becomes menu-grade food photography and a short dish reel, in your look, the same day.",
         bullets: [
@@ -1326,7 +1326,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/restaurants/kitchen-line.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.tindahouse.in/line",
+        demoUrl: "deeperdesigns.in/demos/restaurants/kitchen-line",
         headline: "Every call answered, {serif}even in the rush.{/serif}",
         body: "A voice agent takes direct orders and table bookings when the kitchen is slammed, so a ringing phone never costs you a table.",
         bullets: [
@@ -1551,7 +1551,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/jewellery/billing.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.kalasrijewellers.in/billing",
+        demoUrl: "deeperdesigns.in/demos/jewellery/billing",
         headline: "Today's rate, in every bill, {serif}to the paisa.{/serif}",
         body: "The morning rate flows into making-charges, old-gold exchange and the final bill automatically. No calculator, no slip, no lost margin.",
         bullets: [
@@ -1569,7 +1569,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/jewellery/vault.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.kalasrijewellers.in/vault",
+        demoUrl: "deeperdesigns.in/demos/jewellery/vault",
         headline: "Every gram, by karat and HUID, {serif}finally searchable.{/serif}",
         body: "What is in the vault, what is moving, what has sat a season. By purity, by HUID, in one screen instead of a register.",
         bullets: [
@@ -1792,7 +1792,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/manufacturing/lead-filter.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.bharatindustries.in/leads",
+        demoUrl: "deeperdesigns.in/demos/manufacturing/lead-filter",
         headline: "Find the five real buyers, {serif}ignore the forty-five.{/serif}",
         body: "Every enquiry from every portal is verified and scored, so your rep is pinged about the serious buyers in seconds and never burns a day on junk.",
         bullets: [
@@ -1810,7 +1810,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/manufacturing/quote-engine.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.bharatindustries.in/quotes",
+        demoUrl: "deeperdesigns.in/demos/manufacturing/quote-engine",
         headline: "Specs in, {serif}branded quote out in seconds.{/serif}",
         body: "Enter the requirement and a clean, branded quotation generates instantly, rates, terms, GST, ready to send before the buyer talks to anyone else.",
         bullets: [
@@ -1829,7 +1829,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/manufacturing/outreach.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.bharatindustries.in/outreach",
+        demoUrl: "deeperdesigns.in/demos/manufacturing/outreach",
         headline: "A week of business development, {serif}done in an hour.{/serif}",
         body: "An agent finds buyers and distributors, enriches the list, and runs personalised outreach with follow-up. You wake up to replies, not a blank pipeline.",
         bullets: [
@@ -1847,7 +1847,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/manufacturing/distributor-portal.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.bharatindustries.in/distributors",
+        demoUrl: "deeperdesigns.in/demos/manufacturing/distributor-portal",
         headline: "Two hundred distributors, {serif}off the spreadsheet.{/serif}",
         body: "Orders, credit and dispatch in one portal, reorders and payments chased on their own. The sheet one person guarded becomes a system the whole floor can see.",
         bullets: [
@@ -2089,7 +2089,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/fashion/catalogue-studio.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.indiethread.in/studio",
+        demoUrl: "deeperdesigns.in/demos/fashion/catalogue-studio",
         headline: "The whole catalogue, {serif}shot in an afternoon.{/serif}",
         body: "Every SKU becomes a clean on-model and lifestyle set in one consistent brand look, ready for the site, the listings and the ads.",
         bullets: [
@@ -2107,7 +2107,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/fashion/drop-engine.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.indiethread.in/drops",
+        demoUrl: "deeperdesigns.in/demos/fashion/drop-engine",
         headline: "From ready to live, {serif}the same day.{/serif}",
         body: "Shot, captioned, listed and pushed across your site, WhatsApp and social the day the collection is ready. Catch the trend instead of chasing it.",
         bullets: [
@@ -2312,7 +2312,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/ca-firms/document-portal.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.mehtaassociates.in/documents",
+        demoUrl: "deeperdesigns.in/demos/ca-firms/document-portal",
         headline: "The portal chases the documents, {serif}so you don't.{/serif}",
         body: "Each client gets a clear request list and automatic reminders until the right document, in the right format, is in. You stop being the unpaid follow-up service.",
         bullets: [
@@ -2330,7 +2330,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/ca-firms/compliance-calendar.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.mehtaassociates.in/calendar",
+        demoUrl: "deeperdesigns.in/demos/ca-firms/compliance-calendar",
         headline: "Every deadline, every client, {serif}on one board.{/serif}",
         body: "GST, ITR, TDS and ROC across your whole client base on a single board, with alerts well before each date. The missed-deadline penalty becomes a thing of the past.",
         bullets: [
@@ -2365,7 +2365,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/ca-firms/extraction.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.mehtaassociates.in/reconcile",
+        demoUrl: "deeperdesigns.in/demos/ca-firms/extraction",
         headline: "Statements read and entered, {serif}you just check.{/serif}",
         body: "Invoices and statements read and entered automatically, reconciled against GSTR-2B, so your clerk reviews instead of keying in line by line.",
         bullets: [
@@ -2567,7 +2567,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/salons/calendar.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.glowstudio.in/calendar",
+        demoUrl: "deeperdesigns.in/demos/salons/calendar",
         headline: "A calendar that fills itself {serif}and stays full.{/serif}",
         body: "Bookings from every source in one place, confirmations and reminders that stop no-shows, and cancellations refilled from the waitlist before the chair goes cold.",
         bullets: [
@@ -2602,7 +2602,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/salons/rebook.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.glowstudio.in/clients",
+        demoUrl: "deeperdesigns.in/demos/salons/rebook",
         headline: "The regular who drifted, {serif}back in the chair.{/serif}",
         body: "Clients get a warm, well-timed nudge when they are due, tied to what they had last time, so they return instead of drifting to whoever is nearest.",
         bullets: [
@@ -2620,7 +2620,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/salons/studio-desk.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.glowstudio.in/today",
+        demoUrl: "deeperdesigns.in/demos/salons/studio-desk",
         headline: "The chair, the staff, the day, {serif}on one screen.{/serif}",
         body: "Revenue, staff commissions, inventory and the day's chairs in one view, so the salon runs like a business instead of a busy room.",
         bullets: [
@@ -2823,7 +2823,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/logistics/control-room.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sharmatransport.in/control",
+        demoUrl: "deeperdesigns.in/demos/logistics/control-room",
         headline: "Every trip on one screen, {serif}no more chasing.{/serif}",
         body: "Live status on every trip in one dashboard, with WhatsApp tracking links for drivers and customers, so you stop spending the day on the phone asking where the truck is.",
         bullets: [
@@ -2858,7 +2858,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/logistics/fuel-watch.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sharmatransport.in/fuel",
+        demoUrl: "deeperdesigns.in/demos/logistics/fuel-watch",
         headline: "The biggest cost line, {serif}finally watched.{/serif}",
         body: "Fuel, route and idle anomalies surfaced as they happen, not at month end, so skimming and wasteful running get caught while you can still act.",
         bullets: [
@@ -2876,7 +2876,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/logistics/freight-audit.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.sharmatransport.in/audit",
+        demoUrl: "deeperdesigns.in/demos/logistics/freight-audit",
         headline: "Every invoice checked, {serif}before you pay it.{/serif}",
         body: "Freight invoices, detention and other charges checked against the actual trip automatically, so overbilling is flagged before it leaves your account.",
         bullets: [
@@ -3096,7 +3096,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/automotive/test-drive-desk.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.highwaymotors.in/sales",
+        demoUrl: "deeperdesigns.in/demos/automotive/test-drive-desk",
         headline: "Every enquiry answered, {serif}every test drive booked.{/serif}",
         body: "A test-drive or buying enquiry gets an instant response and a confirmed slot on WhatsApp, so the lead never cools waiting on a callback.",
         bullets: [
@@ -3131,7 +3131,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/automotive/service-desk.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.highwaymotors.in/service",
+        demoUrl: "deeperdesigns.in/demos/automotive/service-desk",
         headline: "Status, approvals and pickup, {serif}off the phone.{/serif}",
         body: "A service advisor on WhatsApp handles status updates, repair approvals and pickup times, so customers stop calling to ask and the desk stops drowning.",
         bullets: [
@@ -3333,7 +3333,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/hotels/direct-booking.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.banyanhouse.in/bookings",
+        demoUrl: "deeperdesigns.in/demos/hotels/direct-booking",
         headline: "Your rooms, booked direct, {serif}off the commission.{/serif}",
         body: "A booking engine on your own site and WhatsApp, with live availability and payment, so guests book with you and the platform stops taking its fifth.",
         bullets: [
@@ -3386,7 +3386,7 @@ export const INDUSTRIES: Industry[] = [
         shot: "/builds/hotels/guest-return.webp",
         shotW: 1440,
         shotH: 900,
-        demoUrl: "app.banyanhouse.in/guests",
+        demoUrl: "deeperdesigns.in/demos/hotels/guest-return",
         headline: "The guest who loved it, {serif}back without the platform.{/serif}",
         body: "Past guests get a warm, well-timed reason to return, straight from you. Repeat stays and referrals that cost you no commission.",
         bullets: [

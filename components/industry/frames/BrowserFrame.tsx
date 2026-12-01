@@ -61,12 +61,14 @@ export default function BrowserFrame({
             style={{
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: 12,
-              letterSpacing: "0.02em",
+              letterSpacing: 0,
               color: "var(--dd-text-mid, #BCBCCA)",
               background: "var(--dd-bg, #0B0A10)",
               borderRadius: 999,
               padding: "5px 16px",
-              maxWidth: "70%",
+              // v45 tidy: the bar now shows the demo's real address on our
+              // own domain, which is longer, so give it more of the bar.
+              maxWidth: "90%",
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
