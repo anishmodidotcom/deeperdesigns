@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { renderSerif } from "@/components/industry/text";
 import { HERO_HOOKS } from "@/lib/hero-hooks";
 
@@ -15,7 +15,26 @@ import { HERO_HOOKS } from "@/lib/hero-hooks";
 
 const HOLD_MS = 4800;
 
-export default function RotatingHook({ start, hold }: { start: number; hold: boolean }) {
+// v45: with accent, the {serif} phrase renders lime with the tangerine
+// hand-drawn underline (dd/studio hero), instead of the serif italic.
+function renderAccent(text: string) {
+  const parts = text.split(/\{serif\}|\{\/serif\}/);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="dd-underline rh-accent">
+        {part}
+        <svg viewBox="0 0 420 60" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M6 38 C 90 10, 200 52, 300 24 S 400 30, 414 18" />
+        </svg>
+      </span>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
+export default function RotatingHook({ start, hold, accent = false }: { start: number; hold: boolean; accent?: boolean }) {
+  const render = accent ? renderAccent : renderSerif;
   const [i, setI] = useState(Math.max(0, Math.min(HERO_HOOKS.length - 1, start - 1)));
   const [turn, setTurn] = useState(0);
 
@@ -37,11 +56,11 @@ export default function RotatingHook({ start, hold }: { start: number; hold: boo
     <span className="rh">
       {HERO_HOOKS.map((line) => (
         <span key={line} className="rh-sizer" aria-hidden="true">
-          {renderSerif(line)}
+          {render(line)}
         </span>
       ))}
       <span key={turn} className={turn ? "rh-line rh-in" : "rh-line"}>
-        {renderSerif(HERO_HOOKS[i])}
+        {render(HERO_HOOKS[i])}
       </span>
       <style>{`
         .rh { display: grid; }
@@ -52,7 +71,12 @@ export default function RotatingHook({ start, hold }: { start: number; hold: boo
           from { opacity: 0; filter: blur(8px); transform: translateY(10px); }
           to { opacity: 1; filter: blur(0); transform: none; }
         }
-        @media (prefers-reduced-motion: reduce) { .rh-in { animation: none; } }
+        .rh-accent { color: var(--lime); }
+        .rh-accent svg { left: 0; bottom: -0.16em; width: 100%; height: 0.32em; }
+        .rh-accent path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: rhDraw 1.1s 0.5s var(--ease-wordmark) forwards; vector-effect: non-scaling-stroke; stroke-width: 6; }
+        .rh-sizer .rh-accent path { animation: none; }
+        @keyframes rhDraw { to { stroke-dashoffset: 0; } }
+        @media (prefers-reduced-motion: reduce) { .rh-in { animation: none; } .rh-accent path { animation: none; stroke-dashoffset: 0; } }
       `}</style>
     </span>
   );

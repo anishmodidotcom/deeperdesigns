@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
+import { Strip } from "@/components/brand/Surfaces";
 import { HOOK_FORCED_HEADER, HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
 import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
@@ -72,6 +73,8 @@ export default async function Home() {
   return (
     <main id="main">
       <HomeHero hook={hook} forced={forced} />
+      {/* v45: the lime strip, straight after the hero, as on the dd/studio board. */}
+      <Strip items={["Strategy before software", "Fixed price", "You own the system", "One business OS"]} />
       {/* v30 part 2: the question band sits directly under the hero, with
           the seven segments promoted beneath it. */}
       <HomeQuestionBand />
