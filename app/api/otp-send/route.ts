@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import {
   FIELD_MAX,
   LIMITS,
@@ -7,7 +7,10 @@ import {
   originAllowed,
   readField,
 } from "@/lib/api-guards";
+import { isKnownFrom } from "@/lib/industry-slugs";
+import { captureUnverified, readRegion, readSource } from "@/lib/leads";
 import { emailKey, generateCode, setCode } from "@/lib/otp-store";
+import { normalizePhone } from "@/lib/phone";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -60,6 +63,32 @@ export async function POST(req: Request) {
           headers: { "Retry-After": String(emailRate.retryAfterSeconds) },
         }
       );
+    }
+
+    // v43: the first Send carries the rest of the form, so a visitor who
+    // leaves at the code step is still a lead. It is recorded as
+    // UNVERIFIED after the response is sent, whether or not the code email
+    // succeeds: a failed code email is exactly when the details matter.
+    // Resend sends only the email, so it never records a second time.
+    const name = readField(raw.name, FIELD_MAX.name);
+    const business = readField(raw.business, FIELD_MAX.business);
+    const phone = readField(raw.phone, FIELD_MAX.phone);
+    if (name.ok && name.value && business.ok && business.value && phone.ok) {
+      const industry = readField(raw.industry, FIELD_MAX.industry);
+      const note = readField(raw.note, 500);
+      const lead = {
+        status: "UNVERIFIED" as const,
+        source: readSource(raw.source),
+        region: readRegion(raw.region),
+        name: name.value,
+        business: business.value,
+        phone: normalizePhone(phone.value),
+        email,
+        industry:
+          industry.ok && isKnownFrom(industry.value) ? industry.value : undefined,
+        note: note.ok && note.value ? note.value : undefined,
+      };
+      after(() => captureUnverified(lead));
     }
 
     const code = generateCode();

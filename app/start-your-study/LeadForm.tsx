@@ -5,6 +5,7 @@ import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import { WHATSAPP_HREF } from "@/lib/contact";
 import { attributedIndustry } from "@/lib/attribution";
 import { normalizePhone } from "@/lib/phone";
+import { type Region, regionFor } from "@/lib/region";
 import {
   trackLeadFormStart,
   trackFormLead,
@@ -105,6 +106,19 @@ function questionFromQuery(): string {
     return (q && AUDIT_QUESTIONS[q]) || "";
   } catch {
     return "";
+  }
+}
+
+// v43: which front door the visitor came through: the .studio host or
+// ?region=ae is the UAE, anything else India. Read at send time.
+function currentRegion(): Region {
+  try {
+    return regionFor(
+      window.location.host,
+      new URLSearchParams(window.location.search).get("region"),
+    );
+  } catch {
+    return "in";
   }
 }
 
@@ -231,8 +245,17 @@ export default function LeadForm({
     if (!validate()) return;
     setSending(true);
     try {
+      // v43: the first Send carries the whole form, so a visitor who
+      // leaves at the code step is still recorded, as an UNVERIFIED lead.
       const result = await postJson("/api/otp-send", {
         email: fields.email.trim(),
+        name: fields.name.trim(),
+        business: fields.business.trim(),
+        phone: fields.phone.trim(),
+        industry: isCommunity ? undefined : fromIndustry() || undefined,
+        note: fields.note.trim() || undefined,
+        source: variant,
+        region: currentRegion(),
       });
       if (!result.ok) {
         if (result.hard) {
@@ -254,7 +277,7 @@ export default function LeadForm({
           // the teardown and partner variants fire no start event at all
           // rather than borrowing one that would inflate that funnel.
           if (isCommunity) trackCommunityFormStart();
-          else if (variant === "audit") trackAuditFormStart();
+          else if (variant === "audit") trackAuditFormStart(currentRegion());
           else if (variant === "lead") trackLeadFormStart(fromIndustry());
         } catch {
           // analytics must never block the form
@@ -338,6 +361,7 @@ export default function LeadForm({
         industry: industry || undefined,
         note: fields.note.trim() || undefined,
         source: variant,
+        region: currentRegion(),
       });
       if (!sResult.ok) {
         if (sResult.hard) {
@@ -361,7 +385,7 @@ export default function LeadForm({
         if (variant === "community") {
           trackCommunityJoin(contact);
         } else if (variant === "audit") {
-          trackAuditRequest(contact);
+          trackAuditRequest({ ...contact, region: currentRegion() });
         } else if (variant === "partner") {
           trackPartnerEnquiry(contact);
         } else {
@@ -505,6 +529,23 @@ export default function LeadForm({
                 ? "Send me the code"
                 : "Send me the confirmation code"}
           </button>
+
+          {/* v43: the one-line privacy note. The details are saved the
+              moment the code is requested, so the form says so. */}
+          <p
+            style={{
+              margin: "14px 0 0",
+              fontSize: 13,
+              lineHeight: 1.5,
+              color: "var(--fg-dim)",
+              textAlign: "center",
+            }}
+          >
+            Saved when you ask for the code, so we can still reach you.{" "}
+            <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>
+              Privacy policy
+            </a>
+          </p>
 
           {hardFail && <FailWhatsAppLink />}
         </form>

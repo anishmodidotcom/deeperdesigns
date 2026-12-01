@@ -7,7 +7,7 @@ import {
   WHATSAPP_HREF,
 } from "@/lib/contact";
 
-const LAST_UPDATED = "18 June 2026";
+const LAST_UPDATED = "1 December 2026";
 const CANONICAL = "https://www.deeperdesigns.in/privacy";
 
 export const metadata: Metadata = {
@@ -53,7 +53,7 @@ const SECTIONS: Section[] = [
   {
     heading: "Information we collect",
     bullets: [
-      "Information you give us. When you fill in a form, request a study, or message us, we collect what you share, such as your name, email, phone or WhatsApp number, your business, and the details of your enquiry.",
+      "Information you give us. When you fill in a form, request a study, or message us, we collect what you share, such as your name, email, phone or WhatsApp number, your business, and the details of your enquiry. When you ask for a verification code on one of our forms, we save the details you have entered at that point, even if you do not finish the form.",
       "Information collected automatically. When you visit the site we automatically collect standard technical data such as your device and browser type, IP address, pages viewed, time on page, and how you arrived (for example from an advertisement). We collect this through cookies and similar technologies, including analytics and advertising tools described below.",
     ],
   },

@@ -98,6 +98,8 @@ const ALLOWED_CUSTOM_KEYS = new Set([
   "hero_hook",
   // v38: which Lab system an event belongs to.
   "system",
+  // v43: which front door an audit came through, "ae" or "in".
+  "region",
   // v29: Purchase carries a real money value, which Meta reads off
   // custom_data rather than the event root.
   "value",

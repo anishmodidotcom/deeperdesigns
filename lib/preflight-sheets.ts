@@ -142,13 +142,7 @@ export async function appendSheetRow(
   sheetId: string | undefined,
   row: SheetRow,
 ): Promise<void> {
-  const account = readServiceAccount();
-  if (!account || !sheetId) {
-    throw new Error("sheets_not_configured");
-  }
-
-  const token = await accessToken(account);
-  const values = [
+  await appendValues(sheetId, [
     [
       row.timestamp,
       row.name,
@@ -165,8 +159,23 @@ export async function appendSheetRow(
       row.company_address,
       row.gstin,
     ],
-  ];
+  ]);
+}
 
+// v43: the append itself, schema-free, so the leads sheet (lib/leads.ts)
+// can share the service account and token cache. appendSheetRow above is
+// unchanged in what it writes; it now calls this. RAW input, so a value
+// that starts with "=" is stored as text and never runs as a formula.
+export async function appendValues(
+  sheetId: string | undefined,
+  values: (string | number)[][],
+): Promise<void> {
+  const account = readServiceAccount();
+  if (!account || !sheetId) {
+    throw new Error("sheets_not_configured");
+  }
+
+  const token = await accessToken(account);
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}` +
     `/values/${encodeURIComponent(RANGE)}:append` +
