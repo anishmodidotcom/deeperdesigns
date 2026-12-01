@@ -35,7 +35,7 @@ const TOOLS: MapNode[] = [
   { id: "feeds", label: "Market feeds", sub: "crude, freight, USD/INR" },
   { id: "web", label: "Website and email", sub: "enquiries" },
   { id: "phones", label: "Sales phones", sub: "WhatsApp enquiries" },
-  { id: "tally", label: "Tally", sub: "stock and ageing" },
+  { id: "tally", label: "Books", sub: "stock and ageing" },
 ];
 const AGENTS: MapNode[] = [
   { id: "landed", label: "Landed Cost Calculator" },
@@ -158,7 +158,7 @@ export default function CjsDemo() {
             One system, many agents, <span className="sk-accent">built around how your desk already runs.</span>
           </h2>
           <p className="sk-body">
-            Prices, enquiries and stock already live in your price lists, inboxes, phones and Tally. Each agent is a
+            Prices, enquiries and stock already live in your price lists, inboxes, phones and the books. Each agent is a
             feature of the same system: one works out landed cost, one calls the timing, one matches and quotes, one
             watches ageing stock, and anything below your margin floor stops for you to approve.
           </p>
@@ -170,7 +170,7 @@ export default function CjsDemo() {
             vars={MAP_VARS}
             captions={["What you already run", "Your people"]}
             towerName="Desk board"
-            title="Price lists, market feeds, website and email, sales phones and Tally feed the Landed Cost Calculator, Buy-Timing Desk, Enquiry Matcher, Quote Builder, Follow-up Closer, Ageing Stock Watch and Demand Forecaster, which brief procurement, sales, the owner and accounts. A quote below the margin floor waits at the Approval Desk for the owner."
+            title="Price lists, market feeds, website and email, sales phones and the books feed the Landed Cost Calculator, Buy-Timing Desk, Enquiry Matcher, Quote Builder, Follow-up Closer, Ageing Stock Watch and Demand Forecaster, which brief procurement, sales, the owner and accounts. A quote below the margin floor waits at the Approval Desk for the owner."
             towerNote="Sample data. Products and events are made up for the demo."
           />
         </div>

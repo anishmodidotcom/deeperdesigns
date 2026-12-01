@@ -206,7 +206,7 @@ export default function SpeedKitchenDemo() {
 
       <style>{`
         .sk {
-          --sk-bg: #FBFAF7; --sk-paper: #FFFFFF; --sk-ink: #1C1C1C; --sk-muted: #4A4A4A; --sk-dim: #6B6B6B;
+          --sk-bg: #FBFAF7; --sk-paper: #FFFFFF; --sk-ink: #1C1C1C; --sk-muted: #4A4A4A; --sk-dim: #7F7F8C;
           --sk-rule: #E4E1DA; --sk-heat: #E8901A; --sk-heat-text: #B86E05; --sk-heat-soft: #FDF1DE; --sk-ok: #328C81; --sk-ok-soft: #E3F1EF;
           --sk-wait: #C2410C; --sk-wait-soft: #FBE7DC;
           background: var(--sk-bg); color: var(--sk-ink); padding-top: 96px; min-height: 100vh;
@@ -254,7 +254,7 @@ export default function SpeedKitchenDemo() {
         .ob-title { display: flex; align-items: center; gap: 10px; font-size: 14px; }
         .ob-title strong { font-weight: 700; letter-spacing: -0.01em; }
         .ob-sub { color: #9A9690; font-size: 12px; }
-        .ob-live { width: 8px; height: 8px; border-radius: 50%; background: #6B6B6B; }
+        .ob-live { width: 8px; height: 8px; border-radius: 50%; background: #7F7F8C; }
         .ob-live.is-on { background: #3FB6A6; animation: obLive 1.6s ease-out infinite; }
         @keyframes obLive { 0% { box-shadow: 0 0 0 0 rgba(63,182,166,0.6); } 100% { box-shadow: 0 0 0 10px rgba(63,182,166,0); } }
         .ob-clock { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 15px; color: #F2A027; font-variant-numeric: tabular-nums; }
