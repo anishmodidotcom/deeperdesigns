@@ -24,7 +24,7 @@ export const ORGANIZATION_LD: JsonLd = {
   url: "https://www.deeperdesigns.in",
   // v25.5: was the 1200x630 social card, which is not a logo. The
   // monogram is the actual brand mark.
-  logo: "https://www.deeperdesigns.in/brand/monogram-email.png",
+  logo: "https://www.deeperdesigns.in/brand/dd-mark-512.png",
   description:
     "India-first AI-led build studio for ambitious businesses. We design and build digital tools, sites, and operational systems.",
   founder: {
