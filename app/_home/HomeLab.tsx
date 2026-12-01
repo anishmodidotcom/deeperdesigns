@@ -11,10 +11,10 @@ export default function HomeLab() {
   return (
     <section style={{ padding: "var(--section-py) 0" }}>
       <div className="container">
-        <div className="home-lab" style={{ ["--room" as string]: s.accent }}>
+        <div className="home-lab dd-tile dd-tile-violet dd-shine dd-pop" style={{ ["--room" as string]: s.accent }}>
           <div className="home-lab-text">
-            <p className="eyebrow" style={{ color: "var(--room)", marginBottom: "16px" }}>
-              SYSTEMS LAB
+            <p className="dd-label-sm" style={{ color: "var(--paper)", marginBottom: "16px" }}>
+              dd/lab · Systems Lab
             </p>
             <h2>Try a system before you talk to us.</h2>
             <p className="home-lab-line">
@@ -23,10 +23,10 @@ export default function HomeLab() {
               Simulated numbers, real logic.
             </p>
             <div className="home-lab-actions">
-              <Link href="/lab" className="btn-whatsapp">
+              <Link href="/lab" className="dd-btn dd-btn-paper">
                 Open the Systems Lab
               </Link>
-              <Link href={`/lab/${s.slug}`} className="btn-outline">
+              <Link href={`/lab/${s.slug}`} className="dd-btn dd-btn-glass dd-glass">
                 Try the forecaster
               </Link>
             </div>
@@ -42,16 +42,13 @@ export default function HomeLab() {
           grid-template-columns: minmax(280px, 440px) 1fr;
           gap: 48px;
           align-items: center;
-          padding: 40px;
-          border: 1px solid var(--border);
-          border-left: 3px solid var(--room);
-          border-radius: 16px;
-          background: var(--bg-elev);
+          padding: clamp(24px, 3vw, 44px);
         }
-        .home-lab h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 16px; }
-        .home-lab-line { font-size: 17px; line-height: 1.6; color: var(--fg-muted); margin: 0 0 28px; }
+        .home-lab-stage { border-radius: 20px; background: var(--ink-deep); padding: 20px; }
+        .home-lab h2 { font-size: clamp(32px, 3.4vw, 46px); margin: 0 0 16px; }
+        .home-lab-line { font-size: 17px; line-height: 1.6; color: var(--paper); margin: 0 0 28px; }
         .home-lab-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-        .home-lab-stage { min-width: 0; }
+        .home-lab .home-lab-stage { min-width: 0; }
         @media (max-width: 1023px) {
           .home-lab { grid-template-columns: 1fr; padding: 24px; gap: 32px; }
         }

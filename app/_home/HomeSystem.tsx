@@ -2,6 +2,7 @@ import { renderSerif } from "@/components/industry/text";
 import AgentShelf from "@/components/system/AgentShelf";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { AGENT_GROUPS_IN } from "@/lib/agents";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v40: "one system, many agents" on the India home. The map shows work
 // moving from the tools an owner already runs, through named agents in
@@ -53,7 +54,11 @@ const CONTROL = [
 export default function HomeSystem() {
   return (
     <section className="hsys" aria-labelledby="hsys-h">
-      <div className="container">
+      {/* v45: the business os ghost word and a cool blob behind the map. */}
+      <Blob tone="cool" style={{ width: 480, height: 480, left: -180, top: 360 }} />
+      <Ghost text="business os" size="clamp(140px, 21vw, 300px)" style={{ top: 40 }} />
+      <div className="container" style={{ position: "relative" }}>
+        <p className="dd-label" style={{ marginBottom: 20 }}>dd/os</p>
         <h2 id="hsys-h" className="hsys-h sd-rise">
           {renderSerif("Many agents. One system. {serif}Built around how your business already runs.{/serif}")}
         </h2>
@@ -78,7 +83,7 @@ export default function HomeSystem() {
 
         <ul className="hsys-control">
           {CONTROL.map((c) => (
-            <li key={c.lead}>
+            <li key={c.lead} className="dd-tile dd-glass dd-pop">
               <p className="hsys-control-lead">{c.lead}</p>
               <p className="hsys-control-body">{c.body}</p>
             </li>
@@ -96,17 +101,17 @@ export default function HomeSystem() {
       </div>
 
       <style>{`
-        .hsys { padding: var(--section-py) 0; position: relative; }
-        .hsys-h { font-size: var(--fs-h2); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 24px; max-width: 900px; }
+        .hsys { padding: var(--section-py) 0; position: relative; overflow: hidden; }
+        .hsys-h { font-size: var(--fs-h1); margin: 0 0 24px; max-width: 1000px; }
         .hsys-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: 56px; }
         .hsys-lead { font-size: 19px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 620px; }
-        .hsys-pull { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; color: var(--fg); margin: 0; max-width: 460px; }
-        .hsys-control { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .hsys-control li { padding-top: 16px; border-top: 2px solid rgba(0, 191, 255,0.45); }
-        .hsys-control-lead { font-size: 16px; font-weight: 500; color: var(--fg); margin: 0 0 6px; }
+        .hsys-pull { font-size: clamp(22px, 2vw, 28px); font-weight: 600 !important; letter-spacing: -0.03em; line-height: 1.25; color: var(--fg); margin: 0; max-width: 460px; }
+        .hsys-control { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        
+        .hsys-control-lead { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); margin: 0 0 8px; }
         .hsys-control-body { font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); margin: 0; }
         .hsys-shelf { margin-top: clamp(64px, 8vw, 104px); }
-        .hsys-h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.015em; margin: 0 0 10px; }
+        .hsys-h3 { font-size: clamp(26px, 2.6vw, 40px); margin: 0 0 10px; }
         .hsys-shelf-lead { font-size: 16px; line-height: 1.6; color: var(--fg-muted); margin: 0 0 28px; max-width: 640px; }
         @media (max-width: 899px) {
           .hsys-intro { grid-template-columns: 1fr; margin-bottom: 40px; }

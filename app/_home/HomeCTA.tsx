@@ -3,38 +3,45 @@
 import Link from "next/link";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import { WHATSAPP_HREF } from "@/lib/contact";
+import { Blob } from "@/components/brand/Surfaces";
 
+// v45: the closing call as the dd/studio paper tile, ink text, with the
+// ink button. Same copy and links as before.
 export default function HomeCTA() {
   return (
-    <section style={{ padding: "var(--section-py) 0" }}>
+    <section style={{ position: "relative", overflow: "hidden", padding: "var(--section-py) 0" }}>
+      <Blob tone="lime" style={{ width: 520, height: 520, right: -200, top: 0 }} />
       <div className="container">
-        {/* v30.2: the column used to be centred by narrowing the
-            container itself, which pushed the heading in from the
-            house measure. The container stays full width and the
-            column is set on the block inside it, so the left edge
-            sits at 128 at 1440 like every other section. */}
-        <div style={{ maxWidth: "880px" }}>
-        <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "32px" }}>
-          What could you build next?
-        </h2>
-        {/* v27: the supporting line is replaced with the approved voice
-            line, which asks less of the reader and points at the same CTA. */}
-        <p style={{ fontSize: "18px", color: "var(--fg-muted)", maxWidth: "600px", marginBottom: "40px" }}>
-          Still not sure where to start? Talk to us.
-        </p>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <Link href="/start-your-study" className="btn-whatsapp">Talk to us</Link>
-          <TrackedWhatsAppLink
-            href={WHATSAPP_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
-          >
-            Or message us on WhatsApp
-          </TrackedWhatsAppLink>
-        </div>
+        <div className="dd-tile dd-tile-paper dd-shine hcta-tile">
+          <p className="dd-label-sm">Start here</p>
+          <h2 style={{ fontSize: "clamp(40px, 5vw, 72px)", margin: "16px 0 0", maxWidth: 760, color: "var(--ink)" }}>
+            What could you build next?
+          </h2>
+          <div className="hcta-row">
+            <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 420, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
+              Still not sure where to start? Talk to us.
+            </p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <Link href="/start-your-study" className="dd-btn dd-btn-ink">
+                Talk to us
+              </Link>
+              <TrackedWhatsAppLink
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn hcta-ghost"
+              >
+                Or message us on WhatsApp
+              </TrackedWhatsAppLink>
+            </div>
+          </div>
         </div>
       </div>
+      <style>{`
+        .hcta-tile { padding: clamp(28px, 4vw, 56px); }
+        .hcta-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-top: 40px; }
+        .hcta-ghost { color: var(--ink); border: 1.5px solid var(--ink); padding: 15px 21px; border-radius: 14px; background: transparent; }
+      `}</style>
     </section>
   );
 }

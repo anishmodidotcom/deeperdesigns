@@ -19,34 +19,21 @@ const NUMBERS = [
   { value: "13", label: "industries covered" },
 ];
 
+// v45: three stat tiles on the dd/studio bento. Real, countable figures,
+// so no Sample label. Lime, neutral, sky.
+const TONES = ["dd-tile-lime", "", "dd-tile-sky"];
+
 export default function HomeNumbers() {
   return (
     <section style={{ padding: "calc(var(--section-py) * 0.45) 0" }}>
       <div className="container">
-        <dl className="nums-grid">
-          {NUMBERS.map((n) => (
-            <div key={n.label} className="nums-cell">
-              <dt
-                style={{
-                  fontSize: "clamp(30px, 4vw, 44px)",
-                  fontWeight: 500,
-                  letterSpacing: "-0.02em",
-                  color: "var(--fg)",
-                  lineHeight: 1,
-                }}
-              >
+        <dl className="dd-bento nums-bento">
+          {NUMBERS.map((n, i) => (
+            <div key={n.label} className={`dd-tile dd-pop ${TONES[i]}`} style={{ gridColumn: "span 2" }}>
+              <dt style={{ fontSize: "clamp(44px, 5vw, 72px)", fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 1 }}>
                 <CountUp value={Number(n.value)} />
               </dt>
-              <dd
-                className="mono"
-                style={{
-                  margin: "10px 0 0",
-                  fontSize: "11px",
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--dd-eyebrow-on-dark)",
-                }}
-              >
+              <dd className="dd-label-sm" style={{ margin: "14px 0 0", color: "inherit" }}>
                 {n.label}
               </dd>
             </div>
@@ -54,22 +41,8 @@ export default function HomeNumbers() {
         </dl>
       </div>
       <style>{`
-        .nums-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1px;
-          background: var(--border);
-          border-block: 1px solid var(--border);
-          margin: 0;
-        }
-        .nums-cell {
-          background: var(--bg);
-          padding: 32px 24px;
-        }
-        @media (max-width: 767px) {
-          .nums-grid { grid-template-columns: repeat(3, 1fr); }
-          .nums-cell { padding: 26px 18px; }
-        }
+        .nums-bento { grid-auto-rows: auto; margin: 0; }
+        .nums-bento .dd-tile:not(.dd-tile-lime):not(.dd-tile-sky) dd { color: var(--muted-75); }
       `}</style>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import HomeHero from "./_home/HomeHero";
-import { Strip } from "@/components/brand/Surfaces";
+import { LiveLog, Strip, type LogLine } from "@/components/brand/Surfaces";
 import { HOOK_FORCED_HEADER, HOOK_HEADER, normaliseHook } from "@/lib/hero-hooks";
 import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import HomeQuestionBand from "./_home/HomeQuestionBand";
@@ -62,6 +62,18 @@ export const metadata: Metadata = {
   },
 };
 
+// v45: sample lines for the live log. Agents named for the work they do.
+const HOME_LOG: LogLine[] = [
+  { t: "19:42", who: "WhatsApp Front Desk", verb: "replied", state: "done", what: "new dealer enquiry, Ludhiana" },
+  { t: "19:43", who: "Quote Builder", verb: "sent", state: "done", what: "Q-1182, ₹1,84,000" },
+  { t: "19:43", who: "Approval Desk", verb: "waiting for you", state: "waiting", what: "discount 12%" },
+  { t: "19:44", who: "Collections Chaser", verb: "reminded", state: "done", what: "INV-0931, 2 of 3" },
+  { t: "19:45", who: "Invoice Matcher", verb: "matched", state: "done", what: "28 of 28" },
+  { t: "19:46", who: "Follow-up Closer", verb: "handed off", state: "done", what: "3 warm leads" },
+  { t: "19:47", who: "Branch Watch", verb: "flagged", state: "flagged", what: "Jaipur stock low" },
+  { t: "08:00", who: "Owner's Morning Brief", verb: "sent", state: "done", what: "14 enquiries, ₹8,42,000 in" },
+];
+
 // v35 part 1: reading the hook header makes the homepage render per
 // request rather than at build time. That is the price of having the
 // chosen H1 already in the HTML, which is what keeps the rotation free
@@ -106,6 +118,12 @@ export default async function Home() {
       <HomeStudioMind />
       <HomeBrings />
       <HomeHowItWorks />
+      {/* v45: the control tower's live log, as on the dd/studio board. Sample data. */}
+      <section style={{ padding: "0 0 var(--section-py)" }}>
+        <div className="container">
+          <LiveLog title="dd/os · control tower · live log" lines={HOME_LOG} footer="1 approval waiting for you" />
+        </div>
+      </section>
       <HomeFAQ />
       <HomeCommunity />
       <HomeCTA />
