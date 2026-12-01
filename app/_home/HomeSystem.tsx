@@ -64,8 +64,9 @@ export default function HomeSystem() {
         </h2>
         <div className="hsys-intro sd-rise">
           <p className="hsys-lead">
-            Each agent is a feature of one system built for your business. They read the same data, hand work to each
-            other, and stop wherever you want a say.
+            Each agent does a real job: answers enquiries, builds quotes, chases payments. They share one system, hand
+            work to each other and stop wherever you want a say. We train your team to run them, change them and trust
+            them.
           </p>
           <p className="hsys-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
         </div>

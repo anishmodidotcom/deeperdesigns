@@ -6,7 +6,7 @@ import { WHATSAPP_HREF } from "@/lib/contact";
 import { Blob } from "@/components/brand/Surfaces";
 
 // v45: the closing call as the dd/studio paper tile, ink text, with the
-// ink button. Same copy and links as before.
+// ink button. Copy refreshed 1 Dec 2026 (approved); links unchanged.
 export default function HomeCTA() {
   return (
     <section style={{ position: "relative", overflow: "hidden", padding: "var(--section-py) 0" }}>
@@ -15,11 +15,11 @@ export default function HomeCTA() {
         <div className="dd-tile dd-tile-paper dd-shine hcta-tile">
           <p className="dd-label-sm">Start here</p>
           <h2 style={{ fontSize: "clamp(40px, 5vw, 72px)", margin: "16px 0 0", maxWidth: 760, color: "var(--ink)" }}>
-            What could you build next?
+            What should your agents do first?
           </h2>
           <div className="hcta-row">
             <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 420, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
-              Still not sure where to start? Talk to us.
+              The free audit finds the first job worth handing over. Talk to us.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link href="/start-your-study" className="dd-btn dd-btn-ink">

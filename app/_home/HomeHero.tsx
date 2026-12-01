@@ -21,7 +21,7 @@ export default function HomeHero({ hook, forced = false }: { hook: number; force
       <Ghost text="systems" size="clamp(160px, 23vw, 330px)" style={{ top: 120 }} />
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="dd-label">Strategy first · Systems second · AI where it pays</p>
+          <p className="dd-label">Strategy first · Agents that do the work · Your team runs them</p>
           <h1 className="hero-h1">
             <RotatingHook start={hook} hold={forced} accent />
           </h1>

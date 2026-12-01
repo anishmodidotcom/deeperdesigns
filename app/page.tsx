@@ -87,7 +87,7 @@ export default async function Home() {
     <main id="main">
       <HomeHero hook={hook} forced={forced} />
       {/* v45: the lime strip, straight after the hero, as on the dd/studio board. */}
-      <Strip items={["Strategy before software", "Fixed price", "You own the system", "One business OS"]} />
+      <Strip items={["Strategy before software", "Fixed price", "You own the system", "Your team runs it"]} />
       {/* v30 part 2: the question band sits directly under the hero, with
           the seven segments promoted beneath it. */}
       <HomeQuestionBand />
