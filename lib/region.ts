@@ -44,8 +44,29 @@ export function isUaeHost(host: string | null | undefined): boolean {
 /** Region for a request: the .studio host, or an explicit ?region=ae
  *  (used on previews and for links from UAE ads before the domain is
  *  live). Anything else is India. */
-export function regionFor(host: string | null | undefined, regionParam?: string | null): Region {
+export function regionFor(
+  host: string | null | undefined,
+  regionParam?: string | null,
+  fromProxy?: string | null,
+): Region {
   if (isUaeHost(host)) return "ae";
-  if (regionParam === "ae") return "ae";
+  if (regionParam === "ae" || regionParam === "in") return regionParam;
+  if (fromProxy === "ae") return "ae";
   return "in";
+}
+
+// v47 (Anish, 2 Dec 2026): UAE visitors get the UAE version without
+// asking. proxy.ts decides the region once per request: ?region=ae|in
+// wins and is remembered, then a remembered choice, then Vercel's geo
+// country (AE is the UAE, everything else India). It passes the answer
+// to server pages as REGION_HEADER and to the browser as REGION_COOKIE,
+// which the head script in app/layout.tsx copies onto <html data-region>
+// before first paint, so static pages swap with CSS and never flash.
+export const REGION_COOKIE = "dd_region";
+export const REGION_PICKED_COOKIE = "dd_region_picked";
+export const REGION_HEADER = "x-dd-region";
+export const UAE_COUNTRIES = ["AE"] as const;
+
+export function regionFromCountry(country: string | null | undefined): Region {
+  return country && (UAE_COUNTRIES as readonly string[]).includes(country.toUpperCase()) ? "ae" : "in";
 }

@@ -8,7 +8,7 @@ import LabCTA from "@/components/lab/LabCTA";
 import LabHeader from "@/components/lab/LabHeader";
 import { StructuredData } from "@/components/StructuredData";
 import { labSystem } from "@/lib/lab";
-import { regionFor } from "@/lib/region";
+import { REGION_HEADER, regionFor } from "@/lib/region";
 
 // v41: the third Lab flagship. Eight agents at work in one trading
 // business, every access and every action on one screen, with the owner's
@@ -47,7 +47,7 @@ const LD = {
 };
 
 export default async function ControlTowerPage({ searchParams }: { searchParams: Promise<{ region?: string }> }) {
-  const region = regionFor((await headers()).get("host"), (await searchParams).region);
+  const region = regionFor((await headers()).get("host"), (await searchParams).region, (await headers()).get(REGION_HEADER));
   const currency = region === "ae" ? "AED" : "INR";
   return (
     <main id="main" style={{ paddingTop: "120px" }}>

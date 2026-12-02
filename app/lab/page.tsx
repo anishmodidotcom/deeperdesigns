@@ -7,7 +7,7 @@ import Tools from "@/components/lab/tools/Tools";
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
 import { LAB_DEMO_NOTE, LAB_SYSTEMS } from "@/lib/lab";
-import { regionFor } from "@/lib/region";
+import { REGION_HEADER, regionFor } from "@/lib/region";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v41: the Systems Lab hub. All five flagships are open, each with a small
@@ -43,7 +43,7 @@ const LD = {
 };
 
 export default async function LabPage({ searchParams }: { searchParams: Promise<{ region?: string }> }) {
-  const region = regionFor((await headers()).get("host"), (await searchParams).region);
+  const region = regionFor((await headers()).get("host"), (await searchParams).region, (await headers()).get(REGION_HEADER));
   const currency = region === "ae" ? "AED" : "INR";
   const live = LAB_SYSTEMS.filter((s) => s.status === "live");
 
