@@ -21,7 +21,19 @@ export const IN_ORIGIN = "https://www.deeperdesigns.in";
 // Flip this to true once the domain is bought, added to Vercel and
 // resolving. It turns on the .in /uae redirect to the .studio root and
 // the en-AE hreflang on the India home.
+// v46 (Anish, 2 Dec 2026): the domain is bought and attached, but for now
+// .studio sends everything except /for/... to .in with a 308 (see
+// next.config.ts). So /uae lives at deeperdesigns.in/uae and this stays
+// false: turning it on would also send .in/uae to .studio, a loop.
 export const UAE_DOMAIN_LIVE = false;
+
+export const IN_HOSTS = ["deeperdesigns.in", "www.deeperdesigns.in"] as const;
+
+export function isInHost(host: string | null | undefined): boolean {
+  if (!host) return false;
+  const h = host.toLowerCase().split(":")[0];
+  return (IN_HOSTS as readonly string[]).includes(h);
+}
 
 export function isUaeHost(host: string | null | undefined): boolean {
   if (!host) return false;

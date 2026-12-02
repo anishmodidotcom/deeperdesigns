@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
-import { UAE_DOMAIN_LIVE, UAE_ORIGIN } from "./lib/region";
+import { IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "./lib/region";
+
+// v46: deeperdesigns.studio (apex and www) is attached to this project
+// and sends people to deeperdesigns.in with a 308 (Anish, 2 Dec 2026).
+// The root lands on /uae, because the Gulf brochure prints
+// deeperdesigns.studio as its address. Every other path keeps its path.
+// Left alone on .studio, so they serve from this host:
+//   /for/...     the per-company email map pages
+//   /_next/...   the scripts and styles those pages load
+//   /api/...     the forms on those pages
+//   any file     images, icons, robots.txt and the like
+const STUDIO_HOST = [{ type: "host" as const, value: "(www\\.)?deeperdesigns\\.studio" }];
 
 // Content-Security-Policy.
 //
@@ -104,6 +115,13 @@ const nextConfig: NextConfig = {
   // no external link or index entry breaks.
   async redirects() {
     return [
+      { source: "/", has: STUDIO_HOST, destination: `${IN_ORIGIN}/uae`, permanent: true },
+      {
+        source: "/:path((?!for(?:/|$)|_next/|api/|.*\\.[a-zA-Z0-9]+$).+)",
+        has: STUDIO_HOST,
+        destination: `${IN_ORIGIN}/:path`,
+        permanent: true,
+      },
       { source: "/teardown", destination: "/audit", permanent: true },
       // v40: once deeperdesigns.studio is live, /uae on the India host
       // goes to its one home, the .studio root.

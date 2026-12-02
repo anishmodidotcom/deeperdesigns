@@ -7,7 +7,7 @@ import { renderSerif } from "@/components/industry/text";
 import { Blob, ChartCard, Ghost, Strip } from "@/components/brand/Surfaces";
 import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
-import { isUaeHost, IN_ORIGIN, UAE_ORIGIN } from "@/lib/region";
+import { isInHost, isUaeHost, IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
 import {
   UAE_PRICES_APPROVED,
   UAE_QUOTE_LINE,
@@ -26,20 +26,28 @@ const TITLE = "Deeper Designs · AI systems for UAE businesses";
 const DESCRIPTION =
   "Ready-made agents do one task. We build the system they work in: connected to your WhatsApp, CRM, accounts and approvals, with your data in your control. Free AI audit, fixed prices in dirhams.";
 
+// v46: deeperdesigns.studio now sends its root here with a 308, so the
+// one home of this page is deeperdesigns.in/uae. The canonical and the
+// en-AE alternate point there, and the page is indexable on that home
+// once the AED prices are approved.
+const HOME = UAE_DOMAIN_LIVE ? `${UAE_ORIGIN}/` : `${IN_ORIGIN}/uae`;
+
 export async function generateMetadata(): Promise<Metadata> {
-  const live = isUaeHost((await headers()).get("host")) && UAE_PRICES_APPROVED;
+  const host = (await headers()).get("host");
+  const onHome = UAE_DOMAIN_LIVE ? isUaeHost(host) : isInHost(host);
+  const live = onHome && UAE_PRICES_APPROVED;
   return {
     title: TITLE,
     description: DESCRIPTION,
     robots: live ? { index: true, follow: true } : { index: false, follow: false },
     alternates: {
-      canonical: `${UAE_ORIGIN}/`,
-      languages: { "en-AE": `${UAE_ORIGIN}/`, "en-IN": `${IN_ORIGIN}/` },
+      canonical: HOME,
+      languages: { "en-AE": HOME, "en-IN": `${IN_ORIGIN}/` },
     },
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,
-      url: `${UAE_ORIGIN}/`,
+      url: HOME,
       siteName: "Deeper Designs",
       images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: TITLE }],
       type: "website",
@@ -51,7 +59,7 @@ const LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Deeper Designs",
-  url: `${UAE_ORIGIN}/`,
+  url: HOME,
   areaServed: { "@type": "Country", name: "United Arab Emirates" },
   telephone: "+971586268178",
   description: DESCRIPTION,
