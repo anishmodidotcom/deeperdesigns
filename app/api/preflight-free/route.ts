@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { checkRate, clientKey, FIELD_MAX, originAllowed, readField } from "@/lib/api-guards";
 import { appendLead, REGION_NAME } from "@/lib/leads";
+import { appendCrmSignup } from "@/lib/preflight-free-crm";
 import { notifyFreeSignup, sendFreeFile } from "@/lib/preflight-free-email";
 import { ALL_FIVE, FREE_PROTOCOLS, filesFor, pickLabel, ROLES, selfWhatsAppHref } from "@/lib/preflight-free";
 
@@ -97,6 +98,17 @@ export async function POST(req: Request) {
       phone: digits,
       email: email.value,
       note: `Role: ${role}; wants help: ${wantsHelp ? "Yes" : "No"}; picked: ${pick}`,
+    }),
+    // v48: and a warm lead in DD Leads CRM for the Lead Pipeline.
+    appendCrmSignup({
+      name: name.value,
+      role,
+      business: business.value,
+      wantsHelp,
+      phone: digits,
+      email: email.value,
+      region: REGION_NAME[region],
+      pick,
     }),
     notifyFreeSignup(signup, leadWhatsApp),
   ]);

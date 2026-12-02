@@ -166,9 +166,12 @@ export async function appendSheetRow(
 // can share the service account and token cache. appendSheetRow above is
 // unchanged in what it writes; it now calls this. RAW input, so a value
 // that starts with "=" is stored as text and never runs as a formula.
+// v48: an optional A1 range (for example "'Preflight Free'!A1") targets a
+// named tab. Left out, it is the first sheet, as before.
 export async function appendValues(
   sheetId: string | undefined,
   values: (string | number)[][],
+  range: string = RANGE,
 ): Promise<void> {
   const account = readServiceAccount();
   if (!account || !sheetId) {
@@ -178,7 +181,7 @@ export async function appendValues(
   const token = await accessToken(account);
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}` +
-    `/values/${encodeURIComponent(RANGE)}:append` +
+    `/values/${encodeURIComponent(range)}:append` +
     `?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
 
   const res = await fetch(url, {
