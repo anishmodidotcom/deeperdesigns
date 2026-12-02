@@ -87,3 +87,8 @@ export const UAE_SITE_PRICES: UaePrice[] = ["prototype", "single", "einvoice"].m
 // promised. This line sits under the three typical ranges.
 export const UAE_QUOTE_LINE =
   "Every quote shows how the system pays you back: lower costs, better margins or more revenue. The free AI audit gives you the first number.";
+
+/** The custom system card on /uae (Anish, 2 Dec 2026: show the typical
+ *  range). Same rule as above, from the Connected system list price
+ *  (AED 24,000 to 70,000): 24,000 x 0.7 = 16,800, shown 16,500. */
+export const UAE_SYSTEM_RANGE = "AED 16,500 to 70,000";

@@ -2136,7 +2136,7 @@ export const INDUSTRIES: Industry[] = [
         { k: "Drops live on time", v: "₹35,000" },
       ],
       afterTotal: { k: "Back in the brand", v: "₹4,30,000" },
-      note: "Ranges from common fashion-D2C patterns, not a single client. Replacing a single shoot per drop usually pays for the build.",
+      note: "Ranges from common fashion-D2C patterns, not a single client. Your quote shows how the build pays you back, for example by replacing a shoot per drop.",
     },
 
     personasHeadline: "Different labels. {serif}Different leaks.{/serif}",
@@ -2649,7 +2649,7 @@ export const INDUSTRIES: Industry[] = [
         { k: "Admin time freed", v: "₹18,000" },
       ],
       afterTotal: { k: "Back in the chair", v: "₹2,23,000" },
-      note: "Ranges from common salon and wellness patterns, not a single client. No-show reduction alone often pays for the build.",
+      note: "Ranges from common salon and wellness patterns, not a single client. Your quote shows how the build pays you back, for example through fewer no-shows.",
     },
 
     personasHeadline: "Different chairs. {serif}Different leaks.{/serif}",
@@ -3415,7 +3415,7 @@ export const INDUSTRIES: Industry[] = [
         { k: "Shoot cost removed", v: "₹45,000" },
       ],
       afterTotal: { k: "Back in the property", v: "₹3,55,000" },
-      note: "Ranges from common hospitality patterns, not a single client. Shifting even a slice of OTA bookings to direct usually pays for the build.",
+      note: "Ranges from common hospitality patterns, not a single client. Your quote shows how the build pays you back, for example by moving some OTA bookings to direct.",
     },
 
     personasHeadline: "Different properties. {serif}Different leaks.{/serif}",
