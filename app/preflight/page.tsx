@@ -668,6 +668,14 @@ export default function PreflightPage() {
               >
                 See what&rsquo;s inside <span aria-hidden="true">↓</span>
               </a>
+              {/* v48: the free way in. */}
+              <Link
+                href="/preflight/free"
+                className="pf-link-underline"
+                style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 16, color: "#F5F5F5" }}
+              >
+                Or start free with Layer 1
+              </Link>
             </div>
 
             <div
