@@ -513,8 +513,8 @@ export default function LeadForm({
             style={{
               marginTop: 12,
               width: "100%",
-              background: "var(--dd-indigo, #7C6CFF)",
-              color: "#0A0A0A",
+              background: "var(--dd-indigo, #B1EF4A)",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
               padding: "16px 24px",
@@ -614,8 +614,8 @@ export default function LeadForm({
             style={{
               marginTop: 12,
               width: "100%",
-              background: "var(--dd-indigo, #7C6CFF)",
-              color: "#0A0A0A",
+              background: "var(--dd-indigo, #B1EF4A)",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 600,
               padding: "16px 24px",
@@ -685,7 +685,7 @@ export default function LeadForm({
                 className="lead-wa"
                 style={{
                   background: "var(--whatsapp, #25D366)",
-                  color: "#0A0A0A",
+                  color: "#0B0A10",
                   fontSize: 16,
                   fontWeight: 600,
                   padding: "16px 28px",
@@ -707,15 +707,15 @@ export default function LeadForm({
            Uses the indigo accent at 2px with an offset so it reads on the
            near-black background at every field size. */
         .lead-field:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 2px;
-          border-color: var(--dd-indigo, #7C6CFF);
+          border-color: var(--dd-indigo, #B1EF4A);
         }
         .lead-submit:hover { filter: brightness(1.08); }
         .lead-submit:active { transform: translateY(1px); }
         .lead-submit:focus-visible,
         .lead-wa:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 3px;
         }
         .lead-wa:hover { filter: brightness(1.05); }
@@ -766,7 +766,7 @@ function FailWhatsAppLink() {
         className="lead-wa"
         style={{
           background: "var(--whatsapp, #25D366)",
-          color: "#0A0A0A",
+          color: "#0B0A10",
           fontSize: 15,
           fontWeight: 600,
           padding: "13px 24px",
@@ -892,9 +892,9 @@ function LabeledInput({
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "15px 18px",
-  background: "var(--bg-card)",
+  background: "var(--tile-75)",
   border: "1px solid var(--border-strong)",
-  borderRadius: 12,
+  borderRadius: 16,
   color: "var(--fg)",
   fontSize: 17,
   fontFamily: "inherit",

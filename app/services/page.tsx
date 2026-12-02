@@ -3,14 +3,16 @@ import AnishNote from "@/components/AnishNote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
+import { SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
-  description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+  description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
   alternates: { canonical: "https://www.deeperdesigns.in/services" },
   openGraph: {
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
     url: "https://www.deeperdesigns.in/services",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Services · Deeper Designs" }],
@@ -19,26 +21,32 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services · Deeper Designs",
-    description: "Custom internal tools, customer-facing tools, websites, AI agents, operational systems. From ₹25,000.",
+    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };
 
 // v25.5: priceFrom carries the machine-readable number for the JSON-LD
-// Offer. schema.org price must be a number, and the human label ("From
-// ₹25,000", "₹1L to ₹3L") is not one, so the old markup was invalid. The
-// display copy in `price` is unchanged.
+// Offer. schema.org price must be a number, and the human label is not.
+//
+// Price decision (Anish, 2 Dec 2026): each tier shows a "Typical range".
+// The bottom sits about 30% under our lowest real quote for that tier
+// (From ₹25,000, ₹1L, ₹3L, ₹10L), so owners with raw ideas are not scared
+// off; real quotes go up from there, never down. The top is the tier's
+// existing upper figure.
 const TIERS: {
   name: string;
   price: string;
   priceFrom: number;
+  priceTo?: number;
   body: string;
   examples: string[];
 }[] = [
   {
     name: "Single tool",
-    price: "From ₹25,000",
-    priceFrom: 25000,
+    price: "₹17,500 to ₹1L",
+    priceFrom: 17500,
+    priceTo: 100000,
     body: "A quiz. A calculator. A small dashboard. One focused tool that quietly removes a daily headache.",
     examples: [
       "A collections reminder system that chases every unpaid invoice on WhatsApp with the payment link included.",
@@ -48,8 +56,9 @@ const TIERS: {
   },
   {
     name: "Custom build",
-    price: "₹1L to ₹3L",
-    priceFrom: 100000,
+    price: "₹70,000 to ₹3L",
+    priceFrom: 70000,
+    priceTo: 300000,
     body: "Configurators, AI tools, brand sites built to convert. The kind of work that turns visitors into buyers.",
     examples: [
       "A quotation engine for a manufacturer: specification in, branded GST quote out in minutes, with approvals.",
@@ -58,24 +67,27 @@ const TIERS: {
     ],
   },
   {
-    name: "Multi-tool system",
-    price: "₹3L to ₹10L",
-    priceFrom: 300000,
-    body: "A portal and a dashboard. A site, a booking flow, and an inventory brain. Multiple parts, designed to work together.",
+    // Anish, 2 Dec 2026: custom systems are their own offer (was
+    // "Multi-tool system"; same range and examples).
+    name: "Custom system",
+    price: "₹2.1L to ₹10L",
+    priceFrom: 210000,
+    priceTo: 1000000,
+    body: SYSTEM_LINE,
     examples: [
-      "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to Tally.",
+      "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to the accounts.",
       "An exporter's document engine: shipping documents generated from data entered once, with obligation dates tracked.",
       "A field sales system with offline order booking, beat plans and a live view of what the team did today.",
     ],
   },
   {
     name: "Operational redesign",
-    price: "₹10L+",
-    priceFrom: 1000000,
+    price: "₹7L+",
+    priceFrom: 700000,
     body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
     examples: [
       "A manufacturer's enquiry-to-invoice: lead filter, quotation, production job cards, job-work challans, dispatch and collections, with the owner's numbers on one screen.",
-      "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to Tally.",
+      "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to the accounts.",
       "A packaging unit's estimation-to-dispatch: per-job costing by material and wastage, a die library, scheduling and invoicing.",
     ],
   },
@@ -108,6 +120,7 @@ const SERVICES_LD = {
           "@type": "PriceSpecification",
           priceCurrency: "INR",
           minPrice: t.priceFrom,
+          ...(t.priceTo ? { maxPrice: t.priceTo } : {}),
           valueAddedTaxIncluded: false,
         },
       },
@@ -117,7 +130,10 @@ const SERVICES_LD = {
 
 export default function Services() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="systems" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       <StructuredData data={SERVICES_LD} />
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
@@ -129,6 +145,40 @@ export default function Services() {
             Priced like a tool, not a procurement project. No retainers, no subscriptions, no surprise invoices.
           </p>
         </div>
+      </section>
+
+      {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer, in his
+          words, with one plain example per market. */}
+      <section style={{ padding: "0 0 var(--section-py)" }}>
+        <div className="container" style={{ maxWidth: "880px" }}>
+          <p className="dd-label" style={{ marginBottom: "18px" }}>
+            dd/os · custom systems
+          </p>
+          <h2 style={{ fontSize: "var(--fs-h2)", fontWeight: 500, lineHeight: 1.1, margin: "0 0 20px" }}>
+            Custom systems are an offer of their own.
+          </h2>
+          <p style={{ fontSize: "20px", color: "var(--fg)", lineHeight: 1.55, margin: "0 0 32px", textWrap: "pretty" }}>
+            {SYSTEM_LINE}
+          </p>
+          <div className="svc-sys-eg">
+            <div className="dd-tile dd-glass">
+              <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>
+                In India
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.6, margin: 0 }}>{SYSTEM_EXAMPLE_IN}</p>
+            </div>
+            <div className="dd-tile dd-glass">
+              <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>
+                In the UAE
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.6, margin: 0 }}>{SYSTEM_EXAMPLE_AE}</p>
+            </div>
+          </div>
+        </div>
+        <style>{`
+          .svc-sys-eg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          @media (max-width: 767px) { .svc-sys-eg { grid-template-columns: minmax(0, 1fr); } }
+        `}</style>
       </section>
 
       <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>
@@ -162,12 +212,12 @@ export default function Services() {
                 margin: "0 0 40px",
               }}
             >
-              One price, agreed in writing before we start.
+              One price, agreed in writing before we start. Every quote shows how the system pays you back: lower costs, better margins or more revenue.
             </p>
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
             <AnishNote
-              text="The price ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
+              text="The typical ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
               align="left"
               variant="margin"
             />
@@ -176,6 +226,7 @@ export default function Services() {
             {TIERS.map(t => (
               <div key={t.name} style={{ background: "var(--bg)", padding: "48px 32px" }}>
                 <h3 style={{ fontSize: "var(--fs-h3)", fontWeight: 500, marginBottom: "12px" }}>{t.name}</h3>
+                <p className="dd-label-sm" style={{ margin: "0 0 6px" }}>Typical range</p>
                 <p style={{ fontSize: "28px", color: "var(--accent)", marginBottom: "24px", fontWeight: 500 }}>{t.price}</p>
                 <p style={{ fontSize: "15px", color: "var(--fg-muted)", lineHeight: 1.6 }}>{t.body}</p>
                 <p style={{
@@ -184,7 +235,7 @@ export default function Services() {
                   fontWeight: 500,
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  // F2: was --dd-text-faint (#3A3A3A, ~1.7:1 on near-black, AA fail). Lifted.
+                  // F2: was --dd-text-faint (#3A3A48, ~1.7:1 on near-black, AA fail). Lifted.
                   color: "var(--dd-eyebrow-on-dark)",
                   marginTop: "24px",
                   marginBottom: "10px",

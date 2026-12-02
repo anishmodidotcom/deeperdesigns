@@ -17,7 +17,7 @@ const QA = [
   },
   // v40 (Block A, W7): three ownership answers the site did not give.
   {
-    q: "I already pay for Zoho or Vyapar and run Tally. Do I throw it out?",
+    q: "I already pay for software and my accounts run on it. Do I throw it out?",
     a: "Only what should go. We replace what should be replaced and connect what works. In the free audit we tell you which is which.",
   },
   {
@@ -34,7 +34,7 @@ const QA = [
   },
   {
     q: "Is AI not just hype right now?",
-    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. We only build things that pay for themselves, and if AI is not the answer for your business, we will tell you that on the call.",
+    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. Every quote shows how the system pays you back: lower costs, better margins or more revenue. And if AI is not the answer for your business, we will tell you that on the call.",
   },
   {
     q: "Why should I trust you over a bigger vendor?",
@@ -42,7 +42,7 @@ const QA = [
   },
   {
     q: "What does it cost?",
-    a: "Small tools start at ₹25,000. Bigger systems cost more, and you get the exact number before we start. Most builds pay for themselves within a few months, and we walk you through that math on the call.",
+    a: "It depends on what the system has to do. You get one fixed number in writing before we start, and every quote shows how the system pays you back: lower costs, better margins or more revenue. Typical ranges are on the services page.",
   },
   {
     q: "What if it does not work?",

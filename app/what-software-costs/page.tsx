@@ -210,17 +210,11 @@ export default function WhatSoftwareCosts() {
                       {row.category}
                     </td>
                     <td data-label="Rented plan and assumption" style={{ padding: "18px 16px 18px 0", borderBottom: "1px solid var(--border)", fontSize: "14px", color: "var(--fg-muted)", lineHeight: 1.55, verticalAlign: "top" }}>
-                      {row.vendor} {row.plan}. {row.assumption}.{" "}
-                      <a
-                        href={row.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="dd-tap-inline"
-                        style={{ color: "var(--accent)" }}
-                      >
-                        {row.source}
-                      </a>
-                      , checked {row.verifiedOn}.
+                      {/* v44: no software or tool names in copy (Anish, 1 Dec).
+                          The vendor, plan and source stay in
+                          lib/software-costs.ts as the record. */}
+                      One well-known option, {row.plan} plan. {row.assumption}. From its
+                      public pricing page, checked {row.verifiedOn}.
                     </td>
                     <td data-label={`Rented, ${TABLE_YEARS} years`} style={{ padding: "18px 16px 18px 0", borderBottom: "1px solid var(--border)", fontSize: "16px", color: "var(--fg)", whiteSpace: "nowrap", verticalAlign: "top" }}>
                       {formatInr(rentedTotal(row, TABLE_PEOPLE, TABLE_YEARS))}
@@ -242,10 +236,10 @@ export default function WhatSoftwareCosts() {
               maxWidth: "680px",
             }}
           >
-            Field sales software was meant to be a fourth row. FieldAssist and
-            Bizom publish no list price, and BeatRoute&apos;s own pricing page
-            did not respond when we checked, so there was no figure we could
-            stand behind. The row is left out rather than estimated.
+            Field sales software was meant to be a fourth row. The well-known
+            options publish no list price we could check, so there was no
+            figure we could stand behind. The row is left out rather than
+            estimated.
           </p>
         </div>
       </section>

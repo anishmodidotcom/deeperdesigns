@@ -27,7 +27,7 @@ export default function BrowserFrame({
         width: "100%",
         borderRadius: 14,
         overflow: "hidden",
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
         boxShadow: "0 50px 100px -50px rgba(0,0,0,0.65)",
       }}
@@ -39,7 +39,7 @@ export default function BrowserFrame({
           alignItems: "center",
           gap: 14,
           padding: "11px 14px",
-          background: "var(--dd-surface-2, #161616)",
+          background: "var(--dd-surface-2, #15151F)",
           borderBottom: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
           position: "relative",
         }}
@@ -61,12 +61,14 @@ export default function BrowserFrame({
             style={{
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: 12,
-              letterSpacing: "0.02em",
-              color: "var(--dd-text-mid, #A8A8A8)",
-              background: "var(--dd-bg, #0A0A0A)",
+              letterSpacing: 0,
+              color: "var(--dd-text-mid, #BCBCCA)",
+              background: "var(--dd-bg, #0B0A10)",
               borderRadius: 999,
               padding: "5px 16px",
-              maxWidth: "70%",
+              // v45 tidy: the bar now shows the demo's real address on our
+              // own domain, which is longer, so give it more of the bar.
+              maxWidth: "90%",
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",

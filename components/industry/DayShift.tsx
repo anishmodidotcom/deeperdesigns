@@ -68,7 +68,7 @@ function Panel({
           style={{
             fontSize: 11,
             letterSpacing: "0.16em",
-            color: isAi ? "var(--page-accent)" : "var(--dd-text-low, #808080)",
+            color: isAi ? "var(--page-accent)" : "var(--dd-text-low, #7F7F8C)",
             margin: "0 0 18px",
           }}
         >
@@ -82,8 +82,8 @@ function Panel({
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
             color: isAi
-              ? "var(--dd-text-high, #F5F5F5)"
-              : "var(--dd-text-mid, #A8A8A8)",
+              ? "var(--dd-text-high, #F1F1F8)"
+              : "var(--dd-text-mid, #BCBCCA)",
             margin: 0,
           }}
         >
@@ -94,7 +94,7 @@ function Panel({
             marginTop: 18,
             fontSize: 17,
             lineHeight: 1.6,
-            color: "var(--dd-text-mid, #A8A8A8)",
+            color: "var(--dd-text-mid, #BCBCCA)",
           }}
         >
           {intro}
@@ -136,7 +136,7 @@ function Panel({
                 letterSpacing: "0.14em",
                 color: isAi
                   ? "var(--page-accent)"
-                  : "var(--dd-text-low, #808080)",
+                  : "var(--dd-text-low, #7F7F8C)",
                 margin: "0 0 10px",
               }}
             >
@@ -148,8 +148,8 @@ function Panel({
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
                 color: isAi
-                  ? "var(--dd-text-high, #F5F5F5)"
-                  : "var(--dd-text-mid, #A8A8A8)",
+                  ? "var(--dd-text-high, #F1F1F8)"
+                  : "var(--dd-text-mid, #BCBCCA)",
                 margin: "0 0 10px",
               }}
             >
@@ -159,7 +159,7 @@ function Panel({
               style={{
                 fontSize: 15,
                 lineHeight: 1.6,
-                color: "var(--dd-text-mid, #A8A8A8)",
+                color: "var(--dd-text-mid, #BCBCCA)",
                 margin: 0,
                 maxWidth: 460,
               }}
@@ -174,7 +174,7 @@ function Panel({
                 letterSpacing: "0.04em",
                 color: isAi
                   ? "var(--page-accent)"
-                  : "var(--dd-text-low, #808080)",
+                  : "var(--dd-text-low, #7F7F8C)",
               }}
             >
               {it.stat}

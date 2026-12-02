@@ -61,7 +61,7 @@ function Card({
       transition={{ duration: 0.6, ease: EASE }}
       style={{
         margin: 0,
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         border: accent
           ? "1px solid var(--page-accent)"
           : "1px solid var(--dd-border, rgba(255,255,255,0.08))",
@@ -74,7 +74,7 @@ function Card({
         style={{
           fontSize: 10.5,
           letterSpacing: "0.16em",
-          color: accent ? "var(--page-accent)" : "var(--dd-text-low, #808080)",
+          color: accent ? "var(--page-accent)" : "var(--dd-text-low, #7F7F8C)",
           margin: "0 0 22px",
         }}
       >
@@ -100,7 +100,7 @@ function Card({
           marginTop: 22,
           fontSize: 13,
           lineHeight: 1.5,
-          color: "var(--dd-text-low, #808080)",
+          color: "var(--dd-text-low, #7F7F8C)",
         }}
       >
         {who}

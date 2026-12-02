@@ -26,8 +26,8 @@ export default function NotFound() {
   return (
     <main id="main"       style={{
         minHeight: "100vh",
-        background: "var(--dd-bg, #0A0A0A)",
-        color: "var(--dd-text-high, #F5F5F5)",
+        background: "var(--dd-bg, #0B0A10)",
+        color: "var(--dd-text-high, #F1F1F8)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -41,7 +41,7 @@ export default function NotFound() {
             fontSize: 12,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "var(--dd-accent-primary, #7C6CFF)",
+            color: "var(--dd-accent-primary, #B1EF4A)",
             margin: 0,
             marginBottom: 32,
           }}
@@ -57,7 +57,7 @@ export default function NotFound() {
             fontSize: "clamp(40px, 6vw, 76px)",
             lineHeight: 1.08,
             letterSpacing: "-0.01em",
-            color: "var(--dd-text-high, #F5F5F5)",
+            color: "var(--dd-text-high, #F1F1F8)",
             margin: 0,
             marginBottom: 24,
             maxWidth: 640,
@@ -71,7 +71,7 @@ export default function NotFound() {
             fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
             fontSize: 19,
             lineHeight: 1.55,
-            color: "var(--dd-text-mid, #A8A8A8)",
+            color: "var(--dd-text-mid, #BCBCCA)",
             margin: 0,
             marginBottom: 56,
             maxWidth: 560,
@@ -102,7 +102,7 @@ export default function NotFound() {
                 borderBottom: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
                 fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
                 fontSize: 19,
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 textDecoration: "none",
                 transition: "color 150ms",
               }}
@@ -111,7 +111,7 @@ export default function NotFound() {
                 <span
                   aria-hidden
                   style={{
-                    color: "var(--dd-accent-primary, #7C6CFF)",
+                    color: "var(--dd-accent-primary, #B1EF4A)",
                     fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
                     fontSize: 14,
                   }}
@@ -148,7 +148,7 @@ export default function NotFound() {
 
       <style>{`
         .dd-404-link:hover {
-          color: var(--dd-accent-primary, #7C6CFF) !important;
+          color: var(--dd-accent-primary, #B1EF4A) !important;
         }
       `}</style>
     </main>

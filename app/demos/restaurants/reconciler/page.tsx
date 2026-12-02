@@ -39,8 +39,8 @@ export default function ReconcilerDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -52,7 +52,7 @@ export default function ReconcilerDemo() {
         style={{
           width: 210,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -78,7 +78,7 @@ export default function ReconcilerDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(255,122,26,0.16)" : "transparent",
               }}
             >
@@ -93,20 +93,20 @@ export default function ReconcilerDemo() {
       <div style={{ flex: 1, padding: "20px 26px", overflow: "hidden", display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>Payout Reconciler</h1>
-          <span style={{ fontSize: 12.5, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>WEEK OF 9 JUN · AUTO-MATCHED</span>
+          <span style={{ fontSize: 12.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>WEEK OF 9 JUN · AUTO-MATCHED</span>
         </div>
 
         {/* Channel tiles */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {CHANNELS.map((c) => (
-            <div key={c.name} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+            <div key={c.name} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                 <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>{c.name}</p>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: c.tone }} />
               </div>
-              <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B" }}>Expected</p>
+              <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C" }}>Expected</p>
               <p style={{ margin: "2px 0 8px", fontSize: 14, color: "#D8D8D8", fontFamily: "var(--font-geist-mono), monospace" }}>{c.expected}</p>
-              <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B" }}>Received</p>
+              <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C" }}>Received</p>
               <p style={{ margin: "2px 0 8px", fontSize: 14, color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>{c.received}</p>
               <p style={{ margin: 0, fontSize: 12.5, color: c.tone, fontFamily: "var(--font-geist-mono), monospace" }}>{c.delta}</p>
             </div>
@@ -115,7 +115,7 @@ export default function ReconcilerDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Disputes table */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
               <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Flagged for dispute</p>
               <span style={{ fontSize: 11, color: BAD, border: `1px solid ${BAD}`, borderRadius: 999, padding: "2px 10px" }}>4 open</span>
@@ -124,7 +124,7 @@ export default function ReconcilerDemo() {
               <thead>
                 <tr>
                   {["Order", "Issue", "Amount"].map((th, i) => (
-                    <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.06em", color: "#6B6B6B", fontWeight: 500, padding: "0 0 9px", textAlign: i === 2 ? "right" : "left" }}>{th}</th>
+                    <th key={th} style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.06em", color: "#7F7F8C", fontWeight: 500, padding: "0 0 9px", textAlign: i === 2 ? "right" : "left" }}>{th}</th>
                   ))}
                 </tr>
               </thead>
@@ -132,7 +132,7 @@ export default function ReconcilerDemo() {
                 {DISPUTES.map((d) => (
                   <tr key={d.order} style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
                     <td style={{ fontSize: 12.5, padding: "11px 0", color: "#D8D8D8", fontFamily: "var(--font-geist-mono), monospace", whiteSpace: "nowrap", paddingRight: 14 }}>{d.order}</td>
-                    <td style={{ fontSize: 12.5, color: "#A8A8A8", paddingRight: 14, lineHeight: 1.4 }}>{d.issue}</td>
+                    <td style={{ fontSize: 12.5, color: "#BCBCCA", paddingRight: 14, lineHeight: 1.4 }}>{d.issue}</td>
                     <td style={{ fontSize: 12.5, textAlign: "right", color: d.tone, fontFamily: "var(--font-geist-mono), monospace", whiteSpace: "nowrap" }}>{d.amount}</td>
                   </tr>
                 ))}
@@ -141,23 +141,23 @@ export default function ReconcilerDemo() {
           </div>
 
           {/* Recovery summary */}
-          <div style={{ background: "#111111", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
+          <div style={{ background: "#15151F", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
             <p style={{ margin: "0 0 16px", fontSize: 13.5, fontWeight: 600 }}>This week</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
               <div>
-                <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>SHORTFALL CAUGHT</p>
+                <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>SHORTFALL CAUGHT</p>
                 <p style={{ margin: "6px 0 0", fontSize: 26, fontWeight: 600, color: BAD, fontFamily: "var(--font-geist-mono), monospace" }}>Rs 16,460</p>
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>RECOVERED TO DATE</p>
+                <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>RECOVERED TO DATE</p>
                 <p style={{ margin: "6px 0 0", fontSize: 26, fontWeight: 600, color: GOOD, fontFamily: "var(--font-geist-mono), monospace" }}>Rs 11,840</p>
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>COMMISSION PAID</p>
+                <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>COMMISSION PAID</p>
                 <p style={{ margin: "6px 0 0", fontSize: 26, fontWeight: 600, color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>Rs 79,300</p>
               </div>
             </div>
-            <button type="button" style={{ marginTop: 16, width: "100%", background: ACCENT, color: "#0A0A0A", fontSize: 14.5, fontWeight: 600, padding: "13px", borderRadius: 12, border: "none", cursor: "pointer" }}>
+            <button type="button" style={{ marginTop: 16, width: "100%", background: ACCENT, color: "#0B0A10", fontSize: 14.5, fontWeight: 600, padding: "13px", borderRadius: 12, border: "none", cursor: "pointer" }}>
               File all disputes
             </button>
           </div>

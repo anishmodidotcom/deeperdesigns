@@ -2,6 +2,7 @@ import { renderSerif } from "@/components/industry/text";
 import AgentShelf from "@/components/system/AgentShelf";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { AGENT_GROUPS_IN } from "@/lib/agents";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v40: "one system, many agents" on the India home. The map shows work
 // moving from the tools an owner already runs, through named agents in
@@ -13,7 +14,7 @@ const TOOLS: MapNode[] = [
   { id: "wa", label: "WhatsApp", sub: "enquiries, orders" },
   { id: "crm", label: "CRM", sub: "leads, customers" },
   { id: "xls", label: "Excel", sub: "price lists, stock" },
-  { id: "tally", label: "Tally", sub: "invoices, ledgers" },
+  { id: "tally", label: "Books", sub: "invoices, ledgers" },
   { id: "bank", label: "Bank", sub: "payments in" },
 ];
 
@@ -39,13 +40,13 @@ const ROUTES: MapRoute[] = [
   { from: "crm", via: ["score"], to: "sales", status: "done", action: "Put a repeat buyer at the top of today's call list." },
   { from: "xls", via: ["quote", "approve"], to: "owner", status: "waiting", action: "Holding a quote below your discount floor until you approve it." },
   { from: "tally", via: ["collect"], to: "accounts", status: "flagged", action: "Sent reminders on overdue invoices and flagged one dispute for accounts." },
-  { from: "bank", via: ["match"], to: "accounts", status: "done", action: "Matched a payment to its invoice and closed it in Tally." },
+  { from: "bank", via: ["match"], to: "accounts", status: "done", action: "Matched a payment to its invoice and closed it in the books." },
   { from: "crm", via: ["follow"], to: "sales", status: "done", action: "Followed up a buyer who went quiet after a quote." },
   { from: "tally", via: ["brief"], to: "owner", status: "done", action: "Sent the morning brief: cash, orders and what needs you today." },
 ];
 
 const CONTROL = [
-  { lead: "Your data stays in your accounts.", body: "Your Tally, your bank, your WhatsApp. The system reads them where they live." },
+  { lead: "Your data stays in your accounts.", body: "Your books, your bank, your WhatsApp. The system reads them where they live." },
   { lead: "Any AI provider can be switched.", body: "A provider change is a configuration, not a rebuild." },
   { lead: "Fixed price. You own it.", body: "No meter running. The code and the data are yours, documented." },
 ];
@@ -53,14 +54,19 @@ const CONTROL = [
 export default function HomeSystem() {
   return (
     <section className="hsys" aria-labelledby="hsys-h">
-      <div className="container">
+      {/* v45: the business os ghost word and a cool blob behind the map. */}
+      <Blob tone="cool" style={{ width: 480, height: 480, left: -180, top: 360 }} />
+      <Ghost text="business os" size="clamp(140px, 21vw, 300px)" style={{ top: 40 }} />
+      <div className="container" style={{ position: "relative" }}>
+        <p className="dd-label" style={{ marginBottom: 20 }}>dd/os</p>
         <h2 id="hsys-h" className="hsys-h sd-rise">
           {renderSerif("Many agents. One system. {serif}Built around how your business already runs.{/serif}")}
         </h2>
         <div className="hsys-intro sd-rise">
           <p className="hsys-lead">
-            Each agent is a feature of one system built for your business. They read the same data, hand work to each
-            other, and stop wherever you want a say.
+            Each agent does a real job: answers enquiries, builds quotes, chases payments. They share one system, hand
+            work to each other and stop wherever you want a say. We train your team to run them, change them and trust
+            them.
           </p>
           <p className="hsys-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
         </div>
@@ -71,14 +77,14 @@ export default function HomeSystem() {
             agents={AGENTS}
             people={PEOPLE}
             routes={ROUTES}
-            title="Work moves from WhatsApp, the CRM, Excel, Tally and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
+            title="Work moves from WhatsApp, the CRM, Excel, the books and the bank, through named agents in one system, to the sales team, the owner and accounts. A quote below the discount floor waits for the owner."
             towerNote="A demo. The activity is simulated and no real business is shown."
           />
         </div>
 
         <ul className="hsys-control">
           {CONTROL.map((c) => (
-            <li key={c.lead}>
+            <li key={c.lead} className="dd-tile dd-glass dd-pop">
               <p className="hsys-control-lead">{c.lead}</p>
               <p className="hsys-control-body">{c.body}</p>
             </li>
@@ -96,17 +102,17 @@ export default function HomeSystem() {
       </div>
 
       <style>{`
-        .hsys { padding: var(--section-py) 0; position: relative; }
-        .hsys-h { font-size: var(--fs-h2); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 24px; max-width: 900px; }
+        .hsys { padding: var(--section-py) 0; position: relative; overflow: hidden; }
+        .hsys-h { font-size: var(--fs-h1); margin: 0 0 24px; max-width: 1000px; }
         .hsys-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: 56px; }
         .hsys-lead { font-size: 19px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 620px; }
-        .hsys-pull { font-family: var(--font-instrument-serif), Georgia, serif; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; color: var(--fg); margin: 0; max-width: 460px; }
-        .hsys-control { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .hsys-control li { padding-top: 16px; border-top: 2px solid rgba(124,108,255,0.45); }
-        .hsys-control-lead { font-size: 16px; font-weight: 500; color: var(--fg); margin: 0 0 6px; }
+        .hsys-pull { font-size: clamp(22px, 2vw, 28px); font-weight: 600 !important; letter-spacing: -0.03em; line-height: 1.25; color: var(--fg); margin: 0; max-width: 460px; }
+        .hsys-control { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        
+        .hsys-control-lead { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--fg); margin: 0 0 8px; }
         .hsys-control-body { font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); margin: 0; }
         .hsys-shelf { margin-top: clamp(64px, 8vw, 104px); }
-        .hsys-h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.015em; margin: 0 0 10px; }
+        .hsys-h3 { font-size: clamp(26px, 2.6vw, 40px); margin: 0 0 10px; }
         .hsys-shelf-lead { font-size: 16px; line-height: 1.6; color: var(--fg-muted); margin: 0 0 28px; max-width: 640px; }
         @media (max-width: 899px) {
           .hsys-intro { grid-template-columns: 1fr; margin-bottom: 40px; }

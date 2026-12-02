@@ -31,7 +31,7 @@ export default function IndustryCTA({
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: EASE }}
           style={{
-            background: "var(--dd-surface-1, #111111)",
+            background: "var(--dd-surface-1, #15151F)",
             border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
             borderRadius: 22,
             padding: "clamp(32px, 5vw, 64px)",
@@ -62,7 +62,7 @@ export default function IndustryCTA({
                 fontSize: "var(--dd-fs-h2, clamp(28px, 3.5vw, 44px))",
                 lineHeight: 1.1,
                 letterSpacing: "-0.02em",
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 margin: 0,
               }}
             >
@@ -73,7 +73,7 @@ export default function IndustryCTA({
                 marginTop: 20,
                 fontSize: 18,
                 lineHeight: 1.6,
-                color: "var(--dd-text-mid, #A8A8A8)",
+                color: "var(--dd-text-mid, #BCBCCA)",
                 maxWidth: 520,
               }}
             >
@@ -86,7 +86,7 @@ export default function IndustryCTA({
                   marginTop: 32,
                   marginBottom: 0,
                   fontSize: 13.5,
-                  color: "var(--dd-text-low, #808080)",
+                  color: "var(--dd-text-low, #7F7F8C)",
                 }}
               >
                 {cta.pillsIntro}
@@ -108,7 +108,7 @@ export default function IndustryCTA({
                   style={{
                     fontSize: 11,
                     letterSpacing: "0.08em",
-                    color: "var(--dd-text-mid, #A8A8A8)",
+                    color: "var(--dd-text-mid, #BCBCCA)",
                     border: "1px solid var(--dd-border-strong, rgba(255,255,255,0.16))",
                     borderRadius: 999,
                     padding: "7px 13px",
@@ -139,7 +139,7 @@ export default function IndustryCTA({
                 }}
                 style={{
                   background: "var(--page-accent)",
-                  color: "#0A0A0A",
+                  color: "#0B0A10",
                   padding: "15px 28px",
                   borderRadius: 999,
                   fontWeight: 600,
@@ -166,7 +166,7 @@ export default function IndustryCTA({
                 className="ind-cta-wa"
                 style={{
                   background: "var(--whatsapp, #25D366)",
-                  color: "#0A0A0A",
+                  color: "#0B0A10",
                   padding: "15px 28px",
                   borderRadius: 999,
                   fontWeight: 600,

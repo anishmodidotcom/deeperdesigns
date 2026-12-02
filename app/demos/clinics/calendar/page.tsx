@@ -41,8 +41,8 @@ export default function CalendarDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -50,7 +50,7 @@ export default function CalendarDemo() {
       }
     >
       {/* Sidebar */}
-      <aside style={{ width: 210, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 210, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Sukoon</span>
@@ -58,7 +58,7 @@ export default function CalendarDemo() {
         {NAV.map((n, i) => {
           const active = i === 1;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(91,141,239,0.16)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(91,141,239,0.16)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -78,13 +78,13 @@ export default function CalendarDemo() {
         {/* KPI row */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {[
-            ["BOOKED TODAY", "26", "#F5F5F5"],
+            ["BOOKED TODAY", "26", "#F1F1F8"],
             ["CONFIRMED", "23", GOOD],
             ["WAITLIST", "5", WAIT],
             ["NO-SHOW RATE", "4%", MONEY],
           ].map(([k, v, tone]) => (
-            <div key={k} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+            <div key={k} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", color: tone as string }}>{v}</p>
             </div>
           ))}
@@ -96,16 +96,16 @@ export default function CalendarDemo() {
             { dr: "Dr Mehra", spec: "General Physician", slots: DR_MEHRA },
             { dr: "Dr Rao", spec: "Dermatology", slots: DR_RAO },
           ].map((col) => (
-            <div key={col.dr} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+            <div key={col.dr} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14 }}>
                 <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>{col.dr}</p>
-                <span style={{ fontSize: 11.5, color: "#8A8A8A" }}>{col.spec}</span>
+                <span style={{ fontSize: 11.5, color: "#7F7F8C" }}>{col.spec}</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                 {col.slots.map((s) => (
-                  <div key={s.time} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 10, background: s.status === "Open" ? "transparent" : "#161616", border: s.status === "Open" ? "1px dashed rgba(255,255,255,0.14)" : s.status === "Refilled" ? `1px solid ${ACCENT}` : "1px solid rgba(255,255,255,0.06)" }}>
-                    <span style={{ width: 44, fontSize: 13, color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace" }}>{s.time}</span>
-                    <span style={{ flex: 1, fontSize: 13, color: s.status === "Open" ? "#6B6B6B" : "#E8E8E8" }}>{s.patient}</span>
+                  <div key={s.time} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 10, background: s.status === "Open" ? "transparent" : "#15151F", border: s.status === "Open" ? "1px dashed rgba(255,255,255,0.14)" : s.status === "Refilled" ? `1px solid ${ACCENT}` : "1px solid rgba(255,255,255,0.06)" }}>
+                    <span style={{ width: 44, fontSize: 13, color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace" }}>{s.time}</span>
+                    <span style={{ flex: 1, fontSize: 13, color: s.status === "Open" ? "#7F7F8C" : "#E8E8E8" }}>{s.patient}</span>
                     <span style={{ fontSize: 10.5, color: s.tone, border: `1px solid ${s.tone}`, borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>{s.status}</span>
                   </div>
                 ))}

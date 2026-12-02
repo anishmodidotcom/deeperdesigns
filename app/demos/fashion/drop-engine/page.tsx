@@ -44,8 +44,8 @@ export default function DropEngineDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -53,7 +53,7 @@ export default function DropEngineDemo() {
       }
     >
       {/* Sidebar */}
-      <aside style={{ width: 210, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 210, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Indie Thread</span>
@@ -61,7 +61,7 @@ export default function DropEngineDemo() {
         {NAV.map((n, i) => {
           const active = i === 2;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(232,67,147,0.16)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(232,67,147,0.16)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -80,11 +80,11 @@ export default function DropEngineDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.55fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* SKU pipeline */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1.4fr repeat(4, 1fr)", gap: 8, marginBottom: 12 }}>
-              <span style={{ fontSize: 10.5, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>SKU</span>
+              <span style={{ fontSize: 10.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>SKU</span>
               {STEPS.map((s) => (
-                <span key={s} style={{ fontSize: 10, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace", textAlign: "center" }}>{s.toUpperCase()}</span>
+                <span key={s} style={{ fontSize: 10, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace", textAlign: "center" }}>{s.toUpperCase()}</span>
               ))}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
@@ -99,7 +99,7 @@ export default function DropEngineDemo() {
                       <span key={s} style={{ display: "flex", justifyContent: "center" }}>
                         <span style={{ width: 22, height: 22, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: isLive ? GOOD : done ? "rgba(232,67,147,0.2)" : "transparent", border: done ? "none" : "1px solid rgba(255,255,255,0.12)" }}>
                           {done ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={isLive ? "#0A0A0A" : ACCENT} strokeWidth="3" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={isLive ? "#0B0A10" : ACCENT} strokeWidth="3" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
                           ) : current ? (
                             <span style={{ width: 6, height: 6, borderRadius: "50%", background: ACCENT }} />
                           ) : null}
@@ -114,7 +114,7 @@ export default function DropEngineDemo() {
 
           {/* Launch sequence + sell-through */}
           <div style={{ display: "flex", flexDirection: "column", gap: 18, minHeight: 0 }}>
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
               <p style={{ margin: "0 0 13px", fontSize: 13.5, fontWeight: 600 }}>Launch sequence</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
                 {[
@@ -132,7 +132,7 @@ export default function DropEngineDemo() {
               </div>
             </div>
 
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
                 <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Sell-through</p>
                 <span style={{ fontSize: 12, color: MONEY, fontFamily: "var(--font-geist-mono), monospace" }}>82% live SKUs</span>

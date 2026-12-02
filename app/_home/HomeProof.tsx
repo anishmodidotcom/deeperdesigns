@@ -1,7 +1,6 @@
 "use client";
 
 import { Link } from "next-view-transitions";
-import Reveal from "@/components/Reveal";
 
 // v22 A3 (amended): products as proof, four live products. This section is
 // the homepage live-products row (the B4 choice: one row, not two). Copy is
@@ -11,19 +10,22 @@ const PRODUCTS = [
     name: "Outpost",
     line: "Finds the businesses that need you and starts the conversation. Verified contacts, personal outreach, every reply in one inbox.",
     href: "/work/outpost",
-    accent: "#6366F1",
+    tone: "violet",
+    span: "hero",
   },
   {
     name: "Oviya Studio",
     line: "Upload one photo of your product. Get magazine-grade shoots back, your exact piece, no photographer.",
     href: "/work/oviya-studio",
-    accent: "#C4485C",
+    tone: "tangerine",
+    span: "tall",
   },
   {
     name: "Deeper Content",
     line: "A content engine that learns your brand and keeps your pages alive without you writing a word.",
     href: "/work/deeper-content",
-    accent: "#7C6CFF",
+    tone: "plain",
+    span: "half",
   },
   {
     name: "Maple Lens",
@@ -36,7 +38,8 @@ const PRODUCTS = [
     // as a build we made, not a live product.
     line: "The client build that started it: a furniture maker shoots one phone photo and gets back a catalogue shot. The idea now runs as Oviya Studio.",
     href: "/work/maplelens",
-    accent: "#C8956D",
+    tone: "plain",
+    span: "half",
     badge: "BUILD",
   },
   // v30 part 9: Preflight, the fifth product. It is sold rather than run
@@ -45,7 +48,8 @@ const PRODUCTS = [
     name: "Preflight",
     line: "A launch audit suite for AI-built products. Five protocols you run yourself. Built because we needed it.",
     href: "/preflight",
-    accent: "#7C6CFF",
+    tone: "sky",
+    span: "half",
     // v30.2: five cards badged LIVE against a four-live-products figure
     // read as a miscount. Preflight is the one that is bought rather than
     // run, so it carries DOWNLOAD and the count is right again.
@@ -53,144 +57,69 @@ const PRODUCTS = [
   },
 ];
 
+// v45: the products as a dd/studio bento. Outpost takes the violet hero
+// tile, Oviya Studio the tangerine one, Preflight the sky one; the other
+// two sit on neutral tiles. Same names, lines and links as before.
 export default function HomeProof() {
   return (
-    <section style={{ padding: "var(--section-py) 0" }}>
+    <section style={{ position: "relative", padding: "var(--section-py) 0" }}>
       <div className="container">
-        <h2 className="sd-rise"
-          style={{
-            fontSize: "var(--fs-h2)",
-            fontWeight: 500,
-            lineHeight: 1.15,
-            letterSpacing: "-0.02em",
-            margin: "0 0 16px",
-            maxWidth: "760px",
-          }}
-        >
+        <p className="dd-label" style={{ marginBottom: 20 }}>dd/proof</p>
+        <h2 className="dd-weight" style={{ fontSize: "var(--fs-h1)", margin: "0 0 16px", maxWidth: 900 }}>
           We run our own products{" "}
-          <span
-            style={{
-              fontFamily: "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif",
-              fontStyle: "italic",
-              fontWeight: 400,
-            }}
-          >
-            on the same systems we sell.
-          </span>
+          <span style={{ fontWeight: 300 }}>on the same systems we sell.</span>
         </h2>
-        <p style={{ fontSize: "17px", color: "var(--fg-muted)", margin: "0 0 40px", maxWidth: "600px" }}>
+        <p style={{ fontSize: "clamp(17px, 1.4vw, 20px)", color: "var(--muted-80)", margin: "0 0 56px", maxWidth: 600 }}>
           Not slides. Not demos. Products built here, three of them running right now.
         </p>
 
-        <div className="hproof-grid">
-          {PRODUCTS.map((p, i) => (
-            <Reveal key={p.name} delay={(i % 5) * 60}>
-              <Link href={p.href} className="hproof-card" style={{ ["--card-accent" as string]: p.accent }}>
-                <p className="hproof-live">
-                  <span
-                    aria-hidden
-                    style={
-                      p.badge === "BUILD"
-                        ? { width: 6, height: 6, borderRadius: "50%", background: "#808080", display: "inline-block" }
-                        : { width: 6, height: 6, borderRadius: "50%", background: "var(--dd-accent-signal)", boxShadow: "0 0 6px var(--dd-accent-signal)", display: "inline-block" }
-                    }
-                  />
-                  {p.badge ?? "LIVE"}
-                </p>
-                <p className="hproof-name">{p.name}</p>
-                <p className="hproof-line">{p.line}</p>
-                <p className="hproof-more">
-                  See the product
-                  <span aria-hidden className="hproof-arrow">→</span>
-                </p>
-              </Link>
-            </Reveal>
+        <div className="dd-bento hproof-bento">
+          {PRODUCTS.map((p) => (
+            <Link
+              key={p.name}
+              href={p.href}
+              className={`dd-tile dd-pop hproof-${p.span}${p.tone === "plain" ? "" : ` dd-tile-${p.tone}`}${p.span === "hero" || p.span === "tall" ? " dd-shine" : ""}`}
+            >
+              <p className="dd-label-sm hproof-badge">
+                <span aria-hidden className={p.badge === "BUILD" ? "hproof-dot is-build" : "hproof-dot"} />
+                {p.badge ?? "LIVE"}
+              </p>
+              <p className="hproof-name">{p.name}</p>
+              <p className="hproof-line">{p.line}</p>
+              <p className="hproof-more">
+                See the product <span aria-hidden>→</span>
+              </p>
+            </Link>
           ))}
         </div>
 
-        <p
-          style={{
-            marginTop: "36px",
-            fontSize: "17px",
-            color: "var(--fg)",
-            fontFamily: "var(--font-instrument-serif), 'Instrument Serif', Georgia, serif",
-            fontStyle: "italic",
-          }}
-        >
+        <p style={{ marginTop: 36, fontSize: 20, color: "var(--fg)", fontWeight: 600, letterSpacing: "-0.02em" }}>
           If we can build and run these, we can build yours.
         </p>
       </div>
 
       <style>{`
-        .hproof-grid {
-          display: grid;
-          grid-template-columns: repeat(5, 1fr);
-          gap: 14px;
-        }
-        .hproof-card {
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-          background: var(--dd-surface);
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          border-radius: 12px;
-          padding: 24px;
-          text-decoration: none;
-          transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
-        }
-        .hproof-card:hover {
-          transform: translateY(-2px);
-          border-color: var(--card-accent);
-        }
-        .hproof-live {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          font-family: var(--font-geist-mono), ui-monospace, monospace;
-          font-size: 10px;
-          letter-spacing: 0.1em;
-          color: var(--dd-eyebrow-on-dark);
-          margin: 0 0 14px;
-        }
-        .hproof-name {
-          font-size: 19px;
-          font-weight: 600;
-          letter-spacing: -0.01em;
-          color: var(--fg);
-          margin: 0 0 10px;
-        }
-        .hproof-line {
-          flex: 1;
-          font-size: 14.5px;
-          line-height: 1.55;
-          color: var(--fg-muted);
-          margin: 0 0 18px;
-        }
-        .hproof-more {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 13.5px;
-          font-weight: 500;
-          color: var(--card-accent);
-          margin: 0;
-        }
-        .hproof-arrow {
-          display: inline-block;
-          transition: transform 250ms var(--ease-out);
-        }
-        .hproof-card:hover .hproof-arrow { transform: translateX(4px); }
-
-        @media (max-width: 1023px) {
-          .hproof-grid { grid-template-columns: 1fr 1fr; }
-        }
-        /* v30: five cards need one more step down, or each is too narrow
-           to hold its line on a laptop. */
-        @media (max-width: 1180px) and (min-width: 1024px) {
-          .hproof-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (max-width: 639px) {
-          .hproof-grid { grid-template-columns: 1fr; }
+        .hproof-bento { grid-auto-rows: minmax(170px, auto); }
+        .hproof-bento > a { display: flex; flex-direction: column; text-decoration: none; }
+        .hproof-hero { grid-column: span 4; grid-row: span 2; }
+        .hproof-tall { grid-column: span 2; grid-row: span 2; }
+        .hproof-half { grid-column: span 2; }
+        .hproof-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: inherit; }
+        .hproof-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); display: inline-block; }
+        .dd-tile-tangerine .hproof-dot, .dd-tile-sky .hproof-dot { background: var(--ink); }
+        .hproof-dot.is-build { background: var(--muted-60); }
+        .hproof-name { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 10px; }
+        .hproof-hero .hproof-name { font-size: clamp(32px, 3.4vw, 46px); }
+        .hproof-hero .hproof-line { font-size: 20px; max-width: 520px; }
+        .hproof-line { flex: 1; font-size: 15.5px; line-height: 1.55; margin: 0 0 18px; opacity: 0.92; }
+        .dd-tile .hproof-line { font-weight: 300; }
+        .dd-tile-tangerine .hproof-line, .dd-tile-sky .hproof-line { font-weight: 400; opacity: 1; }
+        .hproof-more { font-size: 14px; font-weight: 700; margin: 0; }
+        .hproof-more span { display: inline-block; transition: transform 250ms var(--ease-lift); }
+        .dd-tile:hover .hproof-more span { transform: translateX(4px); }
+        @media (max-width: 1023px) and (min-width: 768px) {
+          .hproof-hero { grid-column: span 6; grid-row: span 1; }
+          .hproof-tall, .hproof-half { grid-column: span 3; grid-row: span 1; }
         }
       `}</style>
     </section>

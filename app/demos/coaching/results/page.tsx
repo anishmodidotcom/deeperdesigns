@@ -39,8 +39,8 @@ export default function ResultsDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -48,7 +48,7 @@ export default function ResultsDemo() {
       }
     >
       {/* Sidebar */}
-      <aside style={{ width: 214, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 214, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Pinnacle</span>
@@ -56,7 +56,7 @@ export default function ResultsDemo() {
         {NAV.map((n, i) => {
           const active = i === 3;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(240,169,43,0.16)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(240,169,43,0.16)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -68,12 +68,12 @@ export default function ResultsDemo() {
       <div style={{ flex: 1, padding: "20px 26px", overflow: "hidden", display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>Results and Parent Hub</h1>
-          <span style={{ fontSize: 12.5, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>WEEKLY TEST 12 · 38 REPORT CARDS</span>
+          <span style={{ fontSize: 12.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>WEEKLY TEST 12 · 38 REPORT CARDS</span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Report card preview */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "18px 20px", display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
               <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.1em", color: ACCENT }}>AUTO-GENERATED REPORT CARD</p>
               <span style={{ fontSize: 11, color: GOOD, border: `1px solid ${GOOD}`, borderRadius: 999, padding: "2px 9px" }}>Ready</span>
@@ -82,7 +82,7 @@ export default function ResultsDemo() {
               <span style={{ width: 42, height: 42, borderRadius: "50%", background: "rgba(240,169,43,0.18)", color: ACCENT, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 600 }}>DS</span>
               <div>
                 <p style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Diya Sharma</p>
-                <p style={{ margin: "2px 0 0", fontSize: 12, color: "#8A8A8A" }}>NEET Dropper · Roll 14</p>
+                <p style={{ margin: "2px 0 0", fontSize: 12, color: "#7F7F8C" }}>NEET Dropper · Roll 14</p>
               </div>
               <div style={{ marginLeft: "auto", textAlign: "right" }}>
                 <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 24, fontWeight: 600, color: MONEY }}>251/300</p>
@@ -105,14 +105,14 @@ export default function ResultsDemo() {
                 );
               })}
             </div>
-            <button type="button" style={{ marginTop: "auto", width: "100%", background: ACCENT, color: "#0A0A0A", fontSize: 14, fontWeight: 600, padding: "12px", borderRadius: 11, border: "none", cursor: "pointer", marginBlockStart: 18 }}>
+            <button type="button" style={{ marginTop: "auto", width: "100%", background: ACCENT, color: "#0B0A10", fontSize: 14, fontWeight: 600, padding: "12px", borderRadius: 11, border: "none", cursor: "pointer", marginBlockStart: 18 }}>
               Send all 38 to parents
             </button>
           </div>
 
           {/* Broadcast + trend */}
           <div style={{ display: "flex", flexDirection: "column", gap: 18, minHeight: 0 }}>
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
               <p style={{ margin: "0 0 14px", fontSize: 13.5, fontWeight: 600 }}>Parent broadcasts</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
                 {[
@@ -123,13 +123,13 @@ export default function ResultsDemo() {
                   <div key={t} style={{ display: "flex", alignItems: "center", gap: 11, paddingBottom: 10, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                     <span style={{ width: 8, height: 8, borderRadius: "50%", background: tone as string, flexShrink: 0 }} />
                     <span style={{ flex: 1, fontSize: 13, color: "#D8D8D8" }}>{t}</span>
-                    <span style={{ fontSize: 11.5, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>{s}</span>
+                    <span style={{ fontSize: 11.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>{s}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
                 <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Diya, last 7 tests</p>
                 <span style={{ fontSize: 11, color: GOOD, fontFamily: "var(--font-geist-mono), monospace" }}>+22 pts</span>

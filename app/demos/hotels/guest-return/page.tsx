@@ -37,15 +37,15 @@ export default function GuestReturnDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
         } as React.CSSProperties
       }
     >
-      <aside style={{ width: 214, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 214, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 13.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Banyan House</span>
@@ -53,7 +53,7 @@ export default function GuestReturnDemo() {
         {NAV.map((n, i) => {
           const active = i === 3;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(155,93,229,0.18)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(155,93,229,0.18)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -64,7 +64,7 @@ export default function GuestReturnDemo() {
       <div style={{ flex: 1, padding: "20px 26px", overflow: "hidden", display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>Guest Return</h1>
-          <span style={{ fontSize: 12.5, color: "#8A8A8A", fontFamily: "var(--font-geist-mono), monospace" }}>1,240 PAST GUESTS</span>
+          <span style={{ fontSize: 12.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>1,240 PAST GUESTS</span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
@@ -72,17 +72,17 @@ export default function GuestReturnDemo() {
             ["REPEAT STAYS, SEASON", "Rs 3.1L", MONEY],
             ["RECALLS SENT", "186", ACCENT],
             ["RETURN RATE", "23%", GOOD],
-            ["AVG REVIEW", "4.8", "#F5F5F5"],
+            ["AVG REVIEW", "4.8", "#F1F1F8"],
           ].map(([k, v, tone]) => (
-            <div key={k} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+            <div key={k} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", color: tone as string }}>{v}</p>
             </div>
           ))}
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 12px", fontSize: 13.5, fontWeight: 600 }}>Past guests</p>
             <div style={{ display: "flex", flexDirection: "column" }}>
               {GUESTS.map((g) => (
@@ -92,7 +92,7 @@ export default function GuestReturnDemo() {
                   </span>
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: 0, fontSize: 13, fontWeight: 600 }}>{g.name}</p>
-                    <p style={{ margin: "3px 0 0", fontSize: 11.5, color: "#8A8A8A" }}>{g.last}</p>
+                    <p style={{ margin: "3px 0 0", fontSize: 11.5, color: "#7F7F8C" }}>{g.last}</p>
                   </div>
                   <span style={{ fontSize: 10.5, color: g.tone, border: `1px solid ${g.tone}`, borderRadius: 999, padding: "2px 9px", whiteSpace: "nowrap" }}>{g.status}</span>
                 </div>
@@ -101,7 +101,7 @@ export default function GuestReturnDemo() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 18, minHeight: 0 }}>
-            <div style={{ background: "#111111", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "16px 18px" }}>
+            <div style={{ background: "#15151F", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "16px 18px" }}>
               <p style={{ margin: "0 0 12px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.1em", color: ACCENT }}>RETURN OFFER PREVIEW</p>
               <div style={{ background: "#0B141A", borderRadius: 12, padding: 12 }}>
                 <div style={{ background: "#005C4B", borderRadius: "8px 8px 4px 8px", padding: "10px 12px" }}>
@@ -113,7 +113,7 @@ export default function GuestReturnDemo() {
               </div>
             </div>
 
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1 }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px", flex: 1 }}>
               <p style={{ margin: "0 0 13px", fontSize: 13.5, fontWeight: 600 }}>Recent reviews</p>
               {REVIEWS.map((r) => (
                 <div key={r.name} style={{ paddingBottom: 11, marginBottom: 11, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
@@ -121,7 +121,7 @@ export default function GuestReturnDemo() {
                     <span style={{ fontSize: 12.5, fontWeight: 600 }}>{r.name}</span>
                     <span style={{ color: MONEY, fontSize: 11, letterSpacing: "1px" }}>{"★".repeat(r.stars)}</span>
                   </div>
-                  <p style={{ margin: "5px 0 0", fontSize: 12, color: "#A8A8A8", lineHeight: 1.45 }}>{r.text}</p>
+                  <p style={{ margin: "5px 0 0", fontSize: 12, color: "#BCBCCA", lineHeight: 1.45 }}>{r.text}</p>
                 </div>
               ))}
             </div>

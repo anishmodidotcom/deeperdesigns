@@ -96,7 +96,7 @@ export default function VideoFrame({
         borderRadius: 16,
         overflow: "hidden",
         position: "relative",
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
         boxShadow: "0 50px 100px -50px rgba(0,0,0,0.65)",
       }}
@@ -150,9 +150,9 @@ export default function VideoFrame({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(10,10,10,0.66)",
+              background: "rgba(11, 10, 16,0.66)",
               border: "1px solid rgba(255,255,255,0.22)",
-              color: "#F5F5F5",
+              color: "#F1F1F8",
             }}
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden>
@@ -180,14 +180,14 @@ export default function VideoFrame({
               width: 64,
               height: 64,
               borderRadius: "50%",
-              background: "color-mix(in srgb, var(--page-accent) 92%, #0A0A0A)",
+              background: "color-mix(in srgb, var(--page-accent) 92%, #0B0A10)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               boxShadow: "0 10px 30px -8px rgba(0,0,0,0.55)",
             }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0B0A10" aria-hidden>
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
@@ -202,8 +202,8 @@ export default function VideoFrame({
             right: 12,
             fontSize: 11,
             letterSpacing: "0.04em",
-            color: "#F5F5F5",
-            background: "rgba(10,10,10,0.6)",
+            color: "#F1F1F8",
+            background: "rgba(11, 10, 16,0.6)",
             backdropFilter: "blur(6px)",
             borderRadius: 999,
             padding: "3px 10px",
@@ -253,7 +253,7 @@ export default function VideoFrame({
   return (
     <div ref={wrapRef} className="vf-ba">
       <figure className="vf-ba__col" style={{ margin: 0 }}>
-        <p className="vf-ba__label" style={{ color: "var(--dd-text-low, #808080)" }}>
+        <p className="vf-ba__label" style={{ color: "var(--dd-text-low, #7F7F8C)" }}>
           {beforeLabel}
         </p>
         <div
@@ -261,7 +261,7 @@ export default function VideoFrame({
             borderRadius: 16,
             overflow: "hidden",
             border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
-            background: "var(--dd-surface-1, #111111)",
+            background: "var(--dd-surface-1, #15151F)",
           }}
         >
           <div style={{ aspectRatio: ratio, background: "#000" }}>
@@ -319,11 +319,11 @@ export default function VideoFrame({
           margin: 10px 0 0;
           font-size: 12px;
           line-height: 1.45;
-          color: var(--dd-text-mid, #A8A8A8);
+          color: var(--dd-text-mid, #BCBCCA);
         }
         .vf-ba__arrow {
           flex-shrink: 0;
-          color: var(--dd-text-low, #808080);
+          color: var(--dd-text-low, #7F7F8C);
           font-size: 20px;
           margin-top: 18px;
         }

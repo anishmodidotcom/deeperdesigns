@@ -18,9 +18,9 @@ const PLOT_W = W - ML - MR;
 const X_AXIS_H = 26;
 
 export const SERIES = {
-  sales: "#7C6CFF",
-  stock: "#2A9D8F",
-  cash: "#C9921F",
+  sales: "#B1EF4A",
+  stock: "#77FCBB",
+  cash: "#FF6D31",
 } as const;
 
 const INK = "#E8E6E1";
@@ -304,7 +304,7 @@ export default function Charts({ result, reorderCoverDays, currency = "INR" }: P
           ))}
         {/* Lowest cash marker. */}
         <g transform={`translate(${xFor(result.minCashDay)} ${yIn(2, result.minCash, cashMin, cashMax)})`}>
-          <circle r="5" fill="#0A0A0B" />
+          <circle r="5" fill="#0B0A10" />
           <circle r="3.5" fill={result.minCash < 0 ? WARN : SERIES.cash} />
         </g>
 
@@ -337,9 +337,9 @@ export default function Charts({ result, reorderCoverDays, currency = "INR" }: P
         {hover !== null && hv ? (
           <g pointerEvents="none">
             <line x1={xFor(hover)} x2={xFor(hover)} y1={top(0)} y2={top(2) + PANEL_H} stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
-            <circle cx={xFor(hover)} cy={yIn(1, Math.min(hv.coverDays, coverMax), 0, coverMax)} r="5" fill="#0A0A0B" />
+            <circle cx={xFor(hover)} cy={yIn(1, Math.min(hv.coverDays, coverMax), 0, coverMax)} r="5" fill="#0B0A10" />
             <circle cx={xFor(hover)} cy={yIn(1, Math.min(hv.coverDays, coverMax), 0, coverMax)} r="3.5" fill={SERIES.stock} />
-            <circle cx={xFor(hover)} cy={yIn(2, hv.cash, cashMin, cashMax)} r="5" fill="#0A0A0B" />
+            <circle cx={xFor(hover)} cy={yIn(2, hv.cash, cashMin, cashMax)} r="5" fill="#0B0A10" />
             <circle cx={xFor(hover)} cy={yIn(2, hv.cash, cashMin, cashMax)} r="3.5" fill={SERIES.cash} />
             <foreignObject x={tipX} y={top(0)} width="236" height={PANEL_H * 2 + PANEL_GAP}>
               <div className="fc-tip">
@@ -365,7 +365,7 @@ export default function Charts({ result, reorderCoverDays, currency = "INR" }: P
           .fc-charts svg { min-width: 640px; }
         }
         .fc-svg:focus { outline: none; }
-        .fc-svg:focus-visible { outline: 2px solid #7C6CFF; outline-offset: 4px; border-radius: 6px; }
+        .fc-svg:focus-visible { outline: 2px solid #B1EF4A; outline-offset: 4px; border-radius: 6px; }
         .fc-tip {
           font-family: var(--font-geist-sans), system-ui, sans-serif;
           font-size: 11px;

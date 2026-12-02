@@ -53,15 +53,15 @@ export default function CalendarDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
         } as React.CSSProperties
       }
     >
-      <aside style={{ width: 210, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 210, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Glow Studio</span>
@@ -69,7 +69,7 @@ export default function CalendarDemo() {
         {NAV.map((n, i) => {
           const active = i === 0;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(181,23,158,0.18)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(181,23,158,0.18)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -87,13 +87,13 @@ export default function CalendarDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {[
-            ["BOOKED TODAY", "31", "#F5F5F5"],
+            ["BOOKED TODAY", "31", "#F1F1F8"],
             ["CONFIRMED", "27", GOOD],
             ["WAITLIST", "6", WAIT],
             ["NO-SHOW RATE", "5%", MONEY],
           ].map(([k, v, tone]) => (
-            <div key={k} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+            <div key={k} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", color: tone as string }}>{v}</p>
             </div>
           ))}
@@ -101,18 +101,18 @@ export default function CalendarDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, flex: 1, minHeight: 0 }}>
           {COLS.map((col) => (
-            <div key={col.stylist} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 16px" }}>
+            <div key={col.stylist} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 14 }}>
                 <span style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(181,23,158,0.18)", color: "#D65BBE", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600 }}>{col.stylist[0]}</span>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{col.stylist}</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
                 {col.slots.map((s) => (
-                  <div key={s.time} style={{ display: "flex", gap: 11, padding: "10px 12px", borderRadius: 10, background: s.status === "Open" ? "transparent" : "#161616", border: s.status === "Open" ? "1px dashed rgba(255,255,255,0.14)" : s.status === "Refilled" ? `1px solid ${ACCENT}` : "1px solid rgba(255,255,255,0.06)" }}>
-                    <span style={{ width: 36, fontSize: 12, color: "#A8A8A8", fontFamily: "var(--font-geist-mono), monospace", flexShrink: 0 }}>{s.time}</span>
+                  <div key={s.time} style={{ display: "flex", gap: 11, padding: "10px 12px", borderRadius: 10, background: s.status === "Open" ? "transparent" : "#15151F", border: s.status === "Open" ? "1px dashed rgba(255,255,255,0.14)" : s.status === "Refilled" ? `1px solid ${ACCENT}` : "1px solid rgba(255,255,255,0.06)" }}>
+                    <span style={{ width: 36, fontSize: 12, color: "#BCBCCA", fontFamily: "var(--font-geist-mono), monospace", flexShrink: 0 }}>{s.time}</span>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ margin: 0, fontSize: 12.5, color: s.status === "Open" ? "#6B6B6B" : "#E8E8E8", fontWeight: s.status === "Open" ? 400 : 600 }}>{s.client}</p>
-                      {s.svc ? <p style={{ margin: "2px 0 0", fontSize: 11, color: "#8A8A8A" }}>{s.svc}</p> : null}
+                      <p style={{ margin: 0, fontSize: 12.5, color: s.status === "Open" ? "#7F7F8C" : "#E8E8E8", fontWeight: s.status === "Open" ? 400 : 600 }}>{s.client}</p>
+                      {s.svc ? <p style={{ margin: "2px 0 0", fontSize: 11, color: "#7F7F8C" }}>{s.svc}</p> : null}
                       {s.status !== "Open" ? <span style={{ display: "inline-block", marginTop: 5, fontSize: 9.5, color: s.tone, border: `1px solid ${s.tone}`, borderRadius: 999, padding: "1px 7px" }}>{s.status}</span> : null}
                     </div>
                   </div>

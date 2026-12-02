@@ -121,7 +121,7 @@ export default function BehaviourRecoveryDemo() {
               <p
                 style={{
                   margin: 0,
-                  color: "var(--dd-text-high, #F5F5F5)",
+                  color: "var(--dd-text-high, #F1F1F8)",
                   fontSize: 14,
                   fontWeight: 600,
                   lineHeight: 1.25,
@@ -132,7 +132,7 @@ export default function BehaviourRecoveryDemo() {
               <p
                 style={{
                   margin: "4px 0 0",
-                  color: "var(--dd-text-mid, #A8A8A8)",
+                  color: "var(--dd-text-mid, #BCBCCA)",
                   fontSize: 12,
                 }}
               >
@@ -211,7 +211,7 @@ function Bubble({
         alignSelf: isIn ? "flex-start" : "flex-end",
         maxWidth: "82%",
         background: bg,
-        color: "var(--dd-text-high, #F5F5F5)",
+        color: "var(--dd-text-high, #F1F1F8)",
         fontSize: 14,
         lineHeight: 1.45,
         padding: "9px 13px",

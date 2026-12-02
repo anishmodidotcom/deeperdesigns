@@ -29,8 +29,10 @@ export const HERO_HOOKS = [
   "Strategy first. {serif}Technology where it creates leverage.{/serif}",
 ] as const;
 
+// v45 copy refresh (approved by OS Brain, 1 Dec 2026): the sub-line now
+// says what we build and that the owner's team runs it.
 export const HERO_SUBLINE =
-  "We find the systems your business is missing, build them around how you already work, and stand behind them once they run.";
+  "We build the AI agents and systems that do the work in your business, then teach your team to run them. Built around how you already work, owned by you.";
 
 export const HOOK_COUNT = HERO_HOOKS.length;
 

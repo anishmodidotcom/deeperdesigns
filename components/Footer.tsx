@@ -2,6 +2,7 @@ import TrackedEmailLink from "@/components/TrackedEmailLink";
 import { INDIA_PHONE, INDIA_PHONE_TEL, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE, UAE_PHONE_TEL } from "@/lib/contact";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import RegionAuditLink from "@/components/RegionAuditLink";
+import Wordmark from "@/components/brand/Wordmark";
 
 const EXPLORE = [
   { href: "/software", label: "Software index" },
@@ -109,6 +110,11 @@ export default function Footer() {
               </a>
             </div>
           </div>
+        </div>
+        {/* v45: the giant wordmark closes every page, as on the dd/studio
+            board. It swaps to dd/studio on the same 10s loop as the nav. */}
+        <div className="footer-wordmark" style={{ margin: "0 0 48px", color: "var(--paper)", overflow: "hidden" }}>
+          <Wordmark size="clamp(56px, 11vw, 150px)" tracking="-0.06em" />
         </div>
         <div
           className="footer-bottom pt-6 border-t text-sm"

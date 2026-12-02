@@ -83,9 +83,9 @@ export const SOFTWARE: SoftwareCategory[] = [
       verifiedOn: "2026-08-31",
     },
     costAnchor:
-      "TallyPrime is a one-time licence plus an annual renewal for updates.",
+      "Accounting software is usually a one-time licence plus an annual renewal for updates.",
     build:
-      "Tally works and your accountant knows it, so we connect to it and build the tools that feed it clean data. We replace what should be replaced and connect what works.",
+      "Your accounting works and your accountant knows it, so we connect to it and build the tools that feed it clean data. We replace what should be replaced and connect what works.",
     integrateOnly: true,
     related: ["billing-invoicing", "gst-returns", "dashboards"],
     segments: ["traders", "importers"],
@@ -452,7 +452,7 @@ export const SOFTWARE: SoftwareCategory[] = [
     },
     costAnchor: "Priced per viewer, so showing more people costs more.",
     build:
-      "The numbers you check every morning, on one screen, pulled from Tally and everything else you use. This is our most-requested first build.",
+      "The numbers you check every morning, on one screen, pulled from your accounts and everything else you use. This is our most-requested first build.",
     related: ["accounting-gst", "receivables", "inventory"],
     segments: ["manufacturers", "traders", "exporters"],
   },

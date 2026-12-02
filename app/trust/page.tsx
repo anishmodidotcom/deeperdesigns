@@ -3,6 +3,7 @@ import OngoingRelationship from "@/components/OngoingRelationship";
 import { StructuredData } from "@/components/StructuredData";
 import StandardCTA from "@/components/StandardCTA";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v28 Part 5: the trust, security and reliability page. Answers the three
 // real objections to custom software from a founder-led team: is it secure,
@@ -88,7 +89,10 @@ const TRUST_LD = {
 
 export default function Trust() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="cool" style={{ width: 520, height: 520, left: -180, top: -120 }} />
+      <Ghost text="business os" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       <StructuredData data={TRUST_LD} />
 
       <section style={{ padding: "60px 0 var(--section-py)" }}>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
+import Link from "next/link";
+import { SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Process · Deeper Designs",
@@ -33,9 +36,22 @@ const STEPS = [
   { n: "06", title: "IMPROVE", lead: "Keep moving the number", when: "ONGOING", body: "Measurement, refinement, new experiments. Your business changes. The system changes with it." },
 ];
 
+// Anish, 2 Dec 2026 (B3): what the process can end in. Custom systems are
+// an offer of their own, in his words. No prices here; the typical ranges
+// live on /services.
+const OFFERS = [
+  { name: "A tool", body: "One focused tool that removes a daily headache: a reminder system, a calculator, a small dashboard." },
+  { name: "A build", body: "Larger software built around how you work: a quotation engine, a dealer ordering portal, a job-work tracker." },
+  { name: "A custom system", body: SYSTEM_LINE, example: SYSTEM_EXAMPLE_IN },
+  { name: "An operational redesign", body: "The systems a whole business runs on, rebuilt around how it actually works." },
+];
+
 export default function Process() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
+      <Ghost text="answers first" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
           <p className="eyebrow" style={{ marginBottom: "24px" }}>PROCESS</p>
@@ -73,6 +89,39 @@ export default function Process() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section style={{ padding: "var(--section-py) 0 0" }}>
+        <div className="container" style={{ maxWidth: "880px" }}>
+          <p className="dd-label" style={{ marginBottom: "18px" }}>
+            What it can end in
+          </p>
+          <h2 style={{ fontSize: "var(--fs-h2)", fontWeight: 500, lineHeight: 1.1, margin: "0 0 32px" }}>
+            A tool, a build, or a custom system.
+          </h2>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {OFFERS.map((o) => (
+              <div key={o.name} className="proc-offer">
+                <h3 style={{ fontSize: "22px", fontWeight: 600, margin: 0 }}>{o.name}</h3>
+                <div>
+                  <p style={{ fontSize: "17px", color: "var(--fg)", lineHeight: 1.6, margin: 0 }}>{o.body}</p>
+                  {o.example ? (
+                    <p style={{ fontSize: "16px", color: "var(--fg-muted)", lineHeight: 1.6, margin: "10px 0 0" }}>{o.example}</p>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: "24px", fontSize: "15px" }}>
+            <Link href="/services" className="dd-tap-inline" style={{ color: "var(--paper)", textDecoration: "underline", textDecorationColor: "var(--tangerine)", textUnderlineOffset: "5px" }}>
+              See typical ranges on the services page
+            </Link>
+          </p>
+        </div>
+        <style>{`
+          .proc-offer { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--border); }
+          @media (max-width: 767px) { .proc-offer { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+        `}</style>
       </section>
 
       <section style={{ padding: "var(--section-py) 0" }}>

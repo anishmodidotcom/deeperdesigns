@@ -46,8 +46,8 @@ export default function AttendanceDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -55,7 +55,7 @@ export default function AttendanceDemo() {
       }
     >
       {/* Sidebar */}
-      <aside style={{ width: 214, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 214, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14.5, fontWeight: 600, letterSpacing: "-0.01em" }}>Pinnacle</span>
@@ -63,7 +63,7 @@ export default function AttendanceDemo() {
         {NAV.map((n, i) => {
           const active = i === 2;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(240,169,43,0.16)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(240,169,43,0.16)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -86,10 +86,10 @@ export default function AttendanceDemo() {
             ["PRESENT TODAY", "35 / 38", GOOD],
             ["ABSENT", "3", ABSENT],
             ["PARENT ALERTS SENT", "3", MONEY],
-            ["WEEK AVG", "94%", "#F5F5F5"],
+            ["WEEK AVG", "94%", "#F1F1F8"],
           ].map(([k, v, tone]) => (
-            <div key={k} style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
-              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+            <div key={k} style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "14px 16px" }}>
+              <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <p style={{ margin: "9px 0 0", fontFamily: "var(--font-geist-mono), monospace", fontSize: 26, fontWeight: 600, letterSpacing: "-0.02em", color: tone as string }}>{v}</p>
             </div>
           ))}
@@ -97,7 +97,7 @@ export default function AttendanceDemo() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 18, flex: 1, minHeight: 0 }}>
           {/* Attendance grid */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
               <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>This week</p>
               <div style={{ display: "flex", gap: 14 }}>
@@ -108,7 +108,7 @@ export default function AttendanceDemo() {
             <div style={{ display: "grid", gridTemplateColumns: "120px repeat(5, 1fr)", gap: 8, alignItems: "center" }}>
               <span />
               {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => (
-                <span key={d} style={{ fontSize: 10.5, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace", textAlign: "center" }}>{d}</span>
+                <span key={d} style={{ fontSize: 10.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace", textAlign: "center" }}>{d}</span>
               ))}
               {STUDENTS.map((s, r) => (
                 <RowFrag key={s} name={s} marks={GRID[r]} good={GOOD} absent={ABSENT} />
@@ -117,7 +117,7 @@ export default function AttendanceDemo() {
           </div>
 
           {/* Alerts feed */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
             <p style={{ margin: "0 0 14px", fontSize: 13.5, fontWeight: 600 }}>Parent alerts</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
               {ALERTS.map((a) => (
@@ -128,14 +128,14 @@ export default function AttendanceDemo() {
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", justifyContent: "space-between" }}>
                       <span style={{ fontSize: 13, fontWeight: 600 }}>{a.name}</span>
-                      <span style={{ fontSize: 11, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>{a.time}</span>
+                      <span style={{ fontSize: 11, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>{a.time}</span>
                     </div>
-                    <p style={{ margin: "3px 0 0", fontSize: 12, color: "#A8A8A8", lineHeight: 1.4 }}>{a.note}</p>
+                    <p style={{ margin: "3px 0 0", fontSize: 12, color: "#BCBCCA", lineHeight: 1.4 }}>{a.note}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <p style={{ marginTop: 14, fontSize: 11.5, color: "#6B6B6B", lineHeight: 1.5 }}>
+            <p style={{ marginTop: 14, fontSize: 11.5, color: "#7F7F8C", lineHeight: 1.5 }}>
               Sent the moment attendance was marked, not at the next test.
             </p>
           </div>

@@ -37,9 +37,9 @@ const LEADS: {
   { name: "Imran Shaikh", area: "Sarjapur, Villa", source: "MagicBricks", status: { label: "Visit booked", tone: MONEY } },
   { name: "Anita Rao", area: "Indiranagar, 3BHK", source: "Housing", status: { label: "Called 1:12", tone: GOOD } },
   { name: "Vikram Sethi", area: "Koramangala, 2BHK", source: "99acres", status: { label: "Qualified", tone: ACCENT } },
-  { name: "Deepa Iyer", area: "Hebbal, 4BHK", source: "MagicBricks", status: { label: "New", tone: "#8A8A8A" } },
+  { name: "Deepa Iyer", area: "Hebbal, 4BHK", source: "MagicBricks", status: { label: "New", tone: "#7F7F8C" } },
   { name: "Karan Malhotra", area: "Whitefield, 3BHK", source: "WhatsApp", status: { label: "Visit booked", tone: MONEY } },
-  { name: "Sneha Pillai", area: "JP Nagar, 2BHK", source: "Housing", status: { label: "New", tone: "#8A8A8A" } },
+  { name: "Sneha Pillai", area: "JP Nagar, 2BHK", source: "Housing", status: { label: "New", tone: "#7F7F8C" } },
 ];
 
 function SourceChip({ source }: { source: Source }) {
@@ -72,8 +72,8 @@ export default function LeadDeskDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
@@ -85,7 +85,7 @@ export default function LeadDeskDemo() {
         style={{
           width: 218,
           flexShrink: 0,
-          background: "#0E0E0E",
+          background: "#0B0A10",
           borderRight: "1px solid rgba(255,255,255,0.08)",
           padding: "22px 16px",
           display: "flex",
@@ -111,7 +111,7 @@ export default function LeadDeskDemo() {
                 padding: "9px 11px",
                 borderRadius: 9,
                 fontSize: 14,
-                color: active ? "#FFFFFF" : "#A8A8A8",
+                color: active ? "#FFFFFF" : "#BCBCCA",
                 background: active ? "rgba(62,123,250,0.16)" : "transparent",
               }}
             >
@@ -126,7 +126,7 @@ export default function LeadDeskDemo() {
           </span>
           <div style={{ lineHeight: 1.2 }}>
             <p style={{ margin: 0, fontSize: 12.5 }}>Anand Realty</p>
-            <p style={{ margin: 0, fontSize: 11, color: "#6B6B6B" }}>Broker</p>
+            <p style={{ margin: 0, fontSize: 11, color: "#7F7F8C" }}>Broker</p>
           </div>
         </div>
       </aside>
@@ -143,7 +143,7 @@ export default function LeadDeskDemo() {
           </div>
           <div style={{ padding: "0 22px 12px", display: "flex", gap: 8 }}>
             {["All 24", "Hot 6", "Today 11"].map((f, i) => (
-              <span key={f} style={{ fontSize: 12, padding: "5px 12px", borderRadius: 999, color: i === 0 ? "#0A0A0A" : "#A8A8A8", background: i === 0 ? "#F5F5F5" : "transparent", border: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)", fontWeight: i === 0 ? 600 : 400 }}>
+              <span key={f} style={{ fontSize: 12, padding: "5px 12px", borderRadius: 999, color: i === 0 ? "#0B0A10" : "#BCBCCA", background: i === 0 ? "#F1F1F8" : "transparent", border: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)", fontWeight: i === 0 ? 600 : 400 }}>
                 {f}
               </span>
             ))}
@@ -170,7 +170,7 @@ export default function LeadDeskDemo() {
                     <p style={{ margin: 0, fontSize: 14, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{l.name}</p>
                     {l.hot ? <span style={{ fontSize: 9.5, color: "#E0662B", fontFamily: "var(--font-geist-mono), monospace", letterSpacing: "0.06em" }}>HOT</span> : null}
                   </div>
-                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#8A8A8A" }}>{l.area}</p>
+                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#7F7F8C" }}>{l.area}</p>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6, flexShrink: 0 }}>
                   <SourceChip source={l.source} />
@@ -189,7 +189,7 @@ export default function LeadDeskDemo() {
             </span>
             <div>
               <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600 }}>Rohan Mehta</h2>
-              <p style={{ margin: "3px 0 0", fontSize: 13, color: "#8A8A8A" }}>+91 98XXX 41020 · enquired 2 min ago</p>
+              <p style={{ margin: "3px 0 0", fontSize: 13, color: "#7F7F8C" }}>+91 98XXX 41020 · enquired 2 min ago</p>
             </div>
             <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12, color: GOOD, border: `1px solid ${GOOD}`, borderRadius: 999, padding: "5px 12px" }}>
               Called back in 48s
@@ -197,10 +197,10 @@ export default function LeadDeskDemo() {
           </div>
 
           {/* AI call summary */}
-          <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "18px 20px" }}>
+          <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "18px 20px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
               <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.1em", color: ACCENT }}>AI CALL SUMMARY</p>
-              <span style={{ fontSize: 11.5, color: "#6B6B6B", fontFamily: "var(--font-geist-mono), monospace" }}>DURATION 2:14</span>
+              <span style={{ fontSize: 11.5, color: "#7F7F8C", fontFamily: "var(--font-geist-mono), monospace" }}>DURATION 2:14</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, marginBottom: 16 }}>
               {[
@@ -210,33 +210,33 @@ export default function LeadDeskDemo() {
                 ["LOCALITY", "Whitefield"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
-                  <p style={{ margin: "6px 0 0", fontSize: 15, fontWeight: 600, color: k === "BUDGET" ? MONEY : "#F5F5F5" }}>{v}</p>
+                  <p style={{ margin: 0, fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 15, fontWeight: 600, color: k === "BUDGET" ? MONEY : "#F1F1F8" }}>{v}</p>
                 </div>
               ))}
             </div>
-            <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "#A8A8A8" }}>
+            <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "#BCBCCA" }}>
               Buyer is relocating from Pune, wants a ready-to-move 3BHK in Whitefield under Rs 1.2 Cr, prefers a gated community with parking. Open to a site visit this weekend. No loan needed, self-funded.
             </p>
           </div>
 
           {/* Booked visit + matched listings */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, flex: 1, minHeight: 0 }}>
-            <div style={{ background: "#111111", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "16px 18px" }}>
+            <div style={{ background: "#15151F", border: `1px solid ${ACCENT}`, borderRadius: 13, padding: "16px 18px" }}>
               <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600 }}>Site visit booked</p>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
                 <div style={{ textAlign: "center", background: "rgba(62,123,250,0.14)", borderRadius: 10, padding: "8px 14px" }}>
                   <p style={{ margin: 0, fontSize: 11, color: ACCENT, fontFamily: "var(--font-geist-mono), monospace" }}>SAT</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 22, fontWeight: 600, color: "#F5F5F5", lineHeight: 1 }}>21</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 22, fontWeight: 600, color: "#F1F1F8", lineHeight: 1 }}>21</p>
                 </div>
                 <div>
                   <p style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>11:30 AM</p>
-                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#8A8A8A" }}>Prestige Lakeside, Tower 4</p>
+                  <p style={{ margin: "3px 0 0", fontSize: 12, color: "#7F7F8C" }}>Prestige Lakeside, Tower 4</p>
                 </div>
               </div>
               <p style={{ margin: 0, fontSize: 12, color: GOOD }}>Confirmation sent on WhatsApp, reminder set for Friday 6pm.</p>
             </div>
-            <div style={{ background: "#111111", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
+            <div style={{ background: "#15151F", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 13, padding: "16px 18px" }}>
               <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600 }}>Matched listings</p>
               {[
                 ["Prestige Lakeside, 3BHK", "Rs 1.15 Cr", GOOD],

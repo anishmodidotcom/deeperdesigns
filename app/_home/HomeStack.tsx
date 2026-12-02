@@ -40,7 +40,7 @@ const GROUPS = [
 
 export default function HomeStack() {
   return (
-    <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>
+    <section style={{ padding: "var(--section-py) 0" }}>
       <div className="container">
         <h2 className="sd-rise" style={{ fontSize: "var(--fs-h1)", fontWeight: 500, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "16px" }}>
           What we build with.
@@ -55,12 +55,12 @@ export default function HomeStack() {
         <div style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
           {GROUPS.map(g => (
             <div key={g.label}>
-              <p className="mono" style={{ color: "var(--fg-dim)", marginBottom: "16px" }}>{g.label}</p>
+              <p className="dd-label-sm" style={{ marginBottom: "16px" }}>{g.label}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                 {g.items.map(it => (
-                  <div key={it.name} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 16px", border: "1px solid var(--border)", borderRadius: "10px", background: "#FFFFFF" }}>
+                  <div key={it.name} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 16px", borderRadius: "999px", background: "var(--paper)" }}>
                     <Image src={it.logo} alt={it.name} width={20} height={20} />
-                    <span style={{ fontSize: "14px", color: "#0A0A0A" }}>{it.name}</span>
+                    <span style={{ fontSize: "14px", color: "#0B0A10" }}>{it.name}</span>
                   </div>
                 ))}
               </div>

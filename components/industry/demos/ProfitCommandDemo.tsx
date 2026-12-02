@@ -40,7 +40,7 @@ export default function ProfitCommandDemo() {
         width: "100%",
         borderRadius: 18,
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         padding: "20px 20px 22px",
         fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
       }}
@@ -59,7 +59,7 @@ export default function ProfitCommandDemo() {
             fontSize: 11,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "var(--dd-text-mid, #A8A8A8)",
+            color: "var(--dd-text-mid, #BCBCCA)",
           }}
         >
           PROFIT COMMAND
@@ -89,7 +89,7 @@ export default function ProfitCommandDemo() {
           <div
             key={k.label}
             style={{
-              background: "var(--dd-surface-2, #161616)",
+              background: "var(--dd-surface-2, #15151F)",
               border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
               borderRadius: 12,
               padding: "12px 12px 13px",
@@ -101,7 +101,7 @@ export default function ProfitCommandDemo() {
                 fontFamily: "var(--font-geist-mono), monospace",
                 fontSize: 9.5,
                 letterSpacing: "0.1em",
-                color: "var(--dd-text-low, #808080)",
+                color: "var(--dd-text-low, #7F7F8C)",
               }}
             >
               {k.label}
@@ -138,7 +138,7 @@ export default function ProfitCommandDemo() {
           fontFamily: "var(--font-geist-mono), monospace",
           fontSize: 10,
           letterSpacing: "0.1em",
-          color: "var(--dd-text-low, #808080)",
+          color: "var(--dd-text-low, #7F7F8C)",
         }}
       >
         DAILY CONTRIBUTION MARGIN
@@ -177,7 +177,7 @@ export default function ProfitCommandDemo() {
           fontFamily: "var(--font-geist-mono), monospace",
           fontSize: 10,
           letterSpacing: "0.1em",
-          color: "var(--dd-text-low, #808080)",
+          color: "var(--dd-text-low, #7F7F8C)",
         }}
       >
         RTO BY PINCODE
@@ -193,7 +193,7 @@ export default function ProfitCommandDemo() {
                 fontFamily: "var(--font-geist-mono), monospace",
                 fontSize: 12,
                 letterSpacing: "0.06em",
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 width: 56,
               }}
             >
@@ -204,7 +204,7 @@ export default function ProfitCommandDemo() {
                 flex: 1,
                 height: 8,
                 borderRadius: 999,
-                background: "var(--dd-surface-2, #161616)",
+                background: "var(--dd-surface-2, #15151F)",
                 overflow: "hidden",
               }}
             >

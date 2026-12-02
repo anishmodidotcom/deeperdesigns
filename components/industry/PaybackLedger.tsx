@@ -30,7 +30,7 @@ export default function PaybackLedger({
           style={{
             fontSize: 17,
             lineHeight: 1.6,
-            color: "var(--dd-text-mid, #A8A8A8)",
+            color: "var(--dd-text-mid, #BCBCCA)",
             margin: "0 0 44px",
             maxWidth: 720,
           }}
@@ -61,7 +61,7 @@ export default function PaybackLedger({
             fontSize: 11.5,
             letterSpacing: "0.04em",
             lineHeight: 1.6,
-            color: "var(--dd-text-low, #808080)",
+            color: "var(--dd-text-low, #7F7F8C)",
             maxWidth: 720,
           }}
         >
@@ -103,7 +103,7 @@ function Column({
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: EASE }}
       style={{
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         border: accentBorder
           ? "1px solid var(--page-accent)"
           : "1px solid var(--dd-border, rgba(255,255,255,0.08))",
@@ -116,7 +116,7 @@ function Column({
         style={{
           fontSize: 10.5,
           letterSpacing: "0.14em",
-          color: "var(--dd-text-low, #808080)",
+          color: "var(--dd-text-low, #7F7F8C)",
           margin: "0 0 22px",
         }}
       >
@@ -133,7 +133,7 @@ function Column({
               gap: 16,
             }}
           >
-            <span style={{ fontSize: 14.5, color: "var(--dd-text-mid, #A8A8A8)" }}>
+            <span style={{ fontSize: 14.5, color: "var(--dd-text-mid, #BCBCCA)" }}>
               {r.k}
             </span>
             <span
@@ -164,7 +164,7 @@ function Column({
           style={{
             fontSize: 15,
             fontWeight: 600,
-            color: "var(--dd-text-high, #F5F5F5)",
+            color: "var(--dd-text-high, #F1F1F8)",
           }}
         >
           {total.k}

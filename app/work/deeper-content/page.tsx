@@ -51,9 +51,9 @@ const pageStyle = {
   "--page-accent": "#7C6CFF",
   "--accent": "var(--page-accent)",
   "--page-accent-2": "#818CF8",
-  "--page-text": "#F5F5F5",
-  "--page-text-2": "#A8A8A8",
-  "--page-text-3": "#6B6B6B",
+  "--page-text": "#F1F1F8",
+  "--page-text-2": "#BCBCCA",
+  "--page-text-3": "#7F7F8C",
   background: "var(--page-bg)",
   color: "var(--page-text)",
 } as React.CSSProperties;

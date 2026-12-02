@@ -4,6 +4,7 @@ import Link from "next/link";
 import OngoingRelationship from "@/components/OngoingRelationship";
 import Scenarios from "@/components/Scenarios";
 import { renderSerif } from "@/components/industry/text";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v30 part 7: /about becomes the founder page. Strategy first, then the
 // building, with the founder in the middle of it rather than a studio
@@ -73,7 +74,7 @@ const HOW_WE_THINK = [
   {
     icon: <IconCalculator />,
     lead: "The economics decide the build",
-    body: "If building it will not pay for itself, we tell you, and we do not build it.",
+    body: "Every quote shows how the system pays you back: lower costs, better margins or more revenue.",
   },
   {
     icon: <IconFlask />,
@@ -84,7 +85,10 @@ const HOW_WE_THINK = [
 
 export default function About() {
   return (
-    <main id="main" style={{ paddingTop: "120px" }}>
+    <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
+      {/* v45: dd/studio atmosphere behind the page hero. */}
+      <Blob tone="cool" style={{ width: 520, height: 520, left: -180, top: -120 }} />
+      <Ghost text="dd/studio" size="clamp(120px, 20vw, 300px)" style={{ top: 150 }} />
       {/* Hero */}
       <section style={{ padding: "80px 0 var(--section-py)" }}>
         <div className="container" style={{ maxWidth: "880px" }}>
@@ -144,14 +148,14 @@ export default function About() {
           </p>
 
           <div className="about-founder-grid">
-            {/* v30.1: the real portrait replaces the v30 placeholder.
-                The source is 1200x1500, already inside the 1600 cap, so
-                it is stored at native size rather than upscaled. */}
+            {/* v45: the final studio portrait from Media Brain's set (1 Dec,
+                01-studio, 4x5 at 1080x1350, stored at native size). The v30.1
+                portrait stays in public/images/about. */}
             <Image
-              src="/images/about/anish-modi.webp"
+              src="/images/about/anish-modi-studio.webp"
               alt="Anish Modi, founder of Deeper Designs"
-              width={1200}
-              height={1500}
+              width={1080}
+              height={1350}
               sizes="(max-width: 768px) 100vw, 320px"
               priority
               style={{

@@ -55,7 +55,7 @@ export default function BuildRow({
               gap: 12,
             }}
           >
-            <span style={{ color: "var(--dd-text-low, #808080)" }}>
+            <span style={{ color: "var(--dd-text-low, #7F7F8C)" }}>
               {build.index}
             </span>
             <span aria-hidden style={{ width: 24, height: 1, background: "var(--page-accent)" }} />
@@ -78,7 +78,7 @@ export default function BuildRow({
               fontSize: "clamp(26px, 3vw, 38px)",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
-              color: "var(--dd-text-high, #F5F5F5)",
+              color: "var(--dd-text-high, #F1F1F8)",
               margin: 0,
               maxWidth: 460,
             }}
@@ -91,7 +91,7 @@ export default function BuildRow({
               marginTop: 20,
               fontSize: 16.5,
               lineHeight: 1.6,
-              color: "var(--dd-text-mid, #A8A8A8)",
+              color: "var(--dd-text-mid, #BCBCCA)",
               maxWidth: 460,
             }}
           >
@@ -118,7 +118,7 @@ export default function BuildRow({
                   gap: 14,
                   fontSize: 15,
                   lineHeight: 1.5,
-                  color: "var(--dd-text-mid, #A8A8A8)",
+                  color: "var(--dd-text-mid, #BCBCCA)",
                 }}
               >
                 <span
@@ -195,20 +195,29 @@ export default function BuildRow({
           ) : Demo ? (
             <Demo />
           ) : null}
+          {/* v45 tidy pass: every number in a demo is made up, so say so. */}
+          <p className="dd-label-sm dd-sample ind-build__sample">Sample data · made-up business</p>
         </motion.div>
       </div>
 
       <style>{`
         .ind-build {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 40px;
           align-items: center;
         }
+        /* v45: Sora runs wider than the old face; without a zero minimum a
+           wide demo pushed the single phone column past the screen edge. */
+        .ind-build > * { min-width: 0; }
         .ind-build__demo {
           display: flex;
-          justify-content: center;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
         }
+        .ind-build__demo > :first-child { max-width: 100%; }
+        .ind-build__sample { margin: 0; }
         .ind-build__cta {
           display: inline-flex;
           align-items: center;
@@ -253,7 +262,7 @@ export default function BuildRow({
         .ind-build__cta:active { transform: translateY(1px); }
         @media (min-width: 1024px) {
           .ind-build {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 72px;
           }
           .ind-build--flip .ind-build__copy { order: 2; }

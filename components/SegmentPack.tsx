@@ -85,6 +85,10 @@ export default function SegmentPack({
             </Link>
           ))}
         </div>
+        {/* v45 tidy pass: the screens are demos with made-up numbers. */}
+        <p className="dd-label-sm dd-sample" style={{ marginTop: 16 }}>
+          Sample data · made-up businesses
+        </p>
       </div>
 
       <style>{`
@@ -100,7 +104,7 @@ export default function SegmentPack({
           border: 1px solid var(--border);
           border-radius: 14px;
           overflow: hidden;
-          background: var(--bg-card, #161616);
+          background: var(--bg-card, #15151F);
           transition: border-color 200ms var(--ease-out);
         }
         .segpack-item:hover { border-color: var(--accent); }

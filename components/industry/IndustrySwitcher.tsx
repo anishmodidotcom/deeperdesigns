@@ -21,7 +21,7 @@ export default function IndustrySwitcher({ currentSlug }: { currentSlug: string 
           style={{
             fontSize: 11,
             letterSpacing: "0.16em",
-            color: "var(--dd-text-low, #808080)",
+            color: "var(--dd-text-low, #7F7F8C)",
             margin: "0 0 24px",
           }}
         >
@@ -37,7 +37,7 @@ export default function IndustrySwitcher({ currentSlug }: { currentSlug: string 
                   aria-current="page"
                   style={{
                     fontSize: 14,
-                    color: "#0A0A0A",
+                    color: "#0B0A10",
                     background: "var(--page-accent)",
                     border: "1px solid var(--page-accent)",
                     borderRadius: 999,
@@ -56,7 +56,7 @@ export default function IndustrySwitcher({ currentSlug }: { currentSlug: string 
                 className="ind-switcher-chip"
                 style={{
                   fontSize: 14,
-                  color: "var(--dd-text-mid, #A8A8A8)",
+                  color: "var(--dd-text-mid, #BCBCCA)",
                   border: "1px solid var(--dd-border-strong, rgba(255,255,255,0.16))",
                   borderRadius: 999,
                   padding: "9px 16px",
@@ -73,8 +73,8 @@ export default function IndustrySwitcher({ currentSlug }: { currentSlug: string 
 
       <style>{`
         .ind-switcher-chip:hover {
-          color: var(--dd-text-high, #F5F5F5);
-          border-color: var(--dd-text-high, #F5F5F5);
+          color: var(--dd-text-high, #F1F1F8);
+          border-color: var(--dd-text-high, #F1F1F8);
           background: rgba(255,255,255,0.04);
         }
         .ind-switcher-chip:active { transform: translateY(1px); }

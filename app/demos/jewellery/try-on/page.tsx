@@ -53,14 +53,14 @@ export default function TryOnDemo() {
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
         {/* before/after toggle */}
-        <div style={{ position: "absolute", top: 12, left: 12, display: "flex", background: "rgba(10,10,10,0.55)", backdropFilter: "blur(8px)", borderRadius: 999, padding: 3 }}>
+        <div style={{ position: "absolute", top: 12, left: 12, display: "flex", background: "rgba(11, 10, 16,0.55)", backdropFilter: "blur(8px)", borderRadius: 999, padding: 3 }}>
           {["Before", "On you"].map((t, i) => (
-            <span key={t} style={{ fontSize: 12, fontWeight: 600, padding: "5px 13px", borderRadius: 999, color: i === 1 ? "#0A0A0A" : "#E8E1CE", background: i === 1 ? ACCENT : "transparent" }}>
+            <span key={t} style={{ fontSize: 12, fontWeight: 600, padding: "5px 13px", borderRadius: 999, color: i === 1 ? "#0B0A10" : "#E8E1CE", background: i === 1 ? ACCENT : "transparent" }}>
               {t}
             </span>
           ))}
         </div>
-        <span style={{ position: "absolute", bottom: 14, left: 14, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.06em", color: "#0A0A0A", background: ACCENT, borderRadius: 999, padding: "5px 12px" }}>
+        <span style={{ position: "absolute", bottom: 14, left: 14, fontFamily: "var(--font-geist-mono), monospace", fontSize: 11, letterSpacing: "0.06em", color: "#0B0A10", background: ACCENT, borderRadius: 999, padding: "5px 12px" }}>
           your piece, on you
         </span>
       </div>

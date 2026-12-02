@@ -106,8 +106,8 @@ export default async function IndustryPage({
     "--page-accent": industry.accent,
     "--page-accent-soft": industry.accentSoft,
     "--page-money": industry.money,
-    background: "var(--dd-bg, #0A0A0A)",
-    color: "var(--dd-text-high, #F5F5F5)",
+    background: "var(--dd-bg, #0B0A10)",
+    color: "var(--dd-text-high, #F1F1F8)",
   } as React.CSSProperties;
 
   // v25.5: the scaffold branch and its component are gone. All 13
@@ -191,7 +191,7 @@ export default async function IndustryPage({
                 fontSize: "var(--dd-fs-h2, clamp(28px, 3.5vw, 44px))",
                 lineHeight: 1.1,
                 letterSpacing: "-0.02em",
-                color: "var(--dd-text-high, #F5F5F5)",
+                color: "var(--dd-text-high, #F1F1F8)",
                 margin: 0,
                 maxWidth: 640,
               }}
@@ -231,7 +231,7 @@ export default async function IndustryPage({
         className="container"
         style={{ maxWidth: "var(--dd-container-max, 1280px)", paddingBottom: 64 }}
       >
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--dd-text-mid, #A8A8A8)", margin: 0 }}>
+        <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--dd-text-mid, #BCBCCA)", margin: 0 }}>
           {SEGMENT_FOR_INDUSTRY[industry.slug] ? (
             <>
               Or look at this by kind of business:{" "}

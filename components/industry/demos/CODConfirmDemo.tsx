@@ -41,7 +41,7 @@ export default function CODConfirmDemo() {
         width: "100%",
         borderRadius: 18,
         border: "1px solid var(--dd-border, rgba(255,255,255,0.08))",
-        background: "var(--dd-surface-1, #111111)",
+        background: "var(--dd-surface-1, #15151F)",
         padding: "22px 22px 24px",
         fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
       }}
@@ -60,7 +60,7 @@ export default function CODConfirmDemo() {
             fontSize: 11,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "var(--dd-text-mid, #A8A8A8)",
+            color: "var(--dd-text-mid, #BCBCCA)",
           }}
         >
           COD CONFIRM AGENT
@@ -108,7 +108,7 @@ export default function CODConfirmDemo() {
                     border: isResult
                       ? "none"
                       : "1.5px solid var(--page-accent)",
-                    color: isResult ? "#0A0A0A" : "var(--page-accent)",
+                    color: isResult ? "#0B0A10" : "var(--page-accent)",
                     fontFamily: "var(--font-geist-mono), monospace",
                     fontSize: 11,
                     fontWeight: 600,
@@ -161,7 +161,7 @@ export default function CODConfirmDemo() {
                       margin: 0,
                       fontSize: 14.5,
                       fontWeight: 600,
-                      color: "var(--dd-text-high, #F5F5F5)",
+                      color: "var(--dd-text-high, #F1F1F8)",
                       lineHeight: 1.3,
                     }}
                   >
@@ -175,7 +175,7 @@ export default function CODConfirmDemo() {
                       letterSpacing: "0.06em",
                       color: isResult
                         ? "var(--page-accent)"
-                        : "var(--dd-text-mid, #A8A8A8)",
+                        : "var(--dd-text-mid, #BCBCCA)",
                       border: `1px solid ${
                         isResult ? "var(--page-accent)" : "var(--dd-border, rgba(255,255,255,0.08))"
                       }`,
@@ -191,7 +191,7 @@ export default function CODConfirmDemo() {
                   style={{
                     margin: "5px 0 0",
                     fontSize: 12.5,
-                    color: "var(--dd-text-mid, #A8A8A8)",
+                    color: "var(--dd-text-mid, #BCBCCA)",
                     lineHeight: 1.4,
                   }}
                 >
@@ -205,7 +205,7 @@ export default function CODConfirmDemo() {
                     fontSize: 9,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "var(--dd-text-low, #808080)",
+                    color: "var(--dd-text-low, #7F7F8C)",
                   }}
                 >
                   {s.tagNote}

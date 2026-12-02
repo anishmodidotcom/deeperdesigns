@@ -95,7 +95,7 @@ export default function CostCalculator() {
       <div className="calc-out" aria-live="polite">
         <div>
           <p className="calc-out-label">
-            Rented, {row.vendor} {row.plan}, over {safeYears}{" "}
+            Rented {row.category}, over {safeYears}{" "}
             {safeYears === 1 ? "year" : "years"}
           </p>
           <p className="calc-out-value">{formatInr(rented)}</p>
@@ -106,7 +106,7 @@ export default function CostCalculator() {
           <p className="calc-out-value" style={{ color: "var(--accent)" }}>
             {formatInr(row.buildLow)} to {formatInr(row.buildHigh)}
           </p>
-          <p className="calc-out-note">{row.buildTier}, one time</p>
+          <p className="calc-out-note">{row.buildTier}, typical range, one time</p>
         </div>
       </div>
 
@@ -139,9 +139,9 @@ export default function CostCalculator() {
           font-family: inherit;
         }
         .calc-field:focus-visible {
-          outline: 2px solid var(--dd-indigo-soft, #818CF8);
+          outline: 2px solid var(--dd-indigo-soft, #B1EF4A);
           outline-offset: 2px;
-          border-color: var(--dd-indigo, #7C6CFF);
+          border-color: var(--dd-indigo, #B1EF4A);
         }
         .calc-out {
           display: grid;

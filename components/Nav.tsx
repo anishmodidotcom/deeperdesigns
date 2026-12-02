@@ -17,6 +17,7 @@ import {
 } from "@/lib/contact";
 import { INDUSTRIES } from "@/lib/industries";
 import { SEGMENTS } from "@/lib/segments";
+import Wordmark from "@/components/brand/Wordmark";
 
 export default function Nav() {
   const pathname = usePathname() ?? "";
@@ -175,11 +176,11 @@ export default function Nav() {
   //
   // Light state colour values are inline since they are a function of
   // onLight; a Tailwind class matrix would be noisier than the ternary.
-  const navBg = onLight ? "rgba(244,242,238,0.88)" : "rgba(10,10,10,0.88)";
+  const navBg = onLight ? "rgba(244,242,238,0.88)" : "rgba(11, 10, 16,0.88)";
   const navBorder = onLight
     ? "1px solid rgba(26,26,26,0.12)"
     : "1px solid var(--border)";
-  const wordmarkColor = onLight ? "#0A0A0A" : undefined;
+  const wordmarkColor = onLight ? "#0B0A10" : undefined;
   const linkColor = onLight ? "#2A2A2A" : "var(--fg-muted)";
 
   return (
@@ -200,17 +201,17 @@ export default function Nav() {
           className="flex items-center justify-between mx-auto"
           style={{ maxWidth: "var(--container-max)" }}
         >
+          {/* v45: the dd/studio wordmark replaces the mono DEEPER DESIGNS
+              label. It swaps deeper/designs and dd/studio on a 10s loop. */}
           <Link
             href="/"
-            className="mono"
+            aria-label="Deeper Designs, home"
             style={{
-              letterSpacing: "0.16em",
-              fontSize: "13px",
-              color: wordmarkColor,
+              color: wordmarkColor ?? "var(--paper)",
               transition: "color 300ms",
             }}
           >
-            DEEPER DESIGNS
+            <Wordmark size={22} />
           </Link>
 
           <div className="nav-desktop flex items-center gap-8">
@@ -496,18 +497,13 @@ type="button"             ref={triggerRef}
           aria-label="Menu"
           className="fixed inset-0 z-[100] flex flex-col"
           style={{
-            background: "rgba(10,10,10,0.98)",
+            background: "rgba(11, 10, 16,0.98)",
             backdropFilter: "blur(20px)",
             padding: "20px var(--container-px)",
           }}
         >
           <div className="flex justify-between items-center mb-[60px]">
-            <span
-              className="mono"
-              style={{ letterSpacing: "0.16em", fontSize: "13px" }}
-            >
-              DEEPER DESIGNS
-            </span>
+            <Wordmark size={22} variant="still" />
             <button
 type="button"               aria-label="Close menu"
               onClick={() => setOpen(false)}
@@ -708,7 +704,13 @@ type="button"               aria-label="Close menu"
       {/* Mobile media-query toggle stays as a plain <style> block (v12
           pattern: never re-introduce styled-jsx). */}
       <style>{`
-        @media (max-width: 768px) {
+        /* v45: Sora runs wider than the old face. Links never wrap, the
+           gaps tighten on smaller laptops, and below 1260px the menu
+           button takes over, as on a phone, instead of the links
+           breaking onto two or three lines. */
+        .nav-desktop { gap: clamp(16px, 1.5vw, 32px) !important; }
+        .nav-desktop a, .nav-desktop button { white-space: nowrap; }
+        @media (max-width: 1260px) {
           .nav-desktop { display: none !important; }
           /* v28.1: the hamburger was 38px, under the 44px minimum tap
              target, and it is the primary navigation control on a phone.

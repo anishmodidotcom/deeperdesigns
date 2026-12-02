@@ -30,15 +30,15 @@ export default function QuoteEngineDemo() {
           zIndex: 9999,
           overflow: "hidden",
           display: "flex",
-          background: "#0A0A0A",
-          color: "#F5F5F5",
+          background: "#0B0A10",
+          color: "#F1F1F8",
           fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
           "--page-accent": ACCENT,
           "--page-money": MONEY,
         } as React.CSSProperties
       }
     >
-      <aside style={{ width: 214, flexShrink: 0, background: "#0E0E0E", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <aside style={{ width: 214, flexShrink: 0, background: "#0B0A10", borderRight: "1px solid rgba(255,255,255,0.08)", padding: "22px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "0 8px 22px" }}>
           <span style={{ width: 11, height: 11, borderRadius: 3, background: ACCENT }} />
           <span style={{ fontFamily: "var(--font-geist-mono), monospace", fontSize: 14, fontWeight: 600, letterSpacing: "-0.01em" }}>Bharat Ind.</span>
@@ -46,7 +46,7 @@ export default function QuoteEngineDemo() {
         {NAV.map((n, i) => {
           const active = i === 1;
           return (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#A8A8A8", background: active ? "rgba(194,65,12,0.16)" : "transparent" }}>
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 11, padding: "9px 11px", borderRadius: 9, fontSize: 14, color: active ? "#FFFFFF" : "#BCBCCA", background: active ? "rgba(194,65,12,0.16)" : "transparent" }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: active ? ACCENT : "rgba(255,255,255,0.22)" }} />
               {n}
             </div>
@@ -58,7 +58,7 @@ export default function QuoteEngineDemo() {
         {/* Spec form */}
         <div style={{ borderRight: "1px solid rgba(255,255,255,0.08)", padding: "20px 22px", display: "flex", flexDirection: "column", gap: 14, overflow: "hidden" }}>
           <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em" }}>New quotation</h1>
-          <p style={{ margin: "-6px 0 0", fontSize: 12.5, color: "#8A8A8A" }}>Sundaram Metals · IndiaMART</p>
+          <p style={{ margin: "-6px 0 0", fontSize: 12.5, color: "#7F7F8C" }}>Sundaram Metals · IndiaMART</p>
           {[
             ["BUYER", "Sundaram Metals Pvt Ltd"],
             ["PRODUCT", "MS Pipes, B-class"],
@@ -67,11 +67,11 @@ export default function QuoteEngineDemo() {
             ["PAYMENT TERMS", "30% advance, 70% on dispatch"],
           ].map(([k, v]) => (
             <div key={k}>
-              <p style={{ margin: "0 0 6px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#6B6B6B" }}>{k}</p>
+              <p style={{ margin: "0 0 6px", fontFamily: "var(--font-geist-mono), monospace", fontSize: 9.5, letterSpacing: "0.08em", color: "#7F7F8C" }}>{k}</p>
               <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 9, padding: "10px 12px", fontSize: 13, color: "#E8E8E8" }}>{v}</div>
             </div>
           ))}
-          <button type="button" style={{ marginTop: "auto", width: "100%", background: ACCENT, color: "#0A0A0A", fontSize: 14, fontWeight: 600, padding: "12px", borderRadius: 11, border: "none", cursor: "pointer" }}>
+          <button type="button" style={{ marginTop: "auto", width: "100%", background: ACCENT, color: "#0B0A10", fontSize: 14, fontWeight: 600, padding: "12px", borderRadius: 11, border: "none", cursor: "pointer" }}>
             Generate quote
           </button>
         </div>
@@ -108,8 +108,8 @@ export default function QuoteEngineDemo() {
                 {LINES.map((l) => (
                   <tr key={l.item} style={{ borderBottom: "1px solid #E4DECF" }}>
                     <td style={{ fontSize: 12.5, padding: "9px 0" }}>{l.item}</td>
-                    <td style={{ fontSize: 12, textAlign: "right", color: "#3A3A3A", fontFamily: "var(--font-geist-mono), monospace" }}>{l.qty}</td>
-                    <td style={{ fontSize: 12, textAlign: "right", color: "#3A3A3A", fontFamily: "var(--font-geist-mono), monospace" }}>{l.rate}</td>
+                    <td style={{ fontSize: 12, textAlign: "right", color: "#3A3A48", fontFamily: "var(--font-geist-mono), monospace" }}>{l.qty}</td>
+                    <td style={{ fontSize: 12, textAlign: "right", color: "#3A3A48", fontFamily: "var(--font-geist-mono), monospace" }}>{l.rate}</td>
                     <td style={{ fontSize: 12.5, textAlign: "right", fontFamily: "var(--font-geist-mono), monospace" }}>{l.amount}</td>
                   </tr>
                 ))}
@@ -122,7 +122,7 @@ export default function QuoteEngineDemo() {
                   ["Subtotal", "12,04,000"],
                   ["GST 18%", "2,16,720"],
                 ].map(([k, v]) => (
-                  <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, padding: "3px 0", color: "#3A3A3A" }}>
+                  <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, padding: "3px 0", color: "#3A3A48" }}>
                     <span>{k}</span><span style={{ fontFamily: "var(--font-geist-mono), monospace" }}>{v}</span>
                   </div>
                 ))}
@@ -133,9 +133,9 @@ export default function QuoteEngineDemo() {
             </div>
           </div>
           <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
-            <span style={{ fontSize: 12.5, color: "#0A0A0A", background: ACCENT, borderRadius: 999, padding: "8px 16px", fontWeight: 600 }}>Send on WhatsApp</span>
-            <span style={{ fontSize: 12.5, color: "#A8A8A8", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 16px" }}>Email PDF</span>
-            <span style={{ fontSize: 12.5, color: "#A8A8A8", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 16px" }}>Download</span>
+            <span style={{ fontSize: 12.5, color: "#0B0A10", background: ACCENT, borderRadius: 999, padding: "8px 16px", fontWeight: 600 }}>Send on WhatsApp</span>
+            <span style={{ fontSize: 12.5, color: "#BCBCCA", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 16px" }}>Email PDF</span>
+            <span style={{ fontSize: 12.5, color: "#BCBCCA", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 16px" }}>Download</span>
           </div>
         </div>
       </div>
