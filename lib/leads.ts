@@ -23,8 +23,10 @@ import { checkRate } from "@/lib/api-guards";
 import { appendValues, isSheetsConfigured } from "@/lib/preflight-sheets";
 import type { Region } from "@/lib/region";
 
-export type LeadSource = "lead" | "community" | "audit" | "partner";
-export type LeadStatus = "UNVERIFIED" | "VERIFIED";
+export type LeadSource = "lead" | "community" | "audit" | "partner" | "preflight-free";
+// v48: WARM is a Preflight Free sign-up: no code step (the file goes to the
+// email they typed), and a warm lead for DD Lead Pipeline.
+export type LeadStatus = "UNVERIFIED" | "VERIFIED" | "WARM";
 
 export const REGION_NAME: Record<Region, string> = { ae: "UAE", in: "India" };
 
@@ -45,6 +47,7 @@ const SOURCE_LABEL: Record<LeadSource, string> = {
   community: "COMMUNITY SIGNUP",
   audit: "AUDIT REQUEST",
   partner: "PARTNER ENQUIRY",
+  "preflight-free": "PREFLIGHT FREE",
 };
 
 export type Lead = {

@@ -61,6 +61,8 @@ const CORE: Entry[] = [
   // v29: the Preflight product page and its terms. /preflight/thank-you
   // is deliberately absent; it is noindex.
   { path: "/preflight", lastModified: V29, changeFrequency: "monthly", priority: 0.9 },
+  // v48: Preflight Free.
+  { path: "/preflight/free", lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.8 },
   { path: "/preflight/terms", lastModified: V29, changeFrequency: "yearly", priority: 0.3 },
   // v29.4: Razorpay reviews this page before enabling international
   // payments, so it is indexable and listed rather than noindex.
