@@ -4,7 +4,8 @@ import Image from "next/image";
 import AgentShelf from "@/components/system/AgentShelf";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { renderSerif } from "@/components/industry/text";
-import { Blob, ChartCard, Ghost, Strip } from "@/components/brand/Surfaces";
+import { Blob, Ghost, Strip } from "@/components/brand/Surfaces";
+import KpiCards from "@/components/brand/KpiCards";
 import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
 import { isInHost, isUaeHost, IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/lib/region";
@@ -193,7 +194,12 @@ export default async function UaeHome() {
         <div className="container" style={{ position: "relative" }}>
           <div className="uae-hero-grid">
           <div className="uae-hero-copy">
-          <p className="uae-place mono">Dubai and Delhi</p>
+          <p className="uae-place mono">
+            Dubai and Delhi ·{" "}
+            <span lang="ar" dir="rtl" className="uae-ar">
+              أهلاً وسهلاً
+            </span>
+          </p>
           <h1 className="uae-h1">
             {renderSerif("Ready-made agents do one task. {serif}We build the system they work in.{/serif}")}
           </h1>
@@ -212,14 +218,17 @@ export default async function UaeHome() {
           <p className="uae-fine uae-fine-link">
             <WhatsAppLink />
           </p>
+          {/* v47: a little Arabic, in the right places: the welcome above
+              and the offer here. */}
+          <p className="uae-fine">
+            <span lang="ar" dir="rtl">
+              تدقيق مجاني بالذكاء الاصطناعي لمدة ٣٠ دقيقة
+            </span>
+          </p>
           </div>
           <div className="uae-hero-card">
-            <ChartCard
-              label="Collected this week"
-              amount="AED 84,200"
-              caption="with nobody chasing a single invoice"
-              approval="Discount 12% on Q-1182"
-            />
+            {/* v47: the same three owner KPIs as the India home. */}
+            <KpiCards />
           </div>
           </div>
           <div className="uae-stage">
@@ -471,8 +480,8 @@ export default async function UaeHome() {
         .uae-hero { position: relative; overflow: hidden; padding: 40px 0 0; }
         .uae-hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
         .uae-hero-copy { flex: 1 1 680px; min-width: 0; }
-        .uae-hero-card { flex: 1 1 360px; min-width: 0; max-width: 470px; }
-        @media (max-width: 767px) { .uae-hero-card { display: none; } }
+        .uae-hero-card { flex: 1 1 400px; min-width: 0; max-width: 500px; }
+        @media (max-width: 767px) { .uae-hero-card { flex-basis: 100%; max-width: none; } }
         .uae-place {
           font-size: 11px;
           letter-spacing: 0.14em;

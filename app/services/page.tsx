@@ -5,6 +5,8 @@ import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
 import { SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
+import { UAE_SYSTEM_RANGE } from "@/lib/uae-prices";
+import { ByRegion } from "@/components/Region";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
@@ -34,9 +36,15 @@ export const metadata: Metadata = {
 // (From ₹25,000, ₹1L, ₹3L, ₹10L), so owners with raw ideas are not scared
 // off; real quotes go up from there, never down. The top is the tier's
 // existing upper figure.
+// v47 (Anish, 2 Dec 2026): a UAE visitor sees each tier's typical range
+// in dirhams, from the approved UAE list (lib/uae-prices.ts, option B):
+// single tool = the working prototype range, custom build = the single
+// system range, custom system = the /uae system card range, operational
+// redesign = 30% under its AED 40,000 list price, as for every range.
 const TIERS: {
   name: string;
   price: string;
+  priceAe: string;
   priceFrom: number;
   priceTo?: number;
   body: string;
@@ -45,6 +53,7 @@ const TIERS: {
   {
     name: "Single tool",
     price: "₹17,500 to ₹1L",
+    priceAe: "AED 2,000 to 3,000",
     priceFrom: 17500,
     priceTo: 100000,
     body: "A quiz. A calculator. A small dashboard. One focused tool that quietly removes a daily headache.",
@@ -57,6 +66,7 @@ const TIERS: {
   {
     name: "Custom build",
     price: "₹70,000 to ₹3L",
+    priceAe: "AED 6,500 to 25,000",
     priceFrom: 70000,
     priceTo: 300000,
     body: "Configurators, AI tools, brand sites built to convert. The kind of work that turns visitors into buyers.",
@@ -71,6 +81,7 @@ const TIERS: {
     // "Multi-tool system"; same range and examples).
     name: "Custom system",
     price: "₹2.1L to ₹10L",
+    priceAe: UAE_SYSTEM_RANGE,
     priceFrom: 210000,
     priceTo: 1000000,
     body: SYSTEM_LINE,
@@ -83,6 +94,7 @@ const TIERS: {
   {
     name: "Operational redesign",
     price: "₹7L+",
+    priceAe: "AED 28,000+",
     priceFrom: 700000,
     body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
     examples: [
@@ -167,7 +179,7 @@ export default function Services() {
               </p>
               <p style={{ fontSize: "16px", lineHeight: 1.6, margin: 0 }}>{SYSTEM_EXAMPLE_IN}</p>
             </div>
-            <div className="dd-tile dd-glass">
+            <div className="dd-tile dd-glass ae-first">
               <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>
                 In the UAE
               </p>
@@ -227,7 +239,9 @@ export default function Services() {
               <div key={t.name} style={{ background: "var(--bg)", padding: "48px 32px" }}>
                 <h3 style={{ fontSize: "var(--fs-h3)", fontWeight: 500, marginBottom: "12px" }}>{t.name}</h3>
                 <p className="dd-label-sm" style={{ margin: "0 0 6px" }}>Typical range</p>
-                <p style={{ fontSize: "28px", color: "var(--accent)", marginBottom: "24px", fontWeight: 500 }}>{t.price}</p>
+                <p style={{ fontSize: "28px", color: "var(--accent)", marginBottom: "24px", fontWeight: 500 }}>
+                  <ByRegion india={t.price} uae={t.priceAe} />
+                </p>
                 <p style={{ fontSize: "15px", color: "var(--fg-muted)", lineHeight: 1.6 }}>{t.body}</p>
                 <p style={{
                   fontFamily: "var(--font-geist-mono), ui-monospace, monospace",

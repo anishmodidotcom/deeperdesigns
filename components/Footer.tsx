@@ -1,5 +1,6 @@
 import TrackedEmailLink from "@/components/TrackedEmailLink";
 import { INDIA_PHONE, INDIA_PHONE_TEL, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE, UAE_PHONE_TEL } from "@/lib/contact";
+import { ByRegion } from "@/components/Region";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import RegionAuditLink from "@/components/RegionAuditLink";
 import Wordmark from "@/components/brand/Wordmark";
@@ -77,15 +78,18 @@ export default function Footer() {
             <p className="mono mb-3 mt-6" style={{ color: "var(--fg-dim)" }}>
               Call us
             </p>
-            <a
-              href={`tel:${INDIA_PHONE_TEL}`}
-              className="text-base dd-tap-row"
-            >
-              {`India · ${INDIA_PHONE}`}
-            </a>
-            <a href={`tel:${UAE_PHONE_TEL}`} className="text-base dd-tap-row">
-              {`UAE · ${UAE_PHONE}`}
-            </a>
+            {/* v47: a UAE visitor sees the UAE number first. */}
+            <div className="flex flex-col">
+              <a
+                href={`tel:${INDIA_PHONE_TEL}`}
+                className="text-base dd-tap-row"
+              >
+                {`India · ${INDIA_PHONE}`}
+              </a>
+              <a href={`tel:${UAE_PHONE_TEL}`} className="text-base dd-tap-row ae-first">
+                {`UAE · ${UAE_PHONE}`}
+              </a>
+            </div>
           </div>
           <div>
             <p className="mono mb-3" style={{ color: "var(--fg-dim)" }}>
@@ -123,7 +127,20 @@ export default function Footer() {
           <div className="footer-bottom-row flex flex-col gap-3 items-start md:flex-row md:justify-between md:items-center md:gap-0">
             {/* v26 Part 3: trust line set to the exact approved wording.
                 No GSTIN or other registration identifier. */}
-            <p>© 2026 Deeper Designs Private Limited · Delhi and Dubai · You own everything we build.</p>
+            <p>
+              <ByRegion
+                india="© 2026 Deeper Designs Private Limited · Delhi and Dubai · You own everything we build."
+                uae={
+                  <>
+                    © 2026 Deeper Designs Private Limited · Dubai and Delhi ·{" "}
+                    <span lang="ar" dir="rtl">
+                      دبي · دلهي
+                    </span>{" "}
+                    · deeperdesigns.studio · You own everything we build.
+                  </>
+                }
+              />
+            </p>
             <div className="flex gap-4">
               {/* v26 Part 5: /partners is footer-only, never in the nav. */}
               <a href="/partners" className="text-sm dd-tap-inline" style={{ color: "var(--fg-dim)" }}>

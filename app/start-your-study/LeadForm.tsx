@@ -111,11 +111,14 @@ function questionFromQuery(): string {
 
 // v43: which front door the visitor came through: the .studio host or
 // ?region=ae is the UAE, anything else India. Read at send time.
+// v47: and a UAE visitor by geo, which the head script has already put on
+// <html data-region>.
 function currentRegion(): Region {
   try {
     return regionFor(
       window.location.host,
       new URLSearchParams(window.location.search).get("region"),
+      document.documentElement.dataset.region,
     );
   } catch {
     return "in";

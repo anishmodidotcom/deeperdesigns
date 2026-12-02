@@ -677,7 +677,7 @@ type="button"               aria-label="Close menu"
               </a>
               <a
                 href={`tel:${UAE_PHONE_TEL}`}
-                className="text-base dd-tap-row"
+                className="text-base dd-tap-row ae-first"
                 style={{ color: "var(--fg-muted)" }}
               >
                 {`UAE · ${UAE_PHONE}`}
