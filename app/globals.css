@@ -507,6 +507,42 @@ h1, h2 { text-wrap: balance; }
 .dd-strip-track { display: flex; align-items: center; gap: 36px; white-space: nowrap; font: 700 30px/1 var(--font-sora); letter-spacing: -.03em; animation: dd-tk var(--dur-strip) linear infinite; }
 @keyframes dd-tk { to { transform: translateX(-50%); } }
 
+/* v47: hero KPI cards. Three floating glass cards, staggered, each one owner number with a trend and a change chip. */
+.dd-kpis { position: relative; display: flex; flex-direction: column; padding: 8px 0 28px; }
+.dd-kpi { border-radius: var(--radius-tile); padding: 20px 22px 22px; width: 82%; }
+.dd-kpi-a { align-self: flex-end; z-index: 3; }
+.dd-kpi-b { align-self: flex-start; margin-top: 2px; z-index: 2; }
+.dd-kpi-c { align-self: flex-end; margin: 2px 5% 0 0; z-index: 1; }
+.dd-kpi-b.dd-shine::after { animation-delay: -2.4s; }
+.dd-kpi-c.dd-shine::after { animation-delay: -4.8s; }
+.dd-kpi-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.dd-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.dd-kpi-value { font-size: clamp(34px, 3.1vw, 46px); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.dd-kpi-unit { font-size: .42em; font-weight: 600; letter-spacing: -.02em; margin-left: .35em; color: var(--muted-80); }
+.dd-kpi-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font: 700 13px/1 var(--font-sora); color: var(--ink); white-space: nowrap; }
+.dd-kpi-chip.is-up { background: var(--lime); }
+.dd-kpi-chip.is-down { background: var(--tangerine); }
+.dd-kpi-viz { display: block; width: 100%; height: 44px; margin-top: 14px; }
+.dd-kpi-bars { display: flex; align-items: flex-end; gap: 6px; height: 52px; }
+.dd-kpi-bars span { flex: 1; min-height: 6px; border-radius: var(--radius-bar); }
+.dd-kpi-approve { margin-top: 16px; border-radius: var(--radius-button); padding: 10px 10px 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: none; font-size: 14px; }
+.dd-kpi-approve > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dd-kpi-approve-chip { flex: none;  padding: 7px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 13px; }
+@media (max-width: 767px) {
+  .dd-kpis { padding-bottom: 8px; }
+  .dd-kpi { width: 90%; padding: 16px 18px 18px; }
+  .dd-kpi-c { margin-right: 2%; }
+  .dd-kpi-value { font-size: 34px; }
+  .dd-kpi-approve { font-size: 13px; padding: 8px 8px 8px 12px; gap: 8px; }
+  .dd-kpi-approve-chip { padding: 6px 10px; font-size: 12px; }
+}
+
+/* v47: region versions. A UAE visitor (Vercel geo, the .studio host or ?region=ae) gets data-region="ae" on <html>
+   from the head script before first paint, so static pages swap with no flash. .r-in shows for India, .r-ae for the UAE;
+   .ae-first moves a block to the front for the UAE. */
+html[data-region="ae"] .r-in, html:not([data-region="ae"]) .r-ae { display: none !important; }
+html[data-region="ae"] .ae-first { order: -1; }
+
 /* Live log */
 .dd-log { border-radius: var(--radius-tile); background: var(--ink-deep); border: 1px solid var(--line); overflow: hidden; }
 .dd-log-head { display: flex; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line-chip); }

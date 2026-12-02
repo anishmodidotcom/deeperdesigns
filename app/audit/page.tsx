@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import { regionFor } from "@/lib/region";
+import { REGION_HEADER, regionFor } from "@/lib/region";
 import LeadForm from "../start-your-study/LeadForm";
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
@@ -131,9 +131,9 @@ export default async function AuditPage({
   searchParams: Promise<{ region?: string | string[] }>;
 }) {
   const sp = await searchParams;
-  const host = (await headers()).get("host");
+  const h = await headers();
   const ae =
-    regionFor(host, typeof sp.region === "string" ? sp.region : undefined) === "ae";
+    regionFor(h.get("host"), typeof sp.region === "string" ? sp.region : undefined, h.get(REGION_HEADER)) === "ae";
   return (
     <main id="main" style={{ paddingTop: "120px", position: "relative", overflow: "hidden" }}>
       <StructuredData data={AUDIT_LD} />

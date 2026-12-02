@@ -18,6 +18,8 @@ export const INK = "#0A0A0B";
 export const MUTED = "#6B6B75";
 export const INDIGO = "#7C6CFF";
 
+// v47: wordmark-email.png is now the deeper/designs wordmark (ink words,
+// lime slash), replaced in place so emails already sent update too.
 // Absolute, because an email has no origin to resolve a relative path
 // against. Served from the site's public folder.
 export const SITE = "https://www.deeperdesigns.in";

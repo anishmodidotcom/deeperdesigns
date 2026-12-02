@@ -9,12 +9,6 @@ import {
 } from "@/lib/meta-events";
 import { useShowcaseContext } from "@/components/ShowcaseContext";
 import { useUaeVisitor } from "@/components/RegionAuditLink";
-import {
-  INDIA_PHONE,
-  INDIA_PHONE_TEL,
-  UAE_PHONE,
-  UAE_PHONE_TEL,
-} from "@/lib/contact";
 import { INDUSTRIES } from "@/lib/industries";
 import { SEGMENTS } from "@/lib/segments";
 import Wordmark from "@/components/brand/Wordmark";
@@ -437,15 +431,9 @@ export default function Nav() {
               )}
             </div>
 
-            {/* v28 Part 8: the same sitewide number, callable from the
-                header for people who would rather dial than type. */}
-            <a
-              href="tel:+919968716498"
-              className="text-sm transition-colors duration-200"
-              style={{ color: linkColor, transition: "color 300ms" }}
-            >
-              Call us
-            </a>
+            {/* v47.1: the header Call us link is gone. No Call CTA on any
+                page (Anish, 2 Dec 2026); the form and WhatsApp are the
+                ways in. */}
             {/* v30: the audit is the front door, so it sits beside the
                 strategy call rather than being buried in the footer. */}
             <Link
@@ -650,39 +638,9 @@ type="button"               aria-label="Close menu"
             </div>
           )}
           <div className="mt-auto pb-10 flex flex-col gap-3">
-            {/* v34 part 5.1: the mobile sheet carried the India number
-                alone while the footer and the JSON-LD already carried
-                both. Same treatment as the footer: a Call us label, then
-                India and the UAE, each its own tel: link. The desktop
-                header stays India only. */}
-            <div className="flex flex-col">
-              <p
-                className="mono"
-                style={{
-                  margin: "0 0 2px",
-                  fontSize: 10,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--fg-dim)",
-                }}
-              >
-                Call us
-              </p>
-              <a
-                href={`tel:${INDIA_PHONE_TEL}`}
-                className="text-base dd-tap-row"
-                style={{ color: "var(--fg-muted)" }}
-              >
-                {`India · ${INDIA_PHONE}`}
-              </a>
-              <a
-                href={`tel:${UAE_PHONE_TEL}`}
-                className="text-base dd-tap-row"
-                style={{ color: "var(--fg-muted)" }}
-              >
-                {`UAE · ${UAE_PHONE}`}
-              </a>
-            </div>
+            {/* v47.1: the Call us block with its two tel: rows is gone
+                from the mobile sheet. No Call CTA on any page (Anish,
+                2 Dec 2026). The numbers stay as plain text in the footer. */}
             <Link
               href="/start-your-study"
               className="btn-whatsapp"

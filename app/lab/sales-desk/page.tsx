@@ -8,7 +8,7 @@ import SalesDesk from "@/components/lab/sales-desk/SalesDesk";
 import { SALES_CAPTIONS, SALES_EDGES, SALES_NODES } from "@/components/lab/sales-desk/flow";
 import { StructuredData } from "@/components/StructuredData";
 import { labSystem } from "@/lib/lab";
-import { regionFor } from "@/lib/region";
+import { REGION_HEADER, regionFor } from "@/lib/region";
 
 // v41: the second Lab flagship. A packaging maker's morning inbox, worked
 // by six agents; the owner is asked only for the contract terms.
@@ -46,7 +46,7 @@ const LD = {
 };
 
 export default async function SalesDeskPage({ searchParams }: { searchParams: Promise<{ region?: string }> }) {
-  const region = regionFor((await headers()).get("host"), (await searchParams).region);
+  const region = regionFor((await headers()).get("host"), (await searchParams).region, (await headers()).get(REGION_HEADER));
   const currency = region === "ae" ? "AED" : "INR";
   return (
     <main id="main" style={{ paddingTop: "120px" }}>

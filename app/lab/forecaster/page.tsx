@@ -9,7 +9,7 @@ import { FORECASTER_CAPTIONS, FORECASTER_EDGES, FORECASTER_NODES } from "@/compo
 import { StructuredData } from "@/components/StructuredData";
 import { renderSerif } from "@/components/industry/text";
 import { LAB_DEMO_NOTE, labSystem } from "@/lib/lab";
-import { regionFor } from "@/lib/region";
+import { REGION_HEADER, regionFor } from "@/lib/region";
 
 // v38: the first Lab flagship. Opens on the flow, then hands over the
 // controls. Every number on the page is generated in the browser from the
@@ -53,7 +53,7 @@ export default async function ForecasterPage({
 }: {
   searchParams: Promise<{ region?: string }>;
 }) {
-  const region = regionFor((await headers()).get("host"), (await searchParams).region);
+  const region = regionFor((await headers()).get("host"), (await searchParams).region, (await headers()).get(REGION_HEADER));
   const currency = region === "ae" ? "AED" : "INR";
   return (
     <main id="main" style={{ paddingTop: "120px" }}>
