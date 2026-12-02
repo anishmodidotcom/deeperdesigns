@@ -35,6 +35,8 @@ export function proxy(request: NextRequest) {
   // v39: deeperdesigns.studio is the UAE home of this site. Its root
   // serves /uae; the address bar keeps showing the .studio root. The
   // hero hook rotation is an India homepage concern and is skipped.
+  // v46: next.config.ts now redirects the .studio root to .in/uae before
+  // the proxy runs, so this branch is idle until UAE_DOMAIN_LIVE.
   if (isUaeHost(request.headers.get("host"))) {
     return NextResponse.rewrite(new URL("/uae", request.url));
   }
