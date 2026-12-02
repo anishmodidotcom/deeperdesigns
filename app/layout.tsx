@@ -46,6 +46,10 @@ const geistMono = Geist_Mono({
 //    metadata gets something accurate rather than stale homepage copy.
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.deeperdesigns.in"),
+  // v47.1: no Call CTA anywhere (Anish, 2 Dec 2026). The footer shows the
+  // numbers as plain text, and this stops iOS Safari turning them back
+  // into tap-to-call links on its own.
+  formatDetection: { telephone: false },
   title: "Deeper Designs",
   description: "An India-first studio building custom digital tools and operational systems for ambitious businesses.",
   openGraph: {

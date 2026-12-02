@@ -16,7 +16,7 @@ import {
   UAE_SYSTEM_RANGE,
 } from "@/lib/uae-prices";
 import { SYSTEM_EXAMPLE_AE, SYSTEM_LINE } from "@/lib/offer";
-import { AuditButton, CallButton, LabLink, WhatsAppLink } from "./UaeLinks";
+import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 // v39: the UAE home. Served at the root of deeperdesigns.studio by the
 // proxy rewrite, and reachable at /uae on the India site for previews.
@@ -208,9 +208,10 @@ export default async function UaeHome() {
             runs, with many agents inside it, connected to your WhatsApp, your CRM, your accounts and your approval
             rules.
           </p>
+          {/* v47.1: no Call button (Anish, 2 Dec 2026). The audit form and
+              WhatsApp are the ways in. */}
           <div className="uae-actions">
             <AuditButton />
-            <CallButton />
           </div>
           <p className="uae-fine">
             A working prototype in as little as seven days. Fixed price. You own it. No meter running.
@@ -470,8 +471,10 @@ export default async function UaeHome() {
           </p>
           <div className="uae-actions">
             <AuditButton label="Book your free AI audit" />
-            <CallButton />
           </div>
+          <p className="uae-fine uae-fine-link">
+            <WhatsAppLink />
+          </p>
         </div>
       </section>
 

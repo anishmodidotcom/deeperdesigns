@@ -490,7 +490,7 @@ export function trackLabAuditCTAClick(system: string, cta: "audit" | "whatsapp")
   trackEvent("LabAuditCTAClick", { system, cta });
 }
 
-export function trackUaeCTAClick(cta: "audit" | "whatsapp" | "call" | "lab"): void {
+export function trackUaeCTAClick(cta: "audit" | "whatsapp" | "lab"): void {
   trackEvent("UaeCTAClick", { cta, source: "uae" });
 }
 
