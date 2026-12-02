@@ -39,6 +39,10 @@ import {
 // Lead. Lead stays a single call site on the strategy-call variant.
 // v30: the teardown variant is renamed "audit". Same machinery, new
 // name, new events; the offer did not change, only what it is called.
+// v49: the audit is the exception. A confirmed audit request fires
+// AuditRequest and a standard Lead with source "audit", both from
+// trackAuditRequest (lib/meta-events.ts). Community and partner still
+// never fire Lead.
 export type LeadFormVariant = "lead" | "community" | "audit" | "partner";
 
 // Per-variant done screen. The lead variant is the only one that owns its
