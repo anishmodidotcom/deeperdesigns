@@ -613,9 +613,9 @@ main { isolation: isolate; }
   min-width: 0;
 }
 .region-opt {
+  /* Padding comes from .dd-tap-inline (44px hit area, no layout shift). */
   background: none;
   border: 0;
-  padding: 0;
   font: inherit;
   font-size: 0.875rem;
   color: var(--fg-dim);
