@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the Voidra demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the Voidra demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -192,7 +192,7 @@ export default function VoidraDemo() {
 
       <section className="vd-section vd-close">
         <div className="container vd-wrap">
-          <h2 className="vd-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="vd-h2">A proper working session.</h2>
           <p className="vd-body">
             We would start with your Start a project form, your WhatsApp line and one product line, and grow
             it from there.
