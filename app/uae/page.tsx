@@ -53,6 +53,14 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: TITLE }],
       type: "website",
     },
+    // v51: without its own twitter block this page inherited the root
+    // layout's "Custom tools for Indian businesses" card.
+    twitter: {
+      card: "summary_large_image",
+      title: TITLE,
+      description: DESCRIPTION,
+      images: ["/brand/og-deeperdesigns.png"],
+    },
   };
 }
 
@@ -310,7 +318,7 @@ export default async function UaeHome() {
           </ul>
           <p className="uae-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
           <h3 className="uae-h3">
-            {renderSerif("Use their agents for the generic work. {serif}Call us for the work that makes you money.{/serif}")}
+            {renderSerif("Use their agents for the generic work. {serif}Bring us the work that makes you money.{/serif}")}
           </h3>
           <div className="uae-table-wrap">
             <table className="uae-table">
@@ -385,7 +393,7 @@ export default async function UaeHome() {
         <div className="container">
           <div className="uae-lab">
             <div>
-              <h2 className="uae-h2">Try a system before you call us.</h2>
+              <h2 className="uae-h2">Try a system before you talk to us.</h2>
               <p className="uae-body">
                 The demand and cash forecaster puts the next ninety days of sales, stock and cash on one screen. Make
                 a supplier late or land a big order and watch it re-plan, in dirhams. Simulated numbers, real logic.
