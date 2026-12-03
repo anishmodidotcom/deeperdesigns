@@ -45,11 +45,27 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:3000",
 ];
 
+// v49: an Origin whose host is the host the request was sent to is the
+// same origin, whatever that host is. Without this, every call from a
+// page on deeperdesigns.studio (the /for/ pages) and from every Vercel
+// preview was refused: the CAPI server leg of every event there came back
+// 403 and only the browser pixel reached Meta. A caller outside a browser
+// could already send an allowed Origin by hand, so this opens nothing new.
+function sameHost(value: string, req: Request): boolean {
+  const host = req.headers.get("host");
+  if (!host) return false;
+  try {
+    return new URL(value).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export function originAllowed(req: Request): boolean {
   const origin = req.headers.get("origin");
   if (!origin) return true; // Same-origin POSTs from the site have no Origin header in some browsers.
   if (process.env.NODE_ENV !== "production") return true;
-  return ALLOWED_ORIGINS.includes(origin);
+  return ALLOWED_ORIGINS.includes(origin) || sameHost(origin, req);
 }
 
 // v25.5: stricter than originAllowed, for endpoints that must never accept
@@ -62,7 +78,7 @@ export function sameSiteOnly(req: Request): boolean {
   if (process.env.NODE_ENV !== "production") return true;
 
   const origin = req.headers.get("origin");
-  if (origin) return ALLOWED_ORIGINS.includes(origin);
+  if (origin) return ALLOWED_ORIGINS.includes(origin) || sameHost(origin, req);
 
   const fetchSite = req.headers.get("sec-fetch-site");
   if (fetchSite === "same-origin" || fetchSite === "same-site") return true;
@@ -70,7 +86,7 @@ export function sameSiteOnly(req: Request): boolean {
   const referer = req.headers.get("referer");
   if (referer) {
     try {
-      return ALLOWED_ORIGINS.includes(new URL(referer).origin);
+      return ALLOWED_ORIGINS.includes(new URL(referer).origin) || sameHost(referer, req);
     } catch {
       return false;
     }

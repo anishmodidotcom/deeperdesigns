@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { trackEvent } from "@/lib/meta-events";
+import { trackPreflightFreeLead } from "@/lib/meta-events";
 import { ALL_FIVE, FREE_PROTOCOLS, ROLES } from "@/lib/preflight-free";
 
 // v48: the Preflight Free form. No code step: the file goes to the email
@@ -65,7 +65,11 @@ export default function FreeForm() {
         setError(ERRORS[json.error ?? ""] ?? FALLBACK);
         return;
       }
-      trackEvent("Lead", { source_page: "preflight-free" }, { em: payload.email, ph: payload.whatsapp.replace(/\D/g, "") });
+      trackPreflightFreeLead({
+        email: payload.email,
+        phone: payload.whatsapp.replace(/\D/g, ""),
+        region: document.documentElement.dataset.region === "ae" ? "ae" : "in",
+      });
       setDone({ files: json.files ?? [], whatsapp: json.whatsapp ?? "", emailed: json.emailed !== false, email: payload.email });
     } catch {
       setError(FALLBACK);

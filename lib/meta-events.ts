@@ -380,10 +380,11 @@ export function trackLeadFormStart(industry: string): void {
   trackEvent("LeadFormStart", { industry });
 }
 
-// v21: the ONLY Lead call site. Fires on confirmed completion of the lead
-// form (code verified, completion email sent), attributed to the
-// originating industry page (via ?from) when present, and EMQ-enriched
-// with the verified email/phone.
+// v21: the Lead call site for the lead form. Fires on confirmed completion
+// (code verified, completion email sent), attributed to the originating
+// industry page (via ?from) when present, and EMQ-enriched with the
+// verified email/phone. v49: the audit (trackAuditRequest) and Preflight
+// Free (trackPreflightFreeLead) now fire Lead too, each with its own source.
 export function trackFormLead(args: {
   industry: string;
   email?: string;
@@ -433,17 +434,35 @@ export function trackCommunityJoin(args: {
 }
 
 // v30: the free audit, which replaces the teardown. Confirmed submission
-// only, mirroring the community pattern exactly. Never fires Lead.
+// only, mirroring the community pattern exactly.
 // v43: region ("ae" or "in") tells a UAE request from an India one in
 // Events Manager. Both events carry it.
+// v49: a confirmed audit request is also a standard Lead (DD Marketing
+// found the gap, OS Brain 3 Dec 2026). AuditRequest stays as it was. Each
+// event gets its own event_id, shared by its browser and server legs, so
+// Meta deduplicates each pair; source "audit" separates these Leads from
+// the strategy-call and Preflight Free ones.
 export function trackAuditRequest(args: {
   email?: string;
   phone?: string;
   region: "ae" | "in";
 }): void {
+  const custom = { source_page: "/audit", source: "audit", region: args.region };
+  const user = { em: args.email, ph: args.phone };
+  trackEvent("AuditRequest", custom, user);
+  trackEvent("Lead", custom, user);
+}
+
+// v49: a Preflight Free sign-up (the file is sent) is a standard Lead with
+// source "preflight-free". The one Lead call site for that form.
+export function trackPreflightFreeLead(args: {
+  email?: string;
+  phone?: string;
+  region: "ae" | "in";
+}): void {
   trackEvent(
-    "AuditRequest",
-    { source_page: "/audit", source: "audit", region: args.region },
+    "Lead",
+    { source_page: "/preflight/free", source: "preflight-free", region: args.region },
     { em: args.email, ph: args.phone },
   );
 }
