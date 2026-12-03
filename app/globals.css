@@ -600,3 +600,41 @@ main { isolation: isolate; }
   [data-demo-screen] > aside { display: none !important; }
   [data-demo-screen]:has(> aside) > :not(aside) { min-width: 960px; }
 }
+
+/* v50: footer India | UAE switch. The active side is set from
+   <html data-region> before paint, so it is right on first render. */
+.region-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.region-opt {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--fg-dim);
+  cursor: pointer;
+}
+.region-opt:hover {
+  color: var(--paper);
+}
+.region-opt:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+html:not([data-region="ae"]) .region-opt-in,
+html[data-region="ae"] .region-opt-ae {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.region-sep {
+  color: var(--fg-dim);
+}
