@@ -106,11 +106,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* v47: the region (lib/region.ts) onto <html data-region> before
               first paint, so a UAE visitor's static page shows its .r-ae
               parts with no flash of the India ones. proxy.ts sets the
-              cookie; ?region and the .studio host win, as in proxy.ts. */}
+              cookie; ?region and the .studio host win, as in proxy.ts.
+              v50: the cookie is the proxy's full answer (footer choice,
+              session, host, geo), so it now comes before the host check. */}
           <script
             dangerouslySetInnerHTML={{
               __html:
-                "(function(){try{var q=new URLSearchParams(location.search).get('region');var m=document.cookie.match(/(?:^|; )dd_region=(ae|in)/);var r=(q==='ae'||q==='in')?q:(/deeperdesigns\\.studio$/.test(location.hostname)?'ae':(m?m[1]:'in'));document.documentElement.setAttribute('data-region',r)}catch(e){}})();",
+                "(function(){try{var q=new URLSearchParams(location.search).get('region');var m=document.cookie.match(/(?:^|; )dd_region=(ae|in)/);var r=(q==='ae'||q==='in')?q:(m?m[1]:(/deeperdesigns\\.studio$/.test(location.hostname)?'ae':'in'));document.documentElement.setAttribute('data-region',r)}catch(e){}})();",
             }}
           />
         </head>

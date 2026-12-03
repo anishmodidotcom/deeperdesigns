@@ -3,6 +3,7 @@ import { INDIA_PHONE, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE } from "@/lib
 import { ByRegion } from "@/components/Region";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import RegionAuditLink from "@/components/RegionAuditLink";
+import RegionSwitch from "@/components/RegionSwitch";
 import Wordmark from "@/components/brand/Wordmark";
 
 const EXPLORE = [
@@ -133,7 +134,9 @@ export default function Footer() {
                 }
               />
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              {/* v50: India | UAE, so anyone can change the version. */}
+              <RegionSwitch />
               {/* v26 Part 5: /partners is footer-only, never in the nav. */}
               <a href="/partners" className="text-sm dd-tap-inline" style={{ color: "var(--fg-dim)" }}>
                 Partners

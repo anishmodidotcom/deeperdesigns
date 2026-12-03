@@ -13,9 +13,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import {
+  REGION_CHOICE_COOKIE,
   REGION_COOKIE,
   REGION_HEADER,
   REGION_PICKED_COOKIE,
+  REGION_SESSION_COOKIE,
   type Region,
   isUaeHost,
   regionFromCountry,
@@ -36,26 +38,47 @@ import {
 // are skipped, so assets never pay for it.
 export const config = { matcher: ["/((?!api/|_next/|.*\\.[a-zA-Z0-9]+$).*)"] };
 
-const YEAR = 60 * 60 * 24 * 365;
 
-// v47: the region for this request. ?region=ae|in is an explicit pick and
-// is remembered; then a remembered pick; then the .studio host; then
-// Vercel's geo country. A geo answer is not remembered as a pick, so it
-// follows the visitor (a Dubai owner reading on a trip to Delhi sees the
-// India site there).
-function pickRegion(request: NextRequest): { region: Region; picked: Region | null } {
-  const q = request.nextUrl.searchParams.get("region");
-  if (q === "ae" || q === "in") return { region: q, picked: q };
-  const remembered = request.cookies.get(REGION_PICKED_COOKIE)?.value;
-  if (remembered === "ae" || remembered === "in") return { region: remembered, picked: null };
-  if (isUaeHost(request.headers.get("host"))) return { region: "ae", picked: null };
-  return { region: regionFromCountry(request.headers.get("x-vercel-ip-country")), picked: null };
+// v47: the region for this request.
+// v50 (Anish, 3 Dec 2026): India is the default for everyone outside the
+// UAE, and nothing a visitor merely clicks sticks for long. In order:
+//   ?region=ae|in      this page, and the rest of this browser session
+//   footer choice      the India | UAE switch, kept for a year
+//   session pick       an earlier ?region, or opening /uae, this session
+//   .studio host       the UAE front door
+//   Vercel geo         AE is the UAE, everywhere else India
+// Opening /uae counts as a session pick of the UAE (the Gulf brochure
+// sends readers there), unless the visitor has chosen in the footer.
+function isRegion(v: string | undefined | null): v is Region {
+  return v === "ae" || v === "in";
 }
 
-function withRegionCookies(response: NextResponse, region: Region, picked: Region | null) {
+function pickRegion(request: NextRequest): { region: Region; session: Region | null } {
+  const q = request.nextUrl.searchParams.get("region");
+  if (isRegion(q)) return { region: q, session: q };
+  const choice = request.cookies.get(REGION_CHOICE_COOKIE)?.value;
+  if (isRegion(choice)) return { region: choice, session: null };
+  if (request.nextUrl.pathname === "/uae") return { region: "ae", session: "ae" };
+  const session = request.cookies.get(REGION_SESSION_COOKIE)?.value;
+  if (isRegion(session)) return { region: session, session: null };
+  if (isUaeHost(request.headers.get("host"))) return { region: "ae", session: null };
+  return { region: regionFromCountry(request.headers.get("x-vercel-ip-country")), session: null };
+}
+
+// dd_region is written on every page response, for the head script in
+// app/layout.tsx; it is a session cookie because the proxy recomputes it
+// each time anyway. The old year-long dd_region_picked is deleted wherever
+// it is found, which is what releases visitors stuck on the UAE version.
+function withRegionCookies(
+  response: NextResponse,
+  region: Region,
+  session: Region | null,
+  request: NextRequest,
+) {
   const base = { path: "/", sameSite: "lax", httpOnly: false } as const;
-  response.cookies.set({ ...base, name: REGION_COOKIE, value: region, maxAge: YEAR });
-  if (picked) response.cookies.set({ ...base, name: REGION_PICKED_COOKIE, value: picked, maxAge: YEAR });
+  response.cookies.set({ ...base, name: REGION_COOKIE, value: region });
+  if (session) response.cookies.set({ ...base, name: REGION_SESSION_COOKIE, value: session });
+  if (request.cookies.has(REGION_PICKED_COOKIE)) response.cookies.delete(REGION_PICKED_COOKIE);
   return response;
 }
 
@@ -64,13 +87,13 @@ function newSessionId(): string {
 }
 
 export function proxy(request: NextRequest) {
-  const { region, picked } = pickRegion(request);
+  const { region, session } = pickRegion(request);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(REGION_HEADER, region);
 
   // Every page but the home: pass the region on and remember it.
   if (request.nextUrl.pathname !== "/") {
-    return withRegionCookies(NextResponse.next({ request: { headers: requestHeaders } }), region, picked);
+    return withRegionCookies(NextResponse.next({ request: { headers: requestHeaders } }), region, session, request);
   }
 
   // v39: deeperdesigns.studio is the UAE home of this site. Its root
@@ -83,7 +106,8 @@ export function proxy(request: NextRequest) {
     return withRegionCookies(
       NextResponse.rewrite(new URL("/uae", request.url), { request: { headers: requestHeaders } }),
       region,
-      picked,
+      session,
+      request,
     );
   }
 
@@ -116,5 +140,5 @@ export function proxy(request: NextRequest) {
   // was actually rendered rather than recomputing it.
   response.cookies.set({ ...base, name: HOOK_COOKIE, value: String(hook) });
 
-  return withRegionCookies(response, region, picked);
+  return withRegionCookies(response, region, session, request);
 }
