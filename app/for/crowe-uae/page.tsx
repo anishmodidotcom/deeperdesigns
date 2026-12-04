@@ -40,7 +40,7 @@ const TOP = [
   },
   {
     head: "What it costs",
-    body: "Without a system, senior hours go into chasing client data and checking it by hand, in the same weeks as the Q4 returns. Judgement time gets spent on admin.",
+    body: "The same team absorbs all three. Senior hours go to chasing client data and re-checking it in the weeks the Q4 returns are due, and judgement time gets spent on admin.",
   },
   {
     head: "What this demo shows",
@@ -207,12 +207,13 @@ export default function CroweDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="cw-btn cw-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="cw-sample cw-sample-end">
             Concept demo with sample data. Clients, figures and findings are made up; no Crowe or client data is used.
-            Go-live dates as published by the UAE Ministry of Finance at the time of writing; check current guidance.
+            Go-live dates are from the UAE Ministry of Finance's Electronic Invoicing Guidelines; check current guidance.
+            Deeper Designs is not an accredited e-invoicing service provider.
           </p>
         </div>
       </section>

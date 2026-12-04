@@ -102,7 +102,7 @@ const FALLBACK: Category = {
 const PRESETS = [
   { text: "Chiller not cooling, Kitchen 12", channel: "WhatsApp", from: "the Kitchen 12 chef" },
   { text: "Gas smell near the burners, Kitchen 7", channel: "a call", from: "the Kitchen 7 manager" },
-  { text: "Exhaust hood very noisy, Kitchen 9", channel: "the partner app", from: "a brand partner at Kitchen 9" },
+  { text: "Exhaust hood very noisy, Kitchen 9", channel: "email", from: "a brand partner at Kitchen 9" },
   { text: "Customer says the order arrived cold, Kitchen 4", channel: "WhatsApp", from: "a brand partner at Kitchen 4" },
 ];
 

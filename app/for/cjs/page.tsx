@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Roboto, Roboto_Mono } from "next/font/google";
+import LeadBrief from "@/components/system/LeadBrief";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import BuyDesk from "./BuyDesk";
 import LandedCost from "./LandedCost";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the CJS demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the CJS demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -35,7 +36,7 @@ const TOOLS: MapNode[] = [
   { id: "feeds", label: "Market feeds", sub: "crude, freight, USD/INR" },
   { id: "web", label: "Website and email", sub: "enquiries" },
   { id: "phones", label: "Sales phones", sub: "WhatsApp enquiries" },
-  { id: "tally", label: "Books", sub: "stock and ageing" },
+  { id: "books", label: "Books", sub: "stock and ageing" },
 ];
 const AGENTS: MapNode[] = [
   { id: "landed", label: "Landed Cost Calculator" },
@@ -49,7 +50,7 @@ const AGENTS: MapNode[] = [
 ];
 const PEOPLE: MapNode[] = [
   { id: "proc", label: "Procurement", sub: "buy or wait, with why" },
-  { id: "sales", label: "Sales team", sub: "quotes in minutes" },
+  { id: "sales", label: "Sales team", sub: "quotes drafted for them" },
   { id: "owner", label: "Owner", sub: "approves the exceptions" },
   { id: "credit", label: "Accounts and credit", sub: "credit lines freed" },
 ];
@@ -57,10 +58,10 @@ const ROUTES: MapRoute[] = [
   { from: "feeds", via: ["landed", "buy"], to: "proc", status: "done", action: "Epoxy resin landing under the month's average. Signal: buy the next lot now." },
   { from: "web", via: ["match", "quote"], to: "sales", status: "done", action: "Website enquiry matched to the right grade and principal; quote drafted." },
   { from: "phones", via: ["quote", "approve"], to: "owner", status: "waiting", action: "Large order quoted below your margin floor. Waiting for your approval." },
-  { from: "tally", via: ["ageing"], to: "credit", status: "flagged", action: "Pigment stock in coatings ageing past its window, flagged before it ties up credit." },
+  { from: "books", via: ["ageing"], to: "credit", status: "flagged", action: "Pigment stock in coatings ageing past its window, flagged before it ties up credit." },
   { from: "prices", via: ["landed"], to: "proc", status: "done", action: "A principal's new price list loaded; landed cost re-worked for every product." },
   { from: "web", via: ["follow"], to: "sales", status: "done", action: "Followed up last week's quote that had no reply." },
-  { from: "tally", via: ["forecast"], to: "owner", status: "done", action: "Next quarter's demand by vertical: what to reorder and what to hold." },
+  { from: "books", via: ["forecast"], to: "owner", status: "done", action: "Next quarter's demand by vertical: what to reorder and what to hold." },
 ];
 
 const SYSTEMS = [
@@ -69,8 +70,8 @@ const SYSTEMS = [
     body: "Landed cost tracked against crude, freight and the rupee for every product you import, with a buy-now-or-wait signal and the reason behind it.",
   },
   {
-    name: "Enquiry to quote in minutes",
-    body: "Every enquiry from the website, email or a salesperson's phone captured, matched to the right product and principal, quoted, and followed up.",
+    name: "Enquiry to drafted quote",
+    body: "Each enquiry from the website, email or a salesperson's phone is captured, matched to the right product and principal, drafted as a quote for your salesperson to check, and followed up.",
   },
   {
     name: "Stock that does not sit",
@@ -137,8 +138,8 @@ export default function CjsDemo() {
             </h1>
             <div>
               <p className="sk-lead">
-                A concept for CJS: one system that tells procurement when to buy, turns every enquiry into a quote in
-                minutes, and flags stock before it ties up a credit line.
+                A concept for CJS: one system that gives procurement a buy-now-or-wait signal with the reason behind it,
+                turns each enquiry into a drafted quote, and flags stock before it ties up a credit line.
               </p>
               <div className="sk-hero-row">
                 <a className="sk-btn sk-btn-main" href="#try">
@@ -148,6 +149,13 @@ export default function CjsDemo() {
               </div>
             </div>
           </div>
+          <LeadBrief
+            problem="Landed cost on imported products moves with crude, freight and the rupee, while the numbers behind a buy decision sit in price lists, inboxes and the books."
+            cost="On distribution margins, buying one large lot a few weeks early or late changes what that product earns. Stock that sits past its window ties up working capital."
+            shows="Pick a product below, move crude, freight and the rupee, and watch landed cost and the buy-now-or-wait signal change. Sample prices throughout."
+            next="A proper working session with you and whoever leads procurement, on your ten most-imported products and what you paid for them last year."
+            tone={{ accent: "#003060", next: "#1F64D6", paper: "#F7FAFE", rule: "#D6DFEA", ink: "#0B2340", text: "#44546A" }}
+          />
           <BuyDesk />
         </div>
       </section>
@@ -214,7 +222,7 @@ export default function CjsDemo() {
             ))}
           </ul>
           <p className="sk-body sk-nums-note">
-            We measure all three from your own messages for the first two weeks, before we change anything, so the
+            We measure all three from your own purchase records, enquiries and stock for the first two weeks, before we change anything, so the
             starting line is yours and not ours.
           </p>
         </div>
@@ -222,9 +230,9 @@ export default function CjsDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
-            We would start with your ten most-imported products and a year of what you actually paid for them, then
+            With you and whoever leads procurement. We would start with your ten most-imported products and a year of what you actually paid for them, then
             add enquiries and stock once the buy signal has earned its place.
           </p>
           <div className="sk-actions">
@@ -232,7 +240,7 @@ export default function CjsDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="sk-btn sk-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="sk-sample sk-sample-end">
