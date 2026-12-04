@@ -17,7 +17,7 @@ import {
   UAE_SYSTEM_RANGE,
 } from "@/lib/uae-prices";
 import { AUDIT_CTA, AUDIT_NAME, AUDIT_NAME_AR, SYSTEM_EXAMPLE_AE, SYSTEM_LINE } from "@/lib/offer";
-import { SRC_PEMO, UAE } from "@/lib/research";
+import { SRC_GARTNER, SRC_PEMO, SRC_PEMO_Q3, TRENDS, UAE } from "@/lib/research";
 import Scenarios from "@/components/Scenarios";
 import HomeNumbers from "../_home/HomeNumbers";
 import ProductsStrip from "@/components/home/ProductsStrip";
@@ -121,11 +121,10 @@ const ROUTES: MapRoute[] = [
 const DOORS = [
   {
     // v52: figures from the research base, Opened rows only. The Q3 2026
-    // spend index (29%) is marked headline only there, so it is out of
-    // public copy until OS Brain opens the page.
+    // spend index was opened on 4 Dec 2026, so the 29% line is back.
     title: "You already pay for AI. Now make it run something.",
-    body: `${UAE.payingShare} of more than 6,000 UAE businesses were actively using AI tools in early 2026, counted from confirmed transactions. Most of it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.`,
-    source: { label: SRC_PEMO.label, href: SRC_PEMO.href },
+    body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in the third quarter of 2026. Most of it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.`,
+    source: SRC_PEMO_Q3,
   },
   {
     title: "Hearing about agents every week? Start with one system, and see how it pays you back.",
@@ -144,25 +143,25 @@ const DOORS = [
 
 // v40: why ready-made agents stall. Sourced, and fair: nothing here names
 // a provider.
-// v52: the three tiles now carry figures the research base marks Opened
-// (the Pemo UAE AI adoption report). The Gartner and MuleSoft figures that
-// stood here are not Opened there, so they are out of public copy until
-// OS Brain opens those pages.
+// v52: every tile carries a figure the research base marks Opened. The
+// Gartner "over 40%" line and the Pemo Q3 index were opened on 4 Dec 2026
+// and are back. The MuleSoft figure and Gartner's vendor count are not
+// rows in the research base, so they stay out.
 const STALL = [
   {
-    stat: UAE.spendGrowth,
-    text: "growth in UAE business spending on AI over 13 months.",
-    source: SRC_PEMO,
-  },
-  {
-    stat: UAE.payingShare,
-    text: "of more than 6,000 UAE businesses were actively using AI tools between January and March 2026.",
-    source: SRC_PEMO,
-  },
-  {
     stat: "Nearly two thirds",
-    text: `of the businesses that adopted AI still rely on a single tool. Only ${UAE.twoPlusShare} use two or more.`,
+    text: `of the UAE businesses that adopted AI still rely on a single tool. Only ${UAE.twoPlusShare} use two or more.`,
     source: SRC_PEMO,
+  },
+  {
+    stat: UAE.typicalSpend,
+    text: "a month is the typical spend of a UAE business that pays for an AI tool.",
+    source: SRC_PEMO_Q3,
+  },
+  {
+    stat: TRENDS.agentProjectsCancelled,
+    text: "of agentic AI projects will be cancelled by the end of 2027, for rising costs, unclear value or weak risk controls.",
+    source: SRC_GARTNER,
   },
 ];
 

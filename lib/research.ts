@@ -1,6 +1,6 @@
 // v52: third-party figures allowed in public copy.
 //
-// The only source is the Fable pass research base (Dec 2026, version 2,
+// The only source is the Fable pass research base (Dec 2026, revision 9,
 // 4 Dec 2026). A figure is here only if its row is marked "Opened" there:
 // the linked page was read. Rows marked "headline only" or "search
 // result" are not here and must not appear in site copy until OS Brain
@@ -16,6 +16,17 @@ export type Source = { label: string; href: string };
 export const SRC_PEMO: Source = {
   label: "Pemo UAE AI adoption report, via Zawya",
   href: "https://www.zawya.com/en/press-release/research-and-studies/uae-businesses-turn-to-ai-to-drive-resilience-productivity-and-efficiency-as-spend-surges-521-hkyirmgt",
+};
+// Opened on 4 Dec 2026: read on ACN Newswire (15 Nov 2026), which names
+// the Pemo SME Spend Index as its source.
+export const SRC_PEMO_Q3: Source = {
+  label: "Pemo SME Spend Index, Q3 2026, via ACN Newswire",
+  href: "https://menafn.com/1111963407/The-UAEs-AI-Adoption-Is-A-World-Record-Paying-For-It-Is-Another-Story",
+};
+// Opened on 4 Dec 2026: the release itself was read and the wording confirmed.
+export const SRC_GARTNER: Source = {
+  label: "Gartner, 25 June 2025",
+  href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
 };
 export const SRC_WAMDA: Source = {
   label: "Wamda, October 2026",
@@ -36,6 +47,14 @@ export const UAE = {
   twoPlusShare: "37%",
   firstTimers: "3 times", // first-time adopters Oct to Dec 2025 vs any 2024 quarter
   smeShare: "94%", // of UAE businesses are SMEs (Ministry of Economy, cited by Wamda)
+  paidQ3: "29%", // of UAE businesses paid for at least one AI tool, Q3 2026 (SRC_PEMO_Q3)
+  typicalSpend: "AED 268", // a month, typical spend of a paying business, Q3 2026 (SRC_PEMO_Q3)
+} as const;
+
+// Section 4, trends (Opened rows only). The same release's other figures
+// are not rows in the research base and stay out.
+export const TRENDS = {
+  agentProjectsCancelled: "Over 40%", // of agentic AI projects, by end of 2027 (SRC_GARTNER)
 } as const;
 
 // Section 3, India MSME (Opened rows only).
