@@ -19,7 +19,7 @@ export default function Nav() {
   // v40 (Block A, W11): Dubai copy says "free AI audit".
   const uae = useUaeVisitor();
   const auditHref = uae ? "/audit?region=ae" : "/audit";
-  const auditLabel = uae ? "Free AI audit" : "Free audit";
+  const auditLabel = "Free AI strategy audit";
   const [onLight, setOnLight] = useState(false);
   const [open, setOpen] = useState(false);
   // "Browse by industry" dropdown (desktop) + mobile section toggle.
@@ -434,22 +434,17 @@ export default function Nav() {
             {/* v47.1: the header Call us link is gone. No Call CTA on any
                 page (Anish, 2 Dec 2026); the form and WhatsApp are the
                 ways in. */}
-            {/* v30: the audit is the front door, so it sits beside the
-                strategy call rather than being buried in the footer. */}
+            {/* v52: one next step in the header, the free AI strategy audit.
+                It was a text link to the audit beside a "Talk to us" button
+                to a second form; two ways to raise a hand read as none.
+                /start-your-study is still live for the pages that link it. */}
             <Link
               href={auditHref}
-              className="text-sm transition-colors duration-200"
-              style={{ color: linkColor, transition: "color 300ms" }}
-            >
-              {auditLabel}
-            </Link>
-            <Link
-              href="/start-your-study"
               className="btn-whatsapp text-sm"
               onClick={onTalkToUs}
               style={{ padding: "10px 20px" }}
             >
-              Talk to us
+              {auditLabel}
             </Link>
           </div>
 
@@ -531,9 +526,6 @@ type="button"               aria-label="Close menu"
             </Link>
             <Link href="/lab" onClick={() => setOpen(false)}>
               Lab
-            </Link>
-            <Link href={auditHref} onClick={() => setOpen(false)}>
-              {auditLabel}
             </Link>
             <button
               type="button"
@@ -641,19 +633,21 @@ type="button"               aria-label="Close menu"
             {/* v47.1: the Call us block with its two tel: rows is gone
                 from the mobile sheet. No Call CTA on any page (Anish,
                 2 Dec 2026). The numbers stay as plain text in the footer. */}
+            {/* v52: the same single next step as the desktop header. The
+                second button pointed at /#gallery, retired in v37. */}
             <Link
-              href="/start-your-study"
+              href={auditHref}
               className="btn-whatsapp"
               onClick={() => { onTalkToUs(); setOpen(false); }}
             >
-              Talk to us
+              {auditLabel}
             </Link>
             <Link
-              href="/#gallery"
+              href="/lab"
               className="btn-outline"
               onClick={() => setOpen(false)}
             >
-              Let us explore ideas
+              Try a working system
             </Link>
           </div>
         </div>

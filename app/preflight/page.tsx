@@ -463,7 +463,6 @@ const NOT_FIT = [
   "You only have a chat window and no repo access. The protocols need to run probes.",
   "You want someone to run the audit for you. That is a service, and we offer it separately.",
   "You have a security team or you sell security. Preflight is a floor for people who have neither.",
-  "You want someone to run the audit for you. Talk to us instead.",
 ];
 
 // v30.1: the service tier. Some teams have exactly the surface Preflight
@@ -502,7 +501,7 @@ const PASS_POINTS = [
 const STUDIO_POINTS = [
   {
     icon: <IconBuilding />,
-    text: "Deeper Designs is a build studio working from Delhi and Dubai. We build custom software and AI systems for Indian businesses, shaped to how each one already works.",
+    text: "Deeper Designs is a build studio working from Delhi and Dubai. We build custom software and AI systems for owner-led businesses in India and the UAE, shaped to how each one already works.",
   },
   {
     icon: <IconLayers />,
@@ -558,10 +557,6 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     q: "Can Deeper Designs run it for me?",
     a: "Yes. It is a service, quoted per engagement in writing before work starts. Use the Talk to us button.",
-  },
-  {
-    q: "Can I get a refund?",
-    a: "No. Preflight is a digital download, delivered in full on payment, so there are no refunds.",
   },
 ];
 
@@ -677,6 +672,12 @@ export default function PreflightPage() {
                 Or start free with Layer 1
               </Link>
             </div>
+            {/* v52: the price where the decision starts, not nine sections
+                down. Same figure as the order form. */}
+            <p style={{ margin: "20px 0 0", fontSize: 15, lineHeight: 1.6, color: "#A8A8A8" }}>
+              {priceLabel(product.priceInr)}, paid once. All five protocols, the operator kit and twelve months of
+              refreshes.{product.internationalCards ? " International cards accepted." : ""}
+            </p>
 
             <div
               style={{
@@ -947,6 +948,20 @@ export default function PreflightPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* v52: the cost of waiting, said with the page's own three findings. */}
+      <section style={{ ...section(false), paddingBottom: 0 }}>
+        <div style={inner}>
+          <h2 style={{ ...h2, margin: "0 0 20px", maxWidth: 900 }}>
+            Found before launch, it is a fix. <span style={serif}>Found by a user, it is an incident.</span>
+          </h2>
+          <p style={{ ...bodyMuted, maxWidth: 760, margin: 0 }}>
+            Each finding below was live and exploitable on the day we found it. Before launch, each one cost a fix.
+            After launch, the same three are another customer&rsquo;s data in the wrong hands, an account drained of
+            credits, and a database with no way back.
+          </p>
         </div>
       </section>
 

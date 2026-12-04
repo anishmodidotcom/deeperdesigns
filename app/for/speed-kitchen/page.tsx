@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the Speed Kitchen demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the Speed Kitchen demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -184,7 +184,7 @@ export default function SpeedKitchenDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
             We would start with one cluster of kitchens and one kind of complaint, connected to the WhatsApp groups and
             the phone lines you already use.

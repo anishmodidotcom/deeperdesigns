@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { WHATSAPP_HREF } from "@/lib/contact";
+import { HomeAuditButton, HomeWhatsAppLink } from "@/components/home/HomeLinks";
 import { Blob } from "@/components/brand/Surfaces";
 
-// v45: the closing call as the dd/studio paper tile, ink text, with the
-// ink button. Copy refreshed 1 Dec 2026 (approved); links unchanged.
+// v45: the closing tile, dd/studio paper with ink text and the ink button.
+// v52: the one next step is the free AI strategy audit, with WhatsApp
+// beside it. This is the only "Start here" label on the page now.
 export default function HomeCTA() {
   return (
     <section style={{ position: "relative", overflow: "hidden", padding: "var(--section-py) 0" }}>
@@ -18,21 +17,13 @@ export default function HomeCTA() {
             What should your agents do first?
           </h2>
           <div className="hcta-row">
-            <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 420, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
-              The free audit finds the first job worth handing over. Talk to us.
+            <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 460, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
+              The free AI strategy audit finds the first job worth handing over. A proper working session, and a
+              written plan you keep.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href="/start-your-study" className="dd-btn dd-btn-ink">
-                Talk to us
-              </Link>
-              <TrackedWhatsAppLink
-                href={WHATSAPP_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dd-btn hcta-ghost"
-              >
-                Or message us on WhatsApp
-              </TrackedWhatsAppLink>
+              <HomeAuditButton className="dd-btn dd-btn-ink" />
+              <HomeWhatsAppLink className="dd-btn hcta-ghost" />
             </div>
           </div>
         </div>

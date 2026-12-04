@@ -23,15 +23,15 @@ import {
   wordmarkRow,
 } from "@/lib/email-shell";
 
-export const AUDIT_SUBJECT = "Your free business audit, next steps";
+export const AUDIT_SUBJECT = "Your free AI strategy audit, next steps";
 
-const EYEBROW = "YOUR FREE BUSINESS AUDIT";
+const EYEBROW = "YOUR FREE AI STRATEGY AUDIT";
 
 const BODY =
-  "We have your request and we will come back to you within a working day to set up the conversation. Here is what happens next.";
+  "We have your request and we will come back to you within a working day to set up the working session. Here is what happens next.";
 
 const NEXT = [
-  "A thirty-minute conversation about how your business runs and what you want to change.",
+  "A proper working session about how your business runs and what you want to change, with the person who builds it.",
   "For businesses that fit, a walkthrough of your processes, your team and your data.",
   "Findings in writing: where the opportunity is, what should change, and the number it should move. Yours whether you hire us or not.",
 ];

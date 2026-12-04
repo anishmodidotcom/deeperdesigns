@@ -1,10 +1,11 @@
+import PilotSection from "@/components/home/PilotSection";
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
-import { SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
+import { AUDIT_CTA, SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
 import { UAE_SYSTEM_RANGE } from "@/lib/uae-prices";
 import { ByRegion } from "@/components/Region";
 
@@ -193,6 +194,9 @@ export default function Services() {
         `}</style>
       </section>
 
+      {/* v52: the paid pilot, the first paid step, before the ranges. */}
+      <PilotSection />
+
       <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>
         <div className="container">
           {/* v35 part 3.1: what the price ladder is an alternative to,
@@ -229,7 +233,7 @@ export default function Services() {
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
             <AnishNote
-              text="The typical ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
+              text="The typical ranges below are where most builds land. We custom-quote after a proper working session. No proposals, no decks. Just a conversation and a number."
               align="left"
               variant="margin"
             />
@@ -285,11 +289,10 @@ export default function Services() {
             What could you build next?
           </h2>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/#gallery" className="btn-outline">Let us explore ideas</a>
-            {/* v25.5: internal navigation to the form, not a WhatsApp
-                click. It used to be wrapped in TrackedWhatsAppLink, which
-                would emit a WhatsApp event for a page navigation. */}
-            <Link href="/start-your-study" className="btn-whatsapp">Talk to us</Link>
+            {/* v52: /#gallery was retired in v37 and went nowhere; the Systems
+                Lab is where ideas can be tried. The next step is the audit. */}
+            <Link href="/lab" className="btn-outline">Try a working system</Link>
+            <Link href="/audit" className="btn-whatsapp">{AUDIT_CTA}</Link>
           </div>
         </div>
       </section>

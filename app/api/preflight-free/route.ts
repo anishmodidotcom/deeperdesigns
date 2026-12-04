@@ -69,7 +69,7 @@ export async function POST(req: Request) {
     [
       `Hi ${first}, Anish from Deeper Designs. Here is your Preflight Free file:`,
       ...files.map((f) => `${origin}${f.path}`),
-      wantsHelp ? "You asked for help running it. When suits you for a quick call?" : "Shout if you want help running it.",
+      wantsHelp ? "You asked for help running it. When suits you for a working session?" : "Shout if you want help running it.",
     ].join("\n"),
   )}`;
 

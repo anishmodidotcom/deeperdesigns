@@ -108,7 +108,7 @@ export default async function ForecasterPage({
         <LabCTA
           system={SYSTEM.slug}
           heading="This runs on your numbers in about three months. The first screen, in a week."
-          body="The free audit is a thirty-minute call. You tell us what you want to improve, we tell you which number to move first and what it would take to build this around how you already work."
+          body="The free AI strategy audit is a proper working session. You tell us what you want to improve, we tell you which number to move first and what it would take to build this around how you already work."
         />
       </div>
 

@@ -55,8 +55,13 @@ const ABOUT_KEYS = [
 
 export default function Scenarios({
   variant = "full",
+  market = "in",
 }: {
   variant?: "full" | "about";
+  // v52: the same real work shown on the UAE home. The closing line
+  // changes, and says plainly that this work is from the India practice,
+  // so nothing reads as a UAE client that is not one.
+  market?: "in" | "ae";
 }) {
   const isAbout = variant === "about";
   const cards = isAbout
@@ -164,8 +169,9 @@ export default function Scenarios({
             textWrap: "pretty",
           }}
         >
-          Businesses we understand: manufacturers, traders, distributors,
-          importers, exporters, and owner-led B2B companies across India.
+          {market === "ae"
+            ? "Real work, from the studio's India practice. Businesses we build for in the UAE: real estate, professional services, trading, clinics, logistics, retail and F&B."
+            : "Businesses we understand: manufacturers, traders, distributors, importers, exporters, and owner-led B2B companies across India."}
         </p>
         )}
       </div>

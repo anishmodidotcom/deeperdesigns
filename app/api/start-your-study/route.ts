@@ -30,7 +30,7 @@ const LABELS: Record<Exclude<SubmissionSource, "lead">, { label: string; note: s
   },
   audit: {
     label: "AUDIT REQUEST",
-    note: "Free business audit requested. Set up the conversation within a working day.",
+    note: "Free AI strategy audit requested. Set up the conversation within a working day.",
     accent: "#F5B544",
   },
   partner: {

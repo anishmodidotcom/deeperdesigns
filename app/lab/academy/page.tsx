@@ -89,7 +89,7 @@ export default async function AcademyPage({ searchParams }: { searchParams: Prom
         <LabCTA
           system={SYSTEM.slug}
           heading="Run an institute, a coaching centre or a training business? This one is already built."
-          body="The free audit is a thirty-minute call. You tell us how a student moves from enquiry to certificate today, we tell you which stages the system would take off your team first."
+          body="The free AI strategy audit is a proper working session. You tell us how a student moves from enquiry to certificate today, we tell you which stages the system would take off your team first."
         />
       </div>
     </main>

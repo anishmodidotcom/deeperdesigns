@@ -15,7 +15,7 @@ export default function LabCTA({ system, heading, body }: { system: string; head
         <p>{body}</p>
         <div className="lab-cta-actions">
           <Link href="/audit" className="btn-whatsapp" onClick={() => trackLabAuditCTAClick(system, "audit")}>
-            Start with the free audit
+            Start with the free AI strategy audit
           </Link>
           <a
             href={WHATSAPP_HREF}

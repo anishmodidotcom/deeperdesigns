@@ -1,6 +1,6 @@
 import TrackedEmailLink from "@/components/TrackedEmailLink";
 import { INDIA_PHONE, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE } from "@/lib/contact";
-import { ByRegion } from "@/components/Region";
+import { FooterCopyright, FooterWhatsAppLabel } from "@/components/FooterRegion";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import RegionAuditLink from "@/components/RegionAuditLink";
 import RegionSwitch from "@/components/RegionSwitch";
@@ -14,7 +14,7 @@ const EXPLORE = [
   { href: "/software#by-industry", label: "Browse by industry" },
   { href: "/lab", label: "Systems Lab" },
   { href: "/trust", label: "Trust and support" },
-  { href: "/audit", label: "Free audit" },
+  { href: "/audit", label: "Free AI strategy audit" },
   { href: "/community", label: "Community" },
   { href: "/partners", label: "For partners" },
 ];
@@ -70,7 +70,7 @@ export default function Footer() {
               href="https://wa.me/919968716498?text=Hi%2C%20I%27d%20like%20to%20explore%20possibilities%20for%20my%20business."
               className="text-base dd-tap-row"
             >
-              +91 99687 16498
+              <FooterWhatsAppLabel />
             </TrackedWhatsAppLink>
             {/* v26 Part 3 / v33.1: both numbers, labelled, India first. */}
             {/* v47.1: plain text, not tel: links. No Call CTA on any page
@@ -121,18 +121,9 @@ export default function Footer() {
             {/* v26 Part 3: trust line set to the exact approved wording.
                 No GSTIN or other registration identifier. */}
             <p>
-              <ByRegion
-                india="© 2026 Deeper Designs Private Limited · Delhi and Dubai · You own everything we build."
-                uae={
-                  <>
-                    © 2026 Deeper Designs Private Limited · Dubai and Delhi ·{" "}
-                    <span lang="ar" dir="rtl">
-                      دبي · دلهي
-                    </span>{" "}
-                    · deeperdesigns.studio · You own everything we build.
-                  </>
-                }
-              />
+              {/* v52: one copyright line in the HTML; the UAE wording arrives
+                  only for a UAE visitor (components/FooterRegion.tsx). */}
+              <FooterCopyright />
             </p>
             <div className="flex flex-wrap items-center gap-4">
               {/* v50: India | UAE, so anyone can change the version. */}

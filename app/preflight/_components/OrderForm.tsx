@@ -124,11 +124,35 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
 
   // Warm the checkout script once the section is on screen rather than on
   // the click, so the modal opens without a visible wait.
+  // v52: it used to load on mount, whatever the comment said, so every
+  // visitor to /preflight downloaded the whole checkout (about 400 KB of
+  // script and 50 extra requests) before reading a line. It now waits
+  // until the order section is within a screen or so of the viewport.
+  // The pay button still loads it itself if it is not there yet.
   const warmed = useRef(false);
   useEffect(() => {
     if (configured !== true || warmed.current) return;
-    warmed.current = true;
-    void loadCheckoutScript();
+    const warm = () => {
+      if (warmed.current) return;
+      warmed.current = true;
+      void loadCheckoutScript();
+    };
+    const target = document.getElementById("get-preflight");
+    if (!target || !("IntersectionObserver" in window)) {
+      warm();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          warm();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+    io.observe(target);
+    return () => io.disconnect();
   }, [configured]);
 
   function validate(): boolean {

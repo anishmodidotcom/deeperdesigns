@@ -12,3 +12,20 @@ export const SYSTEM_EXAMPLE_IN =
 
 export const SYSTEM_EXAMPLE_AE =
   "For a real estate brokerage in Dubai: agents that answer portal enquiries, book viewings and chase documents, the tools that run them on your data, and one screen where the owner sees every lead and approves offers.";
+
+// v52 (Anish's brief, 4 Dec 2026): the free offer has one name on every
+// page, in both markets: the AI strategy audit. Never "quick" and never a
+// number of minutes: it is a proper working session. Form and WhatsApp
+// are the only ways in; there is no call CTA anywhere.
+export const AUDIT_NAME = "AI strategy audit";
+export const AUDIT_NAME_FREE = "Free AI strategy audit";
+export const AUDIT_CTA = "Book your free AI strategy audit";
+export const AUDIT_SESSION_LINE = "A proper working session, with the person who builds it.";
+// Arabic for the UAE version: "Free AI strategy audit".
+export const AUDIT_NAME_AR = "تدقيق مجاني لاستراتيجية الذكاء الاصطناعي";
+
+// The paid pilot (Anish, 4 Dec 2026). AED 1,500 in the UAE. No rupee
+// price is set yet, so the India version states none.
+export const PILOT_NAME = "Paid pilot";
+export const PILOT_PRICE_AE = "AED 1,500";
+export const PILOT_HREF = "/services#pilot";

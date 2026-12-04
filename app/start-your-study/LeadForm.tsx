@@ -63,7 +63,7 @@ const DONE: Record<
   },
   audit: {
     heading: "We are on it.",
-    body: "We will read this and come back to you within a working day to set up the conversation. If you want to talk sooner, message us on WhatsApp.",
+    body: "We will read this and come back to you within a working day to set up the working session. If you want to reach us sooner, message us on WhatsApp.",
     whatsapp: true,
   },
   partner: {
@@ -101,6 +101,8 @@ export const AUDIT_QUESTIONS: Record<string, string> = {
   customers: "How do I reach and keep more customers?",
   visibility: "What is actually happening in my business?",
   new: "What could we do that we could not before?",
+  // v52: from the paid pilot section on /services.
+  pilot: "I want to start with the paid pilot.",
 };
 
 function questionFromQuery(): string {
