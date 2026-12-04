@@ -28,6 +28,22 @@ export const SRC_GARTNER: Source = {
   label: "Gartner, 25 June 2025",
   href: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
 };
+// Section 5C, opened by OS Brain on 4 Dec 2026.
+export const SRC_MICROSOFT: Source = {
+  label: "Microsoft, 21 September 2026",
+  href: "https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/",
+};
+// A share of test cases (80 coding tasks, 100+ models), never a share of
+// all AI-written code.
+export const SRC_VERACODE: Source = {
+  label: "Veracode, 30 July 2025",
+  href: "https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/",
+};
+// CVE-2025-48757. The Superblocks write-up is the page that was opened.
+export const SRC_CVE_48757: Source = {
+  label: "CVE-2025-48757, Superblocks, September 2025",
+  href: "https://www.superblocks.com/blog/lovable-vulnerabilities",
+};
 export const SRC_WAMDA: Source = {
   label: "Wamda, October 2026",
   href: "https://www.wamda.com/2026/10/trust-ai-adoption-really-looks-like-gulf-smes",
@@ -49,6 +65,8 @@ export const UAE = {
   smeShare: "94%", // of UAE businesses are SMEs (Ministry of Economy, cited by Wamda)
   paidQ3: "29%", // of UAE businesses paid for at least one AI tool, Q3 2026 (SRC_PEMO_Q3)
   typicalSpend: "AED 268", // a month, typical spend of a paying business, Q3 2026 (SRC_PEMO_Q3)
+  genAiUse: "73.3%", // of people aged 15 to 64 used a generative AI product, Q2 2026 (SRC_MICROSOFT)
+  genAiUseWorld: "18.8%", // the world figure, same quarter (SRC_MICROSOFT)
 } as const;
 
 // Section 4, trends (Opened rows only). The same release's other figures

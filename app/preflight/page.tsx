@@ -17,6 +17,7 @@ import {
   IconCross,
   IconCrossCircle,
   IconCrossTenant,
+  IconDatabaseLeak,
   IconEvidence,
   IconEyeCrossed,
   IconFieldNotes,
@@ -39,7 +40,9 @@ import {
   IconTick,
   IconVerdict,
   IconWrench,
+  IconShieldBolt,
 } from "./_components/Icons";
+import { SRC_CVE_48757, SRC_VERACODE } from "@/lib/research";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { priceLabel } from "@/lib/preflight";
 import { PRODUCTS } from "@/lib/products";
@@ -140,12 +143,41 @@ function IconSlot({
 
 /* ---------- content ---------- */
 
-// v52.2 (review, 4 Dec 2026): two sourced figures stood first in this
-// list (a share of AI-generated code with a known vulnerability, and a
-// count of apps that leaked data through one builder). Neither is in the
-// research base, so both are off the preview until OS Brain opens the
-// sources. The two points that describe what Preflight does stay.
+// v52.3 (OS Brain, 4 Dec 2026): the two sourced figures are back, in the
+// wording of research base section 5C and no other. The first is a share
+// of test cases, so it never reads as "45% of AI-generated code".
+function Src({ source }: { source: { label: string; href: string } }) {
+  return (
+    <a
+      href={source.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ color: "#8A8A8A", textDecoration: "underline", textUnderlineOffset: 3 }}
+    >
+      ({source.label})
+    </a>
+  );
+}
+
 const WHY_POINTS = [
+  {
+    icon: <IconShieldBolt />,
+    text: (
+      <>
+        In 45% of test cases, across 80 coding tasks and more than 100 models, AI-written code had an OWASP Top 10
+        vulnerability. <Src source={SRC_VERACODE} />
+      </>
+    ),
+  },
+  {
+    icon: <IconDatabaseLeak />,
+    text: (
+      <>
+        303 endpoints across 170 projects built on one AI app builder lacked proper row-level security and exposed
+        user data. <Src source={SRC_CVE_48757} />
+      </>
+    ),
+  },
   {
     icon: <IconEyeCrossed />,
     text: "The controls that fail most often look correctly configured. Reading the code passes them. Probing the live product does not.",
@@ -375,8 +407,11 @@ const KIT_POINTS = [
   },
   {
     icon: <IconChecklist />,
-    lead: "Checklists, 104 items.",
-    rest: " Pre-run inputs, the master launch-blocker list, silent-failure controls, re-cert triggers, and a fifteen-minute monthly check.",
+    // v52.3: counted against 02-CHECKLISTS.md in package v2.0: 104 items.
+    // The pack's own start page calls them four checklists; the file ends
+    // with a short monthly check, named here as the addition it is.
+    lead: "Four checklists, 104 items.",
+    rest: " Pre-run inputs, the master launch-blocker list, silent-failure controls and re-cert triggers, with a monthly check at the end.",
   },
   {
     icon: <IconReport />,
@@ -496,7 +531,7 @@ const STUDIO_POINTS = [
 const INCLUDED = [
   "Five audit protocols",
   "Operator guide",
-  "Checklists, 104 items",
+  "Four checklists, 104 items",
   "Report template",
   "Field notes, 26 findings",
   // v34 part 6.1: the older "12 months of refreshes" line is gone from

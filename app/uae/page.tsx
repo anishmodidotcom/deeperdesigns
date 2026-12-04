@@ -17,7 +17,7 @@ import {
   UAE_SYSTEM_RANGE,
 } from "@/lib/uae-prices";
 import { AUDIT_CTA, AUDIT_NAME, AUDIT_NAME_AR, SYSTEM_EXAMPLE_AE, SYSTEM_LINE } from "@/lib/offer";
-import { SRC_GARTNER, SRC_PEMO, SRC_PEMO_Q3, TRENDS, UAE } from "@/lib/research";
+import { SRC_GARTNER, SRC_MICROSOFT, SRC_PEMO, SRC_PEMO_Q3, TRENDS, UAE } from "@/lib/research";
 import Scenarios from "@/components/Scenarios";
 import HomeNumbers from "../_home/HomeNumbers";
 import { HOME_H1 } from "../_home/HomeHero";
@@ -167,15 +167,19 @@ const STALL = [
 ];
 
 const WHY_NOW = [
+  // v52.3 (OS Brain, 4 Dec 2026): the Dubai Chambers tile is off the
+  // preview until its primary source is opened. The Microsoft figure for
+  // the second quarter of 2026 is Opened (research base 5C) and leads.
   {
-    date: "26 October 2026",
-    text: "Dubai Chambers opened the Chamber AI Hub: 22 ready-made agents for compliance, procurement, operations, finance, sales, HR and logistics.",
-    source: "Entrepreneur Middle East",
-    href: "https://mena.entrepreneur.com/business-news/dubai-chambers-unveils-worlds-first-chamber-led-agentic-ai-marketplace",
+    date: "Q2 2026",
+    text: `${UAE.genAiUse} of people aged 15 to 64 in the UAE used a generative AI product. The world figure was ${UAE.genAiUseWorld}.`,
+    source: SRC_MICROSOFT.label,
+    href: SRC_MICROSOFT.href,
   },
-  // v52.2 (review, 4 Dec 2026): the 27 November national-project line is
-  // not in the research base, so it is off the preview until OS Brain
-  // opens its source. The e-invoicing deadline, which is Opened, now
+  // v52.2 (review, 4 Dec 2026): the national agentic AI line is off the
+  // preview until OS Brain opens a primary source. When it returns it
+  // must say "50% of government sectors, services and operations within
+  // two years, announced 23 April 2026", never "nearly half". The e-invoicing deadline, which is Opened, now
   // carries two dated tiles.
   {
     date: "31 March 2027",
