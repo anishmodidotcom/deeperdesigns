@@ -32,7 +32,7 @@ export const DELIVERY_SUBJECT = "Your Preflight download";
 const INSIDE = [
   "Five audit protocols",
   "The operator guide",
-  "Four checklists, 104 items",
+  "Checklists, 104 items",
   "The report template",
   "Field notes, 26 findings",
   "The changelog, dated",

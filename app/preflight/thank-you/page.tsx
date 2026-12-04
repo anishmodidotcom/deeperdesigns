@@ -102,8 +102,8 @@ export default async function ThankYouPage({
               textWrap: "pretty",
             }}
           >
-            Preflight will be in your inbox within 24 hours. Questions or delays,
-            WhatsApp us.
+            Your download link is emailed when the payment goes through. If it has
+            not arrived within 24 hours, WhatsApp us.
           </p>
 
           <a

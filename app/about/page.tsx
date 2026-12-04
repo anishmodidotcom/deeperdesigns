@@ -4,6 +4,7 @@ import Link from "next/link";
 import OngoingRelationship from "@/components/OngoingRelationship";
 import Scenarios from "@/components/Scenarios";
 import { renderSerif } from "@/components/industry/text";
+import { RETURN_LINE } from "@/lib/offer";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
 
 // v30 part 7: /about becomes the founder page. Strategy first, then the
@@ -74,7 +75,7 @@ const HOW_WE_THINK = [
   {
     icon: <IconCalculator />,
     lead: "The economics decide the build",
-    body: "Every quote shows how the system pays you back: lower costs, better margins or more revenue.",
+    body: RETURN_LINE,
   },
   {
     icon: <IconFlask />,

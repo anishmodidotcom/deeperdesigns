@@ -494,7 +494,7 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
       </button>
 
       <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5, color: "#A8A8A8" }}>
-        Delivered to your inbox within 24 hours. Questions or delays,{" "}
+        Your download link is emailed when the payment goes through. If it has not arrived within 24 hours,{" "}
         <a
           href={WHATSAPP_HREF}
           target="_blank"

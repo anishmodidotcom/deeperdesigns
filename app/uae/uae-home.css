@@ -135,3 +135,11 @@
   .uae-table td:last-child { margin-top: 10px; padding: 12px 14px; border-radius: 12px; }
   .uae-table td:last-child::before { color: var(--accent); }
 }
+
+/* v52.2: the UAE hero leads with the same outcome headline as the India
+   home, so it takes the same sizes (app/_home/HomeHero.tsx). */
+.uae-hero-outcome .uae-h1 { font-size: clamp(38px, 4.5vw, 64px); line-height: 1; }
+@media (max-width: 767px) {
+  .uae-hero-outcome .uae-h1 { font-size: 34px; margin-bottom: 20px; }
+  .uae-hero-outcome .uae-lead { font-size: 16.5px; line-height: 1.5; margin-bottom: 22px; }
+}

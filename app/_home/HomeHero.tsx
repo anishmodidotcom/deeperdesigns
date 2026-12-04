@@ -41,10 +41,9 @@ export default function HomeHero({ hook, forced = false }: { hook: number; force
             <p className="uae-fine uae-fine-link">
               <HomeWhatsAppLink />
             </p>
-            {/* Price decision (Anish, 2 Dec 2026): no prices on the home page. */}
-            <p className="uae-fine">
-              Every quote shows how the system pays you back: lower costs, better margins or more revenue.
-            </p>
+            {/* Price decision (Anish, 2 Dec 2026): no prices on the home page.
+                v52.2: the return line now appears once on the page, in the
+                method section (HomeHowItWorks). */}
           </div>
           <div className="uae-hero-card">
             <KpiCards />

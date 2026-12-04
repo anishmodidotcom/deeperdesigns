@@ -34,7 +34,7 @@ const QA = [
   },
   {
     q: "Is AI not just hype right now?",
-    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. Every quote shows how the system pays you back: lower costs, better margins or more revenue. And if AI is not the answer for your business, we will tell you that in the audit.",
+    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. And if AI is not the answer for your business, we will tell you that in the audit.",
   },
   {
     q: "Why should I trust you over a bigger vendor?",
@@ -42,7 +42,7 @@ const QA = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on what the system has to do. You get one fixed number in writing before we start, and every quote shows how the system pays you back: lower costs, better margins or more revenue. Typical ranges are on the services page.",
+    a: "It depends on what the system has to do. You get one fixed number in writing before we start. Typical ranges are on the services page.",
   },
   {
     q: "What if it does not work?",

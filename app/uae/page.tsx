@@ -20,6 +20,7 @@ import { AUDIT_CTA, AUDIT_NAME, AUDIT_NAME_AR, SYSTEM_EXAMPLE_AE, SYSTEM_LINE } 
 import { SRC_GARTNER, SRC_PEMO, SRC_PEMO_Q3, TRENDS, UAE } from "@/lib/research";
 import Scenarios from "@/components/Scenarios";
 import HomeNumbers from "../_home/HomeNumbers";
+import { HOME_H1 } from "../_home/HomeHero";
 import ProductsStrip from "@/components/home/ProductsStrip";
 import PilotTeaser from "@/components/home/PilotTeaser";
 import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
@@ -31,7 +32,7 @@ import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 const TITLE = "Deeper Designs · AI systems for UAE businesses";
 const DESCRIPTION =
-  "Ready-made agents do one task. We build the system they work in: connected to your WhatsApp, CRM, accounts and approvals, with your data in your control. Free AI strategy audit, fixed prices in dirhams.";
+  "Enquiries answered, quotes sent and payments chased, without it all running through you. One system built around how your business runs, connected to your WhatsApp, CRM, accounts and approvals. Free AI strategy audit, fixed prices in dirhams.";
 
 // v46: deeperdesigns.studio now sends its root here with a 308, so the
 // one home of this page is deeperdesigns.in/uae. The canonical and the
@@ -123,11 +124,11 @@ const DOORS = [
     // v52: figures from the research base, Opened rows only. The Q3 2026
     // spend index was opened on 4 Dec 2026, so the 29% line is back.
     title: "You already pay for AI. Now make it run something.",
-    body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in the third quarter of 2026. Most of it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.`,
+    body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in the third quarter of 2026. In the businesses we see, it is often a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.`,
     source: SRC_PEMO_Q3,
   },
   {
-    title: "Hearing about agents every week? Start with one system, and see how it pays you back.",
+    title: "Hearing about agents every week? Start with one system.",
     body: `Real estate, professional services, trading, clinics, logistics, retail and F&B. The free ${AUDIT_NAME} finds the first build worth doing, and tells you if there is none yet.`,
   },
   {
@@ -172,15 +173,19 @@ const WHY_NOW = [
     source: "Entrepreneur Middle East",
     href: "https://mena.entrepreneur.com/business-news/dubai-chambers-unveils-worlds-first-chamber-led-agentic-ai-marketplace",
   },
-  {
-    date: "27 November 2026",
-    text: "The UAE launched a national agentic AI project, aiming to move nearly half of federal operations onto agents within two years.",
-    source: "N Globe",
-    href: "https://nglobenews.com/en/article/uae-national-agentic-ai-project-80000-workers-2026-11-27",
-  },
+  // v52.2 (review, 4 Dec 2026): the 27 November national-project line is
+  // not in the research base, so it is off the preview until OS Brain
+  // opens its source. The e-invoicing deadline, which is Opened, now
+  // carries two dated tiles.
   {
     date: "31 March 2027",
-    text: "Businesses under AED 50 million in revenue must appoint an e-invoicing provider, then go live on 1 July 2027.",
+    text: "Businesses under AED 50 million in revenue must appoint an accredited e-invoicing provider.",
+    source: "BDO",
+    href: "https://www.bdo.global/en-gb/insights/tax/indirect-tax/united-arab-emirates-e-invoicing-the-regulatory-build-out-and-the-road-ahead",
+  },
+  {
+    date: "1 July 2027",
+    text: "Mandatory e-invoicing goes live for those businesses.",
     source: "BDO",
     href: "https://www.bdo.global/en-gb/insights/tax/indirect-tax/united-arab-emirates-e-invoicing-the-regulatory-build-out-and-the-road-ahead",
   },
@@ -191,6 +196,7 @@ const COMPARE = [
   { row: "Where it sits", theirs: "Next to your business, waiting to be fed", ours: "Inside it, connected to your WhatsApp, CRM and accounts" },
   { row: "Whose rules", theirs: "The platform's defaults", ours: "Your rules, your approvals, your price list" },
   { row: "Your data", theirs: "Hosted by the platform", ours: "In your own accounts. Every system can switch AI providers" },
+  { row: "Who runs it", theirs: "Whoever remembers to open it", ours: "Your team, trained to run it and change it" },
   { row: "When something breaks", theirs: "A support queue", ours: "A written protocol for every block, and a person who answers" },
   { row: "What it costs", theirs: "Free credits, then usage packages", ours: "A fixed price in dirhams, agreed in writing before we start" },
 ];
@@ -207,7 +213,7 @@ export default async function UaeHome() {
       <StructuredData data={LD} />
 
       {/* Hero */}
-      <section className="uae-hero">
+      <section className="uae-hero uae-hero-outcome">
         {/* v45: dd/studio atmosphere and the floating chart card (Sample data). */}
         <Blob tone="warm" style={{ width: 560, height: 560, right: -140, top: -160 }} />
         <Ghost text="systems" size="clamp(160px, 23vw, 330px)" style={{ top: 120 }} />
@@ -221,12 +227,14 @@ export default async function UaeHome() {
             </span>
           </p>
           <h1 className="uae-h1">
-            {renderSerif("Ready-made agents do one task. {serif}We build the system they work in.{/serif}")}
+            {renderSerif(HOME_H1)}
           </h1>
+          {/* v52.2 (review, 4 Dec 2026): the outcome leads, as on the India
+              home; the category line moves to second place. */}
           <p className="uae-lead">
-            Every business in Dubai is being told to adopt AI agents. We build one system around how yours already
-            runs, with many agents inside it, connected to your WhatsApp, your CRM, your accounts and your approval
-            rules.
+            Businesses in Dubai are being told to adopt AI agents. Ready-made agents do one task. We build the system
+            they work in, around how your business already runs, connected to your WhatsApp, your CRM, your accounts
+            and your approval rules.
           </p>
           {/* v47.1: no Call button (Anish, 2 Dec 2026). The audit form and
               WhatsApp are the ways in. */}
@@ -234,7 +242,7 @@ export default async function UaeHome() {
             <AuditButton />
           </div>
           <p className="uae-fine">
-            A working prototype in as little as seven days. Fixed price. You own it. No meter running.
+            A working prototype in as little as seven days. Fixed price. You own it. We train your team to run it.
           </p>
           <p className="uae-fine uae-fine-link">
             <WhatsAppLink />
@@ -266,7 +274,7 @@ export default async function UaeHome() {
       </section>
 
       {/* v45: the lime strip, straight after the hero. */}
-      <Strip items={["Strategy before software", "Fixed price", "You own the system", "One business OS"]} />
+      <Strip items={["Strategy before software", "Fixed price", "You own the system", "Your team runs it"]} />
 
       {/* Four ways in */}
       <section className="uae-section">
@@ -315,7 +323,7 @@ export default async function UaeHome() {
       <section className="uae-section">
         <div className="container">
           <h2 className="uae-h2 sd-rise">
-            {renderSerif("Most businesses that adopt AI stop at one tool. {serif}A tool is not a system.{/serif}")}
+            {renderSerif("Most UAE businesses that adopt AI stop at one tool. {serif}A tool is not a system.{/serif}")}
           </h2>
           <ul className="uae-stall">
             {STALL.map((f) => (
@@ -371,7 +379,8 @@ export default async function UaeHome() {
           </h2>
           <p className="uae-body">
             Every agent is a feature of one system built for your business. They read the same data, hand work to each
-            other, and stop at your approval points. Tap a name to see what it does.
+            other, and stop at your approval points. We train your team to run them, change them and trust them. Tap a
+            name to see what it does.
           </p>
           <AgentShelf groups={AGENT_GROUPS_AE} />
           <h3 className="uae-h3 uae-h3-gap">By kind of business</h3>
@@ -426,7 +435,7 @@ export default async function UaeHome() {
       <section className="uae-section" id="prices">
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Typical ranges, {serif}in dirhams.{/serif}")}</h2>
-          <p className="uae-body">A fraction of a Dubai agency quote, and agreed in writing before we start.</p>
+          <p className="uae-body">Agreed in writing before we start.</p>
           {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer, with
               the typical range he approved. */}
           <div className="uae-system dd-glass">
@@ -482,6 +491,7 @@ export default async function UaeHome() {
               <li>Every system can switch AI providers.</li>
               <li>Every block comes with a written protocol.</li>
               <li>You own the code and the data.</li>
+              <li>Your team is trained to run it.</li>
             </ul>
           </div>
         </div>
@@ -496,8 +506,7 @@ export default async function UaeHome() {
           <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
             A proper working session, run by the person who builds it. You tell us what you want to improve; we tell
-            you which number to move first and what it would take, and you keep the plan in writing. Every quote shows
-            how the system pays you back: lower costs, better margins or more revenue.
+            you which number to move first and what it would take, and you keep the plan in writing.
           </p>
           <div className="uae-actions">
             <AuditButton label={AUDIT_CTA} />

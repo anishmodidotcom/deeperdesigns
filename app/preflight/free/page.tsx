@@ -42,7 +42,7 @@ const WHY = [
   {
     label: "The problem",
     title: "The controls that fail most often look correctly configured.",
-    body: "Reading the code passes them. Probing the live product does not. An AI-built product ships fast, and nobody has tried it with the wrong credentials, the wrong role and the wrong network.",
+    body: "Reading the code passes them. Probing the live product does not. An AI-built product ships fast, and often nobody has tried it with the wrong credentials, the wrong role and the wrong network.",
   },
   {
     label: "The cost of waiting",

@@ -72,16 +72,15 @@ export default function Footer() {
             >
               <FooterWhatsAppLabel />
             </TrackedWhatsAppLink>
-            {/* v26 Part 3 / v33.1: both numbers, labelled, India first. */}
             {/* v47.1: plain text, not tel: links. No Call CTA on any page
                 (Anish, 2 Dec 2026); the numbers are here for reference only.
-                A UAE visitor sees the UAE number first. */}
-            <p className="mono mb-3 mt-6" style={{ color: "var(--fg-dim)" }}>
-              Phone
-            </p>
-            <div className="flex flex-col gap-2" style={{ color: "var(--fg-muted)" }}>
-              <span className="text-base">{`India · ${INDIA_PHONE}`}</span>
-              <span className="text-base ae-first">{`UAE · ${UAE_PHONE}`}</span>
+                A UAE visitor sees the UAE number first.
+                v52.2 (review, 4 Dec 2026): no separate Phone block. The two
+                numbers sit under the WhatsApp link as small plain text. */}
+            <div className="flex flex-col gap-1 mt-2 text-sm" style={{ color: "var(--fg-dim)" }}>
+              {/* For an India visitor the link above already is this number. */}
+              <span className="r-ae">{`India · ${INDIA_PHONE}`}</span>
+              <span className="ae-first">{`UAE · ${UAE_PHONE}`}</span>
             </div>
           </div>
           <div>
@@ -111,7 +110,9 @@ export default function Footer() {
         {/* v45: the giant wordmark closes every page, as on the dd/studio
             board. It swaps to dd/studio on the same 10s loop as the nav. */}
         <div className="footer-wordmark" style={{ margin: "0 0 48px", color: "var(--paper)", overflow: "hidden" }}>
-          <Wordmark size="clamp(56px, 11vw, 150px)" tracking="-0.06em" />
+          {/* v52.2: the 56px floor was wider than a phone screen, so the mark
+              was cut off at "deeper/desig". It now scales down to fit. */}
+          <Wordmark size="clamp(30px, 10.5vw, 150px)" tracking="-0.06em" />
         </div>
         <div
           className="footer-bottom pt-6 border-t text-sm"

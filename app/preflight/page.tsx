@@ -17,25 +17,21 @@ import {
   IconCross,
   IconCrossCircle,
   IconCrossTenant,
-  IconDatabaseLeak,
   IconEvidence,
   IconEyeCrossed,
   IconFieldNotes,
   IconFloor,
   IconGuide,
   IconKey,
-  IconLabel,
   IconLayers,
   IconMobile,
   IconNoProof,
   IconNoRecovery,
   IconPasteProtocol,
-  IconPatch,
   IconRefresh,
   IconReport,
   IconRollback,
   IconShield,
-  IconShieldBolt,
   IconSilentAlarm,
   IconStack,
   IconTarget,
@@ -144,26 +140,12 @@ function IconSlot({
 
 /* ---------- content ---------- */
 
+// v52.2 (review, 4 Dec 2026): two sourced figures stood first in this
+// list (a share of AI-generated code with a known vulnerability, and a
+// count of apps that leaked data through one builder). Neither is in the
+// research base, so both are off the preview until OS Brain opens the
+// sources. The two points that describe what Preflight does stay.
 const WHY_POINTS = [
-  {
-    icon: <IconShieldBolt />,
-    text: (
-      <>
-        Roughly 45% of AI-generated code carries an OWASP Top 10 vulnerability.{" "}
-        <span style={{ color: "#6B6B6B" }}>(Veracode, 2025)</span>
-      </>
-    ),
-  },
-  {
-    icon: <IconDatabaseLeak />,
-    text: (
-      <>
-        170 apps built on one AI builder leaked user data through a security
-        policy that existed but did not restrict anything.{" "}
-        <span style={{ color: "#6B6B6B" }}>(CVE-2025-48757)</span>
-      </>
-    ),
-  },
   {
     icon: <IconEyeCrossed />,
     text: "The controls that fail most often look correctly configured. Reading the code passes them. Probing the live product does not.",
@@ -178,10 +160,8 @@ const WHY_POINTS = [
 // section 01. Unnumbered, like the service tier, so the approved eyebrow
 // numbering on every section below it stays where it is.
 const WHATS_NEW = [
-  {
-    icon: <IconPatch />,
-    text: "Two critical Next.js RCEs patched on 25 August. Preflight now gates on the patched line: 15.5.24 and 16.3.3.",
-  },
+  // v52.2 (review, 4 Dec 2026): the Next.js patch line and the EU AI Act
+  // Article 50 line are off the preview until OS Brain opens their sources.
   {
     icon: <IconBranch />,
     text: "Firebase, Convex, PocketBase, Neon and builder defaults. A new conditional layer for products not built on Supabase.",
@@ -193,10 +173,6 @@ const WHATS_NEW = [
   {
     icon: <IconRollback />,
     text: "Deployment safety. A seventh Resilience layer with a new launch blocker: no way back means no launch.",
-  },
-  {
-    icon: <IconLabel />,
-    text: "EU AI Act Article 50 is in force. Labelling and provenance duties are now a launch item for any product EU users can reach.",
   },
   {
     icon: <IconSilentAlarm />,
@@ -399,7 +375,7 @@ const KIT_POINTS = [
   },
   {
     icon: <IconChecklist />,
-    lead: "Four checklists, 104 items.",
+    lead: "Checklists, 104 items.",
     rest: " Pre-run inputs, the master launch-blocker list, silent-failure controls, re-cert triggers, and a fifteen-minute monthly check.",
   },
   {
@@ -429,7 +405,7 @@ const STEPS = [
     number: "01",
     icon: <IconTerminal />,
     title: "Open your coding agent with your repo.",
-    text: "Claude Code, Cowork, Cursor agent, Codex, or any agent that can read your repo and reach your live URL.",
+    text: "Claude Code, Cursor agent, Codex, or any agent that can read your repo and reach your live URL.",
     logo: true,
   },
   {
@@ -520,7 +496,7 @@ const STUDIO_POINTS = [
 const INCLUDED = [
   "Five audit protocols",
   "Operator guide",
-  "Four checklists, 104 items",
+  "Checklists, 104 items",
   "Report template",
   "Field notes, 26 findings",
   // v34 part 6.1: the older "12 months of refreshes" line is gone from
@@ -556,7 +532,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Can Deeper Designs run it for me?",
-    a: "Yes. It is a service, quoted per engagement in writing before work starts. Use the Talk to us button.",
+    a: "Yes. It is a service, quoted per engagement in writing before work starts. Use the Ask us to run it button.",
   },
 ];
 
@@ -788,8 +764,8 @@ export default function PreflightPage() {
         <div style={inner}>
           <p style={eyebrow}>01 · Why this exists</p>
           <h2 style={{ ...h2, margin: "0 0 clamp(40px,5vw,64px)", maxWidth: 900 }}>
-            AI builds fast. Preflight makes sure it{" "}
-            <span style={serif}>ships safe.</span>
+            AI builds fast. Preflight checks it{" "}
+            <span style={serif}>before it ships.</span>
           </h2>
 
           <div
@@ -1450,10 +1426,6 @@ export default function PreflightPage() {
             <span style={{ color: "#3A3A3A" }} aria-hidden="true">
               ·
             </span>
-            <span style={{ fontSize: 17, color: "#A8A8A8" }}>Cowork</span>
-            <span style={{ color: "#3A3A3A" }} aria-hidden="true">
-              ·
-            </span>
             <span style={{ fontSize: 17, color: "#A8A8A8" }}>Cursor</span>
             <span style={{ color: "#3A3A3A" }} aria-hidden="true">
               ·
@@ -1633,7 +1605,7 @@ export default function PreflightPage() {
           </div>
 
           <Link
-            href="/start-your-study?from=preflight"
+            href="/audit?q=preflight"
             className="pf-btn-primary"
             style={{
               display: "inline-flex",
@@ -1647,7 +1619,7 @@ export default function PreflightPage() {
               fontWeight: 500,
             }}
           >
-            Talk to us <span aria-hidden="true">→</span>
+            Ask us to run it <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -1828,7 +1800,7 @@ export default function PreflightPage() {
           >
             Preflight is provided as-is for use against your own systems. It does
             not guarantee security or any outcome. Deeper Designs accepts no
-            liability for results. Digital download, delivered in full on payment.
+            liability for results. Digital download, emailed when your payment goes through.
             No refunds.
           </p>
           <div

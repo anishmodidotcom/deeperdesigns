@@ -6,14 +6,19 @@ import { trackInitiateCheckout } from "@/lib/meta-events";
 type Props = {
   tierName: string;
   tierPriceBand: string;
+  tierSlug: string;
 };
 
 // Per-tier CTA on /services. Fires trackInitiateCheckout with the
-// tier name + price band, then navigates to /start-your-study.
-export default function TrackedTierCTA({ tierName, tierPriceBand }: Props) {
+// tier name + price band, then navigates to the audit form.
+// v52.2 (review, 4 Dec 2026): these went to /start-your-study, a second
+// form page with older wording. Every paid tier starts with the free AI
+// strategy audit, so the button goes there, with the tier named in the
+// note field.
+export default function TrackedTierCTA({ tierName, tierPriceBand, tierSlug }: Props) {
   return (
     <Link
-      href="/start-your-study"
+      href={`/audit?q=${tierSlug}`}
       onClick={() => {
         try {
           trackInitiateCheckout(tierName, tierPriceBand);

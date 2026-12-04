@@ -116,7 +116,7 @@ export function HomeCompare() {
     <section className="uae-section">
       <div className="container">
         <h2 className="uae-h2 sd-rise">
-          {renderSerif("Most businesses buy tools. {serif}Very few connect them to the work.{/serif}")}
+          {renderSerif("Plenty of businesses buy tools. {serif}Few connect them to the work.{/serif}")}
         </h2>
         <p className="uae-body">
           A tool does one thing when someone opens it. A system takes the enquiry, writes the quote, waits for your

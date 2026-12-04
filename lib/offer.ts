@@ -18,6 +18,9 @@ export const SYSTEM_EXAMPLE_AE =
 // number of minutes: it is a proper working session. Form and WhatsApp
 // are the only ways in; there is no call CTA anywhere.
 export const AUDIT_NAME = "AI strategy audit";
+// v52.2 (review, 4 Dec 2026): the return line, one wording, once a page.
+export const RETURN_LINE =
+  "Every quote shows where the return comes from: lower costs, better margins or more revenue.";
 export const AUDIT_NAME_FREE = "Free AI strategy audit";
 export const AUDIT_CTA = "Book your free AI strategy audit";
 export const AUDIT_SESSION_LINE = "A proper working session, with the person who builds it.";

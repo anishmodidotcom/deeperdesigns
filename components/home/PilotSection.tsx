@@ -33,7 +33,7 @@ export default function PilotSection() {
               {renderSerif("One job off your plate, {serif}proven on your own data.{/serif}")}
             </h2>
             <p className="pilot-p">
-              A full system is a big decision to make on a promise. Most owners would rather see one thing work in
+              A full system is a big decision to make on a promise. Many owners would rather see one thing work in
               their own business first. That is the pilot.
             </p>
             <p className="pilot-p">

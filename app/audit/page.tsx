@@ -9,7 +9,7 @@ import { Blob, Ghost } from "@/components/brand/Surfaces";
 import Scenarios from "@/components/Scenarios";
 import { HomeWhatsAppLink } from "@/components/home/HomeLinks";
 import HomeNumbers from "../_home/HomeNumbers";
-import { AUDIT_CTA, AUDIT_NAME_FREE } from "@/lib/offer";
+import { AUDIT_CTA, AUDIT_NAME_FREE, RETURN_LINE } from "@/lib/offer";
 import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 
 // v30: the free audit. This replaces /teardown, which now permanently
@@ -78,20 +78,20 @@ const STEPS = [
   {
     n: "01",
     title: "A WORKING SESSION",
-    lead: "A proper working session, no deck",
+    lead: "Free. A proper working session, no deck",
     body: "How your business runs, what you want to change, what is in the way. That is the whole session.",
   },
   {
     n: "02",
     title: "A WALKTHROUGH",
-    lead: "For businesses that fit",
-    body: "Your processes, your team and your data. Online or on site, depending on the business.",
+    lead: "Free too, and only if we need a closer look",
+    body: "If the session points to a system worth building, we look at your processes, your team and your data before we write anything. Online or on site.",
   },
   {
     n: "03",
     title: "FINDINGS IN WRITING",
-    lead: "What we would do first",
-    body: "Where the opportunity is, what should change, what it would take, and the number it should move. You keep it whether you hire us or not.",
+    lead: "Free, and yours to keep",
+    body: "What we would do first: where the opportunity is, what should change, what it would take, and the number it should move. You keep it whether you hire us or not.",
   },
 ];
 
@@ -144,11 +144,9 @@ export default async function AuditPage({
         },
       ]
     : [
-        { stat: INDIA.aiInOperations, text: "of the businesses surveyed already have AI working inside their operations." },
-        {
-          stat: `${INDIA.maturity2023} to ${INDIA.maturity2026}`,
-          text: "the Digital Maturity Index for Indian small and medium businesses, 2023 to 2026.",
-        },
+        // v52.2 (review): intent against action, not the index.
+        { stat: INDIA.seeAiAsGrowth, text: "of the small and medium businesses surveyed see AI as a core growth tool." },
+        { stat: INDIA.aiInOperations, text: "already have it working inside their operations." },
       ];
   return (
     <main id="main" className="aud" style={{ position: "relative", overflow: "hidden" }}>
@@ -168,7 +166,7 @@ export default async function AuditPage({
             </h1>
             <p className="aud-lead">
               A proper working session with the person who builds it. You tell us what you want to improve. We tell
-              you what we would do first, what it would take and how it pays you back. A number, not a pitch.
+              you what we would do first and what it would take. A number, not a pitch.
             </p>
             {/* On a phone the form is below the copy, so the next step is
                 one tap away from the first screen. */}
@@ -199,13 +197,13 @@ export default async function AuditPage({
         <div className="container aud-narrow">
           <p className="mono aud-label">The problem</p>
           <h2 className="aud-h2">
-            {renderSerif("Everyone tells you to adopt AI. {serif}Nobody tells you where it pays.{/serif}")}
+            {renderSerif("You keep being told to adopt AI. {serif}Few people tell you where it pays.{/serif}")}
           </h2>
           <p className="aud-body">
             {ae
-              ? `${UAE.payingShare} of more than 6,000 UAE businesses were actively using AI tools in early 2026, and nearly two thirds of the adopters still rely on a single tool. `
+              ? `${UAE.payingShare} of more than 6,000 UAE businesses were paying for AI tools between January and March 2026, and nearly two thirds of the adopters still rely on a single tool. `
               : `A 2026 Vi Business study found that ${INDIA.seeAiAsGrowth.toLowerCase()} of the small and medium businesses it surveyed see AI as a core growth tool, and ${INDIA.aiInOperations} have it working inside operations. `}
-            Most owners sit in between: sure it matters, unsure where to start, and too busy running the business to
+            Many owners sit in between: sure it matters, unsure where to start, and too busy running the business to
             find out. So the follow-ups still depend on memory, the quotes still wait for you, and the payments still
             get chased when someone has the time.
           </p>
@@ -244,7 +242,7 @@ export default async function AuditPage({
           <p className="mono aud-label">Why our way</p>
           <h2 className="aud-h2">{renderSerif("Strategy first. {serif}Then one thing worth building.{/serif}")}</h2>
           <p className="aud-body">
-            Most audits end in a list of tools. This one ends in a decision: the first system worth building, what it
+            A lot of audits end in a list of tools. This one ends in a decision: the first system worth building, what it
             would take, and the number it should move. Sometimes the honest answer is: do not build anything yet.
           </p>
           <div className="aud-steps">
@@ -258,9 +256,11 @@ export default async function AuditPage({
               </div>
             ))}
           </div>
-          <p className="aud-anti">
-            Every quote shows how the system pays you back: lower costs, better margins or more revenue.
+          <p className="aud-body" style={{ marginTop: 28 }}>
+            All three steps are free. The first thing you pay for is a build or the paid pilot, at a price agreed in
+            writing before we start.
           </p>
+          <p className="aud-anti">{RETURN_LINE}</p>
         </div>
       </section>
 

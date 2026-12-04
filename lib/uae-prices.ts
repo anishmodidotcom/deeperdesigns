@@ -86,7 +86,7 @@ export const UAE_SITE_PRICES: UaePrice[] = ["prototype", "single", "einvoice"].m
 // Anish's philosophy (2 Dec 2026): payback is shown in every quote, not
 // promised. This line sits under the three typical ranges.
 export const UAE_QUOTE_LINE =
-  "Every quote shows how the system pays you back: lower costs, better margins or more revenue. The free AI strategy audit gives you the first number.";
+  "Every quote shows where the return comes from: lower costs, better margins or more revenue. The free AI strategy audit gives you the first number.";
 
 /** The custom system card on /uae (Anish, 2 Dec 2026: show the typical
  *  range). Same rule as above, from the Connected system list price

@@ -99,18 +99,8 @@ export default function HomeArchitecture() {
             See what a pack contains on each business page.
           </Link>
         </p>
-        <p
-          style={{
-            fontSize: "17px",
-            lineHeight: 1.6,
-            color: "var(--fg)",
-            maxWidth: "760px",
-            margin: 0,
-          }}
-        >
-          That is the honest answer to how a build costs a fraction of what
-          you were quoted, and takes weeks instead of a year.
-        </p>
+        {/* v52.2 (review, 4 Dec 2026): the closing line compared our cost
+            and time with other quotes and had no source. Cut. */}
       </div>
     </section>
   );

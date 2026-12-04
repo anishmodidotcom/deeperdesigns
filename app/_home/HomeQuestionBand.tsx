@@ -75,7 +75,7 @@ export default function HomeQuestionBand() {
             textWrap: "pretty",
           }}
         >
-          Most owners are not short of opportunities. They are too busy running
+          A lot of owners are not short of opportunities. They are too busy running
           the business to chase them. Start with the question. We find what is
           underneath it.
         </p>

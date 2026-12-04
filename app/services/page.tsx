@@ -5,7 +5,7 @@ import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
-import { AUDIT_CTA, SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
+import { AUDIT_CTA, RETURN_LINE, SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
 import { UAE_SYSTEM_RANGE } from "@/lib/uae-prices";
 import { ByRegion } from "@/components/Region";
 
@@ -44,43 +44,61 @@ export const metadata: Metadata = {
 // redesign = 30% under its AED 40,000 list price, as for every range.
 const TIERS: {
   name: string;
+  // The /audit?q= prefill for this tier's button (LeadForm AUDIT_QUESTIONS).
+  slug: string;
   price: string;
   priceAe: string;
   priceFrom: number;
   priceTo?: number;
   body: string;
   examples: string[];
+  // v52.2 (review, 4 Dec 2026): a UAE visitor sees UAE examples beside the
+  // dirham range, not GST quotes, challans and beat plans.
+  examplesAe: string[];
 }[] = [
   {
     name: "Single tool",
+    slug: "tier-tool",
     price: "₹17,500 to ₹1L",
     priceAe: "AED 2,000 to 3,000",
     priceFrom: 17500,
     priceTo: 100000,
-    body: "A quiz. A calculator. A small dashboard. One focused tool that quietly removes a daily headache.",
+    body: "One agent or one tool that takes a single daily job off your plate: the reminders, the replies, or the day's numbers on one screen.",
     examples: [
       "A collections reminder system that chases every unpaid invoice on WhatsApp with the payment link included.",
       "A WhatsApp assistant that answers enquiries and books appointments while you sleep.",
       "An owner dashboard that pulls the day's revenue, orders and outstanding into one screen.",
     ],
+    examplesAe: [
+      "A collections reminder that chases each unpaid invoice on WhatsApp, with the payment link included.",
+      "A WhatsApp assistant that answers property or clinic enquiries after hours and books the viewing or the appointment.",
+      "An owner dashboard that puts the day's revenue, orders and outstanding on one screen, in dirhams.",
+    ],
   },
   {
     name: "Custom build",
+    slug: "tier-build",
     price: "₹70,000 to ₹3L",
     priceAe: "AED 6,500 to 25,000",
     priceFrom: 70000,
     priceTo: 300000,
-    body: "Configurators, AI tools, brand sites built to convert. The kind of work that turns visitors into buyers.",
+    body: "One workflow built end to end around how you work, from the first input to the approved output, connected to the tools you already run.",
     examples: [
       "A quotation engine for a manufacturer: specification in, branded GST quote out in minutes, with approvals.",
       "A dealer ordering portal where your buyers see their own rates and credit limit and place orders themselves.",
       "A job-work tracker for material sent out and returned, with challans and conversion charges reconciled.",
+    ],
+    examplesAe: [
+      "A quotation engine for a trading company: specification in, branded VAT quote out, with approvals.",
+      "A buyer portal where your customers see their own rates and credit limit and place orders themselves.",
+      "A viewing and document tracker for a brokerage: each lead, each viewing and each missing document in one place.",
     ],
   },
   {
     // Anish, 2 Dec 2026: custom systems are their own offer (was
     // "Multi-tool system"; same range and examples).
     name: "Custom system",
+    slug: "tier-system",
     price: "₹2.1L to ₹10L",
     priceAe: UAE_SYSTEM_RANGE,
     priceFrom: 210000,
@@ -91,17 +109,28 @@ const TIERS: {
       "An exporter's document engine: shipping documents generated from data entered once, with obligation dates tracked.",
       "A field sales system with offline order booking, beat plans and a live view of what the team did today.",
     ],
+    examplesAe: [
+      "A trading company's order-to-cash: buyer ordering portal, delivery tracking, collections and an owner dashboard, connected to the accounts.",
+      "An importer's document engine: shipping and customs documents generated from data entered once, with deadlines tracked.",
+      "A brokerage's lead system: portal enquiries answered, viewings booked, documents chased, and a live view of what the team did today.",
+    ],
   },
   {
     name: "Operational redesign",
+    slug: "tier-redesign",
     price: "₹7L+",
     priceAe: "AED 28,000+",
     priceFrom: 700000,
-    body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
+    body: "The systems a whole business runs on, rebuilt around how it actually works, from the first enquiry to the money in the bank.",
     examples: [
       "A manufacturer's enquiry-to-invoice: lead filter, quotation, production job cards, job-work challans, dispatch and collections, with the owner's numbers on one screen.",
       "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to the accounts.",
       "A packaging unit's estimation-to-dispatch: per-job costing by material and wastage, a die library, scheduling and invoicing.",
+    ],
+    examplesAe: [
+      "A trading group's enquiry-to-invoice: lead filter, quotation, purchase orders, delivery and collections, with the owner's numbers on one screen and invoice data ready for e-invoicing.",
+      "A clinic group's front desk to accounts: bookings, reminders, follow-ups, billing and collections across branches, connected to the accounts.",
+      "A logistics company's job-to-invoice: job costing, scheduling, proof of delivery and invoicing in one system.",
     ],
   },
 ];
@@ -212,7 +241,7 @@ export default function Services() {
                 textWrap: "pretty",
               }}
             >
-              Most businesses run on five to ten subscriptions that each almost
+              A lot of businesses run on a handful of subscriptions that each almost
               fit. CRM, ERP, HRMS, inventory, invoicing, project management,
               support. We take the ones that matter and build one system shaped
               to how the business actually runs, connected to anything that
@@ -228,7 +257,7 @@ export default function Services() {
                 margin: "0 0 40px",
               }}
             >
-              One price, agreed in writing before we start. Every quote shows how the system pays you back: lower costs, better margins or more revenue.
+              One price, agreed in writing before we start. {RETURN_LINE}
             </p>
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
@@ -260,23 +289,25 @@ export default function Services() {
                 }}>
                   Examples
                 </p>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {t.examples.map(ex => (
-                    <li
-                      key={ex}
-                      style={{
-                        fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
-                        fontSize: "14px",
-                        color: "var(--dd-text-mid)",
-                        lineHeight: 1.6,
-                        marginBottom: "4px",
-                      }}
-                    >
-                      ·&nbsp;{ex}
-                    </li>
-                  ))}
-                </ul>
-                <TrackedTierCTA tierName={t.name} tierPriceBand={t.price} />
+                {([["r-in", t.examples], ["r-ae", t.examplesAe]] as const).map(([cls, list]) => (
+                  <ul key={cls} className={cls} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                    {list.map(ex => (
+                      <li
+                        key={ex}
+                        style={{
+                          fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
+                          fontSize: "14px",
+                          color: "var(--dd-text-mid)",
+                          lineHeight: 1.6,
+                          marginBottom: "4px",
+                        }}
+                      >
+                        ·&nbsp;{ex}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+                <TrackedTierCTA tierName={t.name} tierPriceBand={t.price} tierSlug={t.slug} />
               </div>
             ))}
           </div>
