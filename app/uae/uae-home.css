@@ -136,10 +136,14 @@
   .uae-table td:last-child::before { color: var(--accent); }
 }
 
-/* v52.2: the UAE hero leads with the same outcome headline as the India
-   home, so it takes the same sizes (app/_home/HomeHero.tsx). */
-.uae-hero-outcome .uae-h1 { font-size: clamp(38px, 4.5vw, 64px); line-height: 1; }
+/* v53: both heroes rotate the pitch lines. They are full sentences, so
+   the headline is set smaller than a three-word slogan would be. */
+.uae-hero-outcome .uae-h1 { font-size: clamp(34px, 3.5vw, 52px); line-height: 1.06; letter-spacing: -0.03em; max-width: 18ch; }
+.uae-hero-outcome .uae-lead { margin-bottom: 28px; }
 @media (max-width: 767px) {
-  .uae-hero-outcome .uae-h1 { font-size: 34px; margin-bottom: 20px; }
-  .uae-hero-outcome .uae-lead { font-size: 16.5px; line-height: 1.5; margin-bottom: 22px; }
+  .uae-hero-outcome .uae-h1 { font-size: 29px; line-height: 1.1; margin-bottom: 18px; max-width: none; }
+  .uae-hero-outcome .uae-lead { font-size: 16px; line-height: 1.5; margin-bottom: 20px; }
 }
+
+/* v53: the one price line on the UAE home. */
+.uae-pilot-line { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 16px; color: var(--lime); }

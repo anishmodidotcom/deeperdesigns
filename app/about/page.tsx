@@ -256,7 +256,7 @@ export default function About() {
             <Link href="/audit" className="btn-outline">
               Get a free AI strategy audit
             </Link>
-            <Link href="/start-your-study" className="btn-whatsapp">
+            <Link href="/audit" className="btn-whatsapp">
               Talk to us
             </Link>
           </div>

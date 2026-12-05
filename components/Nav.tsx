@@ -9,8 +9,6 @@ import {
 } from "@/lib/meta-events";
 import { useShowcaseContext } from "@/components/ShowcaseContext";
 import { useUaeVisitor } from "@/components/RegionAuditLink";
-import { INDUSTRIES } from "@/lib/industries";
-import { SEGMENTS } from "@/lib/segments";
 import Wordmark from "@/components/brand/Wordmark";
 
 export default function Nav() {
@@ -209,13 +207,11 @@ export default function Nav() {
           </Link>
 
           <div className="nav-desktop flex items-center gap-8">
-            <Link
-              href="/about"
-              className="text-sm transition-colors duration-200"
-              style={{ color: linkColor, transition: "color 300ms" }}
-            >
-              About
-            </Link>
+            {/* v53 (Anish, 5 Dec 2026): the approved header. Services, Lab,
+                Trust, About and the audit button. Process and the cost page
+                are folded into Services; the software, business-type and
+                industry pages stay for search and are linked from the
+                footer, not from here. */}
             <Link
               href="/services"
               className="text-sm transition-colors duration-200"
@@ -224,30 +220,12 @@ export default function Nav() {
               Services
             </Link>
             <Link
-              href="/process"
+              href="/lab"
               className="text-sm transition-colors duration-200"
               style={{ color: linkColor, transition: "color 300ms" }}
             >
-              Process
+              Lab
             </Link>
-            {/* v26: the software index and the cost page sit beside the
-                industries dropdown, which is where someone browsing by need
-                rather than by vertical will look. */}
-            <Link
-              href="/software"
-              className="text-sm transition-colors duration-200"
-              style={{ color: linkColor, transition: "color 300ms" }}
-            >
-              Software
-            </Link>
-            <Link
-              href="/what-software-costs"
-              className="text-sm transition-colors duration-200"
-              style={{ color: linkColor, transition: "color 300ms" }}
-            >
-              What it costs
-            </Link>
-            {/* v28 Part 5: the trust page sits beside the cost page. */}
             <Link
               href="/trust"
               className="text-sm transition-colors duration-200"
@@ -255,181 +233,13 @@ export default function Nav() {
             >
               Trust
             </Link>
-            {/* v38: the Systems Lab, working demos with live controls. */}
             <Link
-              href="/lab"
+              href="/about"
               className="text-sm transition-colors duration-200"
               style={{ color: linkColor, transition: "color 300ms" }}
             >
-              Lab
+              About
             </Link>
-
-            {/* Browse by industry: opens a panel listing all verticals. */}
-            <div ref={industriesRef} style={{ position: "relative" }}>
-              <button
-                type="button"
-                className="text-sm"
-                aria-haspopup="true"
-                aria-expanded={industriesOpen}
-                aria-controls="nav-industries-panel"
-                onClick={() => setIndustriesOpen((v) => !v)}
-                style={{
-                  color: linkColor,
-                  transition: "color 300ms",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  cursor: "pointer",
-                }}
-              >
-                Browse by industry
-                <svg
-                  width="11"
-                  height="11"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  aria-hidden
-                  style={{
-                    transform: industriesOpen ? "rotate(180deg)" : "none",
-                    transition: "transform 200ms",
-                  }}
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-
-              {industriesOpen && (
-                // v25.5: this is a disclosure holding a list of links, not
-                // an ARIA menu widget. It carried role="menu" and
-                // role="menuitem" without any of the arrow-key behaviour
-                // those roles promise, so assistive tech announced a
-                // keyboard pattern that did not exist. The roles are gone;
-                // the button's aria-expanded and aria-controls describe it
-                // correctly.
-                <div
-                  id="nav-industries-panel"
-                  aria-label="Industries"
-                  style={{
-                    position: "absolute",
-                    top: "calc(100% + 16px)",
-                    right: 0,
-                    width: 540,
-                    maxWidth: "calc(100vw - 48px)",
-                    background: "rgba(17,17,17,0.96)",
-                    backdropFilter: "blur(16px)",
-                    WebkitBackdropFilter: "blur(16px)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 16,
-                    padding: 14,
-                    boxShadow: "0 40px 80px -40px rgba(0,0,0,0.7)",
-                  }}
-                >
-                  <p
-                    className="mono"
-                    style={{
-                      fontSize: 10,
-                      letterSpacing: "0.16em",
-                      color: "var(--fg-dim)",
-                      margin: "4px 8px 12px",
-                    }}
-                  >
-                    BY KIND OF BUSINESS
-                  </p>
-                  {/* v30: the seven segments come first. An owner knows
-                      what kind of business they run before they know
-                      which industry label we filed them under. */}
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: 2,
-                      marginBottom: 14,
-                    }}
-                  >
-                    {SEGMENTS.map((seg) => (
-                      <Link
-                        key={seg.slug}
-                        href={`/business/${seg.slug}`}
-                        onClick={() => setIndustriesOpen(false)}
-                        className="nav-industry-item"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 10,
-                          padding: "10px 12px",
-                          borderRadius: 9,
-                          fontSize: 14,
-                          color: "var(--fg-muted)",
-                        }}
-                      >
-                        {seg.name}
-                      </Link>
-                    ))}
-                  </div>
-                  <p
-                    className="mono"
-                    style={{
-                      fontSize: 10,
-                      letterSpacing: "0.16em",
-                      color: "var(--fg-dim)",
-                      margin: "4px 8px 12px",
-                    }}
-                  >
-                    {String(INDUSTRIES.length).padStart(2, "0")} INDUSTRIES WE BUILD FOR
-                  </p>
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: 2,
-                    }}
-                  >
-                    {INDUSTRIES.map((ind) => {
-                      const active = ind.slug === currentIndustry;
-                      return (
-                        <Link
-                          key={ind.slug}
-                          href={`/for/${ind.slug}`}
-                          aria-current={active ? "page" : undefined}
-                          onClick={() => setIndustriesOpen(false)}
-                          className="nav-industry-item"
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: 10,
-                            padding: "10px 12px",
-                            borderRadius: 9,
-                            fontSize: 14,
-                            color: active ? "#FFFFFF" : "var(--fg-muted)",
-                            background: active
-                              ? "rgba(255,255,255,0.08)"
-                              : "transparent",
-                            textDecoration: "none",
-                          }}
-                        >
-                          <span>{ind.name}</span>
-                          {!ind.live && (
-                            <span
-                              className="mono"
-                              style={{
-                                fontSize: 9,
-                                letterSpacing: "0.1em",
-                                color: "var(--fg-dim)",
-                              }}
-                            >
-                              SOON
-                            </span>
-                          )}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
 
             {/* v47.1: the header Call us link is gone. No Call CTA on any
                 page (Anish, 2 Dec 2026); the form and WhatsApp are the
@@ -506,129 +316,19 @@ type="button"               aria-label="Close menu"
             </button>
           </div>
           <nav className="flex flex-col gap-6 text-[32px]">
-            <Link href="/about" onClick={() => setOpen(false)}>
-              About
-            </Link>
             <Link href="/services" onClick={() => setOpen(false)}>
               Services
-            </Link>
-            <Link href="/process" onClick={() => setOpen(false)}>
-              Process
-            </Link>
-            <Link href="/software" onClick={() => setOpen(false)}>
-              Software
-            </Link>
-            <Link href="/what-software-costs" onClick={() => setOpen(false)}>
-              What it costs
-            </Link>
-            <Link href="/trust" onClick={() => setOpen(false)}>
-              Trust
             </Link>
             <Link href="/lab" onClick={() => setOpen(false)}>
               Lab
             </Link>
-            <button
-              type="button"
-              aria-expanded={industriesOpen}
-              onClick={() => setIndustriesOpen((v) => !v)}
-              className="text-[32px]"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 12,
-                textAlign: "left",
-              }}
-            >
-              Industries
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                aria-hidden
-                style={{
-                  transform: industriesOpen ? "rotate(180deg)" : "none",
-                  transition: "transform 200ms",
-                }}
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
+            <Link href="/trust" onClick={() => setOpen(false)}>
+              Trust
+            </Link>
+            <Link href="/about" onClick={() => setOpen(false)}>
+              About
+            </Link>
           </nav>
-
-          {industriesOpen && (
-            <div
-              style={{
-                marginTop: 20,
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 2,
-                overflowY: "auto",
-              }}
-            >
-              {INDUSTRIES.map((ind) => {
-                const active = ind.slug === currentIndustry;
-                return (
-                  <Link
-                    key={ind.slug}
-                    href={`/for/${ind.slug}`}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => {
-                      setIndustriesOpen(false);
-                      setOpen(false);
-                    }}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 8,
-                      padding: "10px 0",
-                      fontSize: 15,
-                      color: active ? "#FFFFFF" : "var(--fg-muted)",
-                    }}
-                  >
-                    <span>{ind.name}</span>
-                    {!ind.live && (
-                      <span
-                        className="mono"
-                        style={{
-                          fontSize: 9,
-                          letterSpacing: "0.1em",
-                          color: "var(--fg-dim)",
-                        }}
-                      >
-                        SOON
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-              <p
-                className="mono"
-                style={{
-                  margin: "18px 0 6px",
-                  fontSize: 10,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--fg-dim)",
-                }}
-              >
-                By kind of business
-              </p>
-              {SEGMENTS.map((seg) => (
-                <Link
-                  key={seg.slug}
-                  href={`/business/${seg.slug}`}
-                  onClick={() => { setIndustriesOpen(false); setOpen(false); }}
-                  style={{ padding: "10px 0", fontSize: 15, color: "var(--fg-muted)" }}
-                >
-                  {seg.name}
-                </Link>
-              ))}
-            </div>
-          )}
           <div className="mt-auto pb-10 flex flex-col gap-3">
             {/* v47.1: the Call us block with its two tel: rows is gone
                 from the mobile sheet. No Call CTA on any page (Anish,

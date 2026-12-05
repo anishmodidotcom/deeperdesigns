@@ -55,6 +55,7 @@ type EventName =
   // v52: a call to action on the India home or the paid pilot section.
   // Custom; never fires Lead.
   | "HomeCTAClick"
+  | "CTAClick"
   // v29: Preflight. PreflightView is custom and fires once on page load.
   // Purchase is standard: the fulfilment routine fires it server-side
   // first, and the thank-you page echoes it with the same event_id (the

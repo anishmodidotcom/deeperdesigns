@@ -5,7 +5,7 @@ import Image from "next/image";
 import AgentShelf from "@/components/system/AgentShelf";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { renderSerif } from "@/components/industry/text";
-import { Blob, Ghost, Strip } from "@/components/brand/Surfaces";
+import { Blob, Ghost } from "@/components/brand/Surfaces";
 import KpiCards from "@/components/brand/KpiCards";
 import { StructuredData } from "@/components/StructuredData";
 import { AGENT_GROUPS_AE, AGENT_SEGMENTS_AE } from "@/lib/agents";
@@ -13,16 +13,15 @@ import { isInHost, isUaeHost, IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "@/l
 import {
   UAE_PRICES_APPROVED,
   UAE_QUOTE_LINE,
-  UAE_SITE_PRICES,
-  UAE_SYSTEM_RANGE,
 } from "@/lib/uae-prices";
-import { AUDIT_CTA, AUDIT_NAME, AUDIT_NAME_AR, SYSTEM_EXAMPLE_AE, SYSTEM_LINE } from "@/lib/offer";
+import { AUDIT_CTA, AUDIT_NAME, AUDIT_NAME_AR, PILOT_DAYS, PILOT_LINE_AE, REFUND_LINE } from "@/lib/offer";
+import { PilotLink } from "@/components/home/HomeLinks";
 import { SRC_GARTNER, SRC_MICROSOFT, SRC_PEMO, SRC_PEMO_Q3, TRENDS, UAE } from "@/lib/research";
 import Scenarios from "@/components/Scenarios";
 import HomeNumbers from "../_home/HomeNumbers";
-import { HOME_H1 } from "../_home/HomeHero";
+import { HERO_FINE, HERO_LEAD } from "../_home/HomeHero";
+import { GapBand, PitchLines } from "@/components/home/RollingLines";
 import ProductsStrip from "@/components/home/ProductsStrip";
-import PilotTeaser from "@/components/home/PilotTeaser";
 import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 // v39: the UAE home. Served at the root of deeperdesigns.studio by the
@@ -150,14 +149,14 @@ const DOORS = [
 // rows in the research base, so they stay out.
 const STALL = [
   {
-    stat: "Nearly two thirds",
-    text: `of the UAE businesses that adopted AI still rely on a single tool. Only ${UAE.twoPlusShare} use two or more.`,
-    source: SRC_PEMO,
+    stat: "72%",
+    text: `of UAE businesses say they have adopted AI. ${UAE.paidQ3} pay for a tool.`,
+    source: { label: "AWS and Strand Partners; Pemo SME Spend Index, 2026, via ACN Newswire", href: SRC_PEMO_Q3.href },
   },
   {
-    stat: UAE.typicalSpend,
-    text: "a month is the typical spend of a UAE business that pays for an AI tool.",
-    source: SRC_PEMO_Q3,
+    stat: "About two thirds",
+    text: "of the UAE businesses that pay for AI use just one tool.",
+    source: SRC_PEMO,
   },
   {
     stat: TRENDS.agentProjectsCancelled,
@@ -230,27 +229,22 @@ export default async function UaeHome() {
               أهلاً وسهلاً
             </span>
           </p>
+          {/* v53 (Anish, 5 Dec 2026): the hero leads with an outcome and
+              rotates the five pitch lines; the UAE gap lines rotate in the
+              band under it. */}
           <h1 className="uae-h1">
-            {renderSerif(HOME_H1)}
+            <PitchLines />
           </h1>
-          {/* v52.2 (review, 4 Dec 2026): the outcome leads, as on the India
-              home; the category line moves to second place. */}
-          <p className="uae-lead">
-            Businesses in Dubai are being told to adopt AI agents. Ready-made agents do one task. We build the system
-            they work in, around how your business already runs, connected to your WhatsApp, your CRM, your accounts
-            and your approval rules.
-          </p>
+          <p className="uae-lead">{HERO_LEAD}</p>
           {/* v47.1: no Call button (Anish, 2 Dec 2026). The audit form and
               WhatsApp are the ways in. */}
           <div className="uae-actions">
             <AuditButton />
           </div>
-          <p className="uae-fine">
-            A working prototype in as little as seven days. Fixed price. You own it. We train your team to run it.
-          </p>
           <p className="uae-fine uae-fine-link">
             <WhatsAppLink />
           </p>
+          <p className="uae-fine">{HERO_FINE}</p>
           {/* v47: a little Arabic, in the right places: the welcome above
               and the offer here. */}
           <p className="uae-fine">
@@ -278,7 +272,7 @@ export default async function UaeHome() {
       </section>
 
       {/* v45: the lime strip, straight after the hero. */}
-      <Strip items={["Strategy before software", "Fixed price", "You own the system", "Your team runs it"]} />
+      <GapBand market="ae" />
 
       {/* Four ways in */}
       <section className="uae-section">
@@ -327,7 +321,7 @@ export default async function UaeHome() {
       <section className="uae-section">
         <div className="container">
           <h2 className="uae-h2 sd-rise">
-            {renderSerif("Most UAE businesses that adopt AI stop at one tool. {serif}A tool is not a system.{/serif}")}
+            {renderSerif("Your people already use AI. {serif}Your business does not run on it yet.{/serif}")}
           </h2>
           <ul className="uae-stall">
             {STALL.map((f) => (
@@ -340,9 +334,12 @@ export default async function UaeHome() {
               </li>
             ))}
           </ul>
-          <p className="uae-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
+          <p className="uae-pull">
+            A ready-made agent does one task when someone remembers to use it. A system does the work day after day,
+            connected to the rest of your business.
+          </p>
           <h3 className="uae-h3">
-            {renderSerif("Use their agents for the generic work. {serif}Bring us the work that makes you money.{/serif}")}
+            {renderSerif("Keep ready-made agents for the general tasks. {serif}We build the part that is specific to your business.{/serif}")}
           </h3>
           <div className="uae-table-wrap">
             <table className="uae-table">
@@ -435,38 +432,20 @@ export default async function UaeHome() {
         </div>
       </section>
 
-      {/* Prices */}
+      {/* Prices. v53 (Anish, 5 Dec 2026): no price list on the home. One
+          line stands in place of the dirham ranges; build and monthly
+          prices are on /services. */}
       <section className="uae-section" id="prices">
         <div className="container">
-          <h2 className="uae-h2">{renderSerif("Typical ranges, {serif}in dirhams.{/serif}")}</h2>
-          <p className="uae-body">Agreed in writing before we start.</p>
-          {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer, with
-              the typical range he approved. */}
-          <div className="uae-system dd-glass">
-            <p className="dd-label-sm">Custom system</p>
-            <p className="uae-system-line">{SYSTEM_LINE}</p>
-            <p className="uae-system-eg">{SYSTEM_EXAMPLE_AE}</p>
-            <div>
-              <p className="dd-label-sm uae-range">Typical range</p>
-              <p className="uae-price">{UAE_SYSTEM_RANGE}</p>
-            </div>
+          <h2 className="uae-h2">{renderSerif("Start small. {serif}Prove it on one job first.{/serif}")}</h2>
+          <p className="uae-pilot-line">{PILOT_LINE_AE}</p>
+          <p className="uae-body">
+            One agent on one task, on your own accounts, working in {PILOT_DAYS}, with one number we measure together.{" "}
+            {REFUND_LINE}
+          </p>
+          <div className="uae-actions">
+            <PilotLink label="See the paid pilot" />
           </div>
-          {/* The site shows three typical ranges (Anish, 2 Dec 2026); the
-              full list is for proposals (lib/uae-prices.ts). */}
-          <ul className="uae-prices">
-            {UAE_SITE_PRICES.map((p) => (
-              <li key={p.name}>
-                <div>
-                  <h3>{p.name}</h3>
-                  <p>{p.body}</p>
-                </div>
-                <div>
-                  <p className="dd-label-sm uae-range">Typical range</p>
-                  <p className="uae-price">{p.price}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
           <p className="uae-quote">{UAE_QUOTE_LINE}</p>
         </div>
       </section>
@@ -486,8 +465,8 @@ export default async function UaeHome() {
           <div>
             <h2 className="uae-h2">{renderSerif("Founder-led, {serif}from Dubai and Delhi.{/serif}")}</h2>
             <p className="uae-body">
-              Anish Modi has spent a decade in business strategy. He is in every engagement, from the first session to
-              the system running.
+              Anish Modi has spent ten years in business strategy. He leads every engagement, and the team builds the
+              system with you, from the first session to the day it is running.
             </p>
             <p className="uae-pull uae-pull-tight">Strategy first. Sometimes the honest answer is: do not build anything yet.</p>
             <ul className="uae-control">
@@ -501,16 +480,14 @@ export default async function UaeHome() {
         </div>
       </section>
 
-      {/* v52: the paid pilot, with no price on the home. */}
-      <PilotTeaser />
-
       {/* Close */}
       <section className="uae-section uae-close">
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
-            A proper working session, run by the person who builds it. You tell us what you want to improve; we tell
-            you which number to move first and what it would take, and you keep the plan in writing.
+            A proper working session, led by the founder. You tell us what you want to improve; we tell you which
+            number to move first and what it would take. A written one-page plan follows within 48 hours, and it is
+            yours to keep.
           </p>
           <div className="uae-actions">
             <AuditButton label={AUDIT_CTA} />

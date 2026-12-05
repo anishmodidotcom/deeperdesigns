@@ -132,7 +132,7 @@ export function HomeCompare() {
                 <th scope="col">
                   <span className="sr-only">Question</span>
                 </th>
-                <th scope="col">Ten subscriptions that almost fit</th>
+                <th scope="col">A stack of subscriptions that almost fit</th>
                 <th scope="col">The system we build</th>
               </tr>
             </thead>
@@ -140,7 +140,7 @@ export function HomeCompare() {
               {COMPARE.map((c) => (
                 <tr key={c.row}>
                   <th scope="row">{c.row}</th>
-                  <td data-label="Ten subscriptions that almost fit">{c.theirs}</td>
+                  <td data-label="A stack of subscriptions that almost fit">{c.theirs}</td>
                   <td data-label="The system we build">{c.ours}</td>
                 </tr>
               ))}

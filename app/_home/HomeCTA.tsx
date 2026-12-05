@@ -18,8 +18,8 @@ export default function HomeCTA() {
           </h2>
           <div className="hcta-row">
             <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 460, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
-              The free AI strategy audit finds the first job worth handing over. A proper working session, and a
-              written plan you keep.
+              The free AI strategy audit finds the first job worth handing over. A proper working session, then a
+              written one-page plan within 48 hours.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <HomeAuditButton className="dd-btn dd-btn-ink" />

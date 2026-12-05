@@ -4,8 +4,8 @@ import { renderSerif } from "@/components/industry/text";
 // on the homepage after the proof strip and again on /about below the
 // founder section, so the same evidence carries both pages.
 //
-// Copy is final and verbatim. Every figure here is counted: five
-// thousand past buyers, and nothing else that is not a product name.
+// No named clients, no client logos, no client quotes, and no figure
+// that is not a product name.
 //
 // The brief allows a small interface crop beneath a card where a real
 // capture exists. None of these six has one in the repo yet, so none is
@@ -14,13 +14,17 @@ import { renderSerif } from "@/components/industry/text";
 const SCENARIOS = [
   {
     icon: <IconPhone />,
-    lead: "Five thousand dormant customers",
-    body: "A trader with around five thousand past buyers and no capacity to call them. A system works the list by phone and hands anyone interested to a person. Transcripts reviewed, conversion tested against list quality before scaling.",
+    // v53 (Anish, 5 Dec 2026): the calling story, in the past tense, with
+    // no number. This one wording is used on both sites and the brochures.
+    lead: "A few thousand dormant customers",
+    body: "A trader with a few thousand past buyers had no capacity to call them. A system worked the list by phone and handed anyone interested to a person. Transcripts were reviewed, and conversion was tested against list quality before scaling.",
   },
   {
     icon: <IconCamera />,
     lead: "Catalogue photography without the shoot",
-    body: "A furniture maker needed catalogue-grade imagery for every piece. One phone photo now becomes a studio shot. What began as a service became Maple Lens, a full product we built for that one client.",
+    // v53: the product's name stays out of the proof cards (it carries a
+    // past client's name); it is still listed in the small products strip.
+    body: "A furniture maker needed catalogue-grade imagery for every piece. One phone photo became a studio shot. What began as a service became a full product, built for that one client.",
   },
   {
     icon: <IconShirt />,
@@ -48,7 +52,7 @@ const SCENARIOS = [
 // takes three of them under its own heading; the other three stay on the
 // homepage only. Card copy is unchanged in both places.
 const ABOUT_KEYS = [
-  "Five thousand dormant customers",
+  "A few thousand dormant customers",
   "Catalogue photography without the shoot",
   "Bookings without the phone tag",
 ];

@@ -102,7 +102,7 @@ export default function IndustryHero({ industry }: { industry: Industry }) {
               }}
             >
               <Link
-                href={`/start-your-study?from=${industry.slug}`}
+                href={`/audit?from=${industry.slug}`}
                 className="ind-btn-primary"
                 onClick={() => {
                   // v25.5: this is the page's primary CTA and it fired no

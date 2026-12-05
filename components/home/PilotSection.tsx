@@ -2,7 +2,7 @@ import Link from "next/link";
 import { renderSerif } from "@/components/industry/text";
 import { ByRegion } from "@/components/Region";
 import { HomeAuditButton, HomeWhatsAppLink } from "@/components/home/HomeLinks";
-import { PILOT_PRICE_AE } from "@/lib/offer";
+import { PILOT_DAYS, PILOT_PRICE_AE, PILOT_PRICE_IN, REFUND_LINE } from "@/lib/offer";
 
 // v52 (Anish, 4 Dec 2026): the paid pilot, AED 1,500 in the UAE. A small
 // sales page in one section, in the six steps: the outcome, the problem,
@@ -13,11 +13,17 @@ import { PILOT_PRICE_AE } from "@/lib/offer";
 // promise the rest of the site does not already make: one agent or
 // workflow on the client's own data in as little as seven days is the
 // working prototype, and the measured number is how every project starts.
+// v53 (Anish, 5 Dec 2026): the pilot, final terms. One agent on one
+// task, on the client's accounts, working in 3 working days, with one
+// number we measure. AED 1,500 or ₹30,000, credited against the build.
+// A refund if we cannot deliver what we promised. The old "working
+// prototype" tier is this offer; there is no second price for it.
 const GETS = [
-  "One job, chosen in your free AI strategy audit: enquiries answered, quotes sent, payments chased, or one like them.",
-  "One agent, working on your own data, in as little as seven days.",
-  "One number we agree to move, written down before we start.",
-  "Your team shown how to run it. What we build is yours.",
+  "One task, chosen in your free AI strategy audit: enquiries answered, quotes sent, payments followed up, or one like them.",
+  `One agent, on your own accounts, working in ${PILOT_DAYS}.`,
+  "One number we measure, written down before we start.",
+  "The fee comes off the price if you go on to a build.",
+  REFUND_LINE,
 ];
 
 export default function PilotSection() {
@@ -33,12 +39,13 @@ export default function PilotSection() {
               {renderSerif("One job off your plate, {serif}proven on your own data.{/serif}")}
             </h2>
             <p className="pilot-p">
-              A full system is a big decision to make on a promise. Many owners would rather see one thing work in
-              their own business first. That is the pilot.
+              A full system is a big decision to make on a promise. The pilot lets you see one thing work in your
+              own business first.
             </p>
             <p className="pilot-p">
-              Every week the job stays manual, someone on your team does it by hand and you check it. The pilot ends
-              that for one job, and shows you in your own numbers whether the rest is worth building.
+              While a task stays manual, someone on your team does it by hand and you check it. The pilot takes that
+              one task over, and shows you in your own numbers whether the rest is worth building. We show your team
+              how to run it, and what we build is yours.
             </p>
             <p className="pilot-p pilot-proof">
               Want to see one working before you spend anything? Five systems are open in the{" "}
@@ -53,8 +60,9 @@ export default function PilotSection() {
               Fixed price
             </p>
             <p className="pilot-price">
-              <ByRegion india="Agreed in writing before we start" uae={PILOT_PRICE_AE} />
+              <ByRegion india={PILOT_PRICE_IN} uae={PILOT_PRICE_AE} />
             </p>
+            <p className="pilot-credit">Credited against the build.</p>
             <ul className="pilot-list">
               {GETS.map((g) => (
                 <li key={g}>{g}</li>
@@ -79,7 +87,8 @@ export default function PilotSection() {
         .pilot-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
         .pilot-card { padding: clamp(24px, 2.6vw, 40px); }
         .pilot-price { font-size: clamp(30px, 3.2vw, 44px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 24px; color: var(--paper); }
-        html:not([data-region="ae"]) .pilot-price { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1.2; }
+        .pilot-price { margin-bottom: 6px; }
+        .pilot-credit { font-size: 15px; color: var(--fg-muted); margin: 0 0 24px; }
         .pilot-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
         .pilot-list li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--fg); }
         .pilot-list li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 8px; height: 2px; background: var(--lime); }

@@ -80,7 +80,7 @@ export default function Footer() {
             <div className="flex flex-col gap-1 mt-2 text-sm" style={{ color: "var(--fg-dim)" }}>
               {/* For an India visitor the link above already is this number. */}
               <span className="r-ae">{`India · ${INDIA_PHONE}`}</span>
-              <span className="ae-first">{`UAE · ${UAE_PHONE}`}</span>
+              <span className="r-in">{`UAE · ${UAE_PHONE}`}</span>
             </div>
           </div>
           <div>

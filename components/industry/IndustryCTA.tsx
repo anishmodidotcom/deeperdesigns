@@ -128,7 +128,7 @@ export default function IndustryCTA({
               }}
             >
               <Link
-                href={`/start-your-study?from=${slug}`}
+                href={`/audit?from=${slug}`}
                 className="ind-cta-primary"
                 onClick={() => {
                   try {

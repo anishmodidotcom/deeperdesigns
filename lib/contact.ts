@@ -36,5 +36,5 @@ export const INDIA_PHONE_TEL = "+919968716498";
 export const UAE_PHONE = "+971 58 626 8178";
 export const UAE_PHONE_TEL = "+971586268178";
 
-export const FORM_HREF = "/start-your-study";
+export const FORM_HREF = "/audit";
 export const FORM_CTA = "Let's explore possibilities";

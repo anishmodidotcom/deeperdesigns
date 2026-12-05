@@ -45,7 +45,6 @@ const CORE: Entry[] = [
   { path: "/uae", lastModified: V52, changeFrequency: "weekly", priority: 1.0 },
   { path: "/software", lastModified: V26, changeFrequency: "monthly", priority: 0.9 },
   { path: "/what-software-costs", lastModified: V26, changeFrequency: "monthly", priority: 0.9 },
-  { path: "/start-your-study", lastModified: V23, changeFrequency: "monthly", priority: 0.9 },
   { path: "/trust", lastModified: V28, changeFrequency: "monthly", priority: 0.8 },
   // v30: the audit replaces the teardown. /teardown permanently
   // redirects here and is deliberately absent from the sitemap.
@@ -61,7 +60,6 @@ const CORE: Entry[] = [
   { path: "/partners", lastModified: V26, changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", lastModified: V16, changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
-  { path: "/process", lastModified: V15, changeFrequency: "monthly", priority: 0.8 },
   { path: "/colophon", lastModified: V18, changeFrequency: "monthly", priority: 0.5 },
   // v29: the Preflight product page and its terms. /preflight/thank-you
   // is deliberately absent; it is noindex.

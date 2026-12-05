@@ -34,9 +34,10 @@ export function FooterCopyright() {
   );
 }
 
-// A UAE visitor is not shown the +91 number as the label. The link still
-// opens the one WhatsApp account there is (lib/contact.ts).
+// v53 (Anish, 5 Dec 2026): the UAE number has WhatsApp. A UAE visitor
+// sees +971 as the label, and components/RegionWhatsApp.tsx points the
+// link at it.
 export function FooterWhatsAppLabel() {
   const ae = useUae();
-  return <>{ae ? "Message us on WhatsApp" : "+91 99687 16498"}</>;
+  return <>{ae ? "+971 58 626 8178" : "+91 99687 16498"}</>;
 }

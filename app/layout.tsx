@@ -9,6 +9,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import RegionWhatsApp from "@/components/RegionWhatsApp";
 import ShowcaseNavigator from "@/components/ShowcaseNavigator";
 import MetaPixel from "@/components/MetaPixel";
 import MetaPageViewOnRouteChange from "@/components/MetaPageViewOnRouteChange";
@@ -164,6 +165,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <WhatsAppButton />
                 <ShowcaseNavigator />
               </SiteChrome>
+              {/* v53: on every route, Preflight included: the UAE WhatsApp
+                  number and the click events under every way in. */}
+              <RegionWhatsApp />
             </ShowcaseRouteProvider>
           </MotionConfig>
           {/* v18: Organization JSON-LD lives in the head for every route. */}

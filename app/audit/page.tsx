@@ -30,7 +30,7 @@ import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 
 const TITLE = `${AUDIT_NAME_FREE} · Deeper Designs`;
 const DESCRIPTION =
-  "A proper working session with the person who builds it. Leave with a written plan for the first system worth building, and the number it should move. Free.";
+  "A proper working session, led by the founder, then a written one-page plan within 48 hours: the first system worth building, and the number it should move. Free.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -68,30 +68,31 @@ const AUDIT_LD = {
   offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
 };
 
-const PROMISES = [
-  "Free. You keep the written plan whether you hire us or not.",
-  "Run by the person who builds it. No salesperson, no deck.",
-  "If there is nothing worth building yet, we say so.",
-];
+// v53 (Anish, 5 Dec 2026): no fixed set of promises. The reassurances
+// sit in one plain paragraph under the button.
+const REASSURE =
+  "It is free, and the written plan is yours to keep whether you hire us or not. The founder leads the session: no salesperson, no deck. If there is nothing worth building yet, we will say so.";
 
+// The offer, as decided: a proper working session, then a written
+// one-page plan within 48 hours.
 const STEPS = [
   {
     n: "01",
     title: "A WORKING SESSION",
-    lead: "Free. A proper working session, no deck",
-    body: "How your business runs, what you want to change, what is in the way. That is the whole session.",
+    lead: "A proper working session, no deck",
+    body: "How your business runs, where you want it to go, and where the work piles up. Led by the founder.",
   },
   {
     n: "02",
-    title: "A WALKTHROUGH",
-    lead: "Free too, and only if we need a closer look",
-    body: "If the session points to a system worth building, we look at your processes, your team and your data before we write anything. Online or on site.",
+    title: "A WRITTEN PLAN",
+    lead: "One page, within 48 hours",
+    body: "What we would build first, what it would take, and the number it should move. It is yours to keep, whether you hire us or not.",
   },
   {
     n: "03",
-    title: "FINDINGS IN WRITING",
-    lead: "Free, and yours to keep",
-    body: "What we would do first: where the opportunity is, what should change, what it would take, and the number it should move. You keep it whether you hire us or not.",
+    title: "YOUR DECISION",
+    lead: "No pressure either way",
+    body: "If it makes sense, start with a paid pilot on one task, or go straight to a build. If nothing is worth building yet, we say so.",
   },
 ];
 
@@ -119,10 +120,11 @@ const NOT_FIT = [
 // The questions a skeptical stranger asks before filling in a form.
 const ANSWERS = [
   { q: "Is it really free?", a: "Yes. The session and the written plan are free, and the plan is yours to keep whether you hire us or not." },
-  { q: "Who runs it?", a: "The person who builds the systems. You are not handed to a salesperson, and nobody reads you a deck." },
+  { q: "Who runs it?", a: "The founder leads it. You are not handed to a salesperson, and nobody reads you a deck." },
   { q: "What do I need to prepare?", a: "Nothing. Know what you want to improve, and be ready to describe how the work gets done today." },
   { q: "What if AI is not the answer for my business?", a: "Then we say so. Sometimes the honest answer is: do not build anything yet." },
-  { q: "What happens after I send the form?", a: "We confirm your email with a code, then come back within a working day to set up the session." },
+  { q: "What happens after I send the form?", a: "We confirm your email with a code, then come back within a working day to set up the session. The written plan follows within 48 hours of the session." },
+  { q: "What comes after the audit?", a: "That is your decision. If you want to go on, the next step is a paid pilot: one agent on one task, on your own accounts, working in 3 working days. The fee comes off the price of the build." },
 ];
 
 export default async function AuditPage({
@@ -165,19 +167,16 @@ export default async function AuditPage({
               )}
             </h1>
             <p className="aud-lead">
-              A proper working session with the person who builds it. You tell us what you want to improve. We tell
-              you what we would do first and what it would take. A number, not a pitch.
+              A proper working session, led by the founder. You tell us where you want the business to go and where
+              the work piles up. Within 48 hours you get a written one-page plan: what to build first, what it would
+              take, and the number it should move.
             </p>
             {/* On a phone the form is below the copy, so the next step is
                 one tap away from the first screen. */}
             <a href="#book" className="btn-whatsapp aud-jump">
               {AUDIT_CTA}
             </a>
-            <ul className="aud-promises">
-              {PROMISES.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+            <p className="aud-reassure">{REASSURE}</p>
           </div>
           <div className="aud-form dd-tile dd-glass" id="book">
             <h2 className="aud-form-h">{AUDIT_CTA}</h2>
@@ -257,8 +256,8 @@ export default async function AuditPage({
             ))}
           </div>
           <p className="aud-body" style={{ marginTop: 28 }}>
-            All three steps are free. The first thing you pay for is a build or the paid pilot, at a price agreed in
-            writing before we start.
+            The session and the plan are free. The first thing you pay for is the paid pilot or a build, at a price
+            agreed in writing before we start.
           </p>
           <p className="aud-anti">{RETURN_LINE}</p>
         </div>
@@ -313,6 +312,7 @@ export default async function AuditPage({
         .aud-label { color: var(--fg-dim); margin-bottom: 24px; }
         .aud-h1 { font-weight: 700; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.04em; margin: 0 0 24px; text-wrap: balance; }
         .aud-lead { font-size: 19px; line-height: 1.55; color: var(--muted-80); margin: 0 0 24px; max-width: 600px; }
+        .aud-reassure { font-size: 15.5px; line-height: 1.6; color: var(--fg-muted); margin: 0; max-width: 560px; }
         .aud-promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
         .aud-promises li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.5; color: var(--fg); }
         .aud-promises li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 13px; height: 7px; border-left: 2px solid var(--lime); border-bottom: 2px solid var(--lime); transform: rotate(-45deg); }

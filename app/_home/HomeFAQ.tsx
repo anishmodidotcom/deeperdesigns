@@ -42,15 +42,19 @@ const QA = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on what the system has to do. You get one fixed number in writing before we start. Typical ranges are on the services page.",
+    a: "It depends on what the system has to do. You get one fixed price in writing before we start. You can begin with a paid pilot, and the fee comes off the build. The prices are on the services page.",
   },
   {
     q: "What if it does not work?",
-    a: "Simple. We scope honestly before we start and we build fast. A working prototype in as little as seven days, and a production system in around three months for something larger.",
+    a: "If we cannot deliver what we promised, you get a refund. To keep the risk small you can start with a paid pilot: one agent on one task, on your own accounts, working in 3 working days, with one number we measure together.",
+  },
+  {
+    q: "Do you look after it once it is built?",
+    a: "Yes, if you want that. Support, maintenance, updates, fixes and team training are available on a monthly plan. If you would rather run it yourselves, we train your team and hand it over. Either way it is built on your accounts and it is yours.",
   },
   {
     q: "What happens in the free AI strategy audit?",
-    a: "A proper working session with the person who builds it. You tell us how your business runs. We tell you what is worth building first, what it costs, and what it saves. You keep the written plan either way. No pitch, no pressure, no follow-up spam.",
+    a: "A proper working session, led by the founder. You tell us how your business runs and where you want it to go. We tell you what is worth building first, what it would take, and the number it should move. A written one-page plan follows within 48 hours, and it is yours to keep. No pitch, no pressure.",
   },
 ];
 

@@ -14,8 +14,8 @@ export default function PilotTeaser() {
             </p>
             <h2 className="pteaser-h">{renderSerif("Not ready for a full build? {serif}Prove it on one job first.{/serif}")}</h2>
             <p className="pteaser-p">
-              One job, one agent, on your own data, with one number we agree to move. A fixed price, agreed in writing
-              before we start.
+              One agent on one task, on your own accounts, working in 3 working days, with one number we measure. The
+              fee comes off the price if you go on to a build.
             </p>
           </div>
           <PilotLink />

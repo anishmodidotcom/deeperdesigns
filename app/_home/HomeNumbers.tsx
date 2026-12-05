@@ -15,7 +15,9 @@ import CountUp from "@/components/CountUp";
 
 const NUMBERS = [
   { value: "10", label: "years in business strategy" },
-  { value: "3", label: "live products running" },
+  // v53 (Anish, 5 Dec 2026): the company facts, the only set: 10 years,
+  // 13 industries, 25 builds in 2026, ready for 2027.
+  { value: "25", label: "builds in 2026, ready for 2027" },
   { value: "13", label: "industries covered" },
 ];
 
