@@ -68,7 +68,7 @@ export default function HomeSystem() {
             same data, hand work to each other and stop wherever you want a say. We train your team to run them, change them and trust
             them.
           </p>
-          <p className="hsys-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
+          <p className="hsys-pull">Build a system and it runs. Rent an agent and it waits to be fed.</p>
         </div>
 
         <div className="hsys-map sd-settle">

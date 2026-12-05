@@ -335,8 +335,8 @@ export default async function UaeHome() {
             ))}
           </ul>
           <p className="uae-pull">
-            A ready-made agent does one task when someone remembers to use it. A system does the work day after day,
-            connected to the rest of your business.
+            A system does the work day after day, connected to the rest of your business. A ready-made agent does one
+            task when someone remembers to use it.
           </p>
           <h3 className="uae-h3">
             {renderSerif("We build the system that is specific to your business. {serif}Ready-made agents can keep the general tasks.{/serif}")}
