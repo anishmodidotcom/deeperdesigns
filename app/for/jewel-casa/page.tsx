@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Mono, DM_Sans } from "next/font/google";
+import LeadBrief from "@/components/system/LeadBrief";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import MatchReel from "./MatchReel";
 import PhotoMatch from "./PhotoMatch";
@@ -50,16 +51,16 @@ const AGENTS: MapNode[] = [
 const PEOPLE: MapNode[] = [
   { id: "customer", label: "Customer", sub: "sees the match" },
   { id: "retailer", label: "Retailer", sub: "orders in a tap" },
-  { id: "workshop", label: "Workshop", sub: "makes it" },
+  { id: "workshop", label: "Manufacturer", sub: "makes it" },
   { id: "owner", label: "Jewel Casa team", sub: "approves custom work" },
 ];
 const ROUTES: MapRoute[] = [
   { from: "phone", via: ["match"], to: "retailer", status: "done", action: "A customer's Instagram screenshot matched to three catalogue designs in two seconds." },
   { from: "wa", via: ["replies"], to: "customer", status: "done", action: "Customer asked about the match; answered with weight, purity and making time." },
-  { from: "app", via: ["desk"], to: "workshop", status: "done", action: "Order placed from the match; workshop slot booked for nine days." },
+  { from: "app", via: ["desk"], to: "workshop", status: "done", action: "Order placed from the match; the manufacturer confirmed delivery in nine days." },
   { from: "cat", via: ["shots"], to: "retailer", status: "done", action: "A plain product photo turned into a model shot for the retailer's WhatsApp catalogue." },
   { from: "orders", via: ["nudge"], to: "retailer", status: "flagged", action: "A retailer's best-seller is down to its last piece; reorder suggested." },
-  { from: "app", via: ["desk", "approve"], to: "owner", status: "waiting", action: "Retailer wants the match in 18K and lighter. Custom change waiting for your design team." },
+  { from: "app", via: ["desk", "approve"], to: "owner", status: "waiting", action: "Retailer wants the match in 18K and lighter. Custom change waiting for your team's yes." },
 ];
 
 const MAP_VARS = {
@@ -128,6 +129,13 @@ export default function JewelCasaDemo() {
               </div>
             </div>
           </div>
+          <LeadBrief
+            problem="A customer walks into a retailer's showroom with a photo. Finding the closest design across manufacturers' catalogues means scrolling, messaging and waiting."
+            cost="A retailer who cannot show a close match while the customer is in the shop may lose the sale, and that is an order that never reaches your manufacturers."
+            shows="Pick a sample photo below and see the closest designs come back with weight, purity and making time, then send one to the customer or order it."
+            next="A proper working session with you and your product team, on where photo search would sit inside Jewel Saathi."
+            tone={{ accent: "#7A1F2B", next: "#B08A3C", paper: "#FFFFFF", rule: "#E8DCD3", ink: "#1E1A1B", text: "#4A4144" }}
+          />
           <MatchReel />
         </div>
       </section>
@@ -138,10 +146,10 @@ export default function JewelCasaDemo() {
             One system, many agents, <span className="sk-accent">inside Jewel Saathi.</span>
           </h2>
           <p className="sk-body">
-            The retailer&rsquo;s phone, WhatsApp, the Jewel Saathi app, your design catalogue and order management
+            The retailer&rsquo;s phone, WhatsApp, the Jewel Saathi app, the design catalogue and order management
             already exist. Each agent is a feature of the same system: one matches the photo, one answers the customer,
             one places the order, one turns a plain product photo into a model shot, and any custom change stops for
-            your design team.
+            your team.
           </p>
           <SystemMap
             tools={TOOLS}
@@ -151,7 +159,7 @@ export default function JewelCasaDemo() {
             vars={MAP_VARS}
             captions={["What a jeweller already has", "Who it is for"]}
             towerName="Saathi board"
-            title="The retailer's phone, WhatsApp, the Jewel Saathi app, the design catalogue and order management feed Photo Match, WhatsApp Replies, the Order Desk, Model Shots and the Reorder Nudge, which serve the customer, the retailer and the workshop. A custom change waits at the Approval Desk for the Jewel Casa team."
+            title="The retailer's phone, WhatsApp, the Jewel Saathi app, the design catalogue and order management feed Photo Match, WhatsApp Replies, the Order Desk, Model Shots and the Reorder Nudge, which serve the customer, the retailer and the manufacturer. A custom change waits at the Approval Desk for the Jewel Casa team."
             towerNote="Sample data. Designs and events are made up for the demo."
           />
         </div>
@@ -192,7 +200,7 @@ export default function JewelCasaDemo() {
         <div className="container sk-wrap">
           <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
-            We would start with photo match on your best-selling designs inside Jewel Saathi, then add WhatsApp replies
+            With you and your product team. We would start with photo match on your best-selling designs inside Jewel Saathi, then add WhatsApp replies
             and model shots on the same catalogue.
           </p>
           <div className="sk-actions">
@@ -200,7 +208,7 @@ export default function JewelCasaDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="sk-btn sk-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="sk-sample sk-sample-end">

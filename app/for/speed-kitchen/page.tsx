@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Montserrat } from "next/font/google";
+import LeadBrief from "@/components/system/LeadBrief";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import OpsBoard from "./OpsBoard";
 import Tracker from "./Tracker";
@@ -32,7 +33,7 @@ const BOOKING = "https://calendly.com/modianish";
 const TOOLS: MapNode[] = [
   { id: "wa", label: "WhatsApp", sub: "chefs, brand partners" },
   { id: "call", label: "Phone calls", sub: "logged, not lost" },
-  { id: "app", label: "Partner app", sub: "raised in the app" },
+  { id: "app", label: "Email", sub: "written complaints" },
 ];
 const AGENTS: MapNode[] = [
   { id: "desk", label: "Complaint Desk" },
@@ -111,11 +112,11 @@ export default function SpeedKitchenDemo() {
           </p>
           <div className="sk-hero-grid">
             <h1 className="sk-h1">
-              The first message is quick. <span className="sk-accent">The fix on the ground is not.</span>
+              The first message is easy. <span className="sk-accent">The fix on the ground is not.</span>
             </h1>
             <div>
               <p className="sk-lead">
-                A concept for how every complaint from a brand partner, a chef or a customer is confirmed, sent to the
+                A concept for how each complaint from a brand partner, a chef or a customer is confirmed, sent to the
                 right person at the right kitchen and closed, with everyone able to see where it stands without asking.
               </p>
               <div className="sk-hero-row">
@@ -126,6 +127,13 @@ export default function SpeedKitchenDemo() {
               </div>
             </div>
           </div>
+          <LeadBrief
+            problem="Complaints from brand partners, chefs and customers arrive on WhatsApp, by phone and by email. Each one needs the right person at the right kitchen, and someone has to chase it until it is closed."
+            cost="A kitchen waiting on a fix is not cooking at full pace, and a brand that has to keep asking has a reason to look at other space. The same fault coming back costs twice."
+            shows="Raise a test complaint below and follow it: confirmed, sent to the right person, approved if it is a big repair, and closed, on a sample board of 24 kitchens."
+            next="A proper working session with you and your operations head, on one cluster of kitchens and one kind of complaint."
+            tone={{ accent: "#E8901A", next: "#328C81", paper: "#FFFFFF", rule: "#E4E1DA", ink: "#1C1C1C", text: "#4A4A4A" }}
+          />
           <OpsBoard />
         </div>
       </section>
@@ -148,7 +156,7 @@ export default function SpeedKitchenDemo() {
             vars={MAP_VARS}
             captions={["Where complaints start", "Your people"]}
             towerName="Ops board"
-            title="Complaints from WhatsApp, phone calls and the partner app move through the Complaint Desk, Triage, the Dispatcher, Status Updates and Repeat Watch to the ground team, the ops lead and the brand partner. A repair above the limit waits at the Approval Desk for the head of operations."
+            title="Complaints from WhatsApp, phone calls and email move through the Complaint Desk, Triage, the Dispatcher, Status Updates and Repeat Watch to the ground team, the ops lead and the brand partner. A repair above the limit waits at the Approval Desk for the head of operations."
             towerNote="Sample data. Kitchen numbers and events are made up for the demo."
           />
         </div>
@@ -186,7 +194,7 @@ export default function SpeedKitchenDemo() {
         <div className="container sk-wrap">
           <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
-            We would start with one cluster of kitchens and one kind of complaint, connected to the WhatsApp groups and
+            With you and your operations head. We would start with one cluster of kitchens and one kind of complaint, connected to the WhatsApp groups and
             the phone lines you already use.
           </p>
           <div className="sk-actions">
@@ -194,7 +202,7 @@ export default function SpeedKitchenDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="sk-btn sk-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="sk-sample sk-sample-end">

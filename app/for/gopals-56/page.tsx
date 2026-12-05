@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Oswald, Raleway } from "next/font/google";
+import LeadBrief from "@/components/system/LeadBrief";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import { Enquiry, OutletMap } from "./Franchise";
 import NetworkBoard from "./NetworkBoard";
@@ -131,6 +132,13 @@ export default function GopalsDemo() {
               </div>
             </div>
           </div>
+          <LeadBrief
+            problem="Franchise enquiries arrive from forms, expos, ads and WhatsApp, across India and abroad. A serious master franchise partner and a casual one look the same until someone speaks to them."
+            cost="Time goes to enquiries that will not sign while a serious partner waits. And an outlet that is slipping shows up in the numbers late."
+            shows="Score a sample franchise enquiry on capital, region and experience below, then open the outlet map and find the one that is flagged."
+            next="A proper working session with you and your franchise team, on the enquiries you received last month."
+            tone={{ accent: "#B92287", next: "#C26A00", paper: "#FFFFFF", rule: "#EED9B0", ink: "#2B0F24", text: "#5C4453" }}
+          />
           <NetworkBoard />
         </div>
       </section>
@@ -207,7 +215,7 @@ export default function GopalsDemo() {
             ))}
           </ul>
           <p className="sk-body sk-nums-note">
-            We measure all three from your own messages for the first two weeks, before we change anything, so the
+            We measure all three from your own enquiries and outlet numbers for the first two weeks, before we change anything, so the
             starting line is yours and not ours.
           </p>
         </div>
@@ -217,7 +225,7 @@ export default function GopalsDemo() {
         <div className="container sk-wrap">
           <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
-            We would start with the franchise pipeline, connected to the forms and WhatsApp numbers enquiries already
+            With you and your franchise team. We would start with the franchise pipeline, connected to the forms and WhatsApp numbers enquiries already
             arrive on, then add the outlet view.
           </p>
           <div className="sk-actions">
@@ -225,7 +233,7 @@ export default function GopalsDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="sk-btn sk-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="sk-sample sk-sample-end">

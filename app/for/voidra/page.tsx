@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, IBM_Plex_Mono, Inter } from "next/font/google";
+import LeadBrief from "@/components/system/LeadBrief";
 import SystemMap, { type MapNode, type MapRoute } from "@/components/system/SystemMap";
 import BriefDesk from "./BriefDesk";
 import ProjectBoard from "./ProjectBoard";
@@ -134,6 +135,13 @@ export default function VoidraDemo() {
               </div>
             </div>
           </div>
+          <LeadBrief
+            problem="A brief arrives through the Start a project form, WhatsApp or email. Turning it into a priced proposal means reading it, checking vendors and working out dates by hand."
+            cost="While a brief waits for its proposal, the client is free to ask another supplier. And a proposal that gets no reply needs someone to remember the follow-up."
+            shows="Send a test brief below and watch it become a priced proposal: vendors matched, the minimum and the date checked, your margin floor respected, follow-ups planned."
+            next="A proper working session on your Start a project form and one product line."
+            tone={{ accent: "#BA7B4F", next: "#484848", paper: "#FFFFFF", rule: "#E6DFD4", ink: "#1A1A1A", text: "#4A4640" }}
+          />
           <ProjectBoard />
         </div>
       </section>
@@ -202,7 +210,7 @@ export default function VoidraDemo() {
               Message Anish on WhatsApp
             </a>
             <a className="vd-btn vd-btn-line" href={BOOKING} target="_blank" rel="noopener noreferrer">
-              Book a time
+              Book a working session
             </a>
           </div>
           <p className="vd-sample vd-sample-end">
