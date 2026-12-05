@@ -1,6 +1,6 @@
 // v53 (Anish, 5 Dec 2026): SUPERSEDED for the site. The final offers and
 // prices are in lib/offer.ts: a paid pilot at AED 1,500 credited against
-// the build, builds from AED 9,500 per agent, and support from AED 1,500
+// the build, builds from AED 9,500, and support from AED 1,500
 // a month. The "Working prototype" tier below is that pilot and is no
 // longer a separate price. Nothing on the site reads the lists below now,
 // except UAE_QUOTE_LINE.
