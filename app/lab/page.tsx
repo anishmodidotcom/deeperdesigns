@@ -101,7 +101,7 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
         <LabCTA
           system="lab"
           heading="Want one of these running on your numbers?"
-          body="The free AI strategy audit is a proper working session. You tell us what you want to improve, we tell you which number to move first and what it would take to build the system around how you already work."
+          body="The free AI strategy audit is a working session. You tell us what you want to improve, we tell you which number to move first and what it would take to build the system around how you already work."
         />
       </div>
 

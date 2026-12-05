@@ -131,7 +131,7 @@ export default function SpeedKitchenDemo() {
             problem="Complaints from brand partners, chefs and customers arrive on WhatsApp, by phone and by email. Each one needs the right person at the right kitchen, and someone has to chase it until it is closed."
             cost="A kitchen waiting on a fix is not cooking at full pace, and a brand that has to keep asking has a reason to look at other space. The same fault coming back costs twice."
             shows="Raise a test complaint below and follow it: confirmed, sent to the right person, approved if it is a big repair, and closed, on a sample board of 24 kitchens."
-            next="A proper working session with you and your operations head, on one cluster of kitchens and one kind of complaint."
+            next="A working session with you and your operations head, on one cluster of kitchens and one kind of complaint."
             tone={{ accent: "#E8901A", next: "#328C81", paper: "#FFFFFF", rule: "#E4E1DA", ink: "#1C1C1C", text: "#4A4A4A" }}
           />
           <OpsBoard />
@@ -192,7 +192,7 @@ export default function SpeedKitchenDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">A proper working session.</h2>
+          <h2 className="sk-h2">A working session.</h2>
           <p className="sk-body">
             With you and your operations head. We would start with one cluster of kitchens and one kind of complaint, connected to the WhatsApp groups and
             the phone lines you already use.

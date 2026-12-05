@@ -31,7 +31,7 @@ export default function HomeTrust() {
             margin: "0 0 28px",
           }}
         >
-          Proper access control, encrypted and backed up data, real cloud
+          Access control by role, encrypted and backed up data, real cloud
           infrastructure, and a WhatsApp number that answers when something
           breaks. You own the code and the data, documented and handed over
           whenever you ask.

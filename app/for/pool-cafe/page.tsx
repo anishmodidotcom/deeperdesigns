@@ -101,7 +101,7 @@ const NUMBERS = [
     body: "How many enquiries from each listing and channel can actually take a format, so you know which listings earn their place.",
   },
   {
-    name: "Time to the first proper answer",
+    name: "Time to the first real answer",
     body: "From the enquiry landing to the investor holding a pack or a clear note, measured on each one.",
   },
   {
@@ -141,7 +141,7 @@ export default function PoolCafeDemo() {
             problem="Franchise enquiries arrive from listing portals, the website and WhatsApp. An investor with the money and the space looks the same as a casual browser until someone speaks to them."
             cost="A new business development hire spends the day on enquiries that will not sign, while an investor who could take a club format waits for a reply."
             shows="Qualify a sample enquiry below: city, budget, space and experience become a format, a score and a next step for your team."
-            next="A proper working session with you and your business development lead, on last month's franchise enquiries."
+            next="A working session with you and your business development lead, on last month's franchise enquiries."
             tone={{ accent: "#0F5A41", next: "#E3A72F", paper: "#FFFFFF", rule: "#E2DCCD", ink: "#14231C", text: "#4F5A53" }}
           />
           <FranchiseDesk />
@@ -205,7 +205,7 @@ export default function PoolCafeDemo() {
 
       <section className="pc-section pc-close">
         <div className="container pc-wrap">
-          <h2 className="pc-h2">A proper working session.</h2>
+          <h2 className="pc-h2">A working session.</h2>
           <p className="pc-body">
             With you and your business development lead. We would start with last month&rsquo;s franchise enquiries and
             your real criteria for each format, then add bookings and regulars once the desk has earned its place.

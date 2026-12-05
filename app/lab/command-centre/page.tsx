@@ -88,7 +88,7 @@ export default async function CommandCentrePage({ searchParams }: { searchParams
         <LabCTA
           system={SYSTEM.slug}
           heading="More than one branch? This is usually the first system worth building."
-          body="The free AI strategy audit is a proper working session. You tell us how you hear about a bad day at a branch today, we tell you which numbers would catch it by lunchtime and who should get the message."
+          body="The free AI strategy audit is a working session. You tell us how you hear about a bad day at a branch today, we tell you which numbers would catch it by lunchtime and who should get the message."
         />
       </div>
     </main>

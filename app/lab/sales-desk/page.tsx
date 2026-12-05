@@ -88,7 +88,7 @@ export default async function SalesDeskPage({ searchParams }: { searchParams: Pr
         <LabCTA
           system={SYSTEM.slug}
           heading="Your price list, your rules, your inbox. The first version in a few weeks."
-          body="The free AI strategy audit is a proper working session. You tell us where enquiries arrive and where they get stuck, we tell you what the desk would answer on its own and what it should always bring to you."
+          body="The free AI strategy audit is a working session. You tell us where enquiries arrive and where they get stuck, we tell you what the desk would answer on its own and what it should always bring to you."
         />
       </div>
     </main>

@@ -144,7 +144,7 @@ export default function GivmiDemo() {
             problem="Trade enquiries reach GIVMI through LinkedIn, Instagram, WhatsApp and the website. A superstockist with real reach looks the same as a single shop until someone replies and asks."
             cost="While sales works through the list, a distributor who could open a city waits for a price list, and a new modern trade hire spends the day sorting enquiries instead of selling."
             shows="Qualify a sample enquiry below: city, reach, first order and experience become a tier, a score and a next step for your team."
-            next="A proper working session with you and your partners, on last month's trade enquiries."
+            next="A working session with you and your partners, on last month's trade enquiries."
             tone={{ accent: "#2148A8", next: "#E3A72F", paper: "#FFFFFF", rule: "#E2DCCD", ink: "#161C2B", text: "#4E566A" }}
           />
           <TradeDesk />
@@ -208,7 +208,7 @@ export default function GivmiDemo() {
 
       <section className="gv-section gv-close">
         <div className="container gv-wrap">
-          <h2 className="gv-h2">A proper working session.</h2>
+          <h2 className="gv-h2">A working session.</h2>
           <p className="gv-body">
             With you and your partners. We would start with last month&rsquo;s trade enquiries and your real tiers and
             price lists, then add repeat orders once the desk has earned its place. The session is free, and you get a
