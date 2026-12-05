@@ -1,6 +1,6 @@
 import TrackedEmailLink from "@/components/TrackedEmailLink";
 import { INDIA_PHONE, SUPPORT_EMAIL, SUPPORT_EMAIL_HREF, UAE_PHONE } from "@/lib/contact";
-import { ByRegion } from "@/components/Region";
+import { FooterCopyright, FooterWhatsAppLabel } from "@/components/FooterRegion";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import RegionAuditLink from "@/components/RegionAuditLink";
 import RegionSwitch from "@/components/RegionSwitch";
@@ -14,7 +14,7 @@ const EXPLORE = [
   { href: "/software#by-industry", label: "Browse by industry" },
   { href: "/lab", label: "Systems Lab" },
   { href: "/trust", label: "Trust and support" },
-  { href: "/audit", label: "Free audit" },
+  { href: "/audit", label: "Free AI strategy audit" },
   { href: "/community", label: "Community" },
   { href: "/partners", label: "For partners" },
 ];
@@ -70,18 +70,17 @@ export default function Footer() {
               href="https://wa.me/919968716498?text=Hi%2C%20I%27d%20like%20to%20explore%20possibilities%20for%20my%20business."
               className="text-base dd-tap-row"
             >
-              +91 99687 16498
+              <FooterWhatsAppLabel />
             </TrackedWhatsAppLink>
-            {/* v26 Part 3 / v33.1: both numbers, labelled, India first. */}
             {/* v47.1: plain text, not tel: links. No Call CTA on any page
                 (Anish, 2 Dec 2026); the numbers are here for reference only.
-                A UAE visitor sees the UAE number first. */}
-            <p className="mono mb-3 mt-6" style={{ color: "var(--fg-dim)" }}>
-              Phone
-            </p>
-            <div className="flex flex-col gap-2" style={{ color: "var(--fg-muted)" }}>
-              <span className="text-base">{`India · ${INDIA_PHONE}`}</span>
-              <span className="text-base ae-first">{`UAE · ${UAE_PHONE}`}</span>
+                A UAE visitor sees the UAE number first.
+                v52.2 (review, 4 Dec 2026): no separate Phone block. The two
+                numbers sit under the WhatsApp link as small plain text. */}
+            <div className="flex flex-col gap-1 mt-2 text-sm" style={{ color: "var(--fg-dim)" }}>
+              {/* For an India visitor the link above already is this number. */}
+              <span className="r-ae">{`India · ${INDIA_PHONE}`}</span>
+              <span className="r-in">{`UAE · ${UAE_PHONE}`}</span>
             </div>
           </div>
           <div>
@@ -111,7 +110,9 @@ export default function Footer() {
         {/* v45: the giant wordmark closes every page, as on the dd/studio
             board. It swaps to dd/studio on the same 10s loop as the nav. */}
         <div className="footer-wordmark" style={{ margin: "0 0 48px", color: "var(--paper)", overflow: "hidden" }}>
-          <Wordmark size="clamp(56px, 11vw, 150px)" tracking="-0.06em" />
+          {/* v52.2: the 56px floor was wider than a phone screen, so the mark
+              was cut off at "deeper/desig". It now scales down to fit. */}
+          <Wordmark size="clamp(30px, 10.5vw, 150px)" tracking="-0.06em" />
         </div>
         <div
           className="footer-bottom pt-6 border-t text-sm"
@@ -121,18 +122,9 @@ export default function Footer() {
             {/* v26 Part 3: trust line set to the exact approved wording.
                 No GSTIN or other registration identifier. */}
             <p>
-              <ByRegion
-                india="© 2026 Deeper Designs Private Limited · Delhi and Dubai · You own everything we build."
-                uae={
-                  <>
-                    © 2026 Deeper Designs Private Limited · Dubai and Delhi ·{" "}
-                    <span lang="ar" dir="rtl">
-                      دبي · دلهي
-                    </span>{" "}
-                    · deeperdesigns.studio · You own everything we build.
-                  </>
-                }
-              />
+              {/* v52: one copyright line in the HTML; the UAE wording arrives
+                  only for a UAE visitor (components/FooterRegion.tsx). */}
+              <FooterCopyright />
             </p>
             <div className="flex flex-wrap items-center gap-4">
               {/* v50: India | UAE, so anyone can change the version. */}

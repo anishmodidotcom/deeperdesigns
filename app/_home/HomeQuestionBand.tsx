@@ -38,7 +38,7 @@ const QUESTIONS: { slug: string; label: string }[] = [
 
 export default function HomeQuestionBand() {
   return (
-    <section style={{ padding: "var(--section-py) 0" }} aria-label="Start here">
+    <section style={{ padding: "var(--section-py) 0" }} aria-label="Pick your question">
       <div className="container">
         <p
           className="mono"
@@ -50,7 +50,7 @@ export default function HomeQuestionBand() {
             margin: "0 0 20px",
           }}
         >
-          Start here
+          Pick your question
         </p>
 
         <h2 className="sd-rise"
@@ -75,7 +75,7 @@ export default function HomeQuestionBand() {
             textWrap: "pretty",
           }}
         >
-          Most owners are not short of opportunities. They are too busy running
+          A lot of owners are not short of opportunities. They are too busy running
           the business to chase them. Start with the question. We find what is
           underneath it.
         </p>

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { WHATSAPP_HREF } from "@/lib/contact";
 import { trackUaeCTAClick } from "@/lib/meta-events";
+import { AUDIT_CTA } from "@/lib/offer";
 
-// v39: the UAE home's calls to action. WhatsApp stays on the India
-// number, the only one with a WhatsApp account (lib/contact.ts).
+// v39: the UAE home's calls to action.
+// v53: for a UAE visitor the WhatsApp link opens the +971 number
+// (components/RegionWhatsApp.tsx).
 // v47.1: the Call button is gone; no Call CTA on any page (Anish,
 // 2 Dec 2026).
-export function AuditButton({ label = "Book your free AI audit" }: { label?: string }) {
+export function AuditButton({ label = AUDIT_CTA }: { label?: string }) {
   return (
     <Link href="/audit?region=ae" className="btn-whatsapp" onClick={() => trackUaeCTAClick("audit")}>
       {label}

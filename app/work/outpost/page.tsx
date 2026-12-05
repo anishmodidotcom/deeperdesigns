@@ -334,7 +334,7 @@ export default function OutpostPage() {
               Start free
             </a>
             <Link
-              href="/start-your-study"
+              href="/audit"
               className="btn-whatsapp"
               style={{ padding: "15px 28px" }}
             >

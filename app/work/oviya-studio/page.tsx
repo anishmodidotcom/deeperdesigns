@@ -270,7 +270,7 @@ export default function OviyaStudioPage() {
               Try Oviya Studio
             </a>
             <Link
-              href="/start-your-study"
+              href="/audit"
               className="btn-whatsapp"
               style={{ padding: "15px 28px" }}
             >

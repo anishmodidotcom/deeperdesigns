@@ -52,6 +52,10 @@ type EventName =
   // v39: a call to action on the UAE home (deeperdesigns.studio). Custom;
   // never fires Lead.
   | "UaeCTAClick"
+  // v52: a call to action on the India home or the paid pilot section.
+  // Custom; never fires Lead.
+  | "HomeCTAClick"
+  | "CTAClick"
   // v29: Preflight. PreflightView is custom and fires once on page load.
   // Purchase is standard: the fulfilment routine fires it server-side
   // first, and the thank-you page echoes it with the same event_id (the
@@ -511,6 +515,15 @@ export function trackLabAuditCTAClick(system: string, cta: "audit" | "whatsapp")
 
 export function trackUaeCTAClick(cta: "audit" | "whatsapp" | "lab"): void {
   trackEvent("UaeCTAClick", { cta, source: "uae" });
+}
+
+// v52: the India home's calls to action, and the paid pilot's. source says
+// where the click happened: "home-in", "pilot" or "audit-page".
+export function trackHomeCTAClick(
+  cta: "audit" | "whatsapp" | "pilot" | "lab",
+  source: "home-in" | "pilot" | "audit-page" = "home-in",
+): void {
+  trackEvent("HomeCTAClick", { cta, source });
 }
 
 // ---------- v29: Preflight ----------

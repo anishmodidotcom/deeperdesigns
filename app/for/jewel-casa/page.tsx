@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the Jewel Saathi photo search demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the Jewel Saathi photo search demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -190,7 +190,7 @@ export default function JewelCasaDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
             We would start with photo match on your best-selling designs inside Jewel Saathi, then add WhatsApp replies
             and model shots on the same catalogue.

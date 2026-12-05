@@ -63,6 +63,10 @@ const ALLOWED_EVENTS = new Set([
   "LabAuditCTAClick",
   // v39: UAE home.
   "UaeCTAClick",
+  // v53: the site-wide floor under every way in (components/RegionWhatsApp.tsx).
+  "CTAClick",
+  // v52: India home and the paid pilot.
+  "HomeCTAClick",
   // v29: Preflight. Purchase is a standard event and is fired server-side
   // first by the fulfilment routine, then echoed by the browser on the
   // thank-you page under the same event_id so Meta deduplicates.

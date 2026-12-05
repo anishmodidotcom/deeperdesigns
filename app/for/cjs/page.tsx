@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the CJS demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the CJS demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -222,7 +222,7 @@ export default function CjsDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
             We would start with your ten most-imported products and a year of what you actually paid for them, then
             add enquiries and stock once the buy signal has earned its place.

@@ -358,7 +358,7 @@ export const INDUSTRIES: Industry[] = [
     cta: {
       headline:
         "Not sure where your money leaks? {serif}That is what the call is for.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your brand actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need. That is our job.",
+      body: "A proper working session, no deck. Show us how your brand actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need. That is our job.",
       pillsIntro:
         "A few of the things we have built for D2C brands. Pick what fits, or let us point you.",
       chips: [
@@ -625,7 +625,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure which fixes your worst week? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your desk actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your desk actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for brokers and developers. Pick what fits, or let us point you.",
       chips: [
@@ -882,7 +882,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your institute leaks? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your institute actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your institute actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for institutes. Pick what fits, or let us point you.",
       chips: [
@@ -1141,7 +1141,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your clinic leaks? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your clinic actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your clinic actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for clinics. Pick what fits, or let us point you.",
       chips: [
@@ -1401,7 +1401,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your margin goes? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your outlet actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your outlet actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for restaurants. Pick what fits, or let us point you.",
       chips: [
@@ -1660,7 +1660,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your counter leaks? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your store actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your store actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for jewellers. Pick what fits, or let us point you.",
       chips: [
@@ -1919,7 +1919,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your orders leak? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your sales floor actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your sales floor actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for manufacturers and distributors. Pick what fits, or let us point you.",
       chips: [
@@ -2179,7 +2179,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where to start? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us your collection and how you sell it, and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us your collection and how you sell it, and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for fashion brands. Pick what fits, or let us point you.",
       chips: [
@@ -2435,7 +2435,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your week goes? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your practice actually runs a month and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your practice actually runs a month and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for professional-services firms. Pick what fits, or let us point you.",
       chips: [
@@ -2690,7 +2690,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your chairs sit empty? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your salon actually runs a day and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your salon actually runs a day and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for salons and studios. Pick what fits, or let us point you.",
       chips: [
@@ -2946,7 +2946,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your fleet leaks? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your fleet actually runs a day and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your fleet actually runs a day and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for transporters and fleets. Pick what fits, or let us point you.",
       chips: [
@@ -3201,7 +3201,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your dealership leaks? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your showroom and service bay actually run and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your showroom and service bay actually run and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for dealers and service centres. Pick what fits, or let us point you.",
       chips: [
@@ -3457,7 +3457,7 @@ export const INDUSTRIES: Industry[] = [
 
     cta: {
       headline: "Not sure where your bookings leak? {serif}That is the call.{/serif}",
-      body: "Thirty minutes, no deck. Show us how your property actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
+      body: "A proper working session, no deck. Show us how your property actually runs and we will tell you which of these fits, or whether something else does. You do not have to know what you need.",
       pillsIntro:
         "A few of the things we have built for properties. Pick what fits, or let us point you.",
       chips: [

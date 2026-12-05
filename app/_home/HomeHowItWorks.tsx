@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { renderSerif } from "@/components/industry/text";
+import { RETURN_LINE } from "@/lib/offer";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -34,7 +35,7 @@ const POINTS = [
   {
     icon: <IconCalculator />,
     lead: "The economics decide the build",
-    body: "Every quote shows how the system pays you back: lower costs, better margins or more revenue.",
+    body: RETURN_LINE,
   },
   {
     icon: <IconFlask />,

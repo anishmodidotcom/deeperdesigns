@@ -9,6 +9,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import RegionWhatsApp from "@/components/RegionWhatsApp";
 import ShowcaseNavigator from "@/components/ShowcaseNavigator";
 import MetaPixel from "@/components/MetaPixel";
 import MetaPageViewOnRouteChange from "@/components/MetaPageViewOnRouteChange";
@@ -51,10 +52,10 @@ export const metadata: Metadata = {
   // into tap-to-call links on its own.
   formatDetection: { telephone: false },
   title: "Deeper Designs",
-  description: "An India-first studio building custom digital tools and operational systems for ambitious businesses.",
+  description: "A studio in Delhi and Dubai that builds AI agents and systems around how your business already runs. Fixed price, owned by you.",
   openGraph: {
     title: "Deeper Designs",
-    description: "An India-first studio building custom digital tools and operational systems for ambitious businesses.",
+    description: "A studio in Delhi and Dubai that builds AI agents and systems around how your business already runs. Fixed price, owned by you.",
     url: "https://www.deeperdesigns.in/",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Deeper Designs · Custom tools, built around how your business actually works." }],
@@ -62,8 +63,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deeper Designs · Custom tools for Indian businesses",
-    description: "Custom digital tools and operational systems for ambitious Indian businesses.",
+    // v52: this is the fallback every page without its own twitter block
+    // inherits, so it names no market. It was "Custom tools for Indian
+    // businesses", which is what /uae and /preflight/free were showing.
+    title: "Deeper Designs · AI agents and systems, built around your business",
+    description: "One system built around how your business runs, with AI agents that do the work. Fixed price, owned by you.",
     images: ["/brand/og-deeperdesigns.png"],
   },
   // v30.2: the DD monogram from brand/v1 replaces the set that had been
@@ -161,6 +165,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <WhatsAppButton />
                 <ShowcaseNavigator />
               </SiteChrome>
+              {/* v53: on every route, Preflight included: the UAE WhatsApp
+                  number and the click events under every way in. */}
+              <RegionWhatsApp />
             </ShowcaseRouteProvider>
           </MotionConfig>
           {/* v18: Organization JSON-LD lives in the head for every route. */}

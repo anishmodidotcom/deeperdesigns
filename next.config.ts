@@ -123,6 +123,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/teardown", destination: "/audit", permanent: true },
+      // v53 (Anish, 5 Dec 2026): one form page. The older "study" form goes
+      // to the audit everywhere; its ?from= label travels with it.
+      { source: "/start-your-study", destination: "/audit", permanent: true },
+      // The process is now the four-step ladder on Services.
+      { source: "/process", destination: "/services#how-we-work", permanent: true },
       // v40: once deeperdesigns.studio is live, /uae on the India host
       // goes to its one home, the .studio root.
       ...(UAE_DOMAIN_LIVE

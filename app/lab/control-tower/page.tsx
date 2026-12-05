@@ -89,7 +89,7 @@ export default async function ControlTowerPage({ searchParams }: { searchParams:
         <LabCTA
           system={SYSTEM.slug}
           heading="Already running AI tools? Put them on one screen first."
-          body="The free audit is a thirty-minute call. You tell us which tools and agents your team already uses, we tell you what each can reach today and which rules we would put around them first."
+          body="The free AI strategy audit is a proper working session. You tell us which tools and agents your team already uses, we tell you what each can reach today and which rules we would put around them first."
         />
       </div>
     </main>

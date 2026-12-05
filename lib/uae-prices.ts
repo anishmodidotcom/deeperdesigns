@@ -1,3 +1,10 @@
+// v53 (Anish, 5 Dec 2026): SUPERSEDED for the site. The final offers and
+// prices are in lib/offer.ts: a paid pilot at AED 1,500 credited against
+// the build, builds from AED 9,500 per agent, and support from AED 1,500
+// a month. The "Working prototype" tier below is that pilot and is no
+// longer a separate price. Nothing on the site reads the lists below now,
+// except UAE_QUOTE_LINE.
+
 // v40: the UAE price list, in dirhams, as two options for Anish (30 Nov
 // 2026). He wants to sit at 30 to 50% of Dubai industry rates and found
 // the v39 list (option A) high, so option B is a leaner list at about 25
@@ -34,7 +41,7 @@ export type UaePrice = {
 
 const LIST: Record<"A" | "B", UaePrice[]> = {
   A: [
-    { id: "audit", name: "Free AI audit", price: "Free", body: "Thirty minutes. You tell us what you want to improve; we tell you which number to move first and what it would take." },
+    { id: "audit", name: "Free AI strategy audit", price: "Free", body: "A proper working session. You tell us what you want to improve; we tell you which number to move first and what it would take." },
     { id: "prototype", name: "Working prototype", price: "AED 4,500", body: "One agent or workflow, working on your own data, in as little as seven days." },
     { id: "single", name: "Single system", price: "AED 12,000 to 30,000", body: "One agent or workflow in production, connected to the tools you already run." },
     { id: "connected", name: "Connected system", price: "AED 30,000 to 90,000", body: "Several agents and tools working together, with approvals and an owner's view." },
@@ -44,7 +51,7 @@ const LIST: Record<"A" | "B", UaePrice[]> = {
     { id: "improve", name: "Continuous improvement", price: "From AED 3,500 a month", body: "We review the numbers with you, decide the next change, and build it." },
   ],
   B: [
-    { id: "audit", name: "Free AI audit", price: "Free", body: "Thirty minutes. You tell us what you want to improve; we tell you which number to move first and what it would take." },
+    { id: "audit", name: "Free AI strategy audit", price: "Free", body: "A proper working session. You tell us what you want to improve; we tell you which number to move first and what it would take." },
     { id: "prototype", name: "Working prototype", price: "AED 3,000", body: "One agent or workflow, working on your own data, in as little as seven days." },
     { id: "single", name: "Single system", price: "AED 9,500 to 25,000", body: "One agent or workflow in production, connected to the tools you already run." },
     { id: "connected", name: "Connected system", price: "AED 24,000 to 70,000", body: "Several agents and tools working together, with approvals and an owner's view." },
@@ -86,7 +93,7 @@ export const UAE_SITE_PRICES: UaePrice[] = ["prototype", "single", "einvoice"].m
 // Anish's philosophy (2 Dec 2026): payback is shown in every quote, not
 // promised. This line sits under the three typical ranges.
 export const UAE_QUOTE_LINE =
-  "Every quote shows how the system pays you back: lower costs, better margins or more revenue. The free AI audit gives you the first number.";
+  "Every quote shows where the return comes from: lower costs, better margins or more revenue. The free AI strategy audit gives you the first number.";
 
 /** The custom system card on /uae (Anish, 2 Dec 2026: show the typical
  *  range). Same rule as above, from the Connected system list price

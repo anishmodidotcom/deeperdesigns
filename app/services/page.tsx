@@ -1,11 +1,27 @@
+import PilotSection from "@/components/home/PilotSection";
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
-import { SYSTEM_EXAMPLE_AE, SYSTEM_EXAMPLE_IN, SYSTEM_LINE } from "@/lib/offer";
-import { UAE_SYSTEM_RANGE } from "@/lib/uae-prices";
+import {
+  AUDIT_CTA,
+  AUDIT_PLAN_LINE,
+  BUILD_FROM_AE,
+  BUILD_FROM_IN,
+  CARE_FROM_AE,
+  CARE_FROM_IN,
+  PILOT_CREDIT,
+  PILOT_DAYS,
+  PILOT_PRICE_AE,
+  PILOT_PRICE_IN,
+  REFUND_LINE,
+  RETURN_LINE,
+  SYSTEM_EXAMPLE_AE,
+  SYSTEM_EXAMPLE_IN,
+  SYSTEM_LINE,
+} from "@/lib/offer";
 import { ByRegion } from "@/components/Region";
 
 export const metadata: Metadata = {
@@ -31,7 +47,9 @@ export const metadata: Metadata = {
 // v25.5: priceFrom carries the machine-readable number for the JSON-LD
 // Offer. schema.org price must be a number, and the human label is not.
 //
-// Price decision (Anish, 2 Dec 2026): each tier shows a "Typical range".
+// v53 (Anish, 5 Dec 2026): the tiers no longer carry ranges. The prices
+// are the ladder's: a paid pilot, then a build "from" price.
+// Before: each tier showed a "Typical range".
 // The bottom sits about 30% under our lowest real quote for that tier
 // (From ₹25,000, ₹1L, ₹3L, ₹10L), so owners with raw ideas are not scared
 // off; real quotes go up from there, never down. The top is the tier's
@@ -41,66 +59,99 @@ export const metadata: Metadata = {
 // single tool = the working prototype range, custom build = the single
 // system range, custom system = the /uae system card range, operational
 // redesign = 30% under its AED 40,000 list price, as for every range.
+// v53: the ladder. Prices are Anish's final set (5 Dec 2026).
+const LADDER = [
+  { name: "AI strategy audit", priceIn: "Free", priceAe: "Free", body: AUDIT_PLAN_LINE },
+  {
+    name: "Paid pilot",
+    priceIn: `${PILOT_PRICE_IN}, ${PILOT_CREDIT}`,
+    priceAe: `${PILOT_PRICE_AE}, ${PILOT_CREDIT}`,
+    body: `One agent on one task, on your own accounts, working in ${PILOT_DAYS}, with one number we measure.`,
+  },
+  {
+    name: "Build",
+    priceIn: BUILD_FROM_IN,
+    priceAe: BUILD_FROM_AE,
+    body: "The system itself, at a fixed price agreed before we start. Built around how you work and connected to the tools you already run.",
+  },
+  {
+    name: "Keep it running",
+    priceIn: CARE_FROM_IN,
+    priceAe: CARE_FROM_AE,
+    body: "Support, maintenance, updates, fixes and team training, month by month, if you want it. If you would rather run it yourselves, we hand it over.",
+  },
+];
+
 const TIERS: {
   name: string;
-  price: string;
-  priceAe: string;
-  priceFrom: number;
-  priceTo?: number;
+  // The /audit?q= prefill for this tier's button (LeadForm AUDIT_QUESTIONS).
+  slug: string;
   body: string;
   examples: string[];
+  // v52.2 (review, 4 Dec 2026): a UAE visitor sees UAE examples beside the
+  // dirham range, not GST quotes, challans and beat plans.
+  examplesAe: string[];
 }[] = [
   {
     name: "Single tool",
-    price: "₹17,500 to ₹1L",
-    priceAe: "AED 2,000 to 3,000",
-    priceFrom: 17500,
-    priceTo: 100000,
-    body: "A quiz. A calculator. A small dashboard. One focused tool that quietly removes a daily headache.",
+    slug: "tier-tool",
+    body: "One agent or one tool that takes a single daily job off your plate: the reminders, the replies, or the day's numbers on one screen.",
     examples: [
       "A collections reminder system that chases every unpaid invoice on WhatsApp with the payment link included.",
       "A WhatsApp assistant that answers enquiries and books appointments while you sleep.",
       "An owner dashboard that pulls the day's revenue, orders and outstanding into one screen.",
     ],
+    examplesAe: [
+      "A collections reminder that chases each unpaid invoice on WhatsApp, with the payment link included.",
+      "A WhatsApp assistant that answers property or clinic enquiries after hours and books the viewing or the appointment.",
+      "An owner dashboard that puts the day's revenue, orders and outstanding on one screen, in dirhams.",
+    ],
   },
   {
     name: "Custom build",
-    price: "₹70,000 to ₹3L",
-    priceAe: "AED 6,500 to 25,000",
-    priceFrom: 70000,
-    priceTo: 300000,
-    body: "Configurators, AI tools, brand sites built to convert. The kind of work that turns visitors into buyers.",
+    slug: "tier-build",
+    body: "One workflow built end to end around how you work, from the first input to the approved output, connected to the tools you already run.",
     examples: [
       "A quotation engine for a manufacturer: specification in, branded GST quote out in minutes, with approvals.",
       "A dealer ordering portal where your buyers see their own rates and credit limit and place orders themselves.",
       "A job-work tracker for material sent out and returned, with challans and conversion charges reconciled.",
+    ],
+    examplesAe: [
+      "A quotation engine for a trading company: specification in, branded VAT quote out, with approvals.",
+      "A buyer portal where your customers see their own rates and credit limit and place orders themselves.",
+      "A viewing and document tracker for a brokerage: each lead, each viewing and each missing document in one place.",
     ],
   },
   {
     // Anish, 2 Dec 2026: custom systems are their own offer (was
     // "Multi-tool system"; same range and examples).
     name: "Custom system",
-    price: "₹2.1L to ₹10L",
-    priceAe: UAE_SYSTEM_RANGE,
-    priceFrom: 210000,
-    priceTo: 1000000,
+    slug: "tier-system",
     body: SYSTEM_LINE,
     examples: [
       "A distributor's order-to-cash: retailer ordering portal, dispatch tracking, scheme reconciliation and an owner dashboard, connected to the accounts.",
       "An exporter's document engine: shipping documents generated from data entered once, with obligation dates tracked.",
       "A field sales system with offline order booking, beat plans and a live view of what the team did today.",
     ],
+    examplesAe: [
+      "A trading company's order-to-cash: buyer ordering portal, delivery tracking, collections and an owner dashboard, connected to the accounts.",
+      "An importer's document engine: shipping and customs documents generated from data entered once, with deadlines tracked.",
+      "A brokerage's lead system: portal enquiries answered, viewings booked, documents chased, and a live view of what the team did today.",
+    ],
   },
   {
     name: "Operational redesign",
-    price: "₹7L+",
-    priceAe: "AED 28,000+",
-    priceFrom: 700000,
-    body: "The operating system for a business. Brand, site, internal tools, customer tools, the works.",
+    slug: "tier-redesign",
+    body: "The systems a whole business runs on, rebuilt around how it actually works, from the first enquiry to the money in the bank.",
     examples: [
       "A manufacturer's enquiry-to-invoice: lead filter, quotation, production job cards, job-work challans, dispatch and collections, with the owner's numbers on one screen.",
       "A distributor's full stack: retailer ordering, secondary sales visibility, scheme reconciliation, collections and dispatch, connected to the accounts.",
       "A packaging unit's estimation-to-dispatch: per-job costing by material and wastage, a die library, scheduling and invoicing.",
+    ],
+    examplesAe: [
+      "A trading group's enquiry-to-invoice: lead filter, quotation, purchase orders, delivery and collections, with the owner's numbers on one screen and invoice data ready for e-invoicing.",
+      "A clinic group's front desk to accounts: bookings, reminders, follow-ups, billing and collections across branches, connected to the accounts.",
+      "A logistics company's job-to-invoice: job costing, scheduling, proof of delivery and invoicing in one system.",
     ],
   },
 ];
@@ -126,16 +177,6 @@ const SERVICES_LD = {
       areaServed: ["IN", "AE"],
       // v25.5: a numeric lowPrice in a PriceSpecification, since these are
       // "from" figures and open-ended bands, not a single fixed price.
-      offers: {
-        "@type": "Offer",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "INR",
-          minPrice: t.priceFrom,
-          ...(t.priceTo ? { maxPrice: t.priceTo } : {}),
-          valueAddedTaxIncluded: false,
-        },
-      },
     },
   })),
 };
@@ -154,9 +195,45 @@ export default function Services() {
             What we build, and what it costs.
           </h1>
           <p style={{ fontSize: "21px", color: "var(--fg-muted)", lineHeight: 1.6 }}>
-            Priced like a tool, not a procurement project. No retainers, no subscriptions, no surprise invoices.
+            Start free, prove it on one task, then build. Each price is agreed in writing before any work starts.
           </p>
         </div>
+      </section>
+
+      {/* v53 (Anish, 5 Dec 2026): the final offers, one ladder of four
+          steps, with the prices. This is also how we work, so /process
+          now lands here. */}
+      <section id="how-we-work" style={{ padding: "0 0 var(--section-py)", scrollMarginTop: 80 }}>
+        <div className="container">
+          <h2 style={{ fontSize: "var(--fs-h2)", fontWeight: 500, lineHeight: 1.1, margin: "0 0 28px" }}>
+            How it works, and what each step costs.
+          </h2>
+          <ol className="svc-ladder">
+            {LADDER.map((l, i) => (
+              <li key={l.name} className="dd-tile dd-glass">
+                <p className="dd-label-sm" style={{ margin: "0 0 10px" }}>{`Step ${i + 1}`}</p>
+                <h3>{l.name}</h3>
+                <p className="svc-price">
+                  <ByRegion india={l.priceIn} uae={l.priceAe} />
+                </p>
+                <p className="svc-body">{l.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p style={{ fontSize: "17px", lineHeight: 1.6, color: "var(--fg)", margin: "28px 0 0", maxWidth: 760 }}>
+            {REFUND_LINE} Whatever we build sits on your accounts and is yours to keep, and we train your team to run
+            it.
+          </p>
+        </div>
+        <style>{`
+          .svc-ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+          .svc-ladder li { padding: 28px 24px; }
+          .svc-ladder h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; }
+          .svc-price { font-size: 20px; font-weight: 600; color: var(--lime); margin: 0 0 14px; line-height: 1.25; }
+          .svc-body { font-size: 15px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
+          @media (max-width: 1023px) { .svc-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+          @media (max-width: 599px) { .svc-ladder { grid-template-columns: 1fr; } }
+        `}</style>
       </section>
 
       {/* Anish, 2 Dec 2026 (B3): custom systems as their own offer, in his
@@ -193,6 +270,9 @@ export default function Services() {
         `}</style>
       </section>
 
+      {/* v52: the paid pilot, the first paid step, before the ranges. */}
+      <PilotSection />
+
       <section style={{ padding: "var(--section-py) 0", background: "var(--bg-elev)" }}>
         <div className="container">
           {/* v35 part 3.1: what the price ladder is an alternative to,
@@ -208,7 +288,7 @@ export default function Services() {
                 textWrap: "pretty",
               }}
             >
-              Most businesses run on five to ten subscriptions that each almost
+              A lot of businesses run on a handful of subscriptions that each almost
               fit. CRM, ERP, HRMS, inventory, invoicing, project management,
               support. We take the ones that matter and build one system shaped
               to how the business actually runs, connected to anything that
@@ -224,12 +304,12 @@ export default function Services() {
                 margin: "0 0 40px",
               }}
             >
-              One price, agreed in writing before we start. Every quote shows how the system pays you back: lower costs, better margins or more revenue.
+              One price, agreed in writing before we start. {RETURN_LINE}
             </p>
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
             <AnishNote
-              text="The typical ranges below are where most builds land. We custom-quote after a 15-minute call. No proposals, no decks. Just a conversation and a number."
+              text="These are the four sizes a build usually takes. We quote after a proper working session: one fixed price, in writing."
               align="left"
               variant="margin"
             />
@@ -238,10 +318,6 @@ export default function Services() {
             {TIERS.map(t => (
               <div key={t.name} style={{ background: "var(--bg)", padding: "48px 32px" }}>
                 <h3 style={{ fontSize: "var(--fs-h3)", fontWeight: 500, marginBottom: "12px" }}>{t.name}</h3>
-                <p className="dd-label-sm" style={{ margin: "0 0 6px" }}>Typical range</p>
-                <p style={{ fontSize: "28px", color: "var(--accent)", marginBottom: "24px", fontWeight: 500 }}>
-                  <ByRegion india={t.price} uae={t.priceAe} />
-                </p>
                 <p style={{ fontSize: "15px", color: "var(--fg-muted)", lineHeight: 1.6 }}>{t.body}</p>
                 <p style={{
                   fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
@@ -256,23 +332,25 @@ export default function Services() {
                 }}>
                   Examples
                 </p>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {t.examples.map(ex => (
-                    <li
-                      key={ex}
-                      style={{
-                        fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
-                        fontSize: "14px",
-                        color: "var(--dd-text-mid)",
-                        lineHeight: 1.6,
-                        marginBottom: "4px",
-                      }}
-                    >
-                      ·&nbsp;{ex}
-                    </li>
-                  ))}
-                </ul>
-                <TrackedTierCTA tierName={t.name} tierPriceBand={t.price} />
+                {([["r-in", t.examples], ["r-ae", t.examplesAe]] as const).map(([cls, list]) => (
+                  <ul key={cls} className={cls} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                    {list.map(ex => (
+                      <li
+                        key={ex}
+                        style={{
+                          fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
+                          fontSize: "14px",
+                          color: "var(--dd-text-mid)",
+                          lineHeight: 1.6,
+                          marginBottom: "4px",
+                        }}
+                      >
+                        ·&nbsp;{ex}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+                <TrackedTierCTA tierName={t.name} tierPriceBand={BUILD_FROM_IN} tierSlug={t.slug} />
               </div>
             ))}
           </div>
@@ -285,11 +363,10 @@ export default function Services() {
             What could you build next?
           </h2>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/#gallery" className="btn-outline">Let us explore ideas</a>
-            {/* v25.5: internal navigation to the form, not a WhatsApp
-                click. It used to be wrapped in TrackedWhatsAppLink, which
-                would emit a WhatsApp event for a page navigation. */}
-            <Link href="/start-your-study" className="btn-whatsapp">Talk to us</Link>
+            {/* v52: /#gallery was retired in v37 and went nowhere; the Systems
+                Lab is where ideas can be tried. The next step is the audit. */}
+            <Link href="/lab" className="btn-outline">Try a working system</Link>
+            <Link href="/audit" className="btn-whatsapp">{AUDIT_CTA}</Link>
           </div>
         </div>
       </section>

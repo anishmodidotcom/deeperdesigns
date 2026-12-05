@@ -63,7 +63,7 @@ const DONE: Record<
   },
   audit: {
     heading: "We are on it.",
-    body: "We will read this and come back to you within a working day to set up the conversation. If you want to talk sooner, message us on WhatsApp.",
+    body: "We will read this and come back to you within a working day to set up the working session. If you want to reach us sooner, message us on WhatsApp.",
     whatsapp: true,
   },
   partner: {
@@ -101,6 +101,15 @@ export const AUDIT_QUESTIONS: Record<string, string> = {
   customers: "How do I reach and keep more customers?",
   visibility: "What is actually happening in my business?",
   new: "What could we do that we could not before?",
+  // v52: from the paid pilot section on /services.
+  pilot: "I want to start with the paid pilot.",
+  // v52.2: from the four tier buttons on /services and the Preflight
+  // service tier, which used to go to /start-your-study.
+  "tier-tool": "I am interested in a single tool.",
+  "tier-build": "I am interested in a custom build.",
+  "tier-system": "I am interested in a custom system.",
+  "tier-redesign": "I am interested in an operational redesign.",
+  preflight: "I would like you to run Preflight on my product.",
 };
 
 function questionFromQuery(): string {
@@ -530,11 +539,18 @@ export default function LeadForm({
               transition: "filter var(--dur-fast) var(--ease-out)",
             }}
           >
+            {/* v52.2 (review, 4 Dec 2026): the audit button names what the
+                visitor is asking for; the code is explained underneath
+                and on the next screen. */}
             {sending
-              ? "Sending the code..."
+              ? variant === "audit"
+                ? "Sending..."
+                : "Sending the code..."
               : isCommunity
                 ? "Send me the code"
-                : "Send me the confirmation code"}
+                : variant === "audit"
+                  ? "Request my audit"
+                  : "Send me the confirmation code"}
           </button>
 
           {/* v43: the one-line privacy note. The details are saved the
@@ -548,7 +564,9 @@ export default function LeadForm({
               textAlign: "center",
             }}
           >
-            Saved when you ask for the code, so we can still reach you.{" "}
+            {variant === "audit"
+              ? "Next, we email you a 6-digit code to confirm the address is yours. Your details are saved when you ask, so we can still reach you."
+              : "Saved when you ask for the code, so we can still reach you."}{" "}
             <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>
               Privacy policy
             </a>
@@ -573,7 +591,9 @@ export default function LeadForm({
           >
             We sent a 6-digit code to{" "}
             <span style={{ color: "var(--fg)" }}>{fields.email.trim()}</span>.
-            Enter it below.
+            {variant === "audit"
+              ? " It confirms the address is yours, so the plan reaches you. Enter it below to finish your request."
+              : " Enter it below."}
           </p>
 
           <input

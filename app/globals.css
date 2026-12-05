@@ -420,9 +420,12 @@ h1, h2 { text-wrap: balance; }
 .dd-wm .L { direction: rtl; }
 .dd-wm .a { animation: dd-wa var(--dur-wordmark) var(--ease-wordmark) infinite; }
 .dd-wm .b { animation: dd-wb var(--dur-wordmark) var(--ease-wordmark) infinite; }
-@keyframes dd-sl { 0%, 8%, 50%, 58% { transform: scaleY(1.25) skewX(-6deg); } 12%, 46%, 62%, 96% { transform: none; } }
-@keyframes dd-wa { 0% { max-width: 0; opacity: 0; } 10%, 42% { max-width: 8ch; opacity: 1; } 52%, 100% { max-width: 0; opacity: 0; } }
-@keyframes dd-wb { 0%, 52% { max-width: 0; opacity: 0; } 62%, 92% { max-width: 8ch; opacity: 1; } 100% { max-width: 0; opacity: 0; } }
+/* v52.2 (review, 4 Dec 2026): the loop used to start folded, so a fresh
+   page showed only the slash for its first second. It now starts on the
+   full deeper/designs and holds it for 3.2s before the first fold. */
+@keyframes dd-sl { 0%, 36%, 52%, 86%, 100% { transform: none; } 40%, 48%, 90%, 96% { transform: scaleY(1.25) skewX(-6deg); } }
+@keyframes dd-wa { 0%, 32% { max-width: 8ch; opacity: 1; } 42%, 90% { max-width: 0; opacity: 0; } 100% { max-width: 8ch; opacity: 1; } }
+@keyframes dd-wb { 0%, 42% { max-width: 0; opacity: 0; } 52%, 82% { max-width: 8ch; opacity: 1; } 92%, 100% { max-width: 0; opacity: 0; } }
 /* Still versions: deeper/designs (default still) or dd/studio */
 .dd-wm.is-still .s, .dd-wm.is-studio .s { animation: none; }
 .dd-wm.is-still .a, .dd-wm.is-studio .b { animation: none; max-width: none; opacity: 1; }

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent(
-  "Hi Anish, I went through the Gopal's 56 demo. Can we find thirty minutes?",
+  "Hi Anish, I went through the Gopal's 56 demo. Let's set up a working session.",
 )}`;
 const BOOKING = "https://calendly.com/modianish";
 
@@ -215,7 +215,7 @@ export default function GopalsDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">Thirty minutes to walk you through it.</h2>
+          <h2 className="sk-h2">A proper working session.</h2>
           <p className="sk-body">
             We would start with the franchise pipeline, connected to the forms and WhatsApp numbers enquiries already
             arrive on, then add the outlet view.

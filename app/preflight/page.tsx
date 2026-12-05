@@ -24,18 +24,15 @@ import {
   IconFloor,
   IconGuide,
   IconKey,
-  IconLabel,
   IconLayers,
   IconMobile,
   IconNoProof,
   IconNoRecovery,
   IconPasteProtocol,
-  IconPatch,
   IconRefresh,
   IconReport,
   IconRollback,
   IconShield,
-  IconShieldBolt,
   IconSilentAlarm,
   IconStack,
   IconTarget,
@@ -43,7 +40,9 @@ import {
   IconTick,
   IconVerdict,
   IconWrench,
+  IconShieldBolt,
 } from "./_components/Icons";
+import { SRC_CVE_48757, SRC_VERACODE } from "@/lib/research";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { priceLabel } from "@/lib/preflight";
 import { PRODUCTS } from "@/lib/products";
@@ -144,13 +143,29 @@ function IconSlot({
 
 /* ---------- content ---------- */
 
+// v52.3 (OS Brain, 4 Dec 2026): the two sourced figures are back, in the
+// wording of research base section 5C and no other. The first is a share
+// of test cases, so it never reads as "45% of AI-generated code".
+function Src({ source }: { source: { label: string; href: string } }) {
+  return (
+    <a
+      href={source.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ color: "#8A8A8A", textDecoration: "underline", textUnderlineOffset: 3 }}
+    >
+      ({source.label})
+    </a>
+  );
+}
+
 const WHY_POINTS = [
   {
     icon: <IconShieldBolt />,
     text: (
       <>
-        Roughly 45% of AI-generated code carries an OWASP Top 10 vulnerability.{" "}
-        <span style={{ color: "#6B6B6B" }}>(Veracode, 2025)</span>
+        In 45% of test cases, across 80 coding tasks and more than 100 models, AI-written code had an OWASP Top 10
+        vulnerability. <Src source={SRC_VERACODE} />
       </>
     ),
   },
@@ -158,9 +173,8 @@ const WHY_POINTS = [
     icon: <IconDatabaseLeak />,
     text: (
       <>
-        170 apps built on one AI builder leaked user data through a security
-        policy that existed but did not restrict anything.{" "}
-        <span style={{ color: "#6B6B6B" }}>(CVE-2025-48757)</span>
+        303 endpoints across 170 projects built on one AI app builder lacked proper row-level security and exposed
+        user data. <Src source={SRC_CVE_48757} />
       </>
     ),
   },
@@ -178,10 +192,8 @@ const WHY_POINTS = [
 // section 01. Unnumbered, like the service tier, so the approved eyebrow
 // numbering on every section below it stays where it is.
 const WHATS_NEW = [
-  {
-    icon: <IconPatch />,
-    text: "Two critical Next.js RCEs patched on 25 August. Preflight now gates on the patched line: 15.5.24 and 16.3.3.",
-  },
+  // v52.2 (review, 4 Dec 2026): the Next.js patch line and the EU AI Act
+  // Article 50 line are off the preview until OS Brain opens their sources.
   {
     icon: <IconBranch />,
     text: "Firebase, Convex, PocketBase, Neon and builder defaults. A new conditional layer for products not built on Supabase.",
@@ -193,10 +205,6 @@ const WHATS_NEW = [
   {
     icon: <IconRollback />,
     text: "Deployment safety. A seventh Resilience layer with a new launch blocker: no way back means no launch.",
-  },
-  {
-    icon: <IconLabel />,
-    text: "EU AI Act Article 50 is in force. Labelling and provenance duties are now a launch item for any product EU users can reach.",
   },
   {
     icon: <IconSilentAlarm />,
@@ -399,8 +407,11 @@ const KIT_POINTS = [
   },
   {
     icon: <IconChecklist />,
+    // v52.3: counted against 02-CHECKLISTS.md in package v2.0: 104 items.
+    // The pack's own start page calls them four checklists; the file ends
+    // with a short monthly check, named here as the addition it is.
     lead: "Four checklists, 104 items.",
-    rest: " Pre-run inputs, the master launch-blocker list, silent-failure controls, re-cert triggers, and a fifteen-minute monthly check.",
+    rest: " Pre-run inputs, the master launch-blocker list, silent-failure controls and re-cert triggers, with a monthly check at the end.",
   },
   {
     icon: <IconReport />,
@@ -429,7 +440,7 @@ const STEPS = [
     number: "01",
     icon: <IconTerminal />,
     title: "Open your coding agent with your repo.",
-    text: "Claude Code, Cowork, Cursor agent, Codex, or any agent that can read your repo and reach your live URL.",
+    text: "Claude Code, Cursor agent, Codex, or any agent that can read your repo and reach your live URL.",
     logo: true,
   },
   {
@@ -463,7 +474,6 @@ const NOT_FIT = [
   "You only have a chat window and no repo access. The protocols need to run probes.",
   "You want someone to run the audit for you. That is a service, and we offer it separately.",
   "You have a security team or you sell security. Preflight is a floor for people who have neither.",
-  "You want someone to run the audit for you. Talk to us instead.",
 ];
 
 // v30.1: the service tier. Some teams have exactly the surface Preflight
@@ -502,7 +512,7 @@ const PASS_POINTS = [
 const STUDIO_POINTS = [
   {
     icon: <IconBuilding />,
-    text: "Deeper Designs is a build studio working from Delhi and Dubai. We build custom software and AI systems for Indian businesses, shaped to how each one already works.",
+    text: "Deeper Designs is a build studio working from Delhi and Dubai. We build custom software and AI systems for owner-led businesses in India and the UAE, shaped to how each one already works.",
   },
   {
     icon: <IconLayers />,
@@ -557,11 +567,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Can Deeper Designs run it for me?",
-    a: "Yes. It is a service, quoted per engagement in writing before work starts. Use the Talk to us button.",
-  },
-  {
-    q: "Can I get a refund?",
-    a: "No. Preflight is a digital download, delivered in full on payment, so there are no refunds.",
+    a: "Yes. It is a service, quoted per engagement in writing before work starts. Use the Ask us to run it button.",
   },
 ];
 
@@ -677,6 +683,12 @@ export default function PreflightPage() {
                 Or start free with Layer 1
               </Link>
             </div>
+            {/* v52: the price where the decision starts, not nine sections
+                down. Same figure as the order form. */}
+            <p style={{ margin: "20px 0 0", fontSize: 15, lineHeight: 1.6, color: "#A8A8A8" }}>
+              {priceLabel(product.priceInr)}, paid once. All five protocols, the operator kit and twelve months of
+              refreshes.{product.internationalCards ? " International cards accepted." : ""}
+            </p>
 
             <div
               style={{
@@ -787,8 +799,8 @@ export default function PreflightPage() {
         <div style={inner}>
           <p style={eyebrow}>01 · Why this exists</p>
           <h2 style={{ ...h2, margin: "0 0 clamp(40px,5vw,64px)", maxWidth: 900 }}>
-            AI builds fast. Preflight makes sure it{" "}
-            <span style={serif}>ships safe.</span>
+            AI builds fast. Preflight checks it{" "}
+            <span style={serif}>before it ships.</span>
           </h2>
 
           <div
@@ -947,6 +959,20 @@ export default function PreflightPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* v52: the cost of waiting, said with the page's own three findings. */}
+      <section style={{ ...section(false), paddingBottom: 0 }}>
+        <div style={inner}>
+          <h2 style={{ ...h2, margin: "0 0 20px", maxWidth: 900 }}>
+            Found before launch, it is a fix. <span style={serif}>Found by a user, it is an incident.</span>
+          </h2>
+          <p style={{ ...bodyMuted, maxWidth: 760, margin: 0 }}>
+            Each finding below was live and exploitable on the day we found it. Before launch, each one cost a fix.
+            After launch, the same three are another customer&rsquo;s data in the wrong hands, an account drained of
+            credits, and a database with no way back.
+          </p>
         </div>
       </section>
 
@@ -1435,10 +1461,6 @@ export default function PreflightPage() {
             <span style={{ color: "#3A3A3A" }} aria-hidden="true">
               ·
             </span>
-            <span style={{ fontSize: 17, color: "#A8A8A8" }}>Cowork</span>
-            <span style={{ color: "#3A3A3A" }} aria-hidden="true">
-              ·
-            </span>
             <span style={{ fontSize: 17, color: "#A8A8A8" }}>Cursor</span>
             <span style={{ color: "#3A3A3A" }} aria-hidden="true">
               ·
@@ -1618,7 +1640,7 @@ export default function PreflightPage() {
           </div>
 
           <Link
-            href="/start-your-study?from=preflight"
+            href="/audit?q=preflight"
             className="pf-btn-primary"
             style={{
               display: "inline-flex",
@@ -1632,7 +1654,7 @@ export default function PreflightPage() {
               fontWeight: 500,
             }}
           >
-            Talk to us <span aria-hidden="true">→</span>
+            Ask us to run it <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -1813,7 +1835,7 @@ export default function PreflightPage() {
           >
             Preflight is provided as-is for use against your own systems. It does
             not guarantee security or any outcome. Deeper Designs accepts no
-            liability for results. Digital download, delivered in full on payment.
+            liability for results. Digital download, emailed when your payment goes through.
             No refunds.
           </p>
           <div

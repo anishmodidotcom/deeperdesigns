@@ -20,6 +20,7 @@
 // throws: a lead capture failure must never block the form.
 
 import { checkRate } from "@/lib/api-guards";
+import { CRM_SHEET_ID, ist } from "@/lib/crm";
 import { appendValues, isSheetsConfigured } from "@/lib/preflight-sheets";
 import type { Region } from "@/lib/region";
 
@@ -83,9 +84,56 @@ function toRow(lead: Lead, at: Date): string[] {
   ];
 }
 
+// v52 (Anish, 4 Dec 2026): sign-ups go to DD Leads CRM, tab "Website
+// leads", which the DD Lead Pipeline works from. Same columns as before,
+// with the time in IST, plus two the pipeline fills in by hand:
+//
+//   Captured on (IST) | Status | Source | Region | Full name | Business |
+//   Phone | Email | Industry | What they wrote | Moved to pipeline (Y/N) |
+//   Notes
+//
+// Preflight Free sign-ups are not written here: they have their own tab
+// in the same sheet (lib/preflight-free-crm.ts), and one sign-up should
+// not appear twice.
+//
+// The old "DD leads" sheet (LEADS_SHEET_ID) still gets every row as a
+// backup, so nothing is lost if either write fails. Each write is tried
+// on its own and neither ever throws.
+const CRM_LEADS_RANGE = "'Website leads'!A1";
+
+function toCrmRow(lead: Lead, at: Date): string[] {
+  const row = toRow(lead, at);
+  row[0] = ist(at);
+  return [...row, "", ""];
+}
+
+async function tryAppend(target: "crm" | "dd-leads", lead: Lead, run: () => Promise<void>): Promise<void> {
+  try {
+    await run();
+  } catch (e) {
+    console.error(
+      JSON.stringify({
+        route: "leads",
+        event: "leads_sheet_append_failed",
+        target,
+        status: lead.status,
+        error: e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+      }),
+    );
+  }
+}
+
 export async function appendLead(lead: Lead): Promise<void> {
-  const sheetId = process.env.LEADS_SHEET_ID;
-  if (!isSheetsConfigured(sheetId)) {
+  const at = new Date();
+  const backupId = process.env.LEADS_SHEET_ID;
+  const writes: Promise<void>[] = [];
+  if (lead.source !== "preflight-free" && isSheetsConfigured(CRM_SHEET_ID)) {
+    writes.push(tryAppend("crm", lead, () => appendValues(CRM_SHEET_ID, [toCrmRow(lead, at)], CRM_LEADS_RANGE)));
+  }
+  if (isSheetsConfigured(backupId)) {
+    writes.push(tryAppend("dd-leads", lead, () => appendValues(backupId, [toRow(lead, at)])));
+  }
+  if (writes.length === 0) {
     console.error(
       JSON.stringify({
         route: "leads",
@@ -96,18 +144,7 @@ export async function appendLead(lead: Lead): Promise<void> {
     );
     return;
   }
-  try {
-    await appendValues(sheetId, [toRow(lead, new Date())]);
-  } catch (e) {
-    console.error(
-      JSON.stringify({
-        route: "leads",
-        event: "leads_sheet_append_failed",
-        status: lead.status,
-        error: e instanceof Error ? `${e.name}: ${e.message}` : String(e),
-      }),
-    );
-  }
+  await Promise.all(writes);
 }
 
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL ?? "anish.modi@deeperdesigns.in";

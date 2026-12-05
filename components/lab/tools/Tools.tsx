@@ -23,7 +23,7 @@ export default function Tools({ currency = "INR" }: { currency?: Currency }) {
           <p className="tl-q">{t.q}</p>
           {t.render(currency)}
           <Link href="/audit" className="tl-cta" onClick={() => trackLabAuditCTAClick(`tool-${t.id}`, "audit")}>
-            Work it out from your own books: free audit
+            Work it out from your own books: free AI strategy audit
           </Link>
         </article>
       ))}

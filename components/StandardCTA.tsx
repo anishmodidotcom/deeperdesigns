@@ -23,7 +23,7 @@ export default function StandardCTA({ note }: { note?: string }) {
           </p>
         ) : null}
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-          <Link href="/start-your-study" className="btn-whatsapp">
+          <Link href="/audit" className="btn-whatsapp">
             Talk to us
           </Link>
           <TrackedWhatsAppLink

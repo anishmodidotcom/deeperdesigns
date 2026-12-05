@@ -18,7 +18,7 @@ const QA = [
   // v40 (Block A, W7): three ownership answers the site did not give.
   {
     q: "I already pay for software and my accounts run on it. Do I throw it out?",
-    a: "Only what should go. We replace what should be replaced and connect what works. In the free audit we tell you which is which.",
+    a: "Only what should go. We replace what should be replaced and connect what works. In the free AI strategy audit we tell you which is which.",
   },
   {
     q: "Is AI-built software safe and reliable?",
@@ -34,7 +34,7 @@ const QA = [
   },
   {
     q: "Is AI not just hype right now?",
-    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. Every quote shows how the system pays you back: lower costs, better margins or more revenue. And if AI is not the answer for your business, we will tell you that on the call.",
+    a: "Whether AI stocks are a bubble is not your problem. The only question that matters is whether one specific tool will save you time or money this quarter. And if AI is not the answer for your business, we will tell you that in the audit.",
   },
   {
     q: "Why should I trust you over a bigger vendor?",
@@ -42,15 +42,19 @@ const QA = [
   },
   {
     q: "What does it cost?",
-    a: "It depends on what the system has to do. You get one fixed number in writing before we start, and every quote shows how the system pays you back: lower costs, better margins or more revenue. Typical ranges are on the services page.",
+    a: "It depends on what the system has to do. You get one fixed price in writing before we start. You can begin with a paid pilot, and the fee comes off the build. The prices are on the services page.",
   },
   {
     q: "What if it does not work?",
-    a: "Simple. We scope honestly before we start and we build fast. A working prototype in as little as seven days, and a production system in around three months for something larger.",
+    a: "If we cannot deliver what we promised, you get a refund. To keep the risk small you can start with a paid pilot: one agent on one task, on your own accounts, working in 3 working days, with one number we measure together.",
   },
   {
-    q: "What happens on the call?",
-    a: "Thirty minutes. You tell us how your business runs. We tell you what is worth building first, what it costs, and what it saves. You keep the plan either way. No pitch, no pressure, no follow-up spam.",
+    q: "Do you look after it once it is built?",
+    a: "Yes, if you want that. Support, maintenance, updates, fixes and team training are available on a monthly plan. If you would rather run it yourselves, we train your team and hand it over. Either way it is built on your accounts and it is yours.",
+  },
+  {
+    q: "What happens in the free AI strategy audit?",
+    a: "A proper working session, led by the founder. You tell us how your business runs and where you want it to go. We tell you what is worth building first, what it would take, and the number it should move. A written one-page plan follows within 48 hours, and it is yours to keep. No pitch, no pressure.",
   },
 ];
 

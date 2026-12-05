@@ -13,9 +13,11 @@ import { SEGMENTS } from "@/lib/segments";
 // search engines nothing. Each route now carries the date its content last
 // meaningfully changed, updated by hand when the content changes. Routes
 // added in a release share that release's date.
+// v52: the Fable pass (4 Dec 2026): both homes, the audit, the services
+// page with the paid pilot, and Preflight paid and free.
+const V52 = "2026-12-04";
 const V41 = "2026-11-30";
 const V38 = "2026-11-29";
-const V30 = "2026-09-07";
 const V29_4 = "2026-09-06";
 const V29 = "2026-09-05";
 const V28 = "2026-08-31";
@@ -37,14 +39,16 @@ type Entry = {
 };
 
 const CORE: Entry[] = [
-  { path: "/", lastModified: V26, changeFrequency: "weekly", priority: 1.0 },
+  { path: "/", lastModified: V52, changeFrequency: "weekly", priority: 1.0 },
+  // v52: the UAE home is indexable at /uae on this host (its canonical)
+  // and was missing from the sitemap.
+  { path: "/uae", lastModified: V52, changeFrequency: "weekly", priority: 1.0 },
   { path: "/software", lastModified: V26, changeFrequency: "monthly", priority: 0.9 },
   { path: "/what-software-costs", lastModified: V26, changeFrequency: "monthly", priority: 0.9 },
-  { path: "/start-your-study", lastModified: V23, changeFrequency: "monthly", priority: 0.9 },
   { path: "/trust", lastModified: V28, changeFrequency: "monthly", priority: 0.8 },
   // v30: the audit replaces the teardown. /teardown permanently
   // redirects here and is deliberately absent from the sitemap.
-  { path: "/audit", lastModified: V30, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/audit", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
   // v38: the Systems Lab and its first open system.
   { path: "/lab", lastModified: V41, changeFrequency: "weekly", priority: 0.9 },
   { path: "/lab/forecaster", lastModified: V38, changeFrequency: "monthly", priority: 0.9 },
@@ -55,14 +59,13 @@ const CORE: Entry[] = [
   { path: "/community", lastModified: V23, changeFrequency: "monthly", priority: 0.8 },
   { path: "/partners", lastModified: V26, changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", lastModified: V16, changeFrequency: "monthly", priority: 0.8 },
-  { path: "/services", lastModified: V18, changeFrequency: "monthly", priority: 0.8 },
-  { path: "/process", lastModified: V15, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
   { path: "/colophon", lastModified: V18, changeFrequency: "monthly", priority: 0.5 },
   // v29: the Preflight product page and its terms. /preflight/thank-you
   // is deliberately absent; it is noindex.
-  { path: "/preflight", lastModified: V29, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/preflight", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
   // v48: Preflight Free.
-  { path: "/preflight/free", lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/preflight/free", lastModified: V52, changeFrequency: "monthly", priority: 0.8 },
   { path: "/preflight/terms", lastModified: V29, changeFrequency: "yearly", priority: 0.3 },
   // v29.4: Razorpay reviews this page before enabling international
   // payments, so it is indexable and listed rather than noindex.
