@@ -154,10 +154,10 @@ export default function EasyWayDemo() {
       <section className="ew-section">
         <div className="container ew-wrap">
           <h2 className="ew-h2">
-            One system, many agents, <em>from the first visit to the fifth order.</em>
+            One system for sales and retention, <em>from the first visit to the fifth order.</em>
           </h2>
           <p className="ew-body">
-            It starts from the store you already run. Each agent is a feature of the same system: one reads the visit,
+            It starts from the store you already run. Each part is a feature of the same system: one reads the visit,
             one brings back a cart, one times the reorder, one shows the bigger pack at the right moment, and any
             offer stops for you. The same system can later count orders per creator and tell packing what next month
             needs.
@@ -214,8 +214,8 @@ export default function EasyWayDemo() {
             You asked what it costs <em>and what is included.</em>
           </h2>
           <p className="ew-body">
-            We would start with a paid pilot: one agent on one task, on your accounts, working in 3 working days, with
-            one number we measure. For Easy Way that task is the cart reminder and the reorder prompt, and the number
+            We would start with a paid pilot: the first part of the system, on your accounts, working in 3 working days,
+            with one number we measure. For Easy Way that task is the cart reminder and the reorder prompt, and the number
             is how many of those shoppers order. The pilot is INR 30,000, credited against the build if you go ahead.
             If we cannot deliver what we promised, you get a refund.
           </p>
