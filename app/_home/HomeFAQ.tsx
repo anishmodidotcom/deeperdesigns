@@ -46,7 +46,7 @@ const QA = [
   },
   {
     q: "What if it does not work?",
-    a: "If we cannot deliver what we promised, you get a refund. To keep the risk small you can start with a paid pilot: one agent on one task, on your own accounts, working in 3 working days, with one number we measure together.",
+    a: "If we cannot deliver what we promised, you get a refund. To keep the risk small you can start with a paid pilot: the first part of your system, one agent on one task, on your own accounts, working in 3 working days, with one number we measure together.",
   },
   {
     q: "Do you look after it once it is built?",
@@ -54,7 +54,7 @@ const QA = [
   },
   {
     q: "What happens in the free AI strategy audit?",
-    a: "A proper working session, led by the founder. You tell us how your business runs and where you want it to go. We tell you what is worth building first, what it would take, and the number it should move. A written one-page plan follows within 48 hours, and it is yours to keep. No pitch, no pressure.",
+    a: "A working session, led by the founder. You tell us how your business runs and where you want it to go. We tell you what is worth building first, what it would take, and the number it should move. A written one-page plan follows within 48 hours, and it is yours to keep. No pitch, no pressure.",
   },
 ];
 

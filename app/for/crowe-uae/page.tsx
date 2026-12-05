@@ -48,7 +48,7 @@ const TOP = [
   },
   {
     head: "The next step",
-    body: "A proper working session with you and your tax team, on one client list and the 1 January deadline.",
+    body: "A working session with you and your tax team, on one client list and the 1 January deadline.",
   },
 ];
 
@@ -197,7 +197,7 @@ export default function CroweDemo() {
 
       <section className="cw-section cw-close">
         <div className="container cw-wrap">
-          <h2 className="cw-h2">A proper working session.</h2>
+          <h2 className="cw-h2">A working session.</h2>
           <p className="cw-body">
             With you and your tax team, on one client list and the 1 January deadline. We bring the system; you bring
             the judgement it has to respect.

@@ -22,7 +22,7 @@ import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 //
 // v52 (Anish, 4 Dec 2026): rebuilt as a sales page, for India and the UAE.
 // The offer has one name in both markets, the AI strategy audit, and it is
-// a proper working session, never a number of minutes. The six steps, in
+// a working session, never a number of minutes. The six steps, in
 // order: the outcome, the problem, the cost of waiting, why our way,
 // proof, a clear next step. The form sits beside the headline, because
 // this is where the ads send people. Form and WhatsApp only; no call CTA.
@@ -30,7 +30,7 @@ import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 
 const TITLE = `${AUDIT_NAME_FREE} · Deeper Designs`;
 const DESCRIPTION =
-  "A proper working session, led by the founder, then a written one-page plan within 48 hours: the first system worth building, and the number it should move. Free.";
+  "A working session, led by the founder, then a written one-page plan within 48 hours: the first system worth building, and the number it should move. Free.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -73,13 +73,13 @@ const AUDIT_LD = {
 const REASSURE =
   "It is free, and the written plan is yours to keep whether you hire us or not. The founder leads the session: no salesperson, no deck. If there is nothing worth building yet, we will say so.";
 
-// The offer, as decided: a proper working session, then a written
+// The offer, as decided: a working session, then a written
 // one-page plan within 48 hours.
 const STEPS = [
   {
     n: "01",
     title: "A WORKING SESSION",
-    lead: "A proper working session, no deck",
+    lead: "A working session, no deck",
     body: "How your business runs, where you want it to go, and where the work piles up. Led by the founder.",
   },
   {
@@ -124,7 +124,7 @@ const ANSWERS = [
   { q: "What do I need to prepare?", a: "Nothing. Know what you want to improve, and be ready to describe how the work gets done today." },
   { q: "What if AI is not the answer for my business?", a: "Then we say so. Sometimes the honest answer is: do not build anything yet." },
   { q: "What happens after I send the form?", a: "We confirm your email with a code, then come back within a working day to set up the session. The written plan follows within 48 hours of the session." },
-  { q: "What comes after the audit?", a: "That is your decision. If you want to go on, the next step is a paid pilot: one agent on one task, on your own accounts, working in 3 working days. The fee comes off the price of the build." },
+  { q: "What comes after the audit?", a: "That is your decision. If you want to go on, the next step is a paid pilot: the first part of your system, one agent on one task, on your own accounts, working in 3 working days. The fee comes off the price of the build." },
 ];
 
 export default async function AuditPage({
@@ -167,7 +167,7 @@ export default async function AuditPage({
               )}
             </h1>
             <p className="aud-lead">
-              A proper working session, led by the founder. You tell us where you want the business to go and where
+              A working session, led by the founder. You tell us where you want the business to go and where
               the work piles up. Within 48 hours you get a written one-page plan: what to build first, what it would
               take, and the number it should move.
             </p>

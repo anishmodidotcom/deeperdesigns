@@ -153,7 +153,7 @@ export default function CjsDemo() {
             problem="Landed cost on imported products moves with crude, freight and the rupee, while the numbers behind a buy decision sit in price lists, inboxes and the books."
             cost="On distribution margins, buying one large lot a few weeks early or late changes what that product earns. Stock that sits past its window ties up working capital."
             shows="Pick a product below, move crude, freight and the rupee, and watch landed cost and the buy-now-or-wait signal change. Sample prices throughout."
-            next="A proper working session with you and whoever leads procurement, on your ten most-imported products and what you paid for them last year."
+            next="A working session with you and whoever leads procurement, on your ten most-imported products and what you paid for them last year."
             tone={{ accent: "#003060", next: "#1F64D6", paper: "#F7FAFE", rule: "#D6DFEA", ink: "#0B2340", text: "#44546A" }}
           />
           <BuyDesk />
@@ -230,7 +230,7 @@ export default function CjsDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">A proper working session.</h2>
+          <h2 className="sk-h2">A working session.</h2>
           <p className="sk-body">
             With you and whoever leads procurement. We would start with your ten most-imported products and a year of what you actually paid for them, then
             add enquiries and stock once the buy signal has earned its place.

@@ -20,7 +20,7 @@ const DESCRIPTION =
 const SECTIONS = [
   {
     label: "How we build it",
-    body: "Every system we build has proper login and access control, so people see only what their role allows. No shared logins. Data is encrypted, backed up regularly, and stays yours. We do not train anything on your business data, and we do not sell it.",
+    body: "Every system we build has its own login and access control, so people see only what their role allows. No shared logins. Data is encrypted, backed up regularly, and stays yours. We do not train anything on your business data, and we do not sell it.",
   },
   {
     label: "What it runs on",

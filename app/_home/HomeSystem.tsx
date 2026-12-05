@@ -60,12 +60,12 @@ export default function HomeSystem() {
       <div className="container" style={{ position: "relative" }}>
         <p className="dd-label" style={{ marginBottom: 20 }}>dd/os</p>
         <h2 id="hsys-h" className="hsys-h sd-rise">
-          {renderSerif("Many agents. One system. {serif}Built around how your business already runs.{/serif}")}
+          {renderSerif("One system that does the daily work. {serif}Built around how your business already runs.{/serif}")}
         </h2>
         <div className="hsys-intro sd-rise">
           <p className="hsys-lead">
-            Each agent does a real job: answers enquiries, builds quotes, chases payments. They share one system, hand
-            work to each other and stop wherever you want a say. We train your team to run them, change them and trust
+            Inside it, each agent does one real job: answers enquiries, builds quotes, chases payments. They share the
+            same data, hand work to each other and stop wherever you want a say. We train your team to run them, change them and trust
             them.
           </p>
           <p className="hsys-pull">Rent an agent and it waits to be fed. Build a system and it runs.</p>
@@ -92,7 +92,7 @@ export default function HomeSystem() {
         </ul>
 
         <div className="hsys-shelf">
-          <h3 className="hsys-h3">The agents, named for the work they do.</h3>
+          <h3 className="hsys-h3">Inside the system: the agents, named for the work they do.</h3>
           <p className="hsys-shelf-lead">
             Some carry the names you have already heard. Some are ours. All of them work inside one system, on your
             data, under your rules.
