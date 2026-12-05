@@ -136,7 +136,7 @@ export default function GopalsDemo() {
             problem="Franchise enquiries arrive from forms, expos, ads and WhatsApp, across India and abroad. A serious master franchise partner and a casual one look the same until someone speaks to them."
             cost="Time goes to enquiries that will not sign while a serious partner waits. And an outlet that is slipping shows up in the numbers late."
             shows="Score a sample franchise enquiry on capital, region and experience below, then open the outlet map and find the one that is flagged."
-            next="A proper working session with you and your franchise team, on the enquiries you received last month."
+            next="A working session with you and your franchise team, on the enquiries you received last month."
             tone={{ accent: "#B92287", next: "#C26A00", paper: "#FFFFFF", rule: "#EED9B0", ink: "#2B0F24", text: "#5C4453" }}
           />
           <NetworkBoard />
@@ -223,7 +223,7 @@ export default function GopalsDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">A proper working session.</h2>
+          <h2 className="sk-h2">A working session.</h2>
           <p className="sk-body">
             With you and your franchise team. We would start with the franchise pipeline, connected to the forms and WhatsApp numbers enquiries already
             arrive on, then add the outlet view.

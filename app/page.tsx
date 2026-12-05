@@ -24,9 +24,9 @@ import { GapBand } from "@/components/home/RollingLines";
 // 2026). One buyer: the owner of an Indian manufacturing, trading or
 // distribution business. The title and description say what the system
 // does for that owner; the free offer is the AI strategy audit.
-const TITLE = "Deeper Designs · AI agents and systems for Indian businesses";
+const TITLE = "Deeper Designs · AI systems for Indian businesses";
 const DESCRIPTION =
-  "One system built around how your business runs, with AI agents that answer enquiries, send quotes and chase payments. Fixed price. Free AI strategy audit.";
+  "One AI system built around how your business runs. It answers enquiries, sends quotes and chases payments. Fixed price. Free AI strategy audit.";
 
 export const metadata: Metadata = {
   title: TITLE,

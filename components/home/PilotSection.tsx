@@ -20,7 +20,7 @@ import { PILOT_DAYS, PILOT_PRICE_AE, PILOT_PRICE_IN, REFUND_LINE } from "@/lib/o
 // prototype" tier is this offer; there is no second price for it.
 const GETS = [
   "One task, chosen in your free AI strategy audit: enquiries answered, quotes sent, payments followed up, or one like them.",
-  `One agent, on your own accounts, working in ${PILOT_DAYS}.`,
+  `The first part of your system: one agent, on your own accounts, working in ${PILOT_DAYS}.`,
   "One number we measure, written down before we start.",
   "The fee comes off the price if you go on to a build.",
   REFUND_LINE,

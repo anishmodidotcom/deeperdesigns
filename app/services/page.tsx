@@ -26,11 +26,11 @@ import { ByRegion } from "@/components/Region";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
-  description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
+  description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
   alternates: { canonical: "https://www.deeperdesigns.in/services" },
   openGraph: {
     title: "Services · Deeper Designs",
-    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
+    description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
     url: "https://www.deeperdesigns.in/services",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Services · Deeper Designs" }],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services · Deeper Designs",
-    description: "Custom tools, builds and systems. A system is a group of agents, the tools that run them, and the screen that gives the owner control.",
+    description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };
@@ -66,7 +66,7 @@ const LADDER = [
     name: "Paid pilot",
     priceIn: `${PILOT_PRICE_IN}, ${PILOT_CREDIT}`,
     priceAe: `${PILOT_PRICE_AE}, ${PILOT_CREDIT}`,
-    body: `One agent on one task, on your own accounts, working in ${PILOT_DAYS}, with one number we measure.`,
+    body: `The first part of your system: one agent on one task, on your own accounts, working in ${PILOT_DAYS}, with one number we measure.`,
   },
   {
     name: "Build",
@@ -309,7 +309,7 @@ export default function Services() {
           </div>
           <div style={{ maxWidth: "880px", marginBottom: "40px" }}>
             <AnishNote
-              text="These are the four sizes a build usually takes. We quote after a proper working session: one fixed price, in writing."
+              text="These are the four sizes a build usually takes. We quote after a working session: one fixed price, in writing."
               align="left"
               variant="margin"
             />

@@ -133,7 +133,7 @@ export default function JewelCasaDemo() {
             problem="A customer walks into a retailer's showroom with a photo. Finding the closest design across manufacturers' catalogues means scrolling, messaging and waiting."
             cost="A retailer who cannot show a close match while the customer is in the shop may lose the sale, and that is an order that never reaches your manufacturers."
             shows="Pick a sample photo below and see the closest designs come back with weight, purity and making time, then send one to the customer or order it."
-            next="A proper working session with you and your product team, on where photo search would sit inside Jewel Saathi."
+            next="A working session with you and your product team, on where photo search would sit inside Jewel Saathi."
             tone={{ accent: "#7A1F2B", next: "#B08A3C", paper: "#FFFFFF", rule: "#E8DCD3", ink: "#1E1A1B", text: "#4A4144" }}
           />
           <MatchReel />
@@ -198,7 +198,7 @@ export default function JewelCasaDemo() {
 
       <section className="sk-section sk-close">
         <div className="container sk-wrap">
-          <h2 className="sk-h2">A proper working session.</h2>
+          <h2 className="sk-h2">A working session.</h2>
           <p className="sk-body">
             With you and your product team. We would start with photo match on your best-selling designs inside Jewel Saathi, then add WhatsApp replies
             and model shots on the same catalogue.

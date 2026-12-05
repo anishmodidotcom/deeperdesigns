@@ -22,7 +22,7 @@ export default function HomeStudioMind() {
           A lot of businesses do not need more advice. They need someone to sit with them, find the bottleneck, and build the thing that fixes it. That is our work.
         </p>
         <p style={{ fontSize: "19px", color: "var(--fg-muted)", lineHeight: 1.6, clear: "both" }}>
-          Sometimes the answer is a single agent. Sometimes a connected system with several. Sometimes a workflow nobody has mapped yet. We work out which, then we build it.
+          Sometimes the answer is a small system with a single agent. Sometimes a connected system with several. Sometimes a workflow nobody has mapped yet. We work out which, then we build it.
         </p>
         </div>
       </div>

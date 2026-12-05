@@ -31,7 +31,7 @@ const BODY =
   "We have your request and we will come back to you within a working day to set up the working session. Here is what happens next.";
 
 const NEXT = [
-  "A proper working session about how your business runs and what you want to change, led by the founder. A written one-page plan follows within 48 hours.",
+  "A working session about how your business runs and what you want to change, led by the founder. A written one-page plan follows within 48 hours.",
   "For businesses that fit, a walkthrough of your processes, your team and your data.",
   "Findings in writing: where the opportunity is, what should change, and the number it should move. Yours whether you hire us or not.",
 ];

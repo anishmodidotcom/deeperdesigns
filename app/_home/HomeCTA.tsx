@@ -14,11 +14,11 @@ export default function HomeCTA() {
         <div className="dd-tile dd-tile-paper dd-shine hcta-tile">
           <p className="dd-label-sm">Start here</p>
           <h2 style={{ fontSize: "clamp(40px, 5vw, 72px)", margin: "16px 0 0", maxWidth: 760, color: "var(--ink)" }}>
-            What should your agents do first?
+            What should your system do first?
           </h2>
           <div className="hcta-row">
             <p style={{ fontSize: 18, lineHeight: 1.5, maxWidth: 460, margin: 0, color: "var(--ink)", fontWeight: 400 }}>
-              The free AI strategy audit finds the first job worth handing over. A proper working session, then a
+              The free AI strategy audit finds the first job worth handing over. A working session, then a
               written one-page plan within 48 hours.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

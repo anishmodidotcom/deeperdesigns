@@ -8,8 +8,8 @@
 // named beside it.
 
 export const PITCH_LINES = [
-  "We build AI agents and systems that do the daily work, so your business grows without adding to your load.",
-  "AI agents that answer enquiries, send quotes and follow up, built around how your business already runs.",
+  "We build AI systems that do the daily work, so your business grows without adding to your load.",
+  "AI systems that answer enquiries, send quotes and follow up, built around how your business already runs.",
   "Start with where you want the business to go. We build the AI systems that get the work done, day after day.",
   "More work done, faster, with the team you already have.",
   "While others are still testing AI, we put it to work in your business.",

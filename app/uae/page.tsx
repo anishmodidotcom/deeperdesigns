@@ -127,7 +127,7 @@ const DOORS = [
     source: SRC_PEMO_Q3,
   },
   {
-    title: "Hearing about agents every week? Start with one system.",
+    title: "One system before another agent. Start there.",
     body: `Real estate, professional services, trading, clinics, logistics, retail and F&B. The free ${AUDIT_NAME} finds the first build worth doing, and tells you if there is none yet.`,
   },
   {
@@ -195,7 +195,7 @@ const WHY_NOW = [
 ];
 
 const COMPARE = [
-  { row: "How much it does", theirs: "One task per agent", ours: "Many agents in one system, handing work to each other" },
+  { row: "How much it does", theirs: "One task per agent", ours: "One system, with many agents handing work to each other" },
   { row: "Where it sits", theirs: "Next to your business, waiting to be fed", ours: "Inside it, connected to your WhatsApp, CRM and accounts" },
   { row: "Whose rules", theirs: "The platform's defaults", ours: "Your rules, your approvals, your price list" },
   { row: "Your data", theirs: "Hosted by the platform", ours: "In your own accounts. Every system can switch AI providers" },
@@ -335,11 +335,11 @@ export default async function UaeHome() {
             ))}
           </ul>
           <p className="uae-pull">
-            A ready-made agent does one task when someone remembers to use it. A system does the work day after day,
-            connected to the rest of your business.
+            A system does the work day after day, connected to the rest of your business. A ready-made agent does one
+            task when someone remembers to use it.
           </p>
           <h3 className="uae-h3">
-            {renderSerif("Keep ready-made agents for the general tasks. {serif}We build the part that is specific to your business.{/serif}")}
+            {renderSerif("We build the system that is specific to your business. {serif}Ready-made agents can keep the general tasks.{/serif}")}
           </h3>
           <div className="uae-table-wrap">
             <table className="uae-table">
@@ -376,10 +376,10 @@ export default async function UaeHome() {
       <section className="uae-section">
         <div className="container">
           <h2 className="uae-h2 sd-rise">
-            {renderSerif("Many agents. One system. {serif}Built around how your business already runs.{/serif}")}
+            {renderSerif("One system that does the daily work. {serif}Built around how your business already runs.{/serif}")}
           </h2>
           <p className="uae-body">
-            Every agent is a feature of one system built for your business. They read the same data, hand work to each
+            The system is built for your business, and every agent is one part of it. They read the same data, hand work to each
             other, and stop at your approval points. We train your team to run them, change them and trust them. Tap a
             name to see what it does.
           </p>
@@ -440,7 +440,7 @@ export default async function UaeHome() {
           <h2 className="uae-h2">{renderSerif("Start small. {serif}Prove it on one job first.{/serif}")}</h2>
           <p className="uae-pilot-line">{PILOT_LINE_AE}</p>
           <p className="uae-body">
-            One agent on one task, on your own accounts, working in {PILOT_DAYS}, with one number we measure together.{" "}
+            The first part of your system: one agent on one task, on your own accounts, working in {PILOT_DAYS}, with one number we measure together.{" "}
             {REFUND_LINE}
           </p>
           <div className="uae-actions">
@@ -485,7 +485,7 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
-            A proper working session, led by the founder. You tell us what you want to improve; we tell you which
+            A working session, led by the founder. You tell us what you want to improve; we tell you which
             number to move first and what it would take. A written one-page plan follows within 48 hours, and it is
             yours to keep.
           </p>

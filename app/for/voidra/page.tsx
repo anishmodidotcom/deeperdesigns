@@ -139,7 +139,7 @@ export default function VoidraDemo() {
             problem="A brief arrives through the Start a project form, WhatsApp or email. Turning it into a priced proposal means reading it, checking vendors and working out dates by hand."
             cost="While a brief waits for its proposal, the client is free to ask another supplier. And a proposal that gets no reply needs someone to remember the follow-up."
             shows="Send a test brief below and watch it become a priced proposal: vendors matched, the minimum and the date checked, your margin floor respected, follow-ups planned."
-            next="A proper working session on your Start a project form and one product line."
+            next="A working session on your Start a project form and one product line."
             tone={{ accent: "#BA7B4F", next: "#484848", paper: "#FFFFFF", rule: "#E6DFD4", ink: "#1A1A1A", text: "#4A4640" }}
           />
           <ProjectBoard />
@@ -200,7 +200,7 @@ export default function VoidraDemo() {
 
       <section className="vd-section vd-close">
         <div className="container vd-wrap">
-          <h2 className="vd-h2">A proper working session.</h2>
+          <h2 className="vd-h2">A working session.</h2>
           <p className="vd-body">
             We would start with your Start a project form, your WhatsApp line and one product line, and grow
             it from there.
