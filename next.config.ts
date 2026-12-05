@@ -119,7 +119,12 @@ const nextConfig: NextConfig = {
       {
         source: "/:path((?!for(?:/|$)|_next/|api/|.*\\.[a-zA-Z0-9]+$).+)",
         has: STUDIO_HOST,
-        destination: `${IN_ORIGIN}/:path`,
+        // v55 (5 Dec 2026): deeperdesigns.studio is the UAE address, so a
+        // path typed on it lands on the UAE version of that page.
+        // deeperdesigns.studio/audit used to open the India audit page for
+        // anyone outside the UAE. ?region=ae shows the UAE version and
+        // holds it for the visit (proxy.ts).
+        destination: `${IN_ORIGIN}/:path?region=ae`,
         permanent: true,
       },
       { source: "/teardown", destination: "/audit", permanent: true },
