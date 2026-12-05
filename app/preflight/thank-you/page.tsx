@@ -74,7 +74,7 @@ export default async function ThankYouPage({
               fontSize: 12,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#7C6CFF",
+              color: "#B1EF4A",
             }}
           >
             Preflight · Launch audit suite for AI-built products
@@ -98,7 +98,7 @@ export default async function ThankYouPage({
               maxWidth: 560,
               fontSize: "clamp(17px,1.1vw + 9px,21px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -118,7 +118,7 @@ export default async function ThankYouPage({
               padding: "16px 30px",
               borderRadius: 999,
               background: "#25D366",
-              color: "#0A0A0A",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 500,
             }}
@@ -132,7 +132,7 @@ export default async function ThankYouPage({
               padding: "clamp(22px,2.4vw,30px)",
               borderRadius: 16,
               border: "1px solid rgba(255,255,255,0.16)",
-              background: "#161616",
+              background: "#15151F",
             }}
           >
             <p
@@ -142,7 +142,7 @@ export default async function ThankYouPage({
                 fontSize: 10,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: "#A8A8A8",
+                color: "#BCBCCA",
               }}
             >
               Receipt
@@ -152,20 +152,20 @@ export default async function ThankYouPage({
                 margin: "0 0 18px",
                 fontSize: "clamp(16px,1.2vw + 8px,18px)",
                 lineHeight: 1.5,
-                color: "#F5F3EF",
+                color: "#F1F1F8",
               }}
             >
               {`${product.name} · ₹${formatInr(product.priceInr)} including GST · SAC ${gst.sac}`}
             </p>
             {hasBilling(billing) ? (
               <div style={{ margin: "0 0 18px" }}>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "#A8A8A8" }}>
+                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "#BCBCCA" }}>
                   {billing.companyName}
                 </p>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "#A8A8A8" }}>
+                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "#BCBCCA" }}>
                   {`GSTIN ${billing.gstin}`}
                 </p>
-                <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: 1.6, color: "#F5F3EF" }}>
+                <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: 1.6, color: "#F1F1F8" }}>
                   A GST invoice will be emailed to you.
                 </p>
               </div>
@@ -184,11 +184,11 @@ export default async function ThankYouPage({
                     lineHeight: 1.5,
                   }}
                 >
-                  <dt style={{ margin: 0, color: "#6B6B6B" }}>{label}</dt>
+                  <dt style={{ margin: 0, color: "#7F7F8C" }}>{label}</dt>
                   <dd
                     style={{
                       margin: 0,
-                      color: "#A8A8A8",
+                      color: "#BCBCCA",
                       overflowWrap: "anywhere",
                     }}
                   >
@@ -204,7 +204,7 @@ export default async function ThankYouPage({
               margin: "28px 0 0",
               fontSize: 16,
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
             }}
           >
             {/* v30.2: the way back to the rest of the site, first in the

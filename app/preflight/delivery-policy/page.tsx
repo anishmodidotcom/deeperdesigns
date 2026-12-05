@@ -49,7 +49,7 @@ export default function PreflightDeliveryPolicyPage() {
               fontSize: 12,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#7C6CFF",
+              color: "#B1EF4A",
             }}
           >
             Preflight · Launch audit suite for AI-built products
@@ -76,7 +76,7 @@ export default function PreflightDeliveryPolicyPage() {
                   maxWidth: "68ch",
                   fontSize: "clamp(16px,1.2vw + 8px,18px)",
                   lineHeight: 1.6,
-                  color: "#F5F5F5",
+                  color: "#F1F1F8",
                   textWrap: "pretty",
                 }}
               >
@@ -91,7 +91,7 @@ export default function PreflightDeliveryPolicyPage() {
       <footer
         style={{
           padding: "clamp(40px,5vh,64px) clamp(20px,4vw,48px)",
-          background: "#0A0A0B",
+          background: "#0B0A10",
         }}
       >
         <div
