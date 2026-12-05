@@ -26,7 +26,7 @@ export default function ChecklistPhone() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "#0A0A0B",
+          background: "#0B0A10",
         }}
       >
         <div
@@ -42,7 +42,7 @@ export default function ChecklistPhone() {
               fontSize: 9.5,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
             }}
           >
             Master launch-blocker checklist
@@ -61,7 +61,7 @@ export default function ChecklistPhone() {
                 fontSize: 22,
                 fontWeight: 500,
                 letterSpacing: "-0.01em",
-                color: "#F5F3EF",
+                color: "#F1F1F8",
               }}
             >
               Nearly cleared
@@ -72,7 +72,7 @@ export default function ChecklistPhone() {
                 fontSize: 9.5,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#7C6CFF",
+                color: "#B1EF4A",
               }}
             >
               In progress
@@ -93,7 +93,7 @@ export default function ChecklistPhone() {
                 height: "100%",
                 width: "82%",
                 borderRadius: 999,
-                background: "#7C6CFF",
+                background: "#B1EF4A",
               }}
             />
           </span>
@@ -119,8 +119,8 @@ export default function ChecklistPhone() {
                 borderRadius: 8,
                 ...(item.state === "active"
                   ? {
-                      background: "rgba(124,108,255,0.07)",
-                      border: "1px solid rgba(124,108,255,0.3)",
+                      background: "rgba(177, 239, 74,0.07)",
+                      border: "1px solid rgba(177, 239, 74,0.3)",
                     }
                   : null),
               }}
@@ -131,8 +131,8 @@ export default function ChecklistPhone() {
                     width: 20,
                     height: 20,
                     borderRadius: 6,
-                    background: "#7C6CFF",
-                    color: "#0A0A0A",
+                    background: "#B1EF4A",
+                    color: "#0B0A10",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -149,7 +149,7 @@ export default function ChecklistPhone() {
                     borderRadius: 6,
                     border:
                       item.state === "active"
-                        ? "1.5px solid #7C6CFF"
+                        ? "1.5px solid #B1EF4A"
                         : "1.5px solid rgba(255,255,255,0.18)",
                     flexShrink: 0,
                   }}
@@ -161,10 +161,10 @@ export default function ChecklistPhone() {
                   lineHeight: 1.35,
                   color:
                     item.state === "done"
-                      ? "#6B6B6B"
+                      ? "#7F7F8C"
                       : item.state === "active"
-                        ? "#F5F3EF"
-                        : "#A8A8A8",
+                        ? "#F1F1F8"
+                        : "#BCBCCA",
                   textDecoration: item.state === "done" ? "line-through" : undefined,
                 }}
               >
@@ -190,7 +190,7 @@ export default function ChecklistPhone() {
               fontSize: 9.5,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
             }}
           >
             Open items
@@ -201,7 +201,7 @@ export default function ChecklistPhone() {
               fontSize: 9.5,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#7C6CFF",
+              color: "#B1EF4A",
             }}
           >
             Re-cert triggers <span aria-hidden="true">→</span>

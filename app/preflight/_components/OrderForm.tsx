@@ -49,7 +49,7 @@ const labelStyle: React.CSSProperties = {
   fontSize: 10,
   letterSpacing: "0.16em",
   textTransform: "uppercase",
-  color: "#A8A8A8",
+  color: "#BCBCCA",
 };
 
 // v29.2: the product's identity and price arrive as props from the
@@ -315,7 +315,7 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
         padding: "clamp(24px,2.6vw,36px)",
         borderRadius: 20,
         border: "1px solid rgba(255,255,255,0.16)",
-        background: "#161616",
+        background: "#15151F",
         display: "grid",
         gap: 18,
       }}
@@ -424,7 +424,7 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
             alignItems: "center",
             gap: 10,
             fontSize: 14,
-            color: "#A8A8A8",
+            color: "#BCBCCA",
             cursor: "pointer",
           }}
         />
@@ -463,7 +463,7 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
             fontSize: 12,
             lineHeight: 1.5,
             letterSpacing: "0.04em",
-            color: "#F5B544",
+            color: "#FF6D31",
           }}
         >
           Razorpay keys are not set in this environment, so the payment button is
@@ -482,8 +482,8 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
           padding: "17px 30px",
           borderRadius: 999,
           border: 0,
-          background: "#7C6CFF",
-          color: "#0A0A0A",
+          background: "#B1EF4A",
+          color: "#0B0A10",
           fontFamily: "inherit",
           fontSize: 17,
           fontWeight: 500,
@@ -493,7 +493,7 @@ export default function OrderForm({ product }: { product: OrderFormProduct }) {
         Pay with Razorpay
       </button>
 
-      <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5, color: "#A8A8A8" }}>
+      <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5, color: "#BCBCCA" }}>
         Your download link is emailed when the payment goes through. If it has not arrived within 24 hours,{" "}
         <a
           href={WHATSAPP_HREF}

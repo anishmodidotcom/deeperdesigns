@@ -18,7 +18,7 @@ export function BrowserShell({
         width: "100%",
         borderRadius: 14,
         overflow: "hidden",
-        background: "#111111",
+        background: "#101018",
         border: "1px solid rgba(255,255,255,0.08)",
         boxShadow: "0 50px 100px -50px rgba(0,0,0,0.65)",
       }}
@@ -29,7 +29,7 @@ export function BrowserShell({
           alignItems: "center",
           gap: 14,
           padding: "11px 14px",
-          background: "#161616",
+          background: "#15151F",
           borderBottom: "1px solid rgba(255,255,255,0.08)",
           position: "relative",
         }}
@@ -45,8 +45,8 @@ export function BrowserShell({
               fontFamily: "var(--font-geist-mono), monospace",
               fontSize: 12,
               letterSpacing: "0.02em",
-              color: "#A8A8A8",
-              background: "#0A0A0B",
+              color: "#BCBCCA",
+              background: "#0B0A10",
               borderRadius: 999,
               padding: "5px 16px",
               maxWidth: "70%",
@@ -67,7 +67,7 @@ export function BrowserShell({
             right: 0,
             bottom: -1,
             height: 1,
-            background: "linear-gradient(90deg, transparent, #7C6CFF, transparent)",
+            background: "linear-gradient(90deg, transparent, #B1EF4A, transparent)",
             opacity: 0.6,
           }}
         />
@@ -86,7 +86,7 @@ export function PhoneShell({ children }: { children: React.ReactNode }) {
         marginInline: "auto",
         padding: 10,
         borderRadius: 44,
-        background: "#0C0C0C",
+        background: "#0B0A10",
         border: "1px solid rgba(255,255,255,0.16)",
         boxShadow: "0 50px 100px -45px rgba(0,0,0,0.7)",
         position: "relative",

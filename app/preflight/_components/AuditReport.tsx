@@ -16,20 +16,20 @@ type Layer = {
 };
 
 const LAYERS: Layer[] = [
-  { label: "Identity", score: "8", width: 80, colour: "#7C6CFF" },
-  { label: "API", score: "8", width: 80, colour: "#7C6CFF" },
-  { label: "Database", score: "9", width: 90, colour: "#7C6CFF" },
+  { label: "Identity", score: "8", width: 80, colour: "#B1EF4A" },
+  { label: "API", score: "8", width: 80, colour: "#B1EF4A" },
+  { label: "Database", score: "9", width: 90, colour: "#B1EF4A" },
   // v34: the two conditional layers the September edition added. They
   // are N/A here for the same reason Payments is: the mock product does
   // not have that surface.
-  { label: "Platform rules", score: "N/A", width: null, colour: "#7C6CFF" },
-  { label: "Dependencies", score: "8", width: 80, colour: "#7C6CFF" },
-  { label: "AI", score: "8", width: 80, colour: "#7C6CFF" },
-  { label: "Payments", score: "N/A", width: null, colour: "#7C6CFF" },
-  { label: "Secrets", score: "7", width: 70, colour: "#F5B544" },
-  { label: "Infrastructure", score: "7", width: 70, colour: "#F5B544" },
-  { label: "Privacy", score: "7", width: 70, colour: "#F5B544" },
-  { label: "Mobile", score: "N/A", width: null, colour: "#7C6CFF" },
+  { label: "Platform rules", score: "N/A", width: null, colour: "#B1EF4A" },
+  { label: "Dependencies", score: "8", width: 80, colour: "#B1EF4A" },
+  { label: "AI", score: "8", width: 80, colour: "#B1EF4A" },
+  { label: "Payments", score: "N/A", width: null, colour: "#B1EF4A" },
+  { label: "Secrets", score: "7", width: 70, colour: "#FF6D31" },
+  { label: "Infrastructure", score: "7", width: 70, colour: "#FF6D31" },
+  { label: "Privacy", score: "7", width: 70, colour: "#FF6D31" },
+  { label: "Mobile", score: "N/A", width: null, colour: "#B1EF4A" },
 ];
 
 const BLOCKERS = [
@@ -41,7 +41,7 @@ const BLOCKERS = [
 export default function AuditReport() {
   return (
     <BrowserShell url="preflight.report / security-hardening">
-      <div style={{ padding: "clamp(16px,2vw,24px)", background: "#0A0A0B" }}>
+      <div style={{ padding: "clamp(16px,2vw,24px)", background: "#0B0A10" }}>
         <div
           style={{
             display: "flex",
@@ -58,7 +58,7 @@ export default function AuditReport() {
               fontSize: 10,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
             }}
           >
             Audit report · security hardening
@@ -69,7 +69,7 @@ export default function AuditReport() {
               fontSize: 10,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
             }}
           >
             9 layers plus 2 conditional · 201 checks
@@ -85,7 +85,7 @@ export default function AuditReport() {
               padding: "14px 16px",
               borderRadius: 10,
               border: "1px solid rgba(255,255,255,0.08)",
-              background: "#111111",
+              background: "#101018",
             }}
           >
             <span
@@ -93,7 +93,7 @@ export default function AuditReport() {
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                background: "#3A3A3A",
+                background: "#3A3A48",
                 flexShrink: 0,
               }}
             />
@@ -102,7 +102,7 @@ export default function AuditReport() {
                 fontFamily: MONO,
                 fontSize: 11,
                 letterSpacing: "0.1em",
-                color: "#6B6B6B",
+                color: "#7F7F8C",
                 textTransform: "uppercase",
               }}
             >
@@ -116,9 +116,9 @@ export default function AuditReport() {
               gap: 12,
               padding: "14px 16px",
               borderRadius: 10,
-              border: "1px solid rgba(124,108,255,0.55)",
-              background: "rgba(124,108,255,0.07)",
-              boxShadow: "0 0 40px 0 rgba(124,108,255,0.14)",
+              border: "1px solid rgba(177, 239, 74,0.55)",
+              background: "rgba(177, 239, 74,0.07)",
+              boxShadow: "0 0 40px 0 rgba(177, 239, 74,0.14)",
             }}
           >
             <span
@@ -126,9 +126,9 @@ export default function AuditReport() {
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                background: "#7C6CFF",
+                background: "#B1EF4A",
                 flexShrink: 0,
-                boxShadow: "0 0 10px #7C6CFF",
+                boxShadow: "0 0 10px #B1EF4A",
               }}
             />
             <span
@@ -136,7 +136,7 @@ export default function AuditReport() {
                 fontFamily: MONO,
                 fontSize: 11,
                 letterSpacing: "0.1em",
-                color: "#F5F3EF",
+                color: "#F1F1F8",
                 textTransform: "uppercase",
               }}
             >
@@ -150,7 +150,7 @@ export default function AuditReport() {
             padding: 16,
             borderRadius: 10,
             border: "1px solid rgba(255,255,255,0.06)",
-            background: "#111111",
+            background: "#101018",
             marginBottom: 18,
           }}
         >
@@ -160,7 +160,7 @@ export default function AuditReport() {
               fontSize: 10,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
               marginBottom: 14,
             }}
           >
@@ -182,7 +182,7 @@ export default function AuditReport() {
                     fontFamily: MONO,
                     fontSize: 10,
                     letterSpacing: "0.08em",
-                    color: layer.width === null ? "#6B6B6B" : "#A8A8A8",
+                    color: layer.width === null ? "#7F7F8C" : "#BCBCCA",
                     textTransform: "uppercase",
                   }}
                 >
@@ -223,7 +223,7 @@ export default function AuditReport() {
                   style={{
                     fontFamily: MONO,
                     fontSize: layer.width === null ? 10 : 11,
-                    color: layer.width === null ? "#6B6B6B" : "#F5F3EF",
+                    color: layer.width === null ? "#7F7F8C" : "#F1F1F8",
                     textAlign: "right",
                   }}
                 >
@@ -238,7 +238,7 @@ export default function AuditReport() {
           style={{
             borderRadius: 10,
             border: "1px solid rgba(255,255,255,0.06)",
-            background: "#111111",
+            background: "#101018",
             overflow: "hidden",
           }}
         >
@@ -253,7 +253,7 @@ export default function AuditReport() {
               fontSize: 10,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#6B6B6B",
+              color: "#7F7F8C",
             }}
           >
             <span>Launch blocker</span>
@@ -274,7 +274,7 @@ export default function AuditReport() {
                 alignItems: "center",
               }}
             >
-              <span style={{ fontFamily: MONO, fontSize: 11, color: "#A8A8A8" }}>
+              <span style={{ fontFamily: MONO, fontSize: 11, color: "#BCBCCA" }}>
                 {label}
               </span>
               <span
@@ -283,7 +283,7 @@ export default function AuditReport() {
                   fontSize: 10,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: "#5BC48A",
+                  color: "#B1EF4A",
                   textAlign: "right",
                 }}
               >
