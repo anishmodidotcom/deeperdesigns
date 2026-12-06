@@ -144,7 +144,7 @@ export default function EasyWayDemo() {
             problem="Your store already knows who left at payment and who is about to finish a pack. Acting on that by hand, shopper by shopper, stops working once orders grow past a few a day."
             cost="Pads are bought again and again. A first-time buyer who is not reminded when her pack runs low may buy her next one from whichever brand is closest."
             shows="Pick a shopper below. What she did on the store becomes one WhatsApp message, timed to her pack, and any offer waits for your yes."
-            next="A proper working session with you, on last month's orders and carts."
+            next="A working session with you, on last month's orders and carts."
             tone={{ accent: "#5B3A9E", next: "#E3A72F", paper: "#FFFFFF", rule: "#E2DCCD", ink: "#1E1729", text: "#554E63" }}
           />
           <NudgeDesk />
@@ -228,7 +228,7 @@ export default function EasyWayDemo() {
 
       <section className="ew-section ew-close">
         <div className="container ew-wrap">
-          <h2 className="ew-h2">A proper working session.</h2>
+          <h2 className="ew-h2">A working session.</h2>
           <p className="ew-body">
             With you, on last month&rsquo;s orders and carts and your real pack ladder. The session is free, and you
             get a written one-page plan within 48 hours.
