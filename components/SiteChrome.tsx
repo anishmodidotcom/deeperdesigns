@@ -15,7 +15,10 @@ import { usePathname } from "next/navigation";
 // withheld there for a different reason than on /preflight: not because
 // the page has its own composition, but because the page is not ours to
 // brand.
-const BARE_PREFIXES = ["/preflight", "/checkout"];
+//
+// The private Taozone prototype is its own composition too: it carries its
+// own header and one call to action, so no Deeper Designs nav or footer.
+const BARE_PREFIXES = ["/preflight", "/checkout", "/for/taozone-edxigh6k"];
 
 export default function SiteChrome({
   children,
