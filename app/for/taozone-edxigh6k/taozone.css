@@ -348,7 +348,6 @@
   .tz-flow i { left: 0; top: -4px; animation: tz-flow-x 1.8s infinite; }
   .tz-sec { padding-top: 72px; }
 }
-.tz-sn, .tz-st, .tz-sv, .tz-ph { }
 @keyframes tz-flow-x { 0% { left: 0; opacity: 0; } 20% { opacity: 1; } 100% { left: 28px; opacity: 0; } }
 .tz-why, .tz-shows, .tz-list { list-style: disc; }
 .tz-why li::marker, .tz-shows li::marker, .tz-list li::marker { color: var(--gold); }

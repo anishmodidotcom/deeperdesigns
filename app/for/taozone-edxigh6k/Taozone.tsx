@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PublicCtx } from "./brand";
 import { DrumFace, Lotus, Star8 } from "./ornaments";
 import { useReveal } from "./hooks";
 import Rfq from "./Rfq";
@@ -9,7 +10,9 @@ import Suppliers from "./Suppliers";
 import TradeRecord from "./TradeRecord";
 import type { Quote } from "./logic";
 
-const WA = `https://wa.me/971586268178?text=${encodeURIComponent("Hi Anish, I went through the Taozone prototype. Let's talk about the first phase.")}`;
+const wa = (t: string) => `https://wa.me/971586268178?text=${encodeURIComponent(t)}`;
+const WA_PRIVATE = wa("Hi Anish, I went through the Taozone prototype. Let's talk about the first phase.");
+const WA_PUBLIC = wa("Hi Anish, I went through the Vietnam to Gulf trade platform demo. I want something like it for my business.");
 
 function Head({ n, id, en, vi, ar, lead }: { n: string; id: string; en: string; vi: string; ar?: string; lead?: string }) {
   return (
@@ -53,7 +56,9 @@ function Route() {
   );
 }
 
-export default function Taozone({ fonts }: { fonts: string }) {
+export default function Taozone({ fonts, variant = "private" }: { fonts: string; variant?: "private" | "public" }) {
+  const pub = variant === "public";
+  const WA = pub ? WA_PUBLIC : WA_PRIVATE;
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
   const [deal, setDeal] = useState<Quote | null>(null);
@@ -66,16 +71,17 @@ export default function Taozone({ fonts }: { fonts: string }) {
   };
 
   return (
+    <PublicCtx.Provider value={pub}>
     <div ref={root} className={`tz ${fonts}`}>
       <div className="tz-wrap">
         <div className="tz-top">
           <span className="tz-brand">
             <Lotus size={34} />
-            <b>TAOZONE</b>
+            <b>{pub ? "TRADE PLATFORM" : "TAOZONE"}</b>
           </span>
           <span className="tz-prep">
-            Prepared for Taozone by Deeper Designs
-            <em lang="vi">Chuẩn bị cho Taozone bởi Deeper Designs</em>
+            {pub ? "Concept demo by Deeper Designs" : "Prepared for Taozone by Deeper Designs"}
+            <em lang="vi">{pub ? "Bản mẫu khái niệm bởi Deeper Designs" : "Chuẩn bị cho Taozone bởi Deeper Designs"}</em>
           </span>
         </div>
       </div>
@@ -157,9 +163,9 @@ export default function Taozone({ fonts }: { fonts: string }) {
           <Head
             n="2"
             id="request"
-            en="A buyer asks. Taozone matches."
-            vi="Người mua hỏi. Taozone kết nối."
-            ar="المشتري يطلب، وتاو زون يطابق"
+            en={pub ? "A buyer asks. The platform matches." : "A buyer asks. Taozone matches."}
+            vi={pub ? "Người mua hỏi. Nền tảng kết nối." : "Người mua hỏi. Taozone kết nối."}
+            ar={pub ? "المشتري يطلب، والمنصة تطابق" : "المشتري يطلب، وتاو زون يطابق"}
             lead="A buyer in the UAE writes what they need in English or Arabic. It is translated for the supplier and matched to the 3 best suppliers, each with a fit score you can read."
           />
           <div className="tz-rv">
@@ -207,7 +213,7 @@ export default function Taozone({ fonts }: { fonts: string }) {
 
       <section className="tz-sec together">
         <div className="tz-wrap">
-          <Head n="6" id="together" en="How we would build it together" vi="Chúng ta cùng xây dựng như thế nào" lead="We build all of it, phase by phase. Taozone carries the business, the partners and the network." />
+          <Head n="6" id="together" en="How we would build it together" vi="Chúng ta cùng xây dựng như thế nào" lead={pub ? "We build all of it, phase by phase. The business owner carries the business, the partners and the network." : "We build all of it, phase by phase. Taozone carries the business, the partners and the network."} />
           <div className="tz-two tz-rv">
             <div className="tz-panel">
               <h3 className="tz-h3">
@@ -218,12 +224,12 @@ export default function Taozone({ fonts }: { fonts: string }) {
                 <li>The AI matching and the English, Arabic and Vietnamese translation</li>
                 <li>The shared trade record and the stages</li>
                 <li>Connections to partner systems as they sign on</li>
-                <li>Security and hosting, on Taozone's own accounts</li>
+                <li>{pub ? "Security and hosting, on the owner's own accounts" : "Security and hosting, on Taozone's own accounts"}</li>
               </ul>
             </div>
             <div className="tz-panel">
               <h3 className="tz-h3">
-                Taozone carries <em lang="vi">Taozone đảm nhiệm</em>
+                {pub ? "The business owner carries" : "Taozone carries"} <em lang="vi">{pub ? "Chủ doanh nghiệp đảm nhiệm" : "Taozone đảm nhiệm"}</em>
               </h3>
               <ul className="tz-list">
                 <li>The business, the brand and the company structure</li>
@@ -269,9 +275,10 @@ export default function Taozone({ fonts }: { fonts: string }) {
       <footer className="tz-foot">
         <div className="tz-wrap">
           <Lotus size={30} />
-          <p>Concept prototype by Deeper Designs for Taozone. Private link, not for sharing. Bản mẫu riêng, vui lòng không chia sẻ.</p>
+          <p>{pub ? "Concept demo by Deeper Designs. All suppliers, buyers and figures are made up. Bản mẫu khái niệm, toàn bộ dữ liệu là dữ liệu mẫu." : "Concept prototype by Deeper Designs for Taozone. Private link, not for sharing. Bản mẫu riêng, vui lòng không chia sẻ."}</p>
         </div>
       </footer>
     </div>
+    </PublicCtx.Provider>
   );
 }

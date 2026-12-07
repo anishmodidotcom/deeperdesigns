@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BUYER, STAGES, SUPPLIERS } from "./data";
+import { nm, usePublic } from "./brand";
 import { useSeen } from "./hooks";
 import { makeQuote, nf, parseRfq, EXAMPLES, type Quote } from "./logic";
 
@@ -35,9 +36,10 @@ export default function TradeRecord({ deal, dealKey }: { deal: Quote | null; dea
     return () => window.clearTimeout(t);
   }, [playing, active]);
 
+  const pub = usePublic();
   const st = STAGES[active];
   const pct = Math.round(((active + 1) / STAGES.length) * 100);
-  const recordId = "TZ-2026-0142";
+  const recordId = pub ? "TP-2026-0142" : "TZ-2026-0142";
 
   const docLine = (d: string) => {
     if (d === "Fit score") return `Fit score for ${q.supplier.nameEn}`;
@@ -132,9 +134,9 @@ export default function TradeRecord({ deal, dealKey }: { deal: Quote | null; dea
           <ul className="tz-actors">
             {st.actors.map((a) => (
               <li key={a.en}>
-                <b>{a.en}</b>
-                <span lang="vi">{a.vi}</span>
-                <span className="ar" lang="ar" dir="rtl">{a.ar}</span>
+                <b>{nm(a.en, pub, "en")}</b>
+                <span lang="vi">{nm(a.vi, pub, "vi")}</span>
+                <span className="ar" lang="ar" dir="rtl">{nm(a.ar, pub, "ar")}</span>
               </li>
             ))}
           </ul>
@@ -164,7 +166,7 @@ export default function TradeRecord({ deal, dealKey }: { deal: Quote | null; dea
                 <span className="tz-ld">{s.day}</span>
                 <span className="tz-lt">
                   {s.en}
-                  <small>{s.actors.map((a) => a.en).join(" and ")}</small>
+                  <small>{s.actors.map((a) => nm(a.en, pub, "en")).join(" and ")}</small>
                 </span>
               </li>
             ))}

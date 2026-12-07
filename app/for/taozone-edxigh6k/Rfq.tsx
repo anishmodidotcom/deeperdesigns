@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { nm, usePublic } from "./brand";
 import { BUYER, CATS } from "./data";
 import { useCountUp } from "./hooks";
 import { EXAMPLES, makeQuote, matchSuppliers, nf, parseRfq, type Match, type Quote, type Rfq } from "./logic";
@@ -74,6 +75,7 @@ function MatchCard({ m, rank, k, onQuote, busy, picked }: { m: Match; rank: numb
 }
 
 export default function RfqFlow({ onAccept }: { onAccept: (q: Quote) => void }) {
+  const pub = usePublic();
   const [text, setText] = useState(EXAMPLES[0].text);
   const [rfq, setRfq] = useState<Rfq | null>(null);
   const [step, setStep] = useState<"idle" | "translating" | "matched">("idle");
@@ -163,7 +165,7 @@ export default function RfqFlow({ onAccept }: { onAccept: (q: Quote) => void }) 
 
       <div className="tz-panel tz-trans" aria-live="polite">
         <p className="tz-label">
-          Taozone AI translates <em lang="vi">AI Taozone dịch</em>
+          {nm("Taozone AI translates", pub, "en")} <em lang="vi">{nm("AI Taozone dịch", pub, "vi")}</em>
         </p>
         {step === "idle" ? <p className="tz-hint">Send the request to see it translated for the supplier.</p> : null}
         {step === "translating" ? (
