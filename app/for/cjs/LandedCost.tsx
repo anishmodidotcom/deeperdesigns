@@ -73,20 +73,20 @@ export default function LandedCost() {
   const reason =
     Math.abs(top.d) < 0.05
       ? "The market is sitting at the month's average. Buy what you need this month and hold the rest."
-      : `Mostly ${top.name}: it moves landed cost ${top.d > 0 ? "up" : "down"} by ${inr(Math.abs(top.d))} a kg against the month's average.`;
+      : `Mostly ${top.name}: it moves the real cost ${top.d > 0 ? "up" : "down"} by ${inr(Math.abs(top.d))} a kg against the month's average.`;
 
   const label = signal === "buy" ? "Buy now" : signal === "wait" ? "Wait" : "Buy to need";
   const sub =
     signal === "buy"
-      ? `Landed cost is ${Math.abs(diffPct).toFixed(1)}% under the month's average. Lock the next lot.`
+      ? `Real cost is ${Math.abs(diffPct).toFixed(1)}% under the month's average. Lock the next lot.`
       : signal === "wait"
-        ? `Landed cost is ${diffPct.toFixed(1)}% over the month's average. Hold non-urgent volume.`
+        ? `Real cost is ${diffPct.toFixed(1)}% over the month's average. Hold non-urgent volume.`
         : `Within ${BAND}% of the month's average. No reason to position either way.`;
 
   return (
     <div className="lc">
       <fieldset className="lc-products">
-        <legend className="lc-label">Pick a product (sample prices)</legend>
+        <legend className="lc-label">Pick a product</legend>
         {PRODUCTS.map((x) => (
           <button
             key={x.id}
@@ -153,7 +153,7 @@ export default function LandedCost() {
         </div>
 
         <div className={`lc-out sig-${signal}`} aria-live="polite">
-          <p className="lc-out-label">Landed cost today, {p.name.toLowerCase()}</p>
+          <p className="lc-out-label">Real cost today, {p.name.toLowerCase()}</p>
           <p className="lc-out-big">
             {inr(now.perKg)}
             <span> a kg</span>
@@ -186,7 +186,7 @@ export default function LandedCost() {
               <dd>${Math.round(now.frt + now.ins).toLocaleString("en-US")} a tonne</dd>
             </div>
             <div>
-              <dt>Duty (sample rate)</dt>
+              <dt>Duty</dt>
               <dd>{p.dutyPct}%</dd>
             </div>
             <div>
@@ -197,8 +197,7 @@ export default function LandedCost() {
         </div>
       </div>
       <p className="lc-note">
-        Sample prices, duty rate and averages, for the demo only. The real desk reads your principals' price lists,
-        live market feeds and what you actually paid.
+        The real system reads your suppliers' price lists, live market prices and what you actually paid.
       </p>
     </div>
   );

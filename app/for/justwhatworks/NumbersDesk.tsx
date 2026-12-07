@@ -64,7 +64,7 @@ function call(day: number | null) {
 }
 
 function dayText(day: number | null) {
-  if (day === null) return "Not in 6 months";
+  if (day === null) return "Not within 6 months";
   if (day === 0) return "On the first order";
   return `Day ${day}`;
 }
@@ -119,10 +119,10 @@ export default function NumbersDesk() {
         <div className="nd-title">
           <span className="nd-dot" aria-hidden="true" />
           <strong>Numbers desk</strong>
-          <span className="nd-sub">five sample products, one set of orders</span>
+          <span className="nd-sub">five products, one set of orders</span>
         </div>
         <button type="button" className="nd-reset" onClick={reset}>
-          Reset the sample
+          Reset
         </button>
       </div>
 
@@ -178,8 +178,8 @@ export default function NumbersDesk() {
                   <dd>{dayText(day)}</dd>
                 </div>
                 <div>
-                  <dt>6-month value per customer</dt>
-                  <dd className={v < 0 ? "is-neg" : ""}>{inr(v)}</dd>
+                  <dt>Profit per customer after 6 months</dt>
+                  <dd className={v < 0 ? "is-neg" : ""}>{v < 0 ? `Loses ${inr(-v)}` : inr(v)}</dd>
                 </div>
               </dl>
               <span className={`nd-call tone-${c.tone}`}>{c.label}</span>
@@ -234,20 +234,18 @@ export default function NumbersDesk() {
             <dd>{Math.round(snapshot.blendedRepeat)}%</dd>
           </div>
           <div>
-            <dt>6-month value per customer</dt>
-            <dd className={snapshot.perCustomer < 0 ? "is-neg" : ""}>{inr(snapshot.perCustomer)}</dd>
+            <dt>Profit per customer after 6 months</dt>
+            <dd className={snapshot.perCustomer < 0 ? "is-neg" : ""}>{snapshot.perCustomer < 0 ? `Loses ${inr(-snapshot.perCustomer)}` : inr(snapshot.perCustomer)}</dd>
           </div>
           <div>
             <dt>Pays back</dt>
             <dd>{dayText(snapshot.day)}</dd>
           </div>
         </dl>
+        <p className="nd-hint">
+          Blended across all five products, weighted by customers. Profit is after the cost of winning each customer, so it adds up from the products above.
+        </p>
       </div>
-
-      <p className="nd-note">
-        Sample data. Products, prices, margins, costs, repeat rates and customer counts are made up for the demo; no
-        Just What Works data is used.
-      </p>
     </section>
   );
 }

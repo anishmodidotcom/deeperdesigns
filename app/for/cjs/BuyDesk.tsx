@@ -128,9 +128,9 @@ export default function BuyDesk() {
         <div className="bd-title">
           <span className={`bd-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Buy desk</strong>
-          <span className="bd-sub">Landed cost against the month&rsquo;s average</span>
+          <span className="bd-sub">Real cost against the month&rsquo;s average</span>
         </div>
-        <span className="bd-tag">Sample prices</span>
+        
       </div>
 
       <dl className="bd-market">
@@ -151,10 +151,10 @@ export default function BuyDesk() {
           <thead>
             <tr>
               <th>Product</th>
-              <th className="num">Landed, a kg</th>
+              <th className="num">Real cost, a kg</th>
               <th className="num bd-hide">Against average</th>
-              <th className="bd-hide">Last 32 ticks</th>
-              <th>Signal</th>
+              <th className="bd-hide">Last 32 moves</th>
+              <th>Call</th>
             </tr>
           </thead>
           <tbody>
@@ -184,7 +184,7 @@ export default function BuyDesk() {
       </div>
 
       <p className="bd-foot">
-        <strong>{lead.l.name}:</strong> a 20 tonne lot at today&rsquo;s landed cost is{" "}
+        <strong>{lead.l.name}:</strong> a 20 tonne lot at today&rsquo;s real cost is{" "}
         <span className={lot < 0 ? "is-down" : "is-up"}>
           ₹{Math.abs(Math.round(lot)).toLocaleString("en-IN")} {lot < 0 ? "under" : "over"}
         </span>{" "}

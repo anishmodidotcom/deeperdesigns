@@ -118,7 +118,7 @@ function stepsFor(e: Enquiry, r: Result): Step[] {
     steps.push({
       key: "match",
       title: "No format fits yet",
-      body: `Under the sample minimum for a cafe (${money(FORMATS[2].minBudget)} and ${FORMATS[2].minSpace} sq ft). Scored ${r.score}.`,
+      body: `Under the minimum for a cafe (${money(FORMATS[2].minBudget)} and ${FORMATS[2].minSpace} sq ft). Scored ${r.score}.`,
       at: 2,
       kind: "flag",
     });
@@ -135,7 +135,7 @@ function stepsFor(e: Enquiry, r: Result): Step[] {
   steps.push({
     key: "match",
     title: "Format matched",
-    body: `Budget and space fit the ${r.format.name.toLowerCase()} format (sample criteria: from ${money(r.format.minBudget)} and ${r.format.minSpace.toLocaleString("en-IN")} sq ft).`,
+    body: `Budget and space fit the ${r.format.name.toLowerCase()} format (from ${money(r.format.minBudget)} and ${r.format.minSpace.toLocaleString("en-IN")} sq ft).`,
     at: 2,
   });
   steps.push({
@@ -166,7 +166,7 @@ function stepsFor(e: Enquiry, r: Result): Step[] {
   steps.push({
     key: "pack",
     title: "Proposal pack sent",
-    body: `The ${r.format.name.toLowerCase()} pack goes out the same hour: the format, a sample layout for ${e.space.toLocaleString("en-IN")} sq ft, the investment outline and what the brand provides.`,
+    body: `The ${r.format.name.toLowerCase()} pack goes out the same hour: the format, a layout for ${e.space.toLocaleString("en-IN")} sq ft, the investment outline and what the brand provides.`,
     at: 5,
   });
   steps.push({
@@ -259,7 +259,7 @@ export default function Qualify() {
   return (
     <div className="ql">
       <fieldset className="ql-presets">
-        <legend className="ql-label">Pick a sample enquiry, or change the details below and qualify your own.</legend>
+        <legend className="ql-label">Pick a enquiry, or change the details below and qualify your own.</legend>
         {PRESETS.map((p) => (
           <button key={p.label} type="button" className="ql-chip" onClick={() => run(p.e)}>
             {p.label}
@@ -329,7 +329,7 @@ export default function Qualify() {
         <div className="ql-stage" ref={stageRef}>
           <div className={`ql-slip tone-${status.tone}`} aria-live="polite">
             <div className="ql-slip-top">
-              <span>Enquiry · sample</span>
+              <span>Enquiry</span>
               <span className="ql-slip-status">{status.label}</span>
             </div>
             <p className="ql-slip-city">{enquiry.city}</p>
@@ -359,7 +359,7 @@ export default function Qualify() {
                 <dd>{TIME[enquiry.timing].label}</dd>
               </div>
             </dl>
-            <p className="ql-slip-note">Sample criteria. Your real ones replace these.</p>
+            <p className="ql-slip-note">Example criteria. Yours replace these.</p>
           </div>
 
           <ol className="ql-steps">

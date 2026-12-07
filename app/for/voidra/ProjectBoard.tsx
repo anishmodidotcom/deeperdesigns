@@ -59,9 +59,9 @@ function opening(): Board {
     { id: 1028, client: "The Linden Stay", item: "Towel and robe sets", qty: 100, stage: 4 },
   ];
   const events: Event[] = [
-    { id: 3, at: START_MIN - 6, agent: "Brief Reader", text: "New brief: 200 embroidered polos for Halden Coffee. Read and scoped; one question back on the deadline.", tone: "ok" },
-    { id: 2, at: START_MIN - 19, agent: "Approval Desk", text: "Sample photos of the stoles sent to Aarav & Tara. Waiting for their yes.", tone: "wait" },
-    { id: 1, at: START_MIN - 41, agent: "Order Tracker", text: "Hoodie embroidery for Kova Fitness is a day behind at the vendor. Flagged before the ship date.", tone: "flag" },
+    { id: 3, at: START_MIN - 6, agent: "New brief", text: "New brief: 200 embroidered polos for Halden Coffee. Read and scoped; one question back on the deadline.", tone: "ok" },
+    { id: 2, at: START_MIN - 19, agent: "Needs your yes", text: "Sample photos of the stoles sent to Aarav & Tara. Waiting for their yes.", tone: "wait" },
+    { id: 1, at: START_MIN - 41, agent: "Order tracking", text: "Hoodie embroidery for Kova Fitness is a day behind at the vendor. Flagged before the ship date.", tone: "flag" },
   ];
   return { now: START_MIN, beat: 0, projects, events, briefs: 14, delivered: 9, next: 1043, cursor: 0, pulse: null };
 }
@@ -70,15 +70,15 @@ function moveText(p: Project): { agent: string; text: string } {
   const item = p.item.toLowerCase();
   switch (p.stage) {
     case 0:
-      return { agent: "Quote Builder", text: `Proposal with three options sent to ${p.client} the same day. Follow-up set for 48 hours.` };
+      return { agent: "Quote", text: `Proposal with three options sent to ${p.client} the same day. Follow-up set for 48 hours.` };
     case 1:
-      return { agent: "Vendor Match", text: `Three vendors priced for ${p.client}'s ${item}. Best fit booked for samples.` };
+      return { agent: "Vendors", text: `Three vendors priced for ${p.client}'s ${item}. Best fit booked for samples.` };
     case 2:
-      return { agent: "Order Tracker", text: `${p.client} approved the sample. Branding run booked with the vendor.` };
+      return { agent: "Order tracking", text: `${p.client} approved the sample. Branding run booked with the vendor.` };
     case 3:
-      return { agent: "QC Check", text: `QC passed on ${p.client}'s ${item}. Packing for dispatch.` };
+      return { agent: "Quality check", text: `QC passed on ${p.client}'s ${item}. Packing for dispatch.` };
     default:
-      return { agent: "Order Tracker", text: `Delivered to ${p.client}. Closed with photos and a reorder reminder in 60 days.` };
+      return { agent: "Order tracking", text: `Delivered to ${p.client}. Closed with photos and a reorder reminder in 60 days.` };
   }
 }
 
@@ -102,7 +102,7 @@ function step(b: Board): Board {
     pulse = next;
     next += 1;
     briefs += 1;
-    push("Brief Reader", `New brief: ${s.qty} ${s.item.toLowerCase()} for ${s.client}. Read and scoped.`);
+    push("New brief", `New brief: ${s.qty} ${s.item.toLowerCase()} for ${s.client}. Read and scoped.`);
   } else if (beat % 7 === 3) {
     // A quiet proposal gets its nudge.
     const quiet = projects.find((p) => p.stage === 1) ?? projects[0];
@@ -118,7 +118,7 @@ function step(b: Board): Board {
       waiting.wait = false;
       waiting.stage += 1;
       pulse = waiting.id;
-      push("Order Tracker", `${waiting.client} said yes to the sample. Branding run booked.`);
+      push("Order tracking", `${waiting.client} said yes to the sample. Branding run booked.`);
     } else {
       const movable = projects.filter((p) => !p.wait).sort((a, c) => c.stage - a.stage || a.id - c.id);
       if (movable.length) {
@@ -238,8 +238,7 @@ export default function ProjectBoard() {
         </ol>
       </div>
       <p className="pb-note">
-        Sample data. Clients, products, quantities and times are made up for the demo. Delivered this month:{" "}
-        {delivered}.
+        Delivered this month: {delivered}.
       </p>
     </section>
   );

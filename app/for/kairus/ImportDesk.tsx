@@ -134,9 +134,9 @@ export default function ImportDesk() {
         <div className="kd-title">
           <span className="kd-dot" aria-hidden="true" />
           <strong>Import desk</strong>
-          <span className="kd-sub">three sample consignments on the way</span>
+          <span className="kd-sub">three consignments on the way</span>
         </div>
-        <span className="kd-clock">Order day 0 is 12 Jan</span>
+        <span className="kd-clock">Order placed 12 Jan. Dates count on from there.</span>
       </div>
 
       <dl className="kd-kpis">
@@ -298,7 +298,6 @@ export default function ImportDesk() {
           )}
         </div>
       </div>
-      <p className="kd-note">Sample data. Consignments, customers, dates and durations are made up for the demo.</p>
     </section>
   );
 }

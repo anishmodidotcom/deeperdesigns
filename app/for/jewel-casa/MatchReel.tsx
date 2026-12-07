@@ -12,7 +12,7 @@ type Phase = "photo" | "reading" | "found";
 
 const TIMES = [2.1, 1.8, 2.4, 1.6, 2.7];
 
-export default function MatchReel() {
+export default function MatchReel({ app = "Jewel Saathi" }: { app?: string }) {
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>("found");
   const [live, setLive] = useState(false);
@@ -77,7 +77,7 @@ export default function MatchReel() {
               <p>
                 Three close designs from our catalogue, closest first. Tap one for weight, purity and making time.
               </p>
-              <span className="mr-time">Jewel Saathi, {TIMES[i]} s after the photo</span>
+              <span className="mr-time">{app}, {TIMES[i]} s after the photo</span>
             </div>
           )}
         </div>
@@ -108,7 +108,6 @@ export default function MatchReel() {
             </li>
           ))}
         </ol>
-        <p className="mr-note">Sample photos and designs, drawn for the demo.</p>
       </div>
     </section>
   );

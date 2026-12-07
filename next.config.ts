@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PUBLIC_DEMOS } from "./lib/public-demos";
 import { IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "./lib/region";
 
 // v46: deeperdesigns.studio (apex and www) is attached to this project
@@ -7,9 +8,14 @@ import { IN_ORIGIN, UAE_DOMAIN_LIVE, UAE_ORIGIN } from "./lib/region";
 // deeperdesigns.studio as its address. Every other path keeps its path.
 // Left alone on .studio, so they serve from this host:
 //   /for/...     the per-company email map pages
+//   /demos       the Live demos index, and /demos/<slug> for the public
+//                demos listed in lib/public-demos.ts. The other pages under
+//                /demos (the industry tool demos) still go to .in.
 //   /_next/...   the scripts and styles those pages load
 //   /api/...     the forms on those pages
 //   any file     images, icons, robots.txt and the like
+// v56 (Anish, 7 Dec 2026): the public live demos stay on .studio.
+const PUBLIC_DEMO_PATHS = PUBLIC_DEMOS.map((d) => d.slug).join("|");
 const STUDIO_HOST = [{ type: "host" as const, value: "(www\\.)?deeperdesigns\\.studio" }];
 
 // Content-Security-Policy.
@@ -117,7 +123,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", has: STUDIO_HOST, destination: `${IN_ORIGIN}/uae`, permanent: true },
       {
-        source: "/:path((?!for(?:/|$)|_next/|api/|.*\\.[a-zA-Z0-9]+$).+)",
+        source: `/:path((?!for(?:/|$)|demos$|demos/(?:${PUBLIC_DEMO_PATHS})(?:/|$)|_next/|api/|.*\\.[a-zA-Z0-9]+$).+)`,
         has: STUDIO_HOST,
         // v55 (5 Dec 2026): deeperdesigns.studio is the UAE address, so a
         // path typed on it lands on the UAE version of that page.

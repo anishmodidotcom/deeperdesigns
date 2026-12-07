@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-// Lead demo, Crowe UAE: the "try it". Pick a sample client and run it
+// Lead demo, Crowe UAE: the "try it". Pick a client and run it
 // through the January checks: which e-invoicing go-live it is on, whether a
 // service provider is appointed, invoice data gaps, supplier verification,
 // input tax that needs judgement, and the Q4 return workings. The client
@@ -18,7 +18,7 @@ type Sample = {
   revenue: number; // AED million
   asp: boolean;
   invoices: number;
-  missing: number; // invoices missing a buyer TRN or a required field
+  missing: number; // invoices missing a buyer tax number or a required field
   suppliers: number; // suppliers above the firm's verification threshold
   unverified: number;
   benefits: boolean; // input tax claimed on employee benefits
@@ -61,7 +61,7 @@ function stepsFor(s: Sample): Step[] {
       body: s.asp
         ? "Accredited service provider appointed. Connection test booked before go-live."
         : jan
-          ? "No accredited service provider appointed, with go-live on 1 January. First item for the partner and the client."
+          ? "No approved e-invoicing provider appointed, with go-live on 1 January. First item for the partner and the client."
           : "Not appointed yet, which is fine on the July go-live. Reminder set for February.",
       at: 2,
       kind: !s.asp && jan ? "flag" : undefined,
@@ -69,7 +69,7 @@ function stepsFor(s: Sample): Step[] {
     {
       key: "invoices",
       title: "Invoice data checked",
-      body: `${n(s.invoices)} sales invoices from the last quarter checked against the e-invoicing fields. ${n(s.missing)} are missing a buyer TRN or a required field.`,
+      body: `${n(s.invoices)} sales invoices from the last quarter checked against the e-invoicing fields. ${n(s.missing)} are missing a buyer tax number or a required field.`,
       at: 9,
     },
     {
@@ -188,7 +188,7 @@ export default function ChecksRun() {
   return (
     <div className="cr">
       <fieldset className="cr-presets">
-        <legend className="cr-label">Pick a sample client and run the January checks.</legend>
+        <legend className="cr-label">Pick a client and run the January checks.</legend>
         {SAMPLES.map((s) => (
           <button
             key={s.key}
@@ -206,7 +206,7 @@ export default function ChecksRun() {
         <div className="cr-stage" ref={stageRef}>
           <div className={`cr-slip tone-${status?.tone ?? "open"}`} aria-live="polite">
             <div className="cr-slip-top">
-              <span>Review pack · sample</span>
+              <span>Review pack</span>
               <span className="cr-slip-status">{status?.label}</span>
             </div>
             <p className="cr-slip-text">{pick.sector}</p>
@@ -236,7 +236,6 @@ export default function ChecksRun() {
                 <dd>due 28 Jan 2027</dd>
               </div>
             </dl>
-            <p className="cr-slip-note">Sample client and findings.</p>
           </div>
 
           <ol className="cr-steps">

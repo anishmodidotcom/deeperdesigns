@@ -60,9 +60,9 @@ function opening(): Board {
     { id: 298, city: "Cuttack", format: "Cafe", budget: "₹19 lakh", stage: 4, score: 77 },
   ];
   const events: Event[] = [
-    { id: 3, at: START_MIN - 5, agent: "Enquiry Reader", text: "New enquiry from Siliguri through a franchise portal: ₹60 lakh, 1,800 sq ft, runs two restaurants. Scored 84.", tone: "ok" },
-    { id: 2, at: START_MIN - 17, agent: "Approval Desk", text: "Hotel project enquiry from Guwahati, ₹3 crore. Waiting for the founder's yes before anyone replies.", tone: "wait" },
-    { id: 1, at: START_MIN - 38, agent: "Enquiry Reader", text: "Enquiry from Agartala: ₹5 lakh, no space yet. Under the sample minimum. Sent a clear note and kept for later.", tone: "flag" },
+    { id: 3, at: START_MIN - 5, agent: "New enquiry", text: "New enquiry from Siliguri through a franchise portal: ₹60 lakh, 1,800 sq ft, runs two restaurants. Scored 84.", tone: "ok" },
+    { id: 2, at: START_MIN - 17, agent: "Needs your yes", text: "Hotel project enquiry from Guwahati, ₹3 crore. Waiting for the founder's yes before anyone replies.", tone: "wait" },
+    { id: 1, at: START_MIN - 38, agent: "New enquiry", text: "Enquiry from Agartala: ₹5 lakh, no space yet. Under the minimum. Sent a clear note and kept for later.", tone: "flag" },
   ];
   return { now: START_MIN, beat: 0, cards, events, week: 23, serious: 9, next: 319, cursor: 0, pulse: null };
 }
@@ -102,9 +102,9 @@ function step(b: Board): Board {
       cards.push({ id: next, city: a.city, format: a.format, budget: a.budget, stage: 0, score: a.score });
       pulse = next;
       serious += 1;
-      push("Enquiry Reader", `New enquiry from ${a.city} through ${a.source}: ${a.budget}, ${a.format.toLowerCase()} format. Scored ${a.score}.`);
+      push("New enquiry", `New enquiry from ${a.city} through ${a.source}: ${a.budget}, ${a.format.toLowerCase()} format. Scored ${a.score}.`);
     } else {
-      push("Enquiry Reader", `Enquiry from ${a.city} through ${a.source}: ${a.budget}. Under the sample minimum. Clear note sent, kept for later.`, "flag");
+      push("New enquiry", `Enquiry from ${a.city} through ${a.source}: ${a.budget}. Under the minimum. Clear note sent, kept for later.`, "flag");
     }
     next += 1;
   } else if (beat % 7 === 3) {
@@ -119,7 +119,7 @@ function step(b: Board): Board {
       waiting.wait = false;
       waiting.stage += 1;
       pulse = waiting.id;
-      push("Approval Desk", `Founder said yes to the ${waiting.city} hotel project. First meeting set with the investor.`);
+      push("Needs your yes", `Founder said yes to the ${waiting.city} hotel project. First meeting set with the investor.`);
     } else {
       const movable = cards.filter((c) => !c.wait).sort((a, c) => c.stage - a.stage || a.id - c.id);
       if (movable.length) {
@@ -166,7 +166,7 @@ export default function FranchiseDesk() {
         <div className="fd-title">
           <span className={`fd-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Franchise desk</strong>
-          <span className="fd-sub">sample enquiries</span>
+          <span className="fd-sub">enquiries</span>
         </div>
         <span className="fd-clock">{clock(now)}</span>
       </div>
@@ -198,7 +198,9 @@ export default function FranchiseDesk() {
               <div key={s} className="fd-col">
                 <p className="fd-col-h">
                   <span>{s}</span>
-                  <span className="fd-col-n">{here.length}</span>
+                  <span className="fd-col-n" role="img" aria-label={`${here.length} here`}>
+                    {here.length}
+                  </span>
                 </p>
                 <ul className="fd-cards">
                   {here.slice(0, 3).map((c) => (
@@ -232,7 +234,6 @@ export default function FranchiseDesk() {
           ))}
         </ol>
       </div>
-      <p className="fd-note">Sample data. Cities, budgets, scores and times are made up for the demo.</p>
     </section>
   );
 }

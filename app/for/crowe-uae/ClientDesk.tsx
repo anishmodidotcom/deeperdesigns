@@ -15,7 +15,7 @@ type Client = {
   name: string;
   revenue: number; // AED million, sample
   ready: number; // readiness for go-live, percent
-  asp: boolean; // accredited service provider appointed
+  asp: boolean; // approved e-invoicing provider appointed
   status: Status;
 };
 
@@ -42,18 +42,18 @@ const OPENING: Client[] = [
 // What happens on each beat, in order, looping. Pure data, so the board is
 // the same for everyone who opens it.
 const SCRIPT: { id: number; agent: string; text: string; tone: Event["tone"]; ready?: number; asp?: boolean; status?: Status }[] = [
-  { id: 2, agent: "Intake", text: "Hospitality group uploaded 1,240 sales invoices. Checked against the e-invoicing fields.", tone: "ok", ready: 6 },
-  { id: 2, agent: "Request Writer", text: "96 invoices missing a buyer TRN. One request sent to the client's finance team, list attached.", tone: "wait", status: "Waiting on client" },
-  { id: 3, agent: "Readiness Check", text: "Manufacturer's invoice data passes the go-live checks. Moved to ready.", tone: "ok", ready: 5 },
-  { id: 5, agent: "Readiness Check", text: "Logistics firm still has no accredited service provider, with go-live on 1 January. Raised to the partner.", tone: "flag", status: "Needs a partner" },
-  { id: 4, agent: "Supplier Check", text: "Clinic network: 4 suppliers above the verification threshold not yet verified. Input tax on them held.", tone: "flag", ready: 3 },
-  { id: 1, agent: "Review Desk", text: "Partner signed off the trading group's plan. Service provider shortlist sent to the client.", tone: "ok", asp: true, ready: 8, status: "Waiting on client" },
-  { id: 6, agent: "Return Prep", text: "Retail chain: Q4 return workings ready, due 28 January. Review pack queued.", tone: "ok", ready: 3 },
-  { id: 4, agent: "Intake", text: "Clinic network sent the supplier certificates. Verification re-run, input tax released.", tone: "ok", ready: 9, status: "On track" },
-  { id: 7, agent: "Readiness Check", text: "Consultancy is on the 1 July go-live. Service provider due by 31 March; reminder set.", tone: "ok", ready: 4 },
-  { id: 2, agent: "Intake", text: "Hospitality group answered the request. 96 invoices fixed at source.", tone: "ok", ready: 9, status: "On track" },
-  { id: 5, agent: "Review Desk", text: "Partner called the logistics firm's CFO. Service provider appointed today.", tone: "ok", asp: true, ready: 10, status: "Waiting on client" },
-  { id: 8, agent: "Request Writer", text: "Contracting company: one request for last quarter's purchase invoices, with a date.", tone: "wait", status: "Waiting on client" },
+  { id: 2, agent: "Data in", text: "Hospitality group uploaded 1,240 sales invoices. Checked against the e-invoicing fields.", tone: "ok", ready: 6 },
+  { id: 2, agent: "Client request", text: "96 invoices missing a buyer tax number. One request sent to the client's finance team, list attached.", tone: "wait", status: "Waiting on client" },
+  { id: 3, agent: "Readiness", text: "Manufacturer's invoice data passes the go-live checks. Moved to ready.", tone: "ok", ready: 5 },
+  { id: 5, agent: "Readiness", text: "Logistics firm still has no approved e-invoicing provider, with go-live on 1 January. Raised to the partner.", tone: "flag", status: "Needs a partner" },
+  { id: 4, agent: "Suppliers", text: "Clinic network: 4 suppliers above the verification threshold not yet verified. Input tax on them held.", tone: "flag", ready: 3 },
+  { id: 1, agent: "Partner review", text: "Partner signed off the trading group's plan. Service provider shortlist sent to the client.", tone: "ok", asp: true, ready: 8, status: "Waiting on client" },
+  { id: 6, agent: "Return", text: "Retail chain: Q4 return workings ready, due 28 January. Review pack queued.", tone: "ok", ready: 3 },
+  { id: 4, agent: "Data in", text: "Clinic network sent the supplier certificates. Verification re-run, input tax released.", tone: "ok", ready: 9, status: "On track" },
+  { id: 7, agent: "Readiness", text: "Consultancy is on the 1 July go-live. Service provider due by 31 March; reminder set.", tone: "ok", ready: 4 },
+  { id: 2, agent: "Data in", text: "Hospitality group answered the request. 96 invoices fixed at source.", tone: "ok", ready: 9, status: "On track" },
+  { id: 5, agent: "Partner review", text: "Partner called the logistics firm's CFO. Service provider appointed today.", tone: "ok", asp: true, ready: 10, status: "Waiting on client" },
+  { id: 8, agent: "Client request", text: "Contracting company: one request for last quarter's purchase invoices, with a date.", tone: "wait", status: "Waiting on client" },
 ];
 
 type Board = { now: number; beat: number; clients: Client[]; events: Event[]; pulse: number | null };
@@ -64,8 +64,8 @@ function opening(): Board {
     beat: 0,
     clients: OPENING.map((c) => ({ ...c })),
     events: [
-      { id: 2, at: START_MIN - 7, agent: "Review Desk", text: "Trading group: no accredited service provider yet, go-live 1 January. Waiting for a partner's call.", tone: "wait" },
-      { id: 1, at: START_MIN - 22, agent: "Return Prep", text: "Manufacturer's Q4 workings started from the October rules. Employee-benefit claims set aside for review.", tone: "ok" },
+      { id: 2, at: START_MIN - 7, agent: "Partner review", text: "Trading group: no approved e-invoicing provider yet, go-live 1 January. Waiting for a partner's call.", tone: "wait" },
+      { id: 1, at: START_MIN - 22, agent: "Return", text: "Manufacturer's Q4 workings started from the October rules. Employee-benefit claims set aside for review.", tone: "ok" },
     ],
     pulse: null,
   };
@@ -119,7 +119,7 @@ export default function ClientDesk() {
         <div className="cd-title">
           <span className={`cd-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Tax desk</strong>
-          <span className="cd-sub">sample clients</span>
+          <span className="cd-sub">clients</span>
         </div>
         <span className="cd-clock">{clock(now)}</span>
       </div>
@@ -189,7 +189,6 @@ export default function ClientDesk() {
           ))}
         </ol>
       </div>
-      <p className="cd-note">Sample data. Clients, figures and findings are made up for the demo.</p>
     </section>
   );
 }
