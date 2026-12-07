@@ -4,7 +4,7 @@ import { PUBLIC_DEMOS } from "@/lib/public-demos";
 import { UAE_ORIGIN } from "@/lib/region";
 
 // The Live demos index (Anish, 7 Dec 2026). A curated selection, framed as
-// this month's top 10 builds so it never reads as everything we have made.
+// this month's top builds so it never reads as everything we have made.
 // Each is a concept built from a real problem we have seen in an industry.
 // Company names are left out. Each opens a page that runs on made-up data.
 // Demos with listed: false stay live at their own link but are not shown here.
@@ -24,7 +24,7 @@ export default function LiveDemosPage() {
     <main id="main" className="dm">
       <div className="container dm-wrap">
         <p className="dm-kicker">Live demos</p>
-        <h1 className="dm-h1">This month's top 10 builds.</h1>
+        <h1 className="dm-h1">This month's top builds.</h1>
         <p className="dm-lead">
           A selection of the working systems we have built, each from a problem we have seen in that industry. They run on made-up data, so you can click through and see what a system could do.
         </p>

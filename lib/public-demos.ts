@@ -19,7 +19,7 @@ export type PublicDemo = {
   description: string;
   // Listed on the /demos index. An unlisted demo stays live at its own
   // link but is noindex and not linked from the index (Anish, 7 Dec 2026:
-  // the index shows the 10 strongest of the 11).
+  // the index shows the strongest builds).
   listed: boolean;
 };
 
@@ -110,6 +110,14 @@ export const PUBLIC_DEMOS: PublicDemo[] = [
     title: "Energy equipment imports: customers hear about a delay from you first",
     blurb: "Each shipment is checked against every customer date, with updates drafted and costly choices held for a yes.",
     description: "A concept demo for an energy equipment importer: each shipment checked against customer dates, with updates drafted for approval. Built on made-up data.",
+    listed: true,
+  },
+  {
+    slug: "vietnam-gulf-trade",
+    name: "Cross-border B2B trade",
+    title: "Cross-border trade: a buyer's request, matched, quoted and tracked in two languages",
+    blurb: "Verified suppliers, a request in English or Arabic matched and translated, and one shared record through every stage.",
+    description: "A concept demo for a Vietnam to Gulf B2B trade platform: verified suppliers, a buyer request translated and matched, a quote back in the buyer's language, and one shared trade record. Built on made-up data.",
     listed: true,
   },
 ];
