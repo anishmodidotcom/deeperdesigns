@@ -123,7 +123,7 @@ function stepsFor(e: Enquiry, r: Result): Step[] {
     steps.push({
       key: "match",
       title: "Too small for a distributor yet",
-      body: `Under the sample minimum for a distributor (${TIERS[1].minOutlets} outlets and ${TIERS[1].minCases} cases). Scored ${r.score}.`,
+      body: `Under the minimum for a distributor (${TIERS[1].minOutlets} outlets and ${TIERS[1].minCases} cases). Scored ${r.score}.`,
       at: 2,
       kind: "flag",
     });
@@ -170,7 +170,7 @@ function stepsFor(e: Enquiry, r: Result): Step[] {
   steps.push({
     key: "match",
     title: "Tier matched",
-    body: `Reach and first order fit the ${r.tier.name.toLowerCase()} tier (sample criteria: from ${n(r.tier.minOutlets)} outlets and ${n(r.tier.minCases)} cases).`,
+    body: `Reach and first order fit the ${r.tier.name.toLowerCase()} tier (from ${n(r.tier.minOutlets)} outlets and ${n(r.tier.minCases)} cases).`,
     at: 2,
   });
   steps.push({
@@ -275,7 +275,7 @@ export default function TradeQualify() {
   return (
     <div className="ql">
       <fieldset className="ql-presets">
-        <legend className="ql-label">Pick a sample enquiry, or change the details below and qualify your own.</legend>
+        <legend className="ql-label">Pick a enquiry, or change the details below and qualify your own.</legend>
         {PRESETS.map((p) => (
           <button key={p.label} type="button" className="ql-chip" onClick={() => run(p.e)}>
             {p.label}
@@ -345,7 +345,7 @@ export default function TradeQualify() {
         <div className="ql-stage" ref={stageRef}>
           <div className={`ql-slip tone-${status.tone}`} aria-live="polite">
             <div className="ql-slip-top">
-              <span>Enquiry · sample</span>
+              <span>Enquiry</span>
               <span className="ql-slip-status">{status.label}</span>
             </div>
             <p className="ql-slip-city">{enquiry.city}</p>
@@ -377,7 +377,7 @@ export default function TradeQualify() {
                 <dd>{EXP[enquiry.experience].label}</dd>
               </div>
             </dl>
-            <p className="ql-slip-note">Sample criteria. Your real ones replace these.</p>
+            <p className="ql-slip-note">Example criteria. Yours replace these.</p>
           </div>
 
           <ol className="ql-steps">

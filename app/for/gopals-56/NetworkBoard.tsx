@@ -112,7 +112,7 @@ export default function NetworkBoard() {
         <div className="nb-title">
           <span className={`nb-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Network today</strong>
-          <span className="nb-sub">10 sample outlets · India, California, Ontario</span>
+          <span className="nb-sub">10 outlets · India, California, Ontario</span>
         </div>
         <span className="nb-clock">
           {String(Math.floor(clock / 60) % 24).padStart(2, "0")}:{String(clock % 60).padStart(2, "0")} IST
@@ -202,7 +202,6 @@ export default function NetworkBoard() {
           </ol>
         </div>
       </div>
-      <p className="nb-note">Sample data. Outlets, sales, wastage and enquiries are made up for the demo.</p>
     </section>
   );
 }

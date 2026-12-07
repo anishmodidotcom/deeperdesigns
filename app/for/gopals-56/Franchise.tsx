@@ -42,8 +42,8 @@ function score(model: Model, capital: number, regionId: string, expId: string) {
   const reasons: string[] = [];
   reasons.push(
     capital >= need
-      ? `Capital covers the sample ${model === "master" ? "master" : "unit"} band of ₹${need} lakh`
-      : `Capital is ₹${need - capital} lakh short of the sample band`,
+      ? `Capital covers the ${model === "master" ? "master" : "unit"} band of ₹${need} lakh`
+      : `Capital is ₹${need - capital} lakh short of the band`,
   );
   if (model === "master")
     reasons.push(region.open ? `${region.label} is open for a master franchise` : `${region.label} already has a master franchise`);
@@ -279,7 +279,7 @@ export function OutletMap() {
             <dd>{o.waste}%</dd>
           </div>
           <div>
-            <dt>Stock cover</dt>
+            <dt>Days of stock left</dt>
             <dd>{o.stockDays} days</dd>
           </div>
         </dl>

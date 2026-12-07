@@ -1,0 +1,287 @@
+import LeadDemo from "@/components/system/LeadDemo";
+import { Be_Vietnam_Pro, Roboto, Roboto_Mono } from "next/font/google";
+import BuyDesk from "./BuyDesk";
+import LandedCost from "./LandedCost";
+
+// v2 (30 Nov, Anish's notes): the page wears CJS's own brand: Be Vietnam
+// Pro and Roboto from their site, their navy and blue, their logo small in
+// the prepared-for line. The hero opens on a running buy desk.
+const display = Be_Vietnam_Pro({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--cj-display" });
+const body = Roboto({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--cj-body" });
+const mono = Roboto_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--sk-mono" });
+
+// Lead demo for CJS (OS Brain spec, 30 Nov 2026, approved by Anish). A
+// one-page concept prepared for one warm lead and sent to them directly:
+// noindex, not linked from anywhere, not in the sitemap. Sample data only,
+// labelled as such. The buy-timing idea comes from the June prototypes in
+// the mumbaidemo repo; this page rebuilds it on the Lab components.
+
+
+const BOOKING = "https://calendly.com/modianish";
+
+export default function CjsDemo({ variant = "private" }: { variant?: "private" | "public" }) {
+  const pub = variant === "public";
+  const who = pub ? "a leading specialty chemicals importer in India" : "CJS";
+  const whatsapp = `https://wa.me/919968716498?text=${encodeURIComponent(
+    pub
+      ? "Hi Anish, I saw the chemicals importer demo on your site. Let's set up a working session."
+      : "Hi Anish, I went through the CJS demo. Let's set up a working session.",
+  )}`;
+  return (
+    <main id="main" className={`sk cj ${display.variable} ${body.variable} ${mono.variable}`} data-theme="light">
+      <LeadDemo
+        tone={{
+          paper: "#FAFAF7",
+          ink: "#14171A",
+          text: "#4A5158",
+          dim: "#59616A",
+          rule: "#C8CED3",
+          accent: "#003060",
+          accentInk: "#FFFFFF",
+          soft: "#DCE6F2",
+          display: "var(--cj-display), system-ui, sans-serif",
+          body: "var(--cj-body), system-ui, sans-serif",
+        }}
+        forLine={
+          pub ? (
+            <>
+              <span>Concept demo by Deeper Designs, based on a real problem at</span>
+              <strong>{who}</strong>
+            </>
+          ) : (
+            <>
+              <span>Prepared for</span>
+              <img src="/for/cjs/logo.png" alt="CJS Specialty Chemicals" width={212} height={35} />
+              <span>by Deeper Designs</span>
+            </>
+          )
+        }
+        h1={
+          <>
+            What you pay for an import changes every week. <span className="ld-accent">Your buying call should change with it.</span>
+          </>
+        }
+        lead="A system that tells your buying team when to buy and when to wait, and why. It also turns each enquiry into a drafted quote, and flags stock before it ties up your cash."
+        tryHref="#try"
+        tryLabel="Or move the market yourself"
+        whatsappHref={whatsapp}
+        bookingHref={BOOKING}
+        problem="The real cost of an imported product moves with oil prices, freight and the dollar rate. The numbers behind a buying decision sit in price lists, inboxes and the books."
+        cost="Buying one large lot a few weeks early or late changes what that product earns. Stock that sits too long ties up cash."
+        board={<BuyDesk />}
+        how={{
+          title: "How it works, step by step.",
+          intro: "From a price list landing to a call you can act on, with you approving anything unusual.",
+          steps: [
+            { title: "Prices come in", body: "Your suppliers' price lists, live oil and freight prices and the dollar rate are read in one place." },
+            { title: "Real cost is worked out", body: "For each product: price, freight, duty and the exchange rate, added up per kilo, against the month's average." },
+            { title: "You get a call", body: "Buy now, buy to need, or wait, with the reason in one line." },
+            { title: "Enquiries become quotes", body: "An enquiry from the website, email or a salesperson's WhatsApp is matched to the right product and supplier, and a quote is drafted for your salesperson to check." },
+            { title: "Slow stock is flagged", body: "Stock that is ageing is flagged by industry before it ties up your credit line." },
+            { title: "Exceptions wait for you", body: "Anything below your margin floor stops for your yes." },
+          ],
+        }}
+        connects={{
+          title: "It works with what you already use.",
+          intro: "Price lists, inboxes, phones and your accounts stay as they are. The system reads from them.",
+          from: [
+            { label: "Supplier price lists", sub: "what you pay" },
+            { label: "Market prices", sub: "oil, freight, dollar rate" },
+            { label: "Website and email", sub: "enquiries" },
+            { label: "Sales WhatsApp", sub: "enquiries from phones" },
+            { label: "Your accounts", sub: "stock and ageing" },
+          ],
+          does: ["Works out the real cost of every product", "Gives a buy or wait call with the reason", "Drafts quotes from enquiries", "Flags stock that is ageing"],
+          to: [
+            { label: "Buying team", sub: "buy or wait, with why" },
+            { label: "Sales team", sub: "quotes drafted for them" },
+            { label: "You", sub: "approve the exceptions" },
+            { label: "Accounts", sub: "credit lines kept free" },
+          ],
+        }}
+        tryIt={{
+          id: "try",
+          title: "Move the market. Watch the call change.",
+          intro: "Pick a product, then move oil, freight and the dollar rate. The call compares today's real cost with the month's average.",
+          desk: <LandedCost />,
+        }}
+        numbers={{
+          title: "Three numbers this system changes.",
+          intro: "Each one is measured on your own purchases and quotes.",
+          items: [
+            { name: "Buy price vs the month's average", what: "What you paid for each product against what the market averaged that month.", before: "3% above", after: "1% below" },
+            { name: "Quote turnaround", what: "Time from an enquiry landing to the quote going out.", before: "1 day", after: "2 hours" },
+            { name: "Value of ageing stock", what: "Stock past its window, in rupees, flagged early enough to move.", before: "₹1.8 crore", after: "₹60 lakh" },
+          ],
+          note: "These are example figures. We measure all three on your own data first, before changing anything, so the starting line is yours.",
+        }}
+        have={{
+          title: "How you can have it, and why us.",
+          body: "We would start with your ten most-imported products and a year of what you actually paid for them, then add enquiries and stock once the buying call has earned its place.",
+        }}
+        closing={{
+          title: "A working session.",
+          body: "With you and whoever leads buying. Bring your price lists and a year of purchases, and we will show you the call the system would have made.",
+        }}
+      />
+      <style>{`
+        .sk {
+          --sk-bg: #E8EBED; --sk-paper: #FAFAF7; --sk-ink: #14171A; --sk-muted: #4A5158; --sk-dim: #59616A;
+          --sk-rule: #C8CED3; --sk-heat: #C23E15; --sk-heat-soft: #FCE9E1; --sk-ok: #157A61; --sk-ok-soft: #E1F2EC;
+          --sk-wait: #94600A; --sk-wait-soft: #FBF1DC;
+          background: var(--sk-bg); color: var(--sk-ink); padding-top: 96px; min-height: 100vh;
+        }
+        .sk .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .sk-wrap { max-width: 1120px; }
+        .sk-hero { padding: 48px 0 24px; }
+        .sk-for { font-size: 14px; color: var(--sk-dim); margin: 0 0 20px; }
+        .sk-h1 { font-size: clamp(38px, 7vw, 76px); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 980px; }
+        .sk-lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--sk-muted); margin: 0 0 28px; max-width: 680px; }
+        .sk-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+        .sk-sample { font-size: 13px; color: var(--sk-dim); margin: 0; padding: 6px 10px; border: 1px dashed var(--sk-rule); border-radius: 8px; background: rgba(255,255,255,0.4); }
+        .sk-sample-end { display: inline-block; margin-top: 32px; }
+
+        .sk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 160ms ease, background 160ms ease; }
+        .sk-btn:active { transform: scale(0.98); }
+        .sk-btn:focus-visible { outline: 2px solid var(--sk-heat); outline-offset: 3px; }
+        .sk-btn-main { background: var(--sk-ink); color: #FFFFFF; }
+        .sk-btn-main:hover { background: #2A2F34; }
+        .sk-btn-wa { background: #25D366; color: #0B2416; }
+        .sk-btn-line { border: 1px solid var(--sk-ink); color: var(--sk-ink); }
+
+        .sk-section { padding: clamp(56px, 9vw, 112px) 0 0; }
+        .sk-h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 860px; }
+        .sk-body { font-size: 16.5px; line-height: 1.6; color: var(--sk-muted); margin: 0 0 32px; max-width: 680px; }
+
+        .sk-nums { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+        .sk-nums li { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 14px; padding: 22px; border-top: 4px solid var(--sk-heat); }
+        .sk-nums h3 { font-size: 19px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
+        .sk-nums p { font-size: 15px; line-height: 1.55; color: var(--sk-muted); margin: 0; }
+        .sk-nums-note { margin-top: 24px; }
+        .sk-close { padding-bottom: 96px; }
+        .sk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .cj { --sk-bg: #FFFFFF; --sk-paper: #F7FAFE; --sk-ink: #0B2340; --sk-muted: #44546A; --sk-dim: #5A6A80; --sk-rule: #D6DFEA; --sk-heat: #1F64D6; --sk-heat-soft: #E8F0FD; --cj-buy: #12703B; --cj-buy-soft: #E2F2E8; --cj-wait: #9A5B00; --cj-wait-soft: #FBF0DE; font-family: var(--cj-body), system-ui, sans-serif; }
+        .cj .sk-h1, .cj .sk-h2, .cj h3 { font-family: var(--cj-display), system-ui, sans-serif; }
+        .cj .sk-btn-main { background: #003060; color: #FFFFFF; }
+        .cj .sk-btn-main:hover { background: #0B3F7A; }
+        .cj-systems li { border-top-color: #5D97EF; }
+        .cj .sk-nums li { border-top-color: #003060; }
+        .sk-for { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 500; }
+        .sk-for img { height: 35px; width: auto; display: block; }
+        .sk-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-bottom: 32px; }
+        .cj .sk-hero { padding: 20px 0 24px; }
+        .cj .sk-h1 { font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; margin: 0; color: #003060; }
+        .cj .sk-h2 { font-weight: 700; letter-spacing: -0.025em; color: #003060; }
+        .sk-accent { color: #1F64D6; }
+        .cj .sk-lead { font-size: 17px; max-width: 520px; margin-bottom: 22px; }
+
+        /* Buy desk, the hero */
+        .bd { background: #061A30; color: #EAF1FB; border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px -28px rgba(0,48,96,0.55); }
+        .bd-top { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; gap: 12px; }
+        .bd-title { display: flex; align-items: center; gap: 10px; font-size: 14px; flex-wrap: wrap; }
+        .bd-title strong { font-family: var(--cj-display), system-ui, sans-serif; font-weight: 700; }
+        .bd-sub { color: #8FA6C4; font-size: 12px; }
+        .bd-tag { font-size: 11px; color: #8FA6C4; border: 1px solid rgba(143,166,196,0.35); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+        .bd-live { width: 8px; height: 8px; border-radius: 50%; background: #5A6A80; }
+        .bd-live.is-on { background: #5D97EF; animation: bdLive 1.6s ease-out infinite; }
+        @keyframes bdLive { 0% { box-shadow: 0 0 0 0 rgba(93,151,239,0.6); } 100% { box-shadow: 0 0 0 10px rgba(93,151,239,0); } }
+        .bd-market { margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+        .bd-market > div { background: #0A2442; padding: 12px 14px; }
+        .bd-market dt { font-size: 11px; color: #8FA6C4; margin-bottom: 4px; }
+        .bd-market dd { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+        .bd-v { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        .bd-d { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 12px; color: #8FA6C4; }
+        .bd-d.is-up, .bd-diff.is-up, .bd-foot .is-up { color: #FFB27A; }
+        .bd-d.is-down, .bd-diff.is-down, .bd-foot .is-down { color: #7FD8A6; }
+        .bd-unit { font-size: 11px; color: #6F86A6; }
+        .bd-table { border-radius: 12px; overflow: hidden; background: #0A2442; }
+        .bd-table table { width: 100%; border-collapse: collapse; }
+        .bd-table th { text-align: left; font-weight: 400; font-size: 11px; color: #8FA6C4; padding: 12px 14px 8px; }
+        .bd-table td { padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+        .bd-table tr { transition: background 400ms; }
+        .bd-table .num { text-align: right; }
+        .bd-table tr.is-buy td { background: rgba(30,138,82,0.08); }
+        .bd-spark { width: 22%; }
+        .bd-name strong { display: block; font-size: 14px; font-weight: 500; }
+        .bd-name small { font-size: 11.5px; color: #8FA6C4; }
+        .bd-price { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .bd-diff { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .bd-spark svg { width: 100%; height: 28px; display: block; }
+        .bd-line { fill: none; stroke: #5D97EF; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+        .bd-avg { stroke: rgba(234,241,251,0.3); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+        .bd-sig { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; white-space: nowrap; animation: bdSig 500ms cubic-bezier(0.16,1,0.3,1); }
+        @keyframes bdSig { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+        .bd-sig.is-buy { background: #1E8A52; color: #FFFFFF; }
+        .bd-sig.is-need { background: rgba(234,241,251,0.12); color: #EAF1FB; }
+        .bd-sig.is-wait { background: #B86A00; color: #FFFFFF; }
+        .bd-foot { margin: 12px 4px 0; font-size: 13px; color: #B9C9DE; }
+        .bd-foot strong { color: #EAF1FB; font-weight: 500; }
+
+        /* Landed cost desk */
+        .lc { display: grid; gap: 22px; }
+        .lc-products { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+        .lc-label { font-size: 14px; color: var(--sk-dim); margin: 0 0 10px; padding: 0; width: 100%; }
+        .lc-chip { display: grid; gap: 2px; text-align: left; min-height: 52px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--sk-rule); background: var(--sk-paper); color: var(--sk-ink); cursor: pointer; }
+        .lc-chip.is-on { border-color: var(--sk-heat); background: var(--sk-heat-soft); }
+        .lc-chip:focus-visible, .lc-reset:focus-visible { outline: 2px solid var(--sk-heat); outline-offset: 2px; }
+        .lc-chip-name { font-size: 15px; font-weight: 600; }
+        .lc-chip-sub { font-size: 12.5px; color: var(--sk-dim); }
+        .lc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+        .lc-controls { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 16px; padding: 22px; display: grid; gap: 22px; }
+        .lc-slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+        .lc-slider-head label { font-size: 16px; font-weight: 600; }
+        .lc-slider-head output { font-family: var(--sk-mono), ui-monospace, monospace; font-size: 18px; font-weight: 600; color: var(--sk-ink); }
+        .lc-track { position: relative; height: 28px; }
+        .lc-track input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; position: relative; z-index: 2; cursor: pointer; }
+        .lc-track::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--sk-heat) var(--p), var(--sk-rule) var(--p)); }
+        .lc-base { position: absolute; left: var(--b); top: 6px; width: 2px; height: 16px; background: var(--sk-ink); opacity: 0.5; transform: translateX(-1px); z-index: 1; }
+        .lc-track input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--sk-heat); box-shadow: 0 1px 3px rgba(16,20,24,0.2); }
+        .lc-track input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--sk-heat); }
+        .lc-track input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--sk-ink); outline-offset: 2px; }
+        .lc-unit { font-size: 12.5px; color: var(--sk-dim); margin: 6px 0 0; }
+        .lc-reset { justify-self: start; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--sk-rule); background: transparent; color: var(--sk-ink); font-size: 14px; cursor: pointer; }
+
+        .lc-out { background: var(--sk-paper); border: 1px solid var(--sk-rule); border-radius: 16px; padding: 24px; border-top: 6px solid var(--sk-dim); transition: border-color 240ms ease; }
+        .lc-out.sig-buy { border-top-color: var(--cj-buy); }
+        .lc-out.sig-wait { border-top-color: var(--cj-wait); }
+        .lc-out-label { font-size: 14px; color: var(--sk-dim); margin: 0 0 6px; }
+        .lc-out-big { font-family: var(--sk-mono), ui-monospace, monospace; font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -0.02em; margin: 0; line-height: 1.05; font-variant-numeric: tabular-nums; }
+        .lc-out-big span { font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 18px; font-weight: 500; color: var(--sk-dim); letter-spacing: 0; }
+        .lc-out-avg { font-size: 14px; color: var(--sk-muted); margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
+        .lc-signal { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; padding: 14px; border-radius: 12px; background: #F2F3EF; }
+        .sig-buy .lc-signal { background: var(--cj-buy-soft); }
+        .sig-wait .lc-signal { background: var(--cj-wait-soft); }
+        .lc-signal-flag { font-size: 15px; font-weight: 700; color: #FFFFFF; background: var(--sk-dim); padding: 8px 14px; border-radius: 999px; white-space: nowrap; transition: background 240ms ease; }
+        .sig-buy .lc-signal-flag { background: var(--cj-buy); }
+        .sig-wait .lc-signal-flag { background: var(--cj-wait); }
+        .lc-signal p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--sk-ink); }
+        .lc-reason, .lc-lot { font-size: 15px; line-height: 1.55; color: var(--sk-muted); margin: 14px 0 0; }
+        .lc-break { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--sk-rule); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+        .lc-break dt { font-size: 12.5px; color: var(--sk-dim); }
+        .lc-break dd { margin: 2px 0 0; font-family: var(--sk-mono), ui-monospace, monospace; font-size: 14px; }
+        .lc-note { font-size: 13px; color: var(--sk-dim); margin: 0; }
+
+        @media (max-width: 899px) {
+          .sk-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+          .bd-market { grid-template-columns: 1fr; }
+          .bd-hide { display: none; }
+          .bd-table th, .bd-table td { padding-left: 10px; padding-right: 10px; }
+          .sk-nums { grid-template-columns: 1fr; }
+          .lc-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 639px) {
+          .sk { padding-top: 72px; }
+          .sk-actions .sk-btn { width: 100%; }
+          .lc-controls, .lc-out { padding: 18px; }
+          .lc-signal { grid-template-columns: 1fr; }
+          .lc-signal-flag { justify-self: start; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .bd-sig, .bd-live.is-on { animation: none; }
+          .lc-out, .lc-signal-flag { transition: none; }
+        }
+      `}</style>
+    </main>
+  );
+}

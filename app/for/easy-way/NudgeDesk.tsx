@@ -60,9 +60,9 @@ function opening(): Board {
     { id: 298, city: "Aurangabad", format: "5-pack", budget: "friend's link", stage: 4, score: 70 },
   ];
   const events: Event[] = [
-    { id: 3, at: START_MIN - 5, agent: "Cart Nudge", text: "Cart left at payment in Thane, 1-pack. Reminder goes within the hour from your official number.", tone: "ok" },
-    { id: 2, at: START_MIN - 17, agent: "Approval Desk", text: "A Nashik customer has been quiet for 60 days. A win-back with a sample offer is waiting for your yes.", tone: "wait" },
-    { id: 1, at: START_MIN - 38, agent: "Visit Reader", text: "A visitor from Indore looked at the 3-pack and left. No number, so no message.", tone: "flag" },
+    { id: 3, at: START_MIN - 5, agent: "Cart reminder", text: "Cart left at payment in Thane, 1-pack. Reminder goes within the hour from your official number.", tone: "ok" },
+    { id: 2, at: START_MIN - 17, agent: "Needs your yes", text: "A Nashik customer has been quiet for 60 days. A win-back with an example offer is waiting for your yes.", tone: "wait" },
+    { id: 1, at: START_MIN - 38, agent: "Site visit", text: "A visitor from Indore looked at the 3-pack and left. No number, so no message.", tone: "flag" },
   ];
   return { now: START_MIN, beat: 0, cards, events, week: 23, serious: 9, next: 319, cursor: 0, pulse: null };
 }
@@ -70,15 +70,15 @@ function opening(): Board {
 function moveText(c: Card): { agent: string; text: string } {
   switch (c.stage) {
     case 0:
-      return { agent: "Cart Nudge", text: `${c.city}: reminder sent within the hour. She finished the ${c.format} order.` };
+      return { agent: "Cart reminder", text: `${c.city}: reminder sent within the hour. She finished the ${c.format} order.` };
     case 1:
-      return { agent: "Reorder Clock", text: `${c.city}: her ${c.format} should be running low. Reorder prompt sent with a one-tap link.` };
+      return { agent: "Reorder timing", text: `${c.city}: her ${c.format} should be running low. Reorder prompt sent with a one-tap link.` };
     case 2:
       return { agent: "Pack Upgrade", text: `${c.city}: reordered in one tap, after seeing what the bigger pack saves per pack.` };
     case 3:
-      return { agent: "Reorder Clock", text: `${c.city}: third order. Invited to a standing order, with a link to send a pack to a friend.` };
+      return { agent: "Reorder timing", text: `${c.city}: third order. Invited to a standing order, with a link to send a pack to a friend.` };
     default:
-      return { agent: "Reorder Clock", text: `${c.city}: on a standing order now. Moved off the desk.` };
+      return { agent: "Reorder timing", text: `${c.city}: on a standing order now. Moved off the desk.` };
   }
 }
 
@@ -102,16 +102,16 @@ function step(b: Board): Board {
       cards.push({ id: next, city: a.city, format: a.format, budget: a.budget, stage: 0, score: a.score });
       pulse = next;
       serious += 1;
-      push("Cart Nudge", `Cart left at payment in ${a.city}, ${a.format}, arrived from ${a.source}. Reminder goes within the hour.`);
+      push("Cart reminder", `Cart left at payment in ${a.city}, ${a.format}, arrived from ${a.source}. Reminder goes within the hour.`);
     } else {
-      push("Visit Reader", `A visitor from ${a.city} looked at the ${a.format} and left, arrived from ${a.source}. No number, so no message.`, "flag");
+      push("Site visit", `A visitor from ${a.city} looked at the ${a.format} and left, arrived from ${a.source}. No number, so no message.`, "flag");
     }
     next += 1;
   } else if (beat % 7 === 3) {
     const quiet = cards.find((c) => c.stage === 0);
     if (quiet) {
       pulse = quiet.id;
-      push("Cart Nudge", `No order from ${quiet.city} two days after the first message. One more sent, then she is left alone.`, "flag");
+      push("Cart reminder", `No order from ${quiet.city} two days after the first message. One more sent, then she is left alone.`, "flag");
     }
   } else {
     const waiting = cards.find((c) => c.wait);
@@ -119,7 +119,7 @@ function step(b: Board): Board {
       waiting.wait = false;
       waiting.stage += 1;
       pulse = waiting.id;
-      push("Approval Desk", `You said yes to the ${waiting.city} win-back offer. Message sent from your official number.`);
+      push("Needs your yes", `You said yes to the ${waiting.city} win-back offer. Message sent from your official number.`);
     } else {
       const movable = cards.filter((c) => !c.wait).sort((a, c) => c.stage - a.stage || a.id - c.id);
       if (movable.length) {
@@ -166,7 +166,7 @@ export default function NudgeDesk() {
         <div className="fd-title">
           <span className={`fd-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Reorder desk</strong>
-          <span className="fd-sub">sample shoppers</span>
+          <span className="fd-sub">shoppers</span>
         </div>
         <span className="fd-clock">{clock(now)}</span>
       </div>
@@ -198,7 +198,9 @@ export default function NudgeDesk() {
               <div key={s} className="fd-col">
                 <p className="fd-col-h">
                   <span>{s}</span>
-                  <span className="fd-col-n">{here.length}</span>
+                  <span className="fd-col-n" role="img" aria-label={`${here.length} here`}>
+                    {here.length}
+                  </span>
                 </p>
                 <ul className="fd-cards">
                   {here.slice(0, 3).map((c) => (
@@ -230,7 +232,6 @@ export default function NudgeDesk() {
           ))}
         </ol>
       </div>
-      <p className="fd-note">Sample data. Cities, packs, days and times are made up for the demo.</p>
     </section>
   );
 }

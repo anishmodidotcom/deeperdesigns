@@ -23,7 +23,7 @@ type Phase = "idle" | "reading" | "seeing" | "matching" | "done";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function PhotoMatch() {
+export default function PhotoMatch({ app = "Jewel Saathi", company = "Jewel Casa" }: { app?: string; company?: string }) {
   const [q, setQ] = useState<Query | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [seen, setSeen] = useState(0);
@@ -103,7 +103,7 @@ export default function PhotoMatch() {
                 {phase === "reading" && <span className="pm-scan" aria-hidden="true" />}
               </>
             ) : (
-              <p className="pm-empty">Pick a photo above. In Jewel Saathi the retailer takes it on the counter or forwards it from WhatsApp.</p>
+              <p className="pm-empty">Pick a photo above. In {app} the retailer takes it on the counter or forwards it from WhatsApp.</p>
             )}
           </div>
           {q && (
@@ -121,9 +121,9 @@ export default function PhotoMatch() {
           <div className="pm-results-head">
             <p>
               {phase === "done"
-                ? `${results.length} close designs from ${CATALOGUE.length} sample designs`
+                ? `${results.length} close designs from ${CATALOGUE.length} designs`
                 : phase === "matching"
-                  ? `Matching against ${CATALOGUE.length} sample designs`
+                  ? `Matching against ${CATALOGUE.length} designs`
                   : q
                     ? "Reading"
                     : "Closest designs"}
@@ -205,7 +205,7 @@ export default function PhotoMatch() {
                     onClick={() => setOrdered((o) => (o.includes(chosen.code) ? o : [...o, chosen.code]))}
                     disabled={ordered.includes(chosen.code)}
                   >
-                    {ordered.includes(chosen.code) ? "Ordered from Jewel Casa" : "Order from Jewel Casa"}
+                    {ordered.includes(chosen.code) ? `Ordered from ${company}` : `Order from ${company}`}
                   </button>
                 </div>
                 {sent && (
@@ -219,7 +219,7 @@ export default function PhotoMatch() {
                 )}
                 {ordered.includes(chosen.code) && (
                   <p className="pm-ordered">
-                    Order placed in Jewel Saathi: {chosen.code}, {chosen.purity}. Jewel Casa confirms the slot; the
+                    Order placed in {app}: {chosen.code}, {chosen.purity}. {company} confirms the slot; the
                     retailer sees the date in the app.
                   </p>
                 )}

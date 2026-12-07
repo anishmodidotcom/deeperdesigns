@@ -138,7 +138,7 @@ export default function OpsBoard() {
         <div className="ob-title">
           <span className={`ob-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Ops board</strong>
-          <span className="ob-sub">24 sample kitchens</span>
+          <span className="ob-sub">24 kitchens</span>
         </div>
         <span className="ob-clock">{clock(now)}</span>
       </div>
@@ -219,7 +219,6 @@ export default function OpsBoard() {
             ))}
         </ol>
       </div>
-      <p className="ob-note">Sample data. Kitchens, people and times are made up for the demo.</p>
     </section>
   );
 }

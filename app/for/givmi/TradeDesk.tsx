@@ -60,9 +60,9 @@ function opening(): Board {
     { id: 298, city: "Agra", format: "Distributor", budget: "160 cases", stage: 4, score: 77 },
   ];
   const events: Event[] = [
-    { id: 3, at: START_MIN - 5, agent: "Enquiry Reader", text: "New enquiry from Lucknow through LinkedIn: 220 outlets, first order 180 cases, handles food and drinks. Scored 83.", tone: "ok" },
-    { id: 2, at: START_MIN - 17, agent: "Approval Desk", text: "Chain enquiry from Jaipur, 45 stores. Waiting for a partner's yes before anyone replies.", tone: "wait" },
-    { id: 1, at: START_MIN - 38, agent: "Enquiry Reader", text: "Enquiry from Sikar: one shop, 5 cases. Too small for a distributor on the sample criteria. Sent a clear note and kept for later.", tone: "flag" },
+    { id: 3, at: START_MIN - 5, agent: "New enquiry", text: "New enquiry from Lucknow through LinkedIn: 220 outlets, first order 180 cases, handles food and drinks. Scored 83.", tone: "ok" },
+    { id: 2, at: START_MIN - 17, agent: "Needs your yes", text: "Chain enquiry from Jaipur, 45 stores. Waiting for a partner's yes before anyone replies.", tone: "wait" },
+    { id: 1, at: START_MIN - 38, agent: "New enquiry", text: "Enquiry from Sikar: one shop, 5 cases. Too small for a distributor on the criteria. Sent a clear note and kept for later.", tone: "flag" },
   ];
   return { now: START_MIN, beat: 0, cards, events, week: 23, serious: 9, next: 319, cursor: 0, pulse: null };
 }
@@ -70,7 +70,7 @@ function opening(): Board {
 function moveText(c: Card): { agent: string; text: string } {
   switch (c.stage) {
     case 0:
-      return { agent: "Tier Match", text: `${c.city}: reach and first order fit the ${c.format.toLowerCase()} tier. Passed to sales with the full brief.` };
+      return { agent: "Tier", text: `${c.city}: reach and first order fit the ${c.format.toLowerCase()} tier. Passed to sales with the full brief.` };
     case 1:
       return { agent: "Trade Pack", text: `${c.city}: trade pack sent with product sheets, case sizes and the price list for that tier.` };
     case 2:
@@ -102,9 +102,9 @@ function step(b: Board): Board {
       cards.push({ id: next, city: a.city, format: a.format, budget: a.budget, stage: 0, score: a.score });
       pulse = next;
       serious += 1;
-      push("Enquiry Reader", `New enquiry from ${a.city} through ${a.source}: ${a.budget}, ${a.format.toLowerCase()} tier. Scored ${a.score}.`);
+      push("New enquiry", `New enquiry from ${a.city} through ${a.source}: ${a.budget}, ${a.format.toLowerCase()} tier. Scored ${a.score}.`);
     } else {
-      push("Enquiry Reader", `Enquiry from ${a.city} through ${a.source}: one shop, ${a.budget}. Too small for a distributor on the sample criteria. Clear note sent, kept for later.`, "flag");
+      push("New enquiry", `Enquiry from ${a.city} through ${a.source}: one shop, ${a.budget}. Too small for a distributor on the criteria. Clear note sent, kept for later.`, "flag");
     }
     next += 1;
   } else if (beat % 7 === 3) {
@@ -119,7 +119,7 @@ function step(b: Board): Board {
       waiting.wait = false;
       waiting.stage += 1;
       pulse = waiting.id;
-      push("Approval Desk", `A partner said yes to the ${waiting.city} chain enquiry. Buyer pack sent and a meeting set.`);
+      push("Needs your yes", `A partner said yes to the ${waiting.city} chain enquiry. Buyer pack sent and a meeting set.`);
     } else {
       const movable = cards.filter((c) => !c.wait).sort((a, c) => c.stage - a.stage || a.id - c.id);
       if (movable.length) {
@@ -166,7 +166,7 @@ export default function TradeDesk() {
         <div className="fd-title">
           <span className={`fd-live${live ? " is-on" : ""}`} aria-hidden="true" />
           <strong>Trade desk</strong>
-          <span className="fd-sub">sample enquiries</span>
+          <span className="fd-sub">enquiries</span>
         </div>
         <span className="fd-clock">{clock(now)}</span>
       </div>
@@ -198,7 +198,9 @@ export default function TradeDesk() {
               <div key={s} className="fd-col">
                 <p className="fd-col-h">
                   <span>{s}</span>
-                  <span className="fd-col-n">{here.length}</span>
+                  <span className="fd-col-n" role="img" aria-label={`${here.length} here`}>
+                    {here.length}
+                  </span>
                 </p>
                 <ul className="fd-cards">
                   {here.slice(0, 3).map((c) => (
@@ -232,7 +234,6 @@ export default function TradeDesk() {
           ))}
         </ol>
       </div>
-      <p className="fd-note">Sample data. Cities, order sizes, scores and times are made up for the demo.</p>
     </section>
   );
 }

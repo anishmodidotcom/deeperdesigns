@@ -17,6 +17,7 @@ import HomeFAQ from "./_home/HomeFAQ";
 import HomeCTA from "./_home/HomeCTA";
 import { HomeCompare, HomeDoors, HomeWhyNow } from "./_home/HomeSkeleton";
 import ProductsStrip from "@/components/home/ProductsStrip";
+import DemosSection from "@/components/home/DemosSection";
 import PilotTeaser from "@/components/home/PilotTeaser";
 import { GapBand } from "@/components/home/RollingLines";
 
@@ -94,6 +95,7 @@ export default async function Home() {
       <Scenarios />
       <HomeNumbers />
       <ProductsStrip />
+      <DemosSection />
 
       {/* 6. How it is built, owned, secured and run, and who is behind it. */}
       <HomeSystem />

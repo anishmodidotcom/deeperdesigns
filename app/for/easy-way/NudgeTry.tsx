@@ -138,8 +138,8 @@ function stepsFor(s: Shopper, r: Result): Step[] {
   }
 
   if (r.route === "winback") {
-    steps.push({ key: "quiet", title: "Gone quiet", body: `No order for ${s.days - due} days past the reorder prompt. That is past the sample limit of ${QUIET} days.`, at: 1, kind: "flag" });
-    steps.push({ key: "yes", title: "Waiting for your yes", body: "A win-back carries an offer (sample: ₹50 off). Offers go out only with your yes, or inside a limit you set.", at: 2, kind: "wait" });
+    steps.push({ key: "quiet", title: "Gone quiet", body: `No order for ${s.days - due} days past the reorder prompt. That is past the limit of ${QUIET} days.`, at: 1, kind: "flag" });
+    steps.push({ key: "yes", title: "Waiting for your yes", body: "A win-back carries an offer (for example ₹50 off). Offers go out only with your yes, or inside a limit you set.", at: 2, kind: "wait" });
     steps.push({ key: "send", title: "Win-back sent", body: "One message from your official number. If she does not reply, nothing more is sent.", at: 14 });
     steps.push({ key: "done", title: "On the desk", body: "One decision asked of you. The rest ran on its own.", at: 14, kind: "done" });
     return steps;
@@ -225,7 +225,7 @@ export default function NudgeTry() {
   return (
     <div className="ql">
       <fieldset className="ql-presets">
-        <legend className="ql-label">Pick a sample shopper, or change the details below and try your own.</legend>
+        <legend className="ql-label">Pick a shopper, or change the details below and try your own.</legend>
         {PRESETS.map((p) => (
           <button key={p.label} type="button" className="ql-chip" onClick={() => run(p.s)}>
             {p.label}
@@ -295,7 +295,7 @@ export default function NudgeTry() {
         <div className="ql-stage" ref={stageRef}>
           <div className={`ql-slip tone-${status.tone}`} aria-live="polite">
             <div className="ql-slip-top">
-              <span>Shopper · sample</span>
+              <span>Shopper</span>
               <span className="ql-slip-status">{status.label}</span>
             </div>
             <p className="ql-slip-city">{shopper.name}</p>
