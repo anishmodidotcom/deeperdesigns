@@ -22,6 +22,7 @@ import HomeNumbers from "../_home/HomeNumbers";
 import { HERO_FINE, HERO_LEAD } from "../_home/HomeHero";
 import { GapBand, PitchLines } from "@/components/home/RollingLines";
 import ProductsStrip from "@/components/home/ProductsStrip";
+import DemosSection from "@/components/home/DemosSection";
 import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
 
 // v39: the UAE home. Served at the root of deeperdesigns.studio by the
@@ -415,6 +416,7 @@ export default async function UaeHome() {
       <Scenarios market="ae" />
       <HomeNumbers />
       <ProductsStrip />
+      <DemosSection />
 
       {/* Lab */}
       <section className="uae-section">
