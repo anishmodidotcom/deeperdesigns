@@ -3,15 +3,17 @@
 import { createContext, useContext } from "react";
 
 // The same page serves two places: the private lead link (with the company
-// name) and the public demo under /demos (company name taken out). This
-// context tells the parts which one they are in, and `nm` swaps the name
-// for a plain word in the right language.
+// name) and the public demo at /demos/vietnam-gulf-trade (company name
+// taken out). This context tells the parts which one they are in, and `nm`
+// swaps the name for a plain word, keeping a capital at a sentence start.
 export const PublicCtx = createContext(false);
 export const usePublic = () => useContext(PublicCtx);
 
-const PLAIN = { en: "Platform", vi: "nền tảng", ar: "المنصة" } as const;
+const PLAIN = { en: "the owner", vi: "chủ doanh nghiệp" } as const;
 
-export function nm(s: string, pub: boolean, lang: "en" | "vi" | "ar"): string {
-  if (!pub) return s;
-  return s.replace(lang === "ar" ? /تاو زون/g : /Taozone/g, PLAIN[lang]);
+export function nm(s: string, pub: boolean, lang: "en" | "vi"): string {
+  if (!pub || !s.includes("Taozone")) return s;
+  const plain = PLAIN[lang];
+  const cap = plain.charAt(0).toUpperCase() + plain.slice(1);
+  return s.replace(/(^|[.:] )?Taozone/g, (_m, lead: string | undefined) => (lead === undefined ? plain : `${lead}${cap}`));
 }
