@@ -3,10 +3,11 @@ import Link from "next/link";
 import { PUBLIC_DEMOS } from "@/lib/public-demos";
 import { UAE_ORIGIN } from "@/lib/region";
 
-// The Live demos index (Anish, 7 Dec 2026). Eleven concept demos, each built
-// from a real problem we have seen in an industry, none of them a client
-// project. Company names are left out. Each opens a page that runs on made-up
-// data.
+// The Live demos index (Anish, 7 Dec 2026). A curated selection, framed as
+// this month's top 10 builds so it never reads as everything we have made.
+// Each is a concept built from a real problem we have seen in an industry.
+// Company names are left out. Each opens a page that runs on made-up data.
+// Demos with listed: false stay live at their own link but are not shown here.
 const URL = `${UAE_ORIGIN}/demos`;
 const WHATSAPP = `https://wa.me/919968716498?text=${encodeURIComponent("Hi Anish, I saw the live demos on your site. Let's set up a working session.")}`;
 
@@ -23,9 +24,9 @@ export default function LiveDemosPage() {
     <main id="main" className="dm">
       <div className="container dm-wrap">
         <p className="dm-kicker">Live demos</p>
-        <h1 className="dm-h1">Eleven working systems, built from real problems.</h1>
+        <h1 className="dm-h1">This month's top 10 builds.</h1>
         <p className="dm-lead">
-          Each demo is a concept we built from a problem we have seen in that industry. They run on made-up data, so you can click through them and see what a system could do. They are not client projects.
+          A selection of the working systems we have built, each from a problem we have seen in that industry. They run on made-up data, so you can click through and see what a system could do.
         </p>
         <div className="dm-cta">
           <a className="dm-btn" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
@@ -33,7 +34,7 @@ export default function LiveDemosPage() {
           </a>
         </div>
         <ul className="dm-grid">
-          {PUBLIC_DEMOS.map((d) => (
+          {PUBLIC_DEMOS.filter((d) => d.listed).map((d) => (
             <li key={d.slug}>
               <Link href={`/demos/${d.slug}`} className="dm-card">
                 <span className="dm-name">{d.name}</span>
