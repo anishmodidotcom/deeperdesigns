@@ -7,152 +7,142 @@ import Scenarios from "@/components/Scenarios";
 import { HomeWhatsAppLink } from "@/components/home/HomeLinks";
 import HomeNumbers from "../_home/HomeNumbers";
 import { WHATSAPP_HREF_AE, WHATSAPP_NUMBER_AE } from "@/lib/contact";
-import { AUDIT_CTA, AUDIT_NAME_FREE, PILOT_PRICE_AE, RETURN_LINE } from "@/lib/offer";
+import { AUDIT_CTA, AUDIT_NAME_FREE, PILOT_PRICE_AE, PILOT_PRICE_IN, RETURN_LINE } from "@/lib/offer";
 import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 
-// v30: the free audit. This replaces /teardown, which now permanently
-// redirects here: the teardown and the audit were the same offer
-// described two ways, so they are one page with one name.
+// v57 (8 Dec 2026): the audit page, shared by /audit (India, or the UAE
+// when the visitor's region is ae) and /uae/audit (always the UAE, for the
+// UAE ads). Same form, same events: LeadForm variant="audit" fires
+// AuditFormStart, then AuditRequest and a standard Lead on a confirmed
+// request, with region read from <html data-region> (ae under /uae/*).
 //
-// The form is the shared LeadForm via variant="audit", which tags
-// source=audit and fires AuditFormStart, then AuditRequest and a standard
-// Lead on a confirmed request (lib/meta-events.ts).
-//
-// v58 (8 Dec 2026): the body is shared by /audit and /uae/audit (the UAE
-// ads). The UAE version: Dubai in the eyebrow, prices in AED, WhatsApp
-// (+971, rendered on the server) first and then the same form. Copy is
-// otherwise unchanged; the voice pass is held for voice profile v2.
-//
-// v52 (Anish, 4 Dec 2026): rebuilt as a sales page, for India and the UAE.
-// The offer has one name in both markets, the AI strategy audit, and it is
-// a working session, never a number of minutes. The six steps, in
-// order: the outcome, the problem, the cost of waiting, why our way,
-// proof, a clear next step. The form sits beside the headline, because
-// this is where the ads send people. Form and WhatsApp only; no call CTA.
-// Third-party figures are from lib/research.ts (Opened rows only).
+// Voice pass (voice profile v2, 8 Dec): plain, short lines in the "we"
+// voice, written to an owner whose business already works; lead with
+// finding what holds it back; strategy before tools; none of his quoted
+// lines. In the UAE, WhatsApp comes first and the +971 number
+// is rendered on the server.
 
 export const AUDIT_DESCRIPTION =
-  "A working session, led by the founder, then a written one-page plan within 48 hours: the first system worth building, and the number it should move. Free.";
-const DESCRIPTION = AUDIT_DESCRIPTION;
+  "A working session with the founder. We find what is holding your business back, then send a one-page plan within 48 hours. Free.";
 
-function auditLd(ae: boolean) {
-  return {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: AUDIT_NAME_FREE,
-  serviceType: "AI strategy audit",
-  description: DESCRIPTION,
-  provider: {
-    "@type": "Organization",
-    name: "Deeper Designs",
-    url: "https://www.deeperdesigns.in",
-  },
-  areaServed: ae ? ["United Arab Emirates"] : ["India", "United Arab Emirates"],
-  offers: { "@type": "Offer", price: 0, priceCurrency: ae ? "AED" : "INR" },
-  };
-}
+const REASSURE = "Free. The plan is yours to keep, whether you hire us or not. If nothing is worth building yet, we say so.";
 
-// v53 (Anish, 5 Dec 2026): no fixed set of promises. The reassurances
-// sit in one plain paragraph under the button.
-const REASSURE =
-  "It is free, and the written plan is yours to keep whether you hire us or not. The founder leads the session: no salesperson, no deck. If there is nothing worth building yet, we will say so.";
-
-// The offer, as decided: a working session, then a written
-// one-page plan within 48 hours.
 const STEPS = [
   {
     n: "01",
-    title: "A WORKING SESSION",
-    lead: "A working session, no deck",
-    body: "How your business runs, where you want it to go, and where the work piles up. Led by the founder.",
+    title: "WE STUDY",
+    lead: "A working session",
+    body: "How your business runs, where you want it to go, and where the work piles up.",
   },
   {
     n: "02",
-    title: "A WRITTEN PLAN",
-    lead: "One page, within 48 hours",
-    body: "What we would build first, what it would take, and the number it should move. It is yours to keep, whether you hire us or not.",
+    title: "WE FIND",
+    lead: "The real pain points",
+    body: "One page, within 48 hours: what to fix first, what it would take, and the number it should move.",
   },
   {
     n: "03",
-    title: "YOUR DECISION",
+    title: "YOU DECIDE",
     lead: "No pressure either way",
-    body: "If it makes sense, start with a paid pilot on one task, or go straight to a build. If nothing is worth building yet, we say so.",
+    body: "Start with a paid pilot on one task, or go straight to a build. Or wait, if that is the honest answer.",
   },
+];
+
+// Strategy before tools: the questions we answer before anything is built
+// (voice profile v2, section 3, in our own words).
+const QUESTIONS = [
+  "What should we build, if anything?",
+  "Which problem does it solve?",
+  "Why now?",
+  "How far should it go?",
+  "What are the risks?",
+  "Where can it grow later?",
+  "Who on your team owns it?",
 ];
 
 const GOOD_FIT = [
   "Owner-led B2B businesses in India, roughly ten to thirty people.",
-  "Manufacturers, traders, distributors, importers, exporters, and businesses like them.",
+  "Manufacturers, traders, distributors, importers and exporters.",
   "Running on Excel, WhatsApp and phone calls.",
-  "Ready to hand the AI question to someone who will carry it.",
 ];
 
-// v40 (Block A, W11): the fit list written for the UAE.
 const GOOD_FIT_AE = [
   "Owner-led businesses in Dubai and across the UAE.",
   "Real estate, professional services, trading, clinics, logistics, retail and F&B.",
-  "Running on WhatsApp, a CRM, accounts software and spreadsheets.",
   "Teams or suppliers split between Dubai and India.",
-  "Ready to hand the AI question to someone who will carry it.",
 ];
 
 const NOT_FIT = [
-  "You want a report and not a system. We build what we recommend.",
+  "You only want a report. We build what we recommend.",
   "You want everything automated because it can be. We build what pays.",
 ];
 
-// The questions a skeptical stranger asks before filling in a form.
 function answers(ae: boolean) {
+  const pilot = ae ? PILOT_PRICE_AE : PILOT_PRICE_IN;
   return [
-  { q: "Is it really free?", a: "Yes. The session and the written plan are free, and the plan is yours to keep whether you hire us or not." },
-  { q: "Who runs it?", a: "The founder leads it. You are not handed to a salesperson, and nobody reads you a deck." },
-  { q: "What do I need to prepare?", a: "Nothing. Know what you want to improve, and be ready to describe how the work gets done today." },
-  { q: "What if AI is not the answer for my business?", a: "Then we say so. Sometimes the honest answer is: do not build anything yet." },
-  { q: "What happens after I send the form?", a: "We confirm your email with a code, then come back within a working day to set up the session. The written plan follows within 48 hours of the session." },
-  { q: "What comes after the audit?", a: `That is your decision. If you want to go on, the next step is a paid pilot: the first part of your system, one agent on one task, on your own accounts, working in 3 working days${ae ? `, for ${PILOT_PRICE_AE}` : ""}. The fee comes off the price of the build.` },
+    { q: "Is it really free?", a: "Yes. The session and the plan are free, and the plan is yours to keep." },
+    { q: "Who runs it?", a: "The founder. No salesperson, no deck." },
+    { q: "What do I need to prepare?", a: "Nothing. Know what you want to improve and how the work gets done today." },
+    { q: "What if AI is not the answer?", a: "Then we say so. Sometimes the honest answer is: build nothing yet." },
+    {
+      q: "What happens after I send the form?",
+      a: "We confirm your email with a code and come back within a working day to set up the session.",
+    },
+    {
+      q: "What comes after the audit?",
+      a: `Your call. The next step is a paid pilot, ${pilot}: one task, on your own accounts, working in 3 working days. The fee comes off the build.`,
+    },
   ];
 }
 
 export default function AuditView({ ae }: { ae: boolean }) {
   const src = ae ? SRC_PEMO : SRC_VI;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: AUDIT_NAME_FREE,
+    serviceType: "AI strategy audit",
+    description: AUDIT_DESCRIPTION,
+    provider: { "@type": "Organization", name: "Deeper Designs", url: "https://www.deeperdesigns.in" },
+    areaServed: ae ? ["United Arab Emirates"] : ["India", "United Arab Emirates"],
+    offers: { "@type": "Offer", price: 0, priceCurrency: ae ? "AED" : "INR" },
+  };
   const waiting = ae
     ? [
         { stat: UAE.spendGrowth, text: "growth in UAE business spending on AI over 13 months." },
-        {
-          stat: UAE.firstTimers,
-          text: "as many businesses adopted AI for the first time in October to December 2025 as in any quarter of 2024.",
-        },
+        { stat: UAE.firstTimers, text: "as many first-time AI adopters in late 2025 as in any quarter of 2024." },
       ]
     : [
-        // v52.2 (review): intent against action, not the index.
-        { stat: INDIA.seeAiAsGrowth, text: "of the small and medium businesses surveyed see AI as a core growth tool." },
+        { stat: INDIA.seeAiAsGrowth, text: "of small and medium businesses surveyed see AI as a core growth tool." },
         { stat: INDIA.aiInOperations, text: "already have it working inside their operations." },
       ];
+  const wa = ae ? (
+    <HomeWhatsAppLink source="audit-page" href={WHATSAPP_HREF_AE} className="btn-whatsapp aud-wa-btn" label={`WhatsApp us on ${WHATSAPP_NUMBER_AE}`} />
+  ) : null;
   return (
     <main id="main" className="aud" style={{ position: "relative", overflow: "hidden" }}>
-      <StructuredData data={auditLd(ae)} />
+      <StructuredData data={ld} />
       <Blob tone="warm" style={{ width: 520, height: 520, right: -160, top: -140 }} />
       <Ghost text="answers first" size="clamp(120px, 19vw, 280px)" style={{ top: 140 }} />
 
-      {/* 1. The outcome, with the form beside it. */}
       <section className="aud-hero">
         <div className="container aud-hero-grid">
           <div className="aud-hero-copy">
             <p className="mono aud-eyebrow">{ae ? "The free AI strategy audit · Dubai" : "The free AI strategy audit"}</p>
             <h1 className="aud-h1">
-              {renderSerif(
-                "Leave with a written plan for the first system worth building. {serif}And the number it should move.{/serif}",
-              )}
+              {renderSerif("Your business works. {serif}Find out what is holding it back.{/serif}")}
             </h1>
             <p className="aud-lead">
-              {ae ? "For owner-led businesses in Dubai and across the UAE. " : null}A working session, led by the founder. You tell us where you want the business to go and where
-              the work piles up. Within 48 hours you get a written one-page plan: what to build first, what it would
-              take, and the number it should move.
+              {ae
+                ? "A working session with the founder, who works between Dubai and Delhi."
+                : "A working session with the founder."}
+              <br />
+              We study how your business runs and find the real pain points.
+              <br />
+              Within 48 hours, you get a one-page plan.
             </p>
-            {/* On a phone the form is below the copy, so the next step is
-                one tap away from the first screen. */}
             <a href="#book" className="btn-whatsapp aud-jump">
-              {AUDIT_CTA}
+              {ae ? "Message us or book" : AUDIT_CTA}
             </a>
             <p className="aud-reassure">{REASSURE}</p>
           </div>
@@ -161,18 +151,10 @@ export default function AuditView({ ae }: { ae: boolean }) {
             {ae ? (
               <>
                 {/* UAE order: WhatsApp first, then the same form. */}
-                <p className="aud-form-wa-first">
-                  <HomeWhatsAppLink
-                    source="audit-page"
-                    href={WHATSAPP_HREF_AE}
-                    className="btn-whatsapp aud-wa-btn"
-                    label={`WhatsApp us on ${WHATSAPP_NUMBER_AE}`}
-                  />
-                </p>
+                <p className="aud-form-wa-first">{wa}</p>
                 <p className="mono aud-or">or send the form</p>
               </>
             ) : null}
-            {/* The note field prefills from ?q=, which LeadForm reads on the client. */}
             <Suspense fallback={null}>
               <LeadForm variant="audit" />
             </Suspense>
@@ -185,7 +167,6 @@ export default function AuditView({ ae }: { ae: boolean }) {
         </div>
       </section>
 
-      {/* 2. The problem. */}
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">The problem</p>
@@ -194,19 +175,16 @@ export default function AuditView({ ae }: { ae: boolean }) {
           </h2>
           <p className="aud-body">
             {ae
-              ? `${UAE.payingShare} of more than 6,000 UAE businesses were paying for AI tools between January and March 2026, and nearly two thirds of the adopters still rely on a single tool. `
-              : `A 2026 Vi Business study found that ${INDIA.seeAiAsGrowth.toLowerCase()} of the small and medium businesses it surveyed see AI as a core growth tool, and ${INDIA.aiInOperations} have it working inside operations. `}
-            Many owners sit in between: sure it matters, unsure where to start, and too busy running the business to
-            find out. So the follow-ups still depend on memory, the quotes still wait for you, and the payments still
-            get chased when someone has the time.
+              ? `${UAE.payingShare} of more than 6,000 UAE businesses were paying for AI tools in early 2026. Nearly two thirds of them still rely on a single tool.`
+              : `In a 2026 Vi Business study, ${INDIA.seeAiAsGrowth.toLowerCase()} of the small and medium businesses surveyed saw AI as a core growth tool. ${INDIA.aiInOperations} had it working.`}
           </p>
+          <p className="aud-body">Many owners sit in between. Sure it matters, unsure where to start.</p>
           <a className="aud-source" href={src.href} target="_blank" rel="noopener noreferrer">
             Source: {src.label}
           </a>
         </div>
       </section>
 
-      {/* 3. The cost of waiting. */}
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">The cost of waiting</p>
@@ -223,20 +201,25 @@ export default function AuditView({ ae }: { ae: boolean }) {
             ))}
           </div>
           <p className="aud-body" style={{ marginTop: 28 }}>
-            A system that answers, quotes and chases gets better every month it runs. The cost of waiting is not the
-            price of the build. It is the months of learning a competitor has and you do not.
+            A system gets better every month it runs. The ones who started early are already learning what works.
           </p>
         </div>
       </section>
 
-      {/* 4. Why our way. */}
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">Why our way</p>
-          <h2 className="aud-h2">{renderSerif("Strategy first. {serif}Then one thing worth building.{/serif}")}</h2>
-          <p className="aud-body">
-            A lot of audits end in a list of tools. This one ends in a decision: the first system worth building, what it
-            would take, and the number it should move. Sometimes the honest answer is: do not build anything yet.
+          <h2 className="aud-h2">{renderSerif("Strategy before tools. {serif}The questions come first.{/serif}")}</h2>
+          <ol className="aud-q">
+            {QUESTIONS.map((q, i) => (
+              <li key={q} className="dd-tile">
+                <span className="mono aud-q-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="aud-q-t">{q}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="aud-body" style={{ marginTop: 24 }}>
+            We keep asking until the answer is plain. Often the owner gets there before we do.
           </p>
           <div className="aud-steps">
             {STEPS.map((step, i) => (
@@ -251,18 +234,16 @@ export default function AuditView({ ae }: { ae: boolean }) {
           </div>
           <p className="aud-body" style={{ marginTop: 28 }}>
             {ae
-              ? `The session and the plan are free. The first thing you pay for is the paid pilot, ${PILOT_PRICE_AE}, credited against the build, or a build at a price agreed in writing before we start.`
-              : "The session and the plan are free. The first thing you pay for is the paid pilot or a build, at a price agreed in writing before we start."}
+              ? `The session and the plan are free. The first thing you pay for is the paid pilot, ${PILOT_PRICE_AE}, credited against the build.`
+              : "The session and the plan are free. The first thing you pay for is a pilot or a build, at a price agreed in writing."}
           </p>
           <p className="aud-anti">{RETURN_LINE}</p>
         </div>
       </section>
 
-      {/* 5. Proof: real work and countable figures. */}
       <Scenarios variant="about" />
       <HomeNumbers />
 
-      {/* 6. A clear next step: who it fits, the questions, the form. */}
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">Who it fits</p>
@@ -293,12 +274,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
           <div className="aud-close-row">
             {ae ? (
               <>
-                <HomeWhatsAppLink
-                  source="audit-page"
-                  href={WHATSAPP_HREF_AE}
-                  className="btn-whatsapp"
-                  label={`WhatsApp us on ${WHATSAPP_NUMBER_AE}`}
-                />
+                {wa}
                 <a href="#book" className="uae-text-link">
                   Or send the form
                 </a>
@@ -357,6 +333,10 @@ export default function AuditView({ ae }: { ae: boolean }) {
         .aud-form-wa-first { margin: 0 0 14px; }
         .aud-wa-btn { width: 100%; justify-content: center; }
         .aud-or { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); text-align: center; margin: 0 0 14px; }
+        .aud-q { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; max-width: 900px; }
+        .aud-q li { display: flex; align-items: baseline; gap: 14px; padding: 18px 20px; }
+        .aud-q-n { font-size: 12px; color: var(--lime); }
+        .aud-q-t { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
         .aud-close { padding-bottom: 96px; }
         .aud-close-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
         .aud .uae-text-link { color: var(--accent); }
