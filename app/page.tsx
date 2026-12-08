@@ -20,6 +20,7 @@ import ProductsStrip from "@/components/home/ProductsStrip";
 import DemosSection from "@/components/home/DemosSection";
 import PilotTeaser from "@/components/home/PilotTeaser";
 import { GapBand } from "@/components/home/RollingLines";
+import StoryPath from "@/components/home/StoryPath";
 
 // v52: the India home, rebuilt on the UAE home's skeleton (Anish, 4 Dec
 // 2026). One buyer: the owner of an Indian manufacturing, trading or
@@ -80,6 +81,7 @@ export default async function Home() {
           1. The outcome, and the market today. */}
       <HomeHero hook={hook} forced={forced} />
       <GapBand market="in" />
+      <StoryPath />
 
       {/* 2. The problem: where the owner is today, and what they want to fix. */}
       <HomeDoors />

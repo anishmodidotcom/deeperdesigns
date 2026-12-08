@@ -12,7 +12,7 @@ import { AUDIT_CTA } from "@/lib/offer";
 // 2 Dec 2026).
 export function AuditButton({ label = AUDIT_CTA }: { label?: string }) {
   return (
-    <Link href="/audit?region=ae" className="btn-whatsapp" onClick={() => trackUaeCTAClick("audit")}>
+    <Link href="/uae/audit" className="btn-whatsapp" onClick={() => trackUaeCTAClick("audit")}>
       {label}
     </Link>
   );

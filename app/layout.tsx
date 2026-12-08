@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     // inherits, so it names no market. It was "Custom tools for Indian
     // businesses", which is what /uae and /preflight/free were showing.
     title: "Deeper Designs · AI systems, built around your business",
-    description: "One AI system built around how your business runs, doing the daily work. Fixed price, owned by you.",
+    description: "We find what is holding your business back and build the AI systems that get you to your goal. Fixed price, owned by you.",
     images: ["/brand/og-deeperdesigns.png"],
   },
   // v30.2: the DD monogram from brand/v1 replaces the set that had been

@@ -5,13 +5,13 @@
 // names of a client's accounting or billing software.
 
 export const SYSTEM_LINE =
-  "A system we build does the daily work: the agents inside it, the tools that run and manage them, and the human interface that gives the owner control.";
+  "A system we build has three parts: the agents that do the work, the tools that run them, and the screen that gives the owner control.";
 
 export const SYSTEM_EXAMPLE_IN =
-  "For a distributor in India: one system that takes orders on WhatsApp, chases payments and flags low stock, runs on your data, and gives the owner one screen to see what it did and approve discounts and credit.";
+  "For a distributor in India: orders taken on WhatsApp, payments chased, low stock flagged. The owner approves discounts and credit on one screen.";
 
 export const SYSTEM_EXAMPLE_AE =
-  "For a real estate brokerage in Dubai: one system that answers portal enquiries, books viewings and chases documents, runs on your data, and gives the owner one screen to see every lead and approve offers.";
+  "For a real estate brokerage in Dubai: portal enquiries answered, viewings booked, documents chased. The owner sees every lead and approves offers on one screen.";
 
 // v52 (Anish's brief, 4 Dec 2026): the free offer has one name on every
 // page, in both markets: the AI strategy audit. Never "quick" and never a

@@ -4,6 +4,10 @@ export const WHATSAPP_NUMBER = "+91 99687 16498";
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hi, I'd like to explore possibilities for my business.";
 export const WHATSAPP_HREF = `https://wa.me/919968716498?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
+// v57: the UAE number, rendered on the server for /uae/audit so the first
+// paint already shows +971 (the number is Anish's call; see the v57 PR).
+export const WHATSAPP_NUMBER_AE = "+971 58 626 8178";
+export const WHATSAPP_HREF_AE = `https://wa.me/971586268178?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
 
 // v29.2: one support address for the whole company, and one destination
 // for the notifications products send. There is no per-product address:

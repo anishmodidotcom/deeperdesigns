@@ -1,6 +1,7 @@
 import PilotSection from "@/components/home/PilotSection";
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
+import PullQuote from "@/components/home/PullQuote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
@@ -26,11 +27,11 @@ import { ByRegion } from "@/components/Region";
 
 export const metadata: Metadata = {
   title: "Services · Deeper Designs",
-  description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
+  description: "We study your business, find what is holding it back, and build the tools and AI systems that get you to your goal.",
   alternates: { canonical: "https://www.deeperdesigns.in/services" },
   openGraph: {
     title: "Services · Deeper Designs",
-    description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
+    description: "We study your business, find what is holding it back, and build the tools and AI systems that get you to your goal.",
     url: "https://www.deeperdesigns.in/services",
     siteName: "Deeper Designs",
     images: [{ url: "/brand/og-deeperdesigns.png", width: 1200, height: 630, alt: "Services · Deeper Designs" }],
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Services · Deeper Designs",
-    description: "Custom tools, builds and systems. A system does the daily work: the agents inside it, the tools that run them, and the screen that gives the owner control.",
+    description: "We study your business, find what is holding it back, and build the tools and AI systems that get you to your goal.",
     images: ["/brand/og-deeperdesigns.png"],
   },
 };
@@ -66,7 +67,7 @@ const LADDER = [
     name: "Paid pilot",
     priceIn: `${PILOT_PRICE_IN}, ${PILOT_CREDIT}`,
     priceAe: `${PILOT_PRICE_AE}, ${PILOT_CREDIT}`,
-    body: `The first part of your system: one agent on one task, on your own accounts, working in ${PILOT_DAYS}, with one number we measure.`,
+    body: `One task, on your own accounts, working in ${PILOT_DAYS}, with one number we measure.`,
   },
   {
     name: "Build",
@@ -78,7 +79,7 @@ const LADDER = [
     name: "Keep it running",
     priceIn: CARE_FROM_IN,
     priceAe: CARE_FROM_AE,
-    body: "Support, maintenance, updates, fixes and team training, month by month, if you want it. If you would rather run it yourselves, we hand it over.",
+    body: "Support, updates, fixes and team training, month by month. Or we hand it over to your team.",
   },
 ];
 
@@ -195,8 +196,11 @@ export default function Services() {
             What we build, and what it costs.
           </h1>
           <p style={{ fontSize: "21px", color: "var(--fg-muted)", lineHeight: 1.6 }}>
-            Start free, prove it on one task, then build. Each price is agreed in writing before any work starts.
+            We study your business, find what is holding it back, and build what gets you to your goal.
+            <br />
+            Start free, prove it on one task, then build. Every price is agreed in writing first.
           </p>
+          <PullQuote>People buy tools, and their day looks the same. They just manage the agent now.</PullQuote>
         </div>
       </section>
 
@@ -288,13 +292,11 @@ export default function Services() {
                 textWrap: "pretty",
               }}
             >
-              A lot of businesses run on a handful of subscriptions that each almost
-              fit. CRM, ERP, HRMS, inventory, invoicing, project management,
-              support. We take the ones that matter and build one system shaped
-              to how the business actually runs, connected to anything that
-              genuinely works, replacing what does not. One-time cost instead of
-              monthly rent. Data that stays with the owner. A system that changes
-              when the business changes.
+              A lot of businesses run on a handful of subscriptions that each almost fit.
+              <br />
+              We build one system shaped to how the business runs. It connects to what works and replaces what does not.
+              <br />
+              One-time cost instead of monthly rent. Data that stays with you.
             </p>
             <p
               style={{

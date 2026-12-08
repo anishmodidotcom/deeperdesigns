@@ -15,7 +15,7 @@ import KpiCards from "@/components/brand/KpiCards";
 
 // What we offer, how it helps, and what working with us is like.
 export const HERO_LEAD =
-  "Tell us where you want the business to go and where the work piles up. We build the system that answers, quotes and follows up, on your own accounts, and we measure the number it moves.";
+  "We study how your business runs, find the real pain points, and build the AI systems that get you to your goal.";
 
 // Reassurances, in plain sentences (no fixed set of promises).
 export const HERO_FINE = "The price is agreed before we start. It is built on your accounts and it is yours to keep.";
@@ -28,7 +28,7 @@ export default function HomeHero({ hook, forced = false }: { hook: number; force
       <div className="container" style={{ position: "relative" }}>
         <div className="uae-hero-grid">
           <div className="uae-hero-copy">
-            <p className="uae-place mono">Delhi and Dubai · AI systems for owner-led businesses</p>
+            <p className="uae-place mono">Delhi and Dubai · Strategy and AI systems for owner-led businesses</p>
             <h1 className="uae-h1">{forced ? <RotatingHook start={hook} hold /> : <PitchLines />}</h1>
             <p className="uae-lead">{HERO_LEAD}</p>
             <div className="uae-actions">

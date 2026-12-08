@@ -16,7 +16,7 @@ export default function Nav() {
   const ctx = useShowcaseContext();
   // v40 (Block A, W11): Dubai copy says "free AI audit".
   const uae = useUaeVisitor();
-  const auditHref = uae ? "/audit?region=ae" : "/audit";
+  const auditHref = uae ? "/uae/audit" : "/audit";
   const auditLabel = "Free AI strategy audit";
   const [onLight, setOnLight] = useState(false);
   const [open, setOpen] = useState(false);

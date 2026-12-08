@@ -1,3 +1,6 @@
+// v57 (Anish, 8 Dec 2026): the pitch lines lead with finding what holds the
+// business back and building what gets it to its goal. "AI systems that do
+// the daily work" is no longer a lead (Anish: it limits us).
 // v53 (Anish, 5 Dec 2026): the rolling lines. Written by Anish and OS
 // Brain in the final decisions page; the sites rotate them, brochures and
 // social pick from them. Do not reword a line here without their say.
@@ -8,10 +11,10 @@
 // named beside it.
 
 export const PITCH_LINES = [
-  "We build AI systems that do the daily work, so your business grows without adding to your load.",
-  "AI systems that answer enquiries, send quotes and follow up, built around how your business already runs.",
-  "Start with where you want the business to go. We build the AI systems that get the work done, day after day.",
-  "More work done, faster, with the team you already have.",
+  "We find what is holding your business back, and build what gets you to your goal.",
+  "We study your business first. Then we build the AI systems that get you there.",
+  "More control. Sharper decisions. Growth, with the team you already have.",
+  "Strategy before tools. We find the real problem before we build anything.",
   "While others are still testing AI, we put it to work in your business.",
 ] as const;
 

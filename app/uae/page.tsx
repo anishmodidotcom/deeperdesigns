@@ -21,6 +21,7 @@ import Scenarios from "@/components/Scenarios";
 import HomeNumbers from "../_home/HomeNumbers";
 import { HERO_FINE, HERO_LEAD } from "../_home/HomeHero";
 import { GapBand, PitchLines } from "@/components/home/RollingLines";
+import StoryPath from "@/components/home/StoryPath";
 import ProductsStrip from "@/components/home/ProductsStrip";
 import DemosSection from "@/components/home/DemosSection";
 import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
@@ -124,21 +125,21 @@ const DOORS = [
     // v52: figures from the research base, Opened rows only. The Q3 2026
     // spend index was opened on 4 Dec 2026, so the 29% line is back.
     title: "You already pay for AI. Now make it run something.",
-    body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in the third quarter of 2026. In the businesses we see, it is often a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts, so it does the work by itself.`,
+    body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in Q3 2026. Often it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts.`,
     source: SRC_PEMO_Q3,
   },
   {
     title: "One system before another agent. Start there.",
-    body: `Real estate, professional services, trading, clinics, logistics, retail and F&B. The free ${AUDIT_NAME} finds the first build worth doing, and tells you if there is none yet.`,
+    body: `The free ${AUDIT_NAME} finds the first build worth doing, or tells you there is none yet.`,
   },
   {
     title: "Your invoices, accounts and payments, finally talking to each other, before 1 July 2027.",
-    body: "Not thinking about AI at all? E-invoicing is the reason to connect what you already run. Appoint a provider by 31 March 2027; go live on 1 July 2027.",
+    body: "Appoint a provider by 31 March 2027. Go live on 1 July 2027. A good reason to connect what you already run.",
     link: { label: "See the e-invoicing plan", href: "#einvoicing" },
   },
   {
     title: "Half your team in Dubai, half in India? One system for both.",
-    body: "We work from Dubai and Delhi. One system for both offices, both currencies and both sets of suppliers.",
+    body: "We work from both cities. One system for both offices, currencies and suppliers.",
   },
 ];
 
@@ -274,6 +275,7 @@ export default async function UaeHome() {
 
       {/* v45: the lime strip, straight after the hero. */}
       <GapBand market="ae" />
+      <StoryPath />
 
       {/* Four ways in */}
       <section className="uae-section">
@@ -336,8 +338,7 @@ export default async function UaeHome() {
             ))}
           </ul>
           <p className="uae-pull">
-            A system does the work day after day, connected to the rest of your business. A ready-made agent does one
-            task when someone remembers to use it.
+            A ready-made agent waits for someone to use it. A system is connected to the rest of your business.
           </p>
           <h3 className="uae-h3">
             {renderSerif("We build the system that is specific to your business. {serif}Ready-made agents can keep the general tasks.{/serif}")}
@@ -365,9 +366,8 @@ export default async function UaeHome() {
           <div className="uae-package">
             <h3>Chamber AI Hub setup, plus the custom layer</h3>
             <p>
-              We set up the Chamber agents you need on your own data, then build the part that is specific to how you
-              sell, buy and get paid. Their agents do the generic tasks; the layer connects them to the rest of the
-              business.
+              We set up the Chamber agents you need on your own data, then build the layer specific to how you sell,
+              buy and get paid.
             </p>
           </div>
         </div>
@@ -377,12 +377,12 @@ export default async function UaeHome() {
       <section className="uae-section">
         <div className="container">
           <h2 className="uae-h2 sd-rise">
-            {renderSerif("One system that does the daily work. {serif}Built around how your business already runs.{/serif}")}
+            {renderSerif("One system, {serif}built around how your business already runs.{/serif}")}
           </h2>
           <p className="uae-body">
-            The system is built for your business, and every agent is one part of it. They read the same data, hand work to each
-            other, and stop at your approval points. We train your team to run them, change them and trust them. Tap a
-            name to see what it does.
+            Every agent is one part of the system. They share one set of data and stop at your approval points.
+            <br />
+            Tap a name to see what it does.
           </p>
           <AgentShelf groups={AGENT_GROUPS_AE} />
           <h3 className="uae-h3 uae-h3-gap">By kind of business</h3>
@@ -395,10 +395,9 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2 sd-rise">{renderSerif("E-invoicing is a systems job {serif}with a fixed date.{/serif}")}</h2>
           <p className="uae-body">
-            Under the UAE mandate, a business under AED 50 million in revenue appoints an accredited provider by 31
-            March 2027 and goes live on 1 July 2027. The provider sends the invoices. Getting your invoicing,
-            accounting and customer data clean and connected before then is the work, and that is what we do. We are
-            not a provider; we get you ready for one.
+            Under AED 50 million in revenue: appoint an accredited provider by 31 March 2027, go live on 1 July 2027.
+            <br />
+            We are not a provider. We get your invoicing, accounts and customer data clean and connected for one.
           </p>
           <ol className="uae-timeline">
             {EINVOICE.map((e) => (
@@ -425,8 +424,9 @@ export default async function UaeHome() {
             <div>
               <h2 className="uae-h2">Try a system before you talk to us.</h2>
               <p className="uae-body">
-                The demand and cash forecaster puts the next ninety days of sales, stock and cash on one screen. Make
-                a supplier late or land a big order and watch it re-plan, in dirhams. Simulated numbers, real logic.
+                Ninety days of sales, stock and cash on one screen, in dirhams.
+                <br />
+                Make a supplier late and watch it re-plan. Simulated numbers, real logic.
               </p>
             </div>
             <LabLink />
@@ -442,7 +442,8 @@ export default async function UaeHome() {
           <h2 className="uae-h2">{renderSerif("Start small. {serif}Prove it on one job first.{/serif}")}</h2>
           <p className="uae-pilot-line">{PILOT_LINE_AE}</p>
           <p className="uae-body">
-            The first part of your system: one agent on one task, on your own accounts, working in {PILOT_DAYS}, with one number we measure together.{" "}
+            One task, on your own accounts, working in {PILOT_DAYS}, with one number we measure together.
+            <br />
             {REFUND_LINE}
           </p>
           <div className="uae-actions">
@@ -467,8 +468,8 @@ export default async function UaeHome() {
           <div>
             <h2 className="uae-h2">{renderSerif("Founder-led, {serif}from Dubai and Delhi.{/serif}")}</h2>
             <p className="uae-body">
-              Anish Modi has spent ten years in business strategy. He leads every engagement, and the team builds the
-              system with you, from the first session to the day it is running.
+              Anish Modi has spent ten years in business strategy. He looks at the customer experience first, leads
+              every engagement, and the team builds the system with you.
             </p>
             <p className="uae-pull uae-pull-tight">Strategy first. Sometimes the honest answer is: do not build anything yet.</p>
             <ul className="uae-control">
@@ -487,9 +488,9 @@ export default async function UaeHome() {
         <div className="container">
           <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}A number, not a pitch.{/serif}")}</h2>
           <p className="uae-body">
-            A working session, led by the founder. You tell us what you want to improve; we tell you which
-            number to move first and what it would take. A written one-page plan follows within 48 hours, and it is
-            yours to keep.
+            A working session with the founder. We find what is holding the business back.
+            <br />
+            A one-page plan follows within 48 hours, and it is yours to keep.
           </p>
           <div className="uae-actions">
             <AuditButton label={AUDIT_CTA} />
