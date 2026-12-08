@@ -47,7 +47,7 @@ const ROUTES: MapRoute[] = [
 
 const CONTROL = [
   { lead: "Your data stays in your accounts.", body: "Your books, your bank, your WhatsApp. The system reads them where they live." },
-  { lead: "Any AI provider can be switched.", body: "A provider change is a configuration, not a rebuild." },
+  { lead: "Any AI provider can be switched.", body: "A provider change is a configuration change. Nothing is rebuilt." },
   { lead: "Fixed price. You own it.", body: "No meter running. The code and the data are yours, documented." },
 ];
 

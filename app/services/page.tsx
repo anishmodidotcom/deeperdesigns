@@ -200,7 +200,7 @@ export default function Services() {
             <br />
             Start free, prove it on one task, then build. Every price is agreed in writing first.
           </p>
-          <PullQuote>People buy tools, and their day looks the same. They just manage the agent now.</PullQuote>
+          <PullQuote>Your usual day looks the same. You just manage the agent now instead of doing the task.</PullQuote>
         </div>
       </section>
 

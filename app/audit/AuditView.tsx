@@ -48,7 +48,8 @@ const STEPS = [
   },
 ];
 
-// Strategy before tools: the questions we answer before anything is built.
+// Strategy before tools: the questions we answer before anything is built
+// (Anish, voice profile v1, section 2.1).
 const QUESTIONS = [
   "Which tool, if any?",
   "Why does this business need it?",
@@ -56,6 +57,7 @@ const QUESTIONS = [
   "What happens if you do not?",
   "Where does the data come from?",
   "Who decides?",
+  "How does the team learn it?",
 ];
 
 const GOOD_FIT = [
@@ -71,7 +73,7 @@ const GOOD_FIT_AE = [
 ];
 
 const NOT_FIT = [
-  "You want a report, not a system. We build what we recommend.",
+  "You only want a report. We build what we recommend.",
   "You want everything automated because it can be. We build what pays.",
 ];
 
@@ -207,7 +209,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">Why our way</p>
-          <h2 className="aud-h2">{renderSerif("Strategy before tools. {serif}Six questions first.{/serif}")}</h2>
+          <h2 className="aud-h2">{renderSerif("Strategy before tools. {serif}Seven questions first.{/serif}")}</h2>
           <ol className="aud-q">
             {QUESTIONS.map((q, i) => (
               <li key={q} className="dd-tile">
@@ -216,7 +218,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
               </li>
             ))}
           </ol>
-          <PullQuote>People buy tools, and their day looks the same. They just manage the agent now.</PullQuote>
+          <PullQuote>Your usual day looks the same. You just manage the agent now instead of doing the task.</PullQuote>
           <div className="aud-steps">
             {STEPS.map((step, i) => (
               <div key={step.n} className="dd-tile dd-glass dd-shine dd-pop">

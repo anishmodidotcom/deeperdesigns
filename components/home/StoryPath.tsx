@@ -62,7 +62,7 @@ function BuildArt() {
 
 const STEPS = [
   { n: "01", art: <StudyArt />, title: "We study your business", line: "How it runs, where you want it to go, what your customers go through." },
-  { n: "02", art: <FindArt />, title: "We find what holds it back", line: "The real pain points, not only the loud ones." },
+  { n: "02", art: <FindArt />, title: "We find what holds it back", line: "The real pain points, the ones that hold you back." },
   { n: "03", art: <BuildArt />, title: "We build what gets you there", line: "AI systems that fit how you work, on your own accounts." },
 ];
 
@@ -73,7 +73,7 @@ export default function StoryPath() {
     <section className="uae-section sp" aria-labelledby="sp-h">
       <div className="container">
         <h2 id="sp-h" className="uae-h2 sd-rise">
-          {renderSerif("We start with your business, {serif}not with a tool.{/serif}")}
+          {renderSerif("We start with your business. {serif}The tools come later.{/serif}")}
         </h2>
         <ol className="sp-steps">
           {STEPS.map((s) => (
@@ -90,7 +90,7 @@ export default function StoryPath() {
             <li key={o}>{o}</li>
           ))}
         </ul>
-        <PullQuote>AI is intelligence. We are the real intelligence.</PullQuote>
+        <PullQuote>AI is intelligence, but we are the real intelligence.</PullQuote>
       </div>
       <style>{`
         .sp-steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

@@ -486,7 +486,7 @@ export default async function UaeHome() {
       {/* Close */}
       <section className="uae-section uae-close">
         <div className="container">
-          <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}A number, not a pitch.{/serif}")}</h2>
+          <h2 className="uae-h2">{renderSerif("Start with the free AI strategy audit. {serif}Leave with one number to move.{/serif}")}</h2>
           <p className="uae-body">
             A working session with the founder. We find what is holding the business back.
             <br />
