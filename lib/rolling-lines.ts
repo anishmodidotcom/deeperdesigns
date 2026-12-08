@@ -15,7 +15,7 @@
 export const PITCH_LINES = [
   "We find what is holding the business back, and build the AI systems that get it to the goal.",
   "Strategy first. Then the build. Then we teach your team, and stay responsible for it.",
-  "Your business already works. We find the part that keeps it from working better.",
+  "Whatever the size of the business, we start with the problem, then build what moves it.",
   "More control, sharper decisions and steady growth, with the team you already have.",
   "While others are still testing AI, we put it to work in your business.",
 ] as const;
