@@ -94,7 +94,7 @@ export default function Launch() {
           Launch System. <em>From delivered to 100% deployed.</em>
         </h1>
         <p className="md-lead">
-          The day a brand is handed over, the client is walked step by step through every digital and physical rollout, with an owner, a date and a photo as proof. One number says how much of the brand is live.
+          From handover day, the client is walked through every digital and physical rollout step, each with an owner, a date and photo proof. One number says how much of the brand is live.
         </p>
         <span className="md-sample">Sample brands, people and dates, invented for this demo. Days count from the day the brand is delivered.</span>
       </section>

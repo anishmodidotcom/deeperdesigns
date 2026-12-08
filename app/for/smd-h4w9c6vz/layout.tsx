@@ -41,9 +41,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <b>Studio Manasi Doshi</b>, built with DD Studio. Your tech team, under your name.
           </p>
           <p className="md-foot-dd">
-            DD Studio finds what is really holding a business back, then builds the AI systems that get it to the goal. Delhi and Dubai.
+            DD Studio studies a business, finds what is really holding it back, and builds the AI systems that get it to its goal. Delhi and Dubai.
           </p>
-          <p className="md-foot-dd">There is no pitch on these pages. If a client of yours would use something here, message Anish on WhatsApp.</p>
+          <p className="md-foot-dd">No pitch here. If a client of yours would use something, message Anish on WhatsApp.</p>
         </div>
       </footer>
     </div>

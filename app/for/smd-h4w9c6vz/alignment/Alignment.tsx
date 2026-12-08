@@ -183,7 +183,7 @@ export default function Alignment() {
           Brand Alignment Tracker. <em>Is the brand still the brand?</em>
         </h1>
         <p className="md-lead">
-          Drop any post, ad, pack, deck or menu. It is checked against the strategy you wrote, then against the visual rules, and scored with reasons and fixes.
+          Drop in any post, ad, pack, deck or menu. It is scored against your strategy first, then the visual rules, with reasons and fixes.
         </p>
         <span className="md-sample">Sample brands and scoring, invented for this demo. The live version reads your own strategy document.</span>
       </section>
