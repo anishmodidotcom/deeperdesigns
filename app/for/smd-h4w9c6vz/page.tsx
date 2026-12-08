@@ -23,7 +23,7 @@ export default function Home() {
             <p className="md-tag">Tool 1</p>
             <h2>Brand Alignment Tracker</h2>
             <p>
-              The client's team drops any post, ad, pack, deck or menu. It is checked against your strategy, not only the visuals, and scored with reasons and fixes. Every post is tracked, and each client gets a monthly brand-health view.
+              The client's team drops any post, ad, pack, deck or menu. It is checked against your strategy first, then the visuals, and scored with reasons and fixes. Every post is tracked, and each client gets a monthly brand-health view.
             </p>
             <p className="md-go">Try it with a sample brand →</p>
           </Link>
@@ -54,7 +54,7 @@ export default function Home() {
         <div className="md-card">
           <p className="md-label">How this works with you</p>
           <p style={{ color: "var(--md-ink)", fontSize: 17 }}>
-            We become your tech team, under your name. You bring the clients and the strategy. We build the tools, set them up per client, and keep them running. These pages are a gift, not a sales page, and there is a third page with three more ideas for FMCG and F&amp;B brands.
+            We become your tech team, under your name. You bring the clients and the strategy. We build the tools, set them up per client, and keep them running. These pages are a gift from us to you, and there is a third page with three more ideas for FMCG and F&amp;B brands.
           </p>
           <p style={{ marginTop: 14 }}>
             <Link className="md-btn md-btn-ac" href={`${BASE}/alignment`}>Start with the tracker</Link>{" "}

@@ -144,7 +144,7 @@ export const ASSETS: Asset[] = [
     dims: [46, 40, 20, 34, 36, 82, 26, 30],
     notes: [
       { kind: "fix", text: "Uses superfood, detox and guilt-free. All three are on the never-say list. Say what is in the pack instead." },
-      { kind: "fix", text: "Two exclamation marks in the headline and three in the caption. The tone is warm and plain, not loud." },
+      { kind: "fix", text: "Two exclamation marks in the headline and three in the caption. The tone is warm and plain, so it should be said at normal volume." },
       { kind: "fix", text: "The green is not in the palette (cream, brown, chilli red). Use the sesame cream field." },
       { kind: "fix", text: "Headline is not set in Fraunces. Swap the typeface back." },
       { kind: "good", text: "Seed mark is placed correctly, top left, with clear space." },
@@ -202,8 +202,8 @@ export const ASSETS: Asset[] = [
     look: { bg: "#1E1E1E", fg: "#FFF6E5", font: "brand", mark: true },
     dims: [42, 34, 36, 44, 48, 86, 82, 76],
     notes: [
-      { kind: "fix", text: "Reads like a generic franchise deck, not a neighbourhood chai counter. World-class and solutions are on the never-say list." },
-      { kind: "fix", text: "The audience here is a franchise partner, not a student. Tag this as partner-facing so it is checked against the partner brief, not the consumer one." },
+      { kind: "fix", text: "Reads like a generic franchise deck, far from a neighbourhood chai counter. World-class and solutions are on the never-say list." },
+      { kind: "fix", text: "The audience here is a franchise partner, so the student brief does not fit. Tag this as partner-facing and it is checked against the partner brief." },
       { kind: "good", text: "Logo, colour and type are all correct." },
     ],
   },
@@ -245,7 +245,7 @@ export const ASSETS: Asset[] = [
     dims: [86, 84, 90, 80, 88, 92, 90, 90],
     notes: [
       { kind: "good", text: "Cook-first recipes pillar, with the farm still named." },
-      { kind: "fix", text: "Name the farmer, not only the place, to match the other posts." },
+      { kind: "fix", text: "Name the farmer as well as the place, to match the other posts." },
     ],
   },
 ];
@@ -344,7 +344,7 @@ export const CHECKLIST = [
   "Does it show at least one pillar, and not contradict any?",
   "Is any word on the never-say list in the copy or the image?",
   "Is the logo the right version, with its clear space?",
-  "Are the colours exactly from the palette, not close to it?",
+  "Are the colours exactly the palette hex values, with no near matches?",
   "Are the typefaces the brand's own?",
   "Is it for a different audience, such as partners or staff? Then tag it, and check it against that brief.",
   "Would you be happy if this was the only thing someone saw from the brand this week?",

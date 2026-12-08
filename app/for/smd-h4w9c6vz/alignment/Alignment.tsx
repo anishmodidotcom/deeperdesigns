@@ -331,14 +331,14 @@ export default function Alignment() {
 
       <section className="md-sec">
         <h2>Every post, over time</h2>
-        <p className="md-sub">Each checked asset lands here, so alignment is measured, not guessed.</p>
+        <p className="md-sub">Each checked asset lands here, so alignment is measured over time.</p>
         <div className="md-grid2">
           <div className="md-card">
             <p className="md-label">{brand.name}, last {series.length} posts</p>
             <Spark values={series} w={420} h={110} />
             <p style={{ marginTop: 10, color: "var(--md-ink)" }}>
               Last three average <span className={`md-score ${tone(avg3)}`}>{avg3}</span>{" "}
-              {avg3 < 70 ? "Below the 70 line. The team is told today, not at the quarterly review." : "Holding above the 70 line."}
+              {avg3 < 70 ? "Below the 70 line. The team hears about it today, well before any quarterly review." : "Holding above the 70 line."}
             </p>
           </div>
           <div className="md-card">
