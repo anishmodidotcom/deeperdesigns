@@ -28,7 +28,7 @@ function swap(a: HTMLAnchorElement) {
 }
 
 function ctaFor(href: string): string | null {
-  if (href.startsWith("/audit")) return "audit";
+  if (href.startsWith("/audit") || href.startsWith("/uae/audit")) return "audit";
   if (href.startsWith("/services#pilot")) return "pilot";
   if (href.startsWith("/preflight/free")) return "preflight-free";
   if (href.includes("#get-preflight")) return "preflight-buy";

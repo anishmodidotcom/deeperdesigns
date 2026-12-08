@@ -49,6 +49,7 @@ const CORE: Entry[] = [
   // v30: the audit replaces the teardown. /teardown permanently
   // redirects here and is deliberately absent from the sitemap.
   { path: "/audit", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/uae/audit", lastModified: V52, changeFrequency: "monthly", priority: 0.9 },
   // v38: the Systems Lab and its first open system.
   { path: "/lab", lastModified: V41, changeFrequency: "weekly", priority: 0.9 },
   { path: "/lab/forecaster", lastModified: V38, changeFrequency: "monthly", priority: 0.9 },
