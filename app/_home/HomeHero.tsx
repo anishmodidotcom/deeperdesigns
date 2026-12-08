@@ -15,7 +15,7 @@ import KpiCards from "@/components/brand/KpiCards";
 
 // What we offer, how it helps, and what working with us is like.
 export const HERO_LEAD =
-  "We study how your business runs, find the real pain points, and build the AI systems that get you to your goal.";
+  "You have built a business that works. We find what is holding it back, and build the AI systems that take it the rest of the way.";
 
 // Reassurances, in plain sentences (no fixed set of promises).
 export const HERO_FINE = "The price is agreed before we start. It is built on your accounts and it is yours to keep.";

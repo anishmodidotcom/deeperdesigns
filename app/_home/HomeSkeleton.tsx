@@ -14,7 +14,7 @@ import { INDIA, SRC_VI } from "@/lib/research";
 
 const DOORS = [
   {
-    title: "You have tried the AI tools. The business still runs on you.",
+    title: "Tried the AI tools, and the business still runs on you?",
     body: `${INDIA.seeAiAsGrowth} of small and medium businesses in a 2026 Vi Business study see AI as a core growth tool. ${INDIA.aiInOperations} have it working. Nobody connected the tool to the work.`,
     source: SRC_VI,
   },
@@ -92,8 +92,7 @@ export function HomeWhyNow() {
           ))}
         </ol>
         <p className="uae-pull">
-          One in four of the businesses surveyed already has it running. Every month they learn what works, and you do
-          not.
+          One in four of the businesses surveyed already has it running. Every month, they learn a little more about what works.
         </p>
       </div>
     </section>

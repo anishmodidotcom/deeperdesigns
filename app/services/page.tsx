@@ -1,7 +1,6 @@
 import PilotSection from "@/components/home/PilotSection";
 import type { Metadata } from "next";
 import AnishNote from "@/components/AnishNote";
-import PullQuote from "@/components/home/PullQuote";
 import Link from "next/link";
 import TrackedTierCTA from "./TrackedTierCTA";
 import { StructuredData } from "@/components/StructuredData";
@@ -200,7 +199,10 @@ export default function Services() {
             <br />
             Start free, prove it on one task, then build. Every price is agreed in writing first.
           </p>
-          <PullQuote>Your usual day looks the same. You just manage the agent now instead of doing the task.</PullQuote>
+          <p style={{ fontSize: "18px", color: "var(--fg-muted)", lineHeight: 1.6, marginTop: 20 }}>
+            Why not build it yourself? You can. What we add is responsibility: when something breaks, we own the fix, and
+            your team keeps its time.
+          </p>
         </div>
       </section>
 

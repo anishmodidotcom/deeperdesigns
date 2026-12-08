@@ -1,7 +1,7 @@
 import { renderSerif } from "@/components/industry/text";
 import PullQuote from "./PullQuote";
 
-// v57 (Anish, 8 Dec 2026): the story of how we work, as three pictures and
+// v57, voice profile v2 (8 Dec 2026): the story of how we work, as three pictures and
 // three short lines. We study the business, find what is holding it back,
 // and build what gets it to the goal. Sits under the hero on both homes.
 // Less text, more picture: each step is one line, the drawing does the rest.
@@ -61,9 +61,9 @@ function BuildArt() {
 }
 
 const STEPS = [
-  { n: "01", art: <StudyArt />, title: "We study your business", line: "How it runs, where you want it to go, what your customers go through." },
-  { n: "02", art: <FindArt />, title: "We find what holds it back", line: "The real pain points, the ones that hold you back." },
-  { n: "03", art: <BuildArt />, title: "We build what gets you there", line: "AI systems that fit how you work, on your own accounts." },
+  { n: "01", art: <StudyArt />, title: "We study the business", line: "How it runs today, what your customers go through, where you want it to be." },
+  { n: "02", art: <FindArt />, title: "We find what holds it back", line: "Usually one or two things. We keep asking until they are plain to see." },
+  { n: "03", art: <BuildArt />, title: "We build, and we stay", line: "AI systems on your own accounts. We teach your team, and own the fix when something breaks." },
 ];
 
 const OUTCOMES = ["More control", "Sharper decisions", "Growth"];
@@ -90,7 +90,7 @@ export default function StoryPath() {
             <li key={o}>{o}</li>
           ))}
         </ul>
-        <PullQuote>AI is intelligence, but we are the real intelligence.</PullQuote>
+        <PullQuote>Anyone can build an AI tool now. The hard part is knowing what to build, and what to leave alone.</PullQuote>
       </div>
       <style>{`
         .sp-steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

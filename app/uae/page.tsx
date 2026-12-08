@@ -124,7 +124,7 @@ const DOORS = [
   {
     // v52: figures from the research base, Opened rows only. The Q3 2026
     // spend index was opened on 4 Dec 2026, so the 29% line is back.
-    title: "You already pay for AI. Now make it run something.",
+    title: "Already paying for AI? Make it run something.",
     body: `${UAE.paidQ3} of UAE businesses paid for at least one AI tool in Q3 2026. Often it is a chat window someone opens when they remember. We connect it to your WhatsApp, CRM and accounts.`,
     source: SRC_PEMO_Q3,
   },

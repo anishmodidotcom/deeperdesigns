@@ -19,7 +19,7 @@ export default function HomeStudioMind() {
           We build the systems that quietly run the business.
         </h2>
         <p style={{ fontSize: "19px", color: "var(--fg-muted)", lineHeight: 1.6, marginBottom: "24px" }}>
-          You do not need more advice. You need someone to sit with you, find the bottleneck, and build what fixes it.
+          A lot of owners have had enough advice. What helps is someone who sits with the business, finds the bottleneck, and builds what fixes it.
         </p>
         <p style={{ fontSize: "19px", color: "var(--fg-muted)", lineHeight: 1.6, clear: "both" }}>
           Sometimes that is one agent. Sometimes a connected system. We work out which, then we build it.

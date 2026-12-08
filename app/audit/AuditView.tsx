@@ -5,7 +5,6 @@ import { renderSerif } from "@/components/industry/text";
 import { Blob, Ghost } from "@/components/brand/Surfaces";
 import Scenarios from "@/components/Scenarios";
 import { HomeWhatsAppLink } from "@/components/home/HomeLinks";
-import PullQuote from "@/components/home/PullQuote";
 import HomeNumbers from "../_home/HomeNumbers";
 import { WHATSAPP_HREF_AE, WHATSAPP_NUMBER_AE } from "@/lib/contact";
 import { AUDIT_CTA, AUDIT_NAME_FREE, PILOT_PRICE_AE, PILOT_PRICE_IN, RETURN_LINE } from "@/lib/offer";
@@ -17,9 +16,10 @@ import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
 // AuditFormStart, then AuditRequest and a standard Lead on a confirmed
 // request, with region read from <html data-region> (ae under /uae/*).
 //
-// Voice pass (Anish, 8 Dec): plain, short lines; lead with finding what
-// holds the business back; strategy before tools; one of his own lines
-// as a pull quote. In the UAE, WhatsApp comes first and the +971 number
+// Voice pass (voice profile v2, 8 Dec): plain, short lines in the "we"
+// voice, written to an owner whose business already works; lead with
+// finding what holds it back; strategy before tools; none of his quoted
+// lines. In the UAE, WhatsApp comes first and the +971 number
 // is rendered on the server.
 
 export const AUDIT_DESCRIPTION =
@@ -49,15 +49,15 @@ const STEPS = [
 ];
 
 // Strategy before tools: the questions we answer before anything is built
-// (Anish, voice profile v1, section 2.1).
+// (voice profile v2, section 3, in our own words).
 const QUESTIONS = [
-  "Which tool, if any?",
-  "Why does this business need it?",
+  "What should we build, if anything?",
+  "Which problem does it solve?",
   "Why now?",
-  "What happens if you do not?",
-  "Where does the data come from?",
-  "Who decides?",
-  "How does the team learn it?",
+  "How far should it go?",
+  "What are the risks?",
+  "Where can it grow later?",
+  "Who on your team owns it?",
 ];
 
 const GOOD_FIT = [
@@ -130,7 +130,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
           <div className="aud-hero-copy">
             <p className="mono aud-eyebrow">{ae ? "The free AI strategy audit · Dubai" : "The free AI strategy audit"}</p>
             <h1 className="aud-h1">
-              {renderSerif("Find what is holding your business back. {serif}Leave with a plan to fix it.{/serif}")}
+              {renderSerif("Your business works. {serif}Find out what is holding it back.{/serif}")}
             </h1>
             <p className="aud-lead">
               {ae
@@ -201,7 +201,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
             ))}
           </div>
           <p className="aud-body" style={{ marginTop: 28 }}>
-            A system gets better every month it runs. Waiting costs you the months a competitor is learning.
+            A system gets better every month it runs. The ones who started early are already learning what works.
           </p>
         </div>
       </section>
@@ -209,7 +209,7 @@ export default function AuditView({ ae }: { ae: boolean }) {
       <section className="aud-section">
         <div className="container aud-narrow">
           <p className="mono aud-label">Why our way</p>
-          <h2 className="aud-h2">{renderSerif("Strategy before tools. {serif}Seven questions first.{/serif}")}</h2>
+          <h2 className="aud-h2">{renderSerif("Strategy before tools. {serif}The questions come first.{/serif}")}</h2>
           <ol className="aud-q">
             {QUESTIONS.map((q, i) => (
               <li key={q} className="dd-tile">
@@ -218,7 +218,9 @@ export default function AuditView({ ae }: { ae: boolean }) {
               </li>
             ))}
           </ol>
-          <PullQuote>Your usual day looks the same. You just manage the agent now instead of doing the task.</PullQuote>
+          <p className="aud-body" style={{ marginTop: 24 }}>
+            We keep asking until the answer is plain. Often the owner gets there before we do.
+          </p>
           <div className="aud-steps">
             {STEPS.map((step, i) => (
               <div key={step.n} className="dd-tile dd-glass dd-shine dd-pop">

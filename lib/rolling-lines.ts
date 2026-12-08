@@ -1,5 +1,6 @@
-// v57 (Anish, 8 Dec 2026; lines 1 to 3 are his rotation lines from the
-// voice profile v1, section 6): the pitch lines lead with finding what holds the
+// v57 (8 Dec 2026, voice profile v2, sections 6 and 7): fresh wording on
+// the positioning, written to an owner whose business already works; never
+// his quoted lines, never "daily work". The pitch lines lead with finding what holds the
 // business back and building what gets it to its goal. "AI systems that do
 // the daily work" is no longer a lead (Anish: it limits us).
 // v53 (Anish, 5 Dec 2026): the rolling lines. Written by Anish and OS
@@ -12,10 +13,10 @@
 // named beside it.
 
 export const PITCH_LINES = [
-  "We find what's really holding the business back, then build the AI systems that fix it.",
-  "Strategy first. Then we build the AI systems that get you to the goal.",
-  "AI systems for control, sharper decisions and growth.",
-  "We study your business, find the real pain points, and build what gets you to your goal.",
+  "We find what is holding the business back, and build the AI systems that get it to the goal.",
+  "Strategy first. Then the build. Then we teach your team, and stay responsible for it.",
+  "Your business already works. We find the part that keeps it from working better.",
+  "More control, sharper decisions and steady growth, with the team you already have.",
   "While others are still testing AI, we put it to work in your business.",
 ] as const;
 
