@@ -21,6 +21,7 @@ import DemosSection from "@/components/home/DemosSection";
 import PilotTeaser from "@/components/home/PilotTeaser";
 import { GapBand } from "@/components/home/RollingLines";
 import StoryPath from "@/components/home/StoryPath";
+import IllusBreak from "@/components/home/IllusBreak";
 
 // v52: the India home, rebuilt on the UAE home's skeleton (Anish, 4 Dec
 // 2026). One buyer: the owner of an Indian manufacturing, trading or
@@ -95,6 +96,7 @@ export default async function Home() {
 
       {/* 5. Proof: real work, the company facts, and our own products. */}
       <Scenarios />
+      <IllusBreak />
       <HomeNumbers />
       <ProductsStrip />
       <DemosSection />
