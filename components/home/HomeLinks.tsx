@@ -32,14 +32,16 @@ export function HomeWhatsAppLink({
   label = "Or message us on WhatsApp",
   className = "uae-text-link",
   source = "home-in",
+  href = WHATSAPP_HREF,
 }: {
   label?: string;
   className?: string;
   source?: Source;
+  href?: string;
 }) {
   return (
     <a
-      href={WHATSAPP_HREF}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

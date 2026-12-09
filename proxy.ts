@@ -58,7 +58,9 @@ function pickRegion(request: NextRequest): { region: Region; session: Region | n
   if (isRegion(q)) return { region: q, session: q };
   const choice = request.cookies.get(REGION_CHOICE_COOKIE)?.value;
   if (isRegion(choice)) return { region: choice, session: null };
-  if (request.nextUrl.pathname === "/uae") return { region: "ae", session: "ae" };
+  const path = request.nextUrl.pathname;
+  // v57: /uae/audit (and any page under /uae) is the UAE too.
+  if (path === "/uae" || path.startsWith("/uae/")) return { region: "ae", session: "ae" };
   const session = request.cookies.get(REGION_SESSION_COOKIE)?.value;
   if (isRegion(session)) return { region: session, session: null };
   if (isUaeHost(request.headers.get("host"))) return { region: "ae", session: null };

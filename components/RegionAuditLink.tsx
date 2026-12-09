@@ -23,7 +23,7 @@ export function useUaeVisitor(): boolean {
 export default function RegionAuditLink({ className }: { className?: string }) {
   const uae = useUaeVisitor();
   return (
-    <a href={uae ? "/audit?region=ae" : "/audit"} className={className}>
+    <a href={uae ? "/uae/audit" : "/audit"} className={className}>
       Free AI strategy audit
     </a>
   );

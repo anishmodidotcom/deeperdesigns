@@ -451,7 +451,7 @@ export function trackAuditRequest(args: {
   phone?: string;
   region: "ae" | "in";
 }): void {
-  const custom = { source_page: "/audit", source: "audit", region: args.region };
+  const custom = { source_page: auditPage(), source: "audit", region: args.region };
   const user = { em: args.email, ph: args.phone };
   trackEvent("AuditRequest", custom, user);
   trackEvent("Lead", custom, user);
@@ -475,7 +475,7 @@ export function trackPreflightFreeLead(args: {
 // between arriving and confirming. Mirrors LeadFormStart, and like it is
 // custom so it never counts as a Lead.
 export function trackAuditFormStart(region: "ae" | "in"): void {
-  trackEvent("AuditFormStart", { source_page: "/audit", source: "audit", region });
+  trackEvent("AuditFormStart", { source_page: auditPage(), source: "audit", region });
 }
 
 // v30: which of the seven questions on the homepage band pulls. The slug
@@ -540,3 +540,9 @@ export function trackPreflightView(): void {
 // checkout shipped without an InitiateCheckout. Both events now come
 // from lib/checkout/track.ts, which every product's form calls.
 
+
+// v57: the audit has two addresses, /audit and /uae/audit (the UAE ads).
+function auditPage(): string {
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/uae/audit")) return "/uae/audit";
+  return "/audit";
+}
