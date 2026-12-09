@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DdUntangled from "@/components/DdUntangled";
 import { PUBLIC_DEMOS } from "@/lib/public-demos";
 import { UAE_ORIGIN } from "@/lib/region";
 
@@ -23,15 +24,23 @@ export default function LiveDemosPage() {
   return (
     <main id="main" className="dm">
       <div className="container dm-wrap">
-        <p className="dm-kicker">Live demos</p>
-        <h1 className="dm-h1">This month's top builds.</h1>
-        <p className="dm-lead">
-          A selection of the working systems we have built, each from a problem we have seen in that industry. They run on made-up data, so you can click through and see what a system could do.
-        </p>
-        <div className="dm-cta">
-          <a className="dm-btn" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-            Message Anish on WhatsApp
-          </a>
+        <div className="dm-hero">
+          <div className="dm-hero-text">
+          <p className="dm-kicker">Live demos</p>
+          <h1 className="dm-h1">This month's top builds.</h1>
+          <p className="dm-lead">
+            A selection of the working systems we have built, each from a problem we have seen in that industry. They run on made-up data, so you can click through and see what a system could do.
+          </p>
+          <div className="dm-cta">
+            <a className="dm-btn" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              Message Anish on WhatsApp
+            </a>
+          </div>
+          </div>
+          <figure className="dm-art">
+            <DdUntangled className="dm-art-svg" />
+            <figcaption className="dm-art-cap">One system in the middle.</figcaption>
+          </figure>
         </div>
         <ul className="dm-grid">
           {PUBLIC_DEMOS.filter((d) => d.listed).map((d) => (
@@ -51,7 +60,11 @@ export default function LiveDemosPage() {
         .dm-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B645B; margin: 0 0 12px; }
         .dm-h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 650; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 820px; }
         .dm-lead { font-size: 17px; line-height: 1.6; color: #4A4640; max-width: 680px; margin: 0 0 24px; }
-        .dm-cta { margin: 0 0 40px; }
+        .dm-hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: center; margin: 0 0 40px; }
+        .dm-cta { margin: 0; }
+        .dm-art { margin: 0; }
+        .dm-art-svg { display: block; width: 100%; height: auto; }
+        .dm-art-cap { margin-top: 10px; font-size: 13px; color: #6B645B; }
         .dm-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 6px; background: #25D366; color: #0B2416; font-weight: 600; font-size: 15px; text-decoration: none; }
         .dm-btn:hover { filter: brightness(0.95); }
         .dm-btn:focus-visible, .dm-card:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
@@ -61,7 +74,7 @@ export default function LiveDemosPage() {
         .dm-name { font-size: 19px; font-weight: 650; }
         .dm-blurb { font-size: 15px; line-height: 1.55; color: #4A4640; }
         .dm-open { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-        @media (max-width: 999px) { .dm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 999px) { .dm-hero { grid-template-columns: 1fr; gap: 28px; } .dm-art { max-width: 420px; } .dm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 639px) { .dm { padding-top: 88px; } .dm-grid { grid-template-columns: 1fr; } .dm-btn { width: 100%; justify-content: center; } }
       `}</style>
     </main>
