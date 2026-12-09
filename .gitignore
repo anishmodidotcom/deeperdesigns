@@ -67,3 +67,7 @@ scripts/cost-log.*.json
 # is removed in a dedicated pass.
 /marketing/
 /build-artifacts/
+
+# Python
+__pycache__/
+*.pyc
