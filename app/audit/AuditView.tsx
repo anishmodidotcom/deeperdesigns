@@ -85,6 +85,7 @@ function answers(ae: boolean) {
     { q: "Is it really free?", a: "Yes. The session and the plan are free, and the plan is yours to keep." },
     { q: "Who runs it?", a: "The founder. No salesperson, no deck." },
     { q: "What do I need to prepare?", a: "Nothing. Know what you want to improve and how the work gets done today." },
+    { q: "Who owns what you build?", a: "You do. It runs on your own accounts, so it does not depend on any one AI company or platform. As the tools change, we keep it current." },
     { q: "What if AI is not the answer?", a: "Then we say so. Sometimes the honest answer is: build nothing yet." },
     {
       q: "What happens after I send the form?",

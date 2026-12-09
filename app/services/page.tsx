@@ -203,6 +203,10 @@ export default function Services() {
             Why not build it yourself? You can. What we add is responsibility: when something breaks, we own the fix, and
             your team keeps its time.
           </p>
+          <p style={{ fontSize: "18px", color: "var(--fg-muted)", lineHeight: 1.6, marginTop: 12 }}>
+            And the system is yours. It runs on your own accounts, so no single AI company or platform holds your
+            business. Tools and prices will keep changing; we keep the system current, and you stay in control.
+          </p>
         </div>
       </section>
 
