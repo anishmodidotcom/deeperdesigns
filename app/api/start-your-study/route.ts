@@ -12,6 +12,7 @@ import { AUDIT_SUBJECT, auditHtml, auditText } from "@/lib/audit-email";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 import { isKnownFrom } from "@/lib/industry-slugs";
 import { REGION_NAME, appendLead, readRegion } from "@/lib/leads";
+import { type Attribution, attributionLine, cleanAttribution } from "@/lib/ad-attribution";
 import { normalizePhone } from "@/lib/phone";
 import type { Region } from "@/lib/region";
 
@@ -56,6 +57,8 @@ type Submission = {
   // v43: which front door the lead came through. Shown in every
   // notification and, for the audit, in the subject.
   region: Region;
+  // v61: utm_* and fbclid, checked by cleanAttribution.
+  attribution: Attribution;
 };
 
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL ?? "anish.modi@deeperdesigns.in";
@@ -160,6 +163,7 @@ export async function POST(req: Request) {
       industry,
       source,
       region: readRegion(raw.region),
+      attribution: cleanAttribution(raw.attribution),
     };
     // v30.1: a strategy-call lead that arrived from the Preflight
     // service tier is still a lead, so it keeps source "lead" and still
@@ -227,6 +231,7 @@ export async function POST(req: Request) {
           email: body.email,
           industry: body.industry,
           note: body.note,
+          attribution: body.attribution,
         }),
       );
       // v30.2: the audit requester gets a confirmation of their own. It
@@ -344,6 +349,7 @@ function renderText(s: Submission, label: SourceLabel): string {
       // v30: the audit's answer to "What do you want to improve?", when
       // the source carries one.
       ...(s.note ? [``, `What they want to improve:`, s.note] : []),
+      ...(attributionLine(s.attribution) ? [``, `Ad tracking: ${attributionLine(s.attribution)}`] : []),
     ].join("\n");
   }
   const lines = [
@@ -363,6 +369,7 @@ function renderText(s: Submission, label: SourceLabel): string {
         : `From industry page: ${s.industry}`,
     );
   }
+  if (attributionLine(s.attribution)) lines.push(`Ad tracking: ${attributionLine(s.attribution)}`);
   return lines.join("\n");
 }
 
@@ -394,6 +401,7 @@ function renderHtml(s: Submission, label: SourceLabel): string {
         ${s.note ? row("Wants to improve", s.note) : ""}
         ${row("Email", s.email)}
         ${row("Phone", phone)}
+        ${filterRow("Ad tracking", attributionLine(s.attribution))}
       </table>
     </div>
   </body></html>`;
@@ -408,6 +416,7 @@ function renderHtml(s: Submission, label: SourceLabel): string {
         ${row("Email", s.email)}
         ${row("Phone", phone)}
         ${s.industry === "preflight" ? row("Came from", "the Preflight service tier") : filterRow("From industry page", s.industry)}
+        ${filterRow("Ad tracking", attributionLine(s.attribution))}
       </table>
     </div>
   </body></html>`;

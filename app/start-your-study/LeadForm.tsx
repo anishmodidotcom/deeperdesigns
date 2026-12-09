@@ -6,6 +6,7 @@ import { WHATSAPP_HREF } from "@/lib/contact";
 import { attributedIndustry } from "@/lib/attribution";
 import { normalizePhone } from "@/lib/phone";
 import { type Region, regionFor } from "@/lib/region";
+import { readAttribution } from "@/lib/ad-attribution";
 import {
   trackLeadFormStart,
   trackFormLead,
@@ -378,6 +379,7 @@ export default function LeadForm({
         note: fields.note.trim() || undefined,
         source: variant,
         region: currentRegion(),
+        attribution: readAttribution(),
       });
       if (!sResult.ok) {
         if (sResult.hard) {
