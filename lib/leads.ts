@@ -22,6 +22,7 @@
 import { checkRate } from "@/lib/api-guards";
 import { CRM_SHEET_ID, ist } from "@/lib/crm";
 import { appendValues, isSheetsConfigured } from "@/lib/preflight-sheets";
+import { type Attribution, attributionLine } from "@/lib/ad-attribution";
 import type { Region } from "@/lib/region";
 
 export type LeadSource = "lead" | "community" | "audit" | "partner" | "preflight-free";
@@ -62,13 +63,15 @@ export type Lead = {
   email: string;
   industry?: string;
   note?: string;
+  // v61: utm_* and fbclid from the ad click, if any.
+  attribution?: Attribution;
 };
 
 // The sheet's fixed column order. Never reorder, never insert in the
 // middle; add new columns at the end only.
 //
 //   timestamp | status | source | region | name | business | phone |
-//   email | industry | note
+//   email | industry | note | attribution (v61)
 function toRow(lead: Lead, at: Date): string[] {
   return [
     at.toISOString(),
@@ -81,6 +84,7 @@ function toRow(lead: Lead, at: Date): string[] {
     lead.email,
     lead.industry ?? "",
     lead.note ?? "",
+    attributionLine(lead.attribution),
   ];
 }
 
@@ -102,9 +106,13 @@ function toRow(lead: Lead, at: Date): string[] {
 const CRM_LEADS_RANGE = "'Website leads'!A1";
 
 function toCrmRow(lead: Lead, at: Date): string[] {
+  // v61: attribution goes after the two hand-filled columns, so nothing
+  // the Lead Pipeline relies on moves: ... | Moved to pipeline | Notes |
+  // Attribution.
   const row = toRow(lead, at);
   row[0] = ist(at);
-  return [...row, "", ""];
+  const attribution = row.pop() ?? "";
+  return [...row, "", "", attribution];
 }
 
 async function tryAppend(target: "crm" | "dd-leads", lead: Lead, run: () => Promise<void>): Promise<void> {
