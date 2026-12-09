@@ -1,0 +1,108 @@
+"""Writes lib/illustrations.ts for deeperdesigns.in from the same kit as the canvas."""
+import sys, json
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from kit import *  # noqa
+
+S = 0.5
+
+
+def wrap(w, h, inner, label):
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg" '
+            f'style="width:100%;height:auto;display:block">{inner}</svg>')
+
+
+def scene_study():
+    i = prop("missed", 58, 52, 0.75) + prop("ticks", 262, 46, 0.7) + prop("sheet", 66, 140, 0.7) + prop("clock", 262, 140, 0.65)
+    i += person("overwhelmed", 164, 192, 0.62, "glasses")
+    return wrap(320, 200, i, "One person overwhelmed by calls, chats and sheets")
+
+
+def scene_search():
+    pts = [(100, 120), (166, 112), (236, 120)]
+    i = tangle(pts + [(166, 40)], seed=21, w=2.4, spread=60)
+    i += person("confused", 96, 196, 0.55, "part") + person("phone", 168, 196, 0.55, "bun") + person("overwhelmed", 240, 196, 0.55, "plain")
+    i += prop("files", 166, 36, 0.55)
+    return wrap(320, 200, i, "Three people looking for the same order")
+
+
+def scene_find():
+    i = person("presenting", 92, 196, 0.62, "plain", extra=False)
+    bx, by = 140, 40
+    i += f'<rect x="{bx}" y="{by}" width="160" height="82" rx="12" fill="{INK}" stroke="{PAPER}" stroke-width="2.6"/>'
+    for j in range(4):
+        cx = bx + 24 + j * 37
+        i += f'<rect x="{cx - 11}" y="{by + 32}" width="22" height="18" rx="4" fill="none" stroke="{TANG if j == 2 else MUTED}" stroke-width="2.2"/>'
+        if j < 3:
+            i += f'<path d="M{cx + 13},{by + 41} h11" stroke="{MUTED}" stroke-width="2" stroke-linecap="round"/>'
+    i += f'<circle cx="{bx + 98}" cy="{by + 41}" r="21" fill="none" stroke="{TANG}" stroke-width="2.4" stroke-dasharray="5 6"/>'
+    return wrap(320, 200, i, "Asking where the work really gets stuck")
+
+
+def scene_build():
+    hub = (160, 36)
+    ppl = [("focused", 70, 196, "part", False), ("presenting", 168, 200, "bun", False), ("relaxed", 262, 200, "glasses", True)]
+    pts = [chest_at(p, x, y, 0.5, f) for p, x, y, h, f in ppl]
+    i = spokes(pts, hub, w=2.4)
+    for p, x, y, h, f in ppl:
+        i += person(p, x, y, 0.5, h, flip=f, extra=(p != "presenting"))
+    i += hub_shape(*hub, 0.34)
+    return wrap(320, 200, i, "Everyone connected to one system")
+
+
+def scene_demos():
+    """Light-ground version for /demos (#FAF7F2): ink lines, white bodies; the hub stays ink."""
+    import kit
+    saved = (kit.PAPER, kit.TILE, kit.INK, kit.MUTED)
+    kit.PAPER, kit.TILE, kit.INK, kit.MUTED = "#1A1A1A", "#FFFFFF", "#FFFFFF", "#6B645B"
+    try:
+        # pose extras were drawn at import time in the dark palette: recolour them too
+        return (_scene_demos_inner().replace("#f1f1f8", "#1A1A1A").replace("#aaaacd", "#6B645B")
+                .replace("#15151f", "#FFFFFF"))
+    finally:
+        kit.PAPER, kit.TILE, kit.INK, kit.MUTED = saved
+
+
+def _scene_demos_inner():
+    import kit
+    hub = (300, 96)
+    ppl = [("focused", 90, 208, "part", False), ("presenting", 220, 212, "bun", False), ("highfive", 392, 212, "glasses", True), ("relaxed", 520, 212, "plain", True)]
+    pts = [chest_at(p, x, y, 0.55, f) for p, x, y, h, f in ppl]
+    i = spokes(pts, hub, w=3.2).replace('fill="#b1ef4a"', 'fill="#b1ef4a" stroke="#1A1A1A" stroke-width="1.5"')
+    for p, x, y, h, f in ppl:
+        i += kit.person(p, x, y, 0.55, h, flip=f, extra=(p != "presenting"))
+    i += hub_shape(*hub, 0.45).replace('fill="#FFFFFF"', 'fill="#0b0a10"')
+    return wrap(600, 220, i, "A team connected to one system")
+
+
+def band():
+    """The quiet break: four people, the tangle lets go once, the hub lands."""
+    W, H = 1200, 250
+    hub = (600, 118)
+    seats = [140, 380, 820, 1060]
+    before = [("confused", "part", False), ("phone", "bun", False), ("overwhelmed", "glasses", True), ("arguing", "plain", True)]
+    after = [("focused", "part", False), ("presenting", "bun", False), ("highfive", "glasses", True), ("relaxed", "plain", True)]
+    s = 0.62
+    base = 240
+    bpts = [chest_at(p, x, base, s, f) for (p, h, f), x in zip(before, seats)]
+    apts = [chest_at(p, x, base, s, f) for (p, h, f), x in zip(after, seats)]
+    i = tangle(bpts, seed=5, w=2.6, cls="ib-knot", spread=110) + tangle(bpts, seed=8, w=2.2, cls="ib-knot", spread=150)
+    i += spokes(apts, hub, cls="ib-spoke", w=2.6)
+    i += '<g class="ib-before">' + "".join(person(p, x, base, s, h, flip=f) for (p, h, f), x in zip(before, seats)) + "</g>"
+    i += '<g class="ib-after">' + "".join(person(p, x, base, s, h, flip=f, extra=(p != "presenting")) for (p, h, f), x in zip(after, seats)) + "</g>"
+    i += hub_shape(*hub, 0.62, cls="ib-hub")
+    return wrap(W, H, i, "A tangle of calls and chats between four people untangles into one system in the middle")
+
+
+out = {
+    "STUDY": scene_study(), "SEARCH": scene_search(), "FIND": scene_find(), "BUILD": scene_build(),
+    "DEMOS": scene_demos(), "BAND": band(),
+}
+ts = ["// Generated by the dd/studio illustration kit (canvas: https://claude.ai/artifact/BBFHN7akqZoVuFdHqVSwdv).",
+      "// Do not hand-edit: change the kit and regenerate. Line people, ink ground, tangerine before, lime after.",
+      ""]
+for k, v in out.items():
+    ts.append(f"export const ILL_{k} = {json.dumps(v)};")
+    ts.append("")
+open(__import__("os").path.join(__import__("os").path.dirname(__file__), "../../lib/illustrations.ts"), "w").write("\n".join(ts))
+for k, v in out.items():
+    print(k, len(v))

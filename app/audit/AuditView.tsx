@@ -6,6 +6,8 @@ import { Blob, Ghost } from "@/components/brand/Surfaces";
 import Scenarios from "@/components/Scenarios";
 import { HomeWhatsAppLink } from "@/components/home/HomeLinks";
 import HomeNumbers from "../_home/HomeNumbers";
+import Illustration from "@/components/home/Illustration";
+import { ILL_BUILD, ILL_FIND, ILL_SEARCH } from "@/lib/illustrations";
 import { WHATSAPP_HREF_AE, WHATSAPP_NUMBER_AE } from "@/lib/contact";
 import { AUDIT_CTA, AUDIT_NAME_FREE, PILOT_PRICE_AE, PILOT_PRICE_IN, RETURN_LINE } from "@/lib/offer";
 import { INDIA, SRC_PEMO, SRC_VI, UAE } from "@/lib/research";
@@ -221,6 +223,11 @@ export default function AuditView({ ae }: { ae: boolean }) {
           <p className="aud-body" style={{ marginTop: 24 }}>
             We keep asking until the answer is plain. Often the owner gets there before we do.
           </p>
+          <ol className="aud-story" aria-label="How a working session goes">
+            <li><Illustration svg={ILL_SEARCH} /><p>Everyone is looking for the same order.</p></li>
+            <li><Illustration svg={ILL_FIND} /><p>We ask where it really gets stuck.</p></li>
+            <li><Illustration svg={ILL_BUILD} /><p>The work finds the right person.</p></li>
+          </ol>
           <div className="aud-steps">
             {STEPS.map((step, i) => (
               <div key={step.n} className="dd-tile dd-glass dd-shine dd-pop">
@@ -320,6 +327,10 @@ export default function AuditView({ ae }: { ae: boolean }) {
         .aud-stat-n { font-size: clamp(34px, 3.8vw, 54px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 0; color: var(--lime); }
         .aud-stat:nth-child(2) .aud-stat-n { color: var(--tangerine); }
         .aud-stat-t { font-size: 15px; line-height: 1.55; color: var(--fg-muted); margin: 0; flex: 1; }
+        .aud-story { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 980px; }
+        .aud-story li { margin: 0; }
+        .aud-story p { margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: var(--fg-muted); }
+        @media (max-width: 720px) { .aud-story { grid-template-columns: 1fr; max-width: 360px; } }
         .aud-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 32px; }
         .aud-step-n { font-size: 12px; letter-spacing: 0.1em; margin: 0 0 18px; }
         .aud-step-lead { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px; }

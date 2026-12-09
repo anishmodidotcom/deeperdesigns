@@ -22,6 +22,7 @@ import HomeNumbers from "../_home/HomeNumbers";
 import { HERO_FINE, HERO_LEAD } from "../_home/HomeHero";
 import { GapBand, PitchLines } from "@/components/home/RollingLines";
 import StoryPath from "@/components/home/StoryPath";
+import IllusBreak from "@/components/home/IllusBreak";
 import ProductsStrip from "@/components/home/ProductsStrip";
 import DemosSection from "@/components/home/DemosSection";
 import { AuditButton, LabLink, WhatsAppLink } from "./UaeLinks";
@@ -413,6 +414,7 @@ export default async function UaeHome() {
       {/* v52 (Anish, 4 Dec 2026): proof on the UAE home. The same real work,
           countable figures and product links as the India home. */}
       <Scenarios market="ae" />
+      <IllusBreak />
       <HomeNumbers />
       <ProductsStrip />
       <DemosSection />

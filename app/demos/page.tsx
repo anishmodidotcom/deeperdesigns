@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Illustration from "@/components/home/Illustration";
+import { ILL_DEMOS } from "@/lib/illustrations";
 import { PUBLIC_DEMOS } from "@/lib/public-demos";
 import { UAE_ORIGIN } from "@/lib/region";
 
@@ -33,6 +35,7 @@ export default function LiveDemosPage() {
             Message Anish on WhatsApp
           </a>
         </div>
+        <Illustration svg={ILL_DEMOS} className="dm-ill" />
         <ul className="dm-grid">
           {PUBLIC_DEMOS.filter((d) => d.listed).map((d) => (
             <li key={d.slug}>
@@ -52,6 +55,7 @@ export default function LiveDemosPage() {
         .dm-h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 650; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 820px; }
         .dm-lead { font-size: 17px; line-height: 1.6; color: #4A4640; max-width: 680px; margin: 0 0 24px; }
         .dm-cta { margin: 0 0 40px; }
+        .dm-ill { max-width: 560px; margin: 0 0 40px; opacity: .95; }
         .dm-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 6px; background: #25D366; color: #0B2416; font-weight: 600; font-size: 15px; text-decoration: none; }
         .dm-btn:hover { filter: brightness(0.95); }
         .dm-btn:focus-visible, .dm-card:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
