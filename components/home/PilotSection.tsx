@@ -43,9 +43,8 @@ export default function PilotSection() {
               own business first.
             </p>
             <p className="pilot-p">
-              While a task stays manual, someone on your team does it by hand and you check it. The pilot takes that
-              one task over, and shows you in your own numbers whether the rest is worth building. We show your team
-              how to run it, and what we build is yours.
+              The pilot takes one manual task over and shows you, in your own numbers, whether the rest is worth
+              building. What we build is yours.
             </p>
             <p className="pilot-p pilot-proof">
               Want to see one working before you spend anything? Five systems are open in the{" "}

@@ -47,7 +47,7 @@ const ROUTES: MapRoute[] = [
 
 const CONTROL = [
   { lead: "Your data stays in your accounts.", body: "Your books, your bank, your WhatsApp. The system reads them where they live." },
-  { lead: "Any AI provider can be switched.", body: "A provider change is a configuration, not a rebuild." },
+  { lead: "Any AI provider can be switched.", body: "A provider change is a configuration change. Nothing is rebuilt." },
   { lead: "Fixed price. You own it.", body: "No meter running. The code and the data are yours, documented." },
 ];
 
@@ -60,13 +60,13 @@ export default function HomeSystem() {
       <div className="container" style={{ position: "relative" }}>
         <p className="dd-label" style={{ marginBottom: 20 }}>dd/os</p>
         <h2 id="hsys-h" className="hsys-h sd-rise">
-          {renderSerif("One system that does the daily work. {serif}Built around how your business already runs.{/serif}")}
+          {renderSerif("One system, {serif}built around how your business already runs.{/serif}")}
         </h2>
         <div className="hsys-intro sd-rise">
           <p className="hsys-lead">
-            Inside it, each agent does one real job: answers enquiries, builds quotes, chases payments. They share the
-            same data, hand work to each other and stop wherever you want a say. We train your team to run them, change them and trust
-            them.
+            Each agent inside does one job: answers enquiries, builds quotes, chases payments.
+            <br />
+            They share one set of data, and stop wherever you want a say.
           </p>
           <p className="hsys-pull">Build a system and it runs. Rent an agent and it waits to be fed.</p>
         </div>

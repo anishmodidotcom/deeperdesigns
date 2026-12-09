@@ -106,13 +106,11 @@ export default function HomeConfusion() {
               textWrap: "pretty",
             }}
           >
-            Owners want AI in the business and are right to be careful. A model
-            can get expensive or disappear. A tool can go out of date while a
-            competitor who never depended on it keeps growing. Data can walk out
-            through a third party. Nobody on the team can judge the technology.
-            Every one of those is real, and every one is answered the way Indian
-            business has always answered it: hand the responsibility to a
-            specialist who carries it.
+            Owners are right to be careful. Models change, tools go out of date,
+            data can walk out through a third party.
+            <br />
+            The answer is the old one: hand the responsibility to a specialist
+            who carries it.
           </p>
 
           <div

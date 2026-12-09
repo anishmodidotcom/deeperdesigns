@@ -32,7 +32,7 @@ export const HERO_HOOKS = [
 // v45 copy refresh (approved by OS Brain, 1 Dec 2026): the sub-line now
 // says what we build and that the owner's team runs it.
 export const HERO_SUBLINE =
-  "We build the AI systems that do the work in your business, then teach your team to run them. Built around how you already work, owned by you.";
+  "We find what is holding your business back, then build the AI systems that get you to your goal. Built around how you already work, owned by you.";
 
 export const HOOK_COUNT = HERO_HOOKS.length;
 

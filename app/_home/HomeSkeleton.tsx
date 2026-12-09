@@ -14,22 +14,22 @@ import { INDIA, SRC_VI } from "@/lib/research";
 
 const DOORS = [
   {
-    title: "You have tried the AI tools. The business still runs on you.",
-    body: `A 2026 Vi Business study found that ${INDIA.seeAiAsGrowth.toLowerCase()} of the small and medium businesses it surveyed see AI as a core growth tool, and ${INDIA.aiInOperations} have it working inside operations. The gap is not interest. It is that nobody connected the tool to the enquiries, the quotes and the collections.`,
+    title: "Tried the AI tools, and the business still runs on you?",
+    body: `${INDIA.seeAiAsGrowth} of small and medium businesses in a 2026 Vi Business study see AI as a core growth tool. ${INDIA.aiInOperations} have it working. Nobody connected the tool to the work.`,
     source: SRC_VI,
   },
   {
     title: "Running on Excel, WhatsApp and memory? Start with one job.",
-    body: `Follow-ups, quotations, collections, stock. The free ${AUDIT_NAME} finds the first job worth handing over, and tells you if there is none yet.`,
+    body: `Follow-ups, quotes, collections, stock. The free ${AUDIT_NAME} finds the first one worth fixing.`,
   },
   {
     title: "In manufacturing, logistics or professional services? A working system is still rare.",
-    body: `The same study names ${INDIA.laggingSectors} among the sectors that lag on digital maturity. In those trades a system that answers, quotes and chases is still unusual. That is the advantage.`,
+    body: `The same study puts ${INDIA.laggingSectors} among the sectors furthest behind. That is your head start.`,
     source: SRC_VI,
   },
   {
     title: "Half your team in Delhi, half in Dubai? One system for both.",
-    body: "We work from Delhi and Dubai. One system for both offices, both currencies and both sets of suppliers.",
+    body: "We work from both cities. One system for both offices, currencies and suppliers.",
   },
 ];
 
@@ -66,7 +66,7 @@ const WHY_NOW = [
   },
   {
     date: "2026",
-    text: `The score reached ${INDIA.maturity2026}. ${INDIA.seeAiAsGrowth} of the businesses surveyed now see AI as a core growth tool. ${INDIA.topStates} lead on adoption and intent.`,
+    text: `The score reached ${INDIA.maturity2026}. ${INDIA.seeAiAsGrowth} now see AI as a core growth tool.`,
   },
   {
     date: "The gap",
@@ -92,8 +92,7 @@ export function HomeWhyNow() {
           ))}
         </ol>
         <p className="uae-pull">
-          One in four of the businesses surveyed already has it running. Every month they learn what works, and you do
-          not.
+          One in four of the businesses surveyed already has it running. Every month, they learn a little more about what works.
         </p>
       </div>
     </section>
@@ -119,8 +118,9 @@ export function HomeCompare() {
           {renderSerif("Plenty of businesses buy tools. {serif}Few connect them to the work.{/serif}")}
         </h2>
         <p className="uae-body">
-          A tool does one thing when someone opens it. A system takes the enquiry, writes the quote, waits for your
-          approval and chases the payment, and your team can see every step.
+          A tool waits for someone to open it.
+          <br />
+          A system takes the enquiry, writes the quote, waits for your approval and chases the payment.
         </p>
         <h3 className="uae-h3">
           {renderSerif("Keep the tools that work. {serif}Bring us the work that makes you money.{/serif}")}

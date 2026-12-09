@@ -31,10 +31,10 @@ export default function HomeTrust() {
             margin: "0 0 28px",
           }}
         >
-          Access control by role, encrypted and backed up data, real cloud
-          infrastructure, and a WhatsApp number that answers when something
-          breaks. You own the code and the data, documented and handed over
-          whenever you ask.
+          Access by role, encrypted backups, and a WhatsApp number that answers
+          when something breaks.
+          <br />
+          You own the code and the data.
         </p>
         <p style={{ margin: 0 }}>
           <Link href="/trust" className="dd-tap-inline" style={{ color: "var(--accent)", fontSize: "17px" }}>

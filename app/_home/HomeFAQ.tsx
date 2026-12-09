@@ -26,7 +26,7 @@ const QA = [
   },
   {
     q: "What if the AI company you use shuts down or gets expensive?",
-    a: "Any provider can be switched. A provider change is a configuration, not a rebuild.",
+    a: "Any provider can be switched. A provider change is a configuration change. Nothing is rebuilt.",
   },
   {
     q: "What if you disappear?",

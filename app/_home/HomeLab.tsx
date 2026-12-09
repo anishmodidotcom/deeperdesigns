@@ -18,8 +18,8 @@ export default function HomeLab() {
             </p>
             <h2>Try a system before you talk to us.</h2>
             <p className="home-lab-line">
-              Five working systems are open: a ninety-day forecaster, a sales desk that answers enquiries, an agent
-              control tower, a twelve-store command centre and Academy OS. Plus ten small tools for your own numbers.
+              Five working systems and ten small tools, open to try.
+              <br />
               Simulated numbers, real logic.
             </p>
             <div className="home-lab-actions">
