@@ -9,6 +9,7 @@ import {
 } from "@/lib/api-guards";
 import { isKnownFrom } from "@/lib/industry-slugs";
 import { captureUnverified, readRegion, readSource } from "@/lib/leads";
+import { cleanAttribution } from "@/lib/ad-attribution";
 import { emailKey, generateCode, setCode } from "@/lib/otp-store";
 import { normalizePhone } from "@/lib/phone";
 
@@ -87,6 +88,8 @@ export async function POST(req: Request) {
         industry:
           industry.ok && isKnownFrom(industry.value) ? industry.value : undefined,
         note: note.ok && note.value ? note.value : undefined,
+        // v62: the ad tracking, on unfinished rows too.
+        attribution: cleanAttribution(raw.attribution),
       };
       after(() => captureUnverified(lead));
     }

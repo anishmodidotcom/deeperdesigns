@@ -67,6 +67,11 @@ const ALLOWED_EVENTS = new Set([
   "CTAClick",
   // v52: India home and the paid pilot.
   "HomeCTAClick",
+  // v62: engagement on the homes and audit pages, and the first keystroke
+  // in the audit form.
+  "ScrollDepth",
+  "TimeOnPage",
+  "AuditFormType",
   // v29: Preflight. Purchase is a standard event and is fired server-side
   // first by the fulfilment routine, then echoed by the browser on the
   // thank-you page under the same event_id so Meta deduplicates.
@@ -109,6 +114,15 @@ const ALLOWED_CUSTOM_KEYS = new Set([
   "value",
   "currency",
   "num_items",
+  // v62: engagement and ad tracking.
+  "percent",
+  "seconds",
+  "max_scroll",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "fbclid",
 ]);
 
 const CUSTOM_VALUE_MAX = 200;

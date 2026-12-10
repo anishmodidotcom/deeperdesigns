@@ -15,6 +15,7 @@ import MetaPixel from "@/components/MetaPixel";
 import MetaPageViewOnRouteChange from "@/components/MetaPageViewOnRouteChange";
 import MetaAutoParams from "@/components/MetaAutoParams";
 import AttributionCapture from "@/components/AttributionCapture";
+import EngagementTracker from "@/components/EngagementTracker";
 import ShowcaseRouteProvider from "@/components/ShowcaseRouteProvider";
 import SiteChrome from "@/components/SiteChrome";
 import { StructuredData, ORGANIZATION_LD } from "@/components/StructuredData";
@@ -117,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <script
             dangerouslySetInnerHTML={{
               __html:
-                "(function(){try{var q=new URLSearchParams(location.search).get('region');var m=document.cookie.match(/(?:^|; )dd_region=(ae|in)/);var r=(q==='ae'||q==='in')?q:(m?m[1]:(/deeperdesigns\\.studio$/.test(location.hostname)?'ae':'in'));document.documentElement.setAttribute('data-region',r)}catch(e){}})();",
+                "(function(){try{var q=new URLSearchParams(location.search).get('region');var m=document.cookie.match(/(?:^|; )dd_region=(ae|in)/);var r=location.pathname==='/audit'?'in':/^\\/uae(\\/|$)/.test(location.pathname)?'ae':(q==='ae'||q==='in')?q:(m?m[1]:(/deeperdesigns\\.studio$/.test(location.hostname)?'ae':'in'));document.documentElement.setAttribute('data-region',r)}catch(e){}})();",
             }}
           />
         </head>
@@ -182,6 +183,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               automatic parameters on a route that should not send them. */}
           <MetaAutoParams />
           <AttributionCapture />
+          <EngagementTracker />
           <MetaPageViewOnRouteChange />
         </body>
       </html>

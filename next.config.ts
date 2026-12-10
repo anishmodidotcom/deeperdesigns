@@ -78,7 +78,7 @@ const CSP = [
   "font-src 'self' data: https://fonts.gstatic.com",
   `img-src 'self' data: blob: https://*.deeperdesigns.in https://*.vercel.app https://www.facebook.com https://*.facebook.com https://connect.facebook.net ${RAZORPAY_ANY}`,
   "media-src 'self' https://*.deeperdesigns.in",
-  `connect-src 'self' https://*.deeperdesigns.in https://vitals.vercel-insights.com https://vercel.live https://va.vercel-scripts.com https://www.facebook.com https://*.facebook.com https://connect.facebook.net https://graph.facebook.com ${RAZORPAY_API} ${RAZORPAY_ANY}`,
+  `connect-src 'self' https://*.deeperdesigns.in https://vitals.vercel-insights.com https://vercel.live https://va.vercel-scripts.com https://www.facebook.com https://*.facebook.com https://connect.facebook.net https://graph.facebook.com https://*.conversionsapigateway.com https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws ${RAZORPAY_API} ${RAZORPAY_ANY}`,
   `frame-src 'self' https://vercel.live https://www.facebook.com ${RAZORPAY_API} ${RAZORPAY_SCRIPT} ${RAZORPAY_ANY}`,
   "object-src 'none'",
   "base-uri 'self'",
@@ -122,6 +122,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/", has: STUDIO_HOST, destination: `${IN_ORIGIN}/uae`, permanent: true },
+      // v62 (Anish, 10 Dec 2026): /audit is always the India page, on
+      // either domain. Not permanent, so browsers do not cache it.
+      { source: "/audit", has: STUDIO_HOST, destination: `${IN_ORIGIN}/audit`, permanent: false },
       {
         source: `/:path((?!for(?:/|$)|demos$|demos/(?:${PUBLIC_DEMO_PATHS})(?:/|$)|_next/|api/|.*\\.[a-zA-Z0-9]+$).+)`,
         has: STUDIO_HOST,

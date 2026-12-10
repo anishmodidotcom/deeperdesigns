@@ -204,6 +204,7 @@ async function sendUnverifiedNotice(lead: Lead): Promise<void> {
     `Phone: ${phone}`,
     ...(lead.industry ? [`From industry page: ${lead.industry}`] : []),
     ...(lead.note ? ["", "What they want to improve:", lead.note] : []),
+    ...(attributionLine(lead.attribution) ? ["", `Ad tracking: ${attributionLine(lead.attribution)}`] : []),
   ].join("\n");
 
   const row = (k: string, v: string) =>
@@ -221,6 +222,7 @@ async function sendUnverifiedNotice(lead: Lead): Promise<void> {
         ${row("Email (not verified)", lead.email)}
         ${row("Phone", phone)}
         ${lead.industry ? row("From industry page", lead.industry) : ""}
+        ${attributionLine(lead.attribution) ? row("Ad tracking", attributionLine(lead.attribution)) : ""}
       </table>
     </div>
   </body></html>`;
