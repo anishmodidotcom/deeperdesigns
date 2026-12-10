@@ -41,6 +41,11 @@ type EventName =
   // grace period closed on 7 Oct 2026.
   | "AuditFormStart"
   | "AuditRequest"
+  // v62: first keystroke in the audit form, and engagement on the homes
+  // and audit pages (components/EngagementTracker.tsx). All custom.
+  | "AuditFormType"
+  | "ScrollDepth"
+  | "TimeOnPage"
   | "AuditQuestionClick"
   | "PartnerEnquiry"
   | "SoftwareIndexView"
@@ -474,8 +479,14 @@ export function trackPreflightFreeLead(args: {
 // v30: fired once when the audit form's first screen submits, the step
 // between arriving and confirming. Mirrors LeadFormStart, and like it is
 // custom so it never counts as a Lead.
-export function trackAuditFormStart(region: "ae" | "in"): void {
-  trackEvent("AuditFormStart", { source_page: auditPage(), source: "audit", region });
+export function trackAuditFormStart(region: "ae" | "in", attribution: Record<string, string> = {}): void {
+  // v62: the ad tracking rides along, so a start can be tied to its ad.
+  trackEvent("AuditFormStart", { source_page: auditPage(), source: "audit", region, ...attribution });
+}
+
+// v62: the first keystroke in the audit form, before any code is sent.
+export function trackAuditFormType(region: "ae" | "in", attribution: Record<string, string> = {}): void {
+  trackEvent("AuditFormType", { source_page: auditPage(), source: "audit", region, ...attribution });
 }
 
 // v30: which of the seven questions on the homepage band pulls. The slug

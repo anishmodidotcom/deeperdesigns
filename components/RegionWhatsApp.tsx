@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/meta-events";
+import { attributionLine, readAttribution } from "@/lib/ad-attribution";
+import { sendBeacon } from "@/lib/beacon";
 
 // v53 (Anish, 5 Dec 2026). Two site-wide jobs, done once here so no
 // button or link can be missed.
@@ -38,7 +40,16 @@ function ctaFor(href: string): string | null {
 
 export default function RegionWhatsApp() {
   useEffect(() => {
-    const region = () => (document.documentElement.getAttribute("data-region") === "ae" ? "ae" : "in");
+    const region = () =>
+      // v62: /audit is always India and /uae/* always the UAE, even after a
+      // client-side move from a page of the other region.
+      window.location.pathname === "/audit"
+        ? "in"
+        : window.location.pathname.startsWith("/uae")
+          ? "ae"
+          : document.documentElement.getAttribute("data-region") === "ae"
+            ? "ae"
+            : "in";
     const all = () => {
       if (region() === "ae") document.querySelectorAll<HTMLAnchorElement>(`a[href^="${IN}"]`).forEach(swap);
     };
@@ -55,6 +66,8 @@ export default function RegionWhatsApp() {
       if (href.startsWith("https://wa.me/")) {
         if (region() === "ae") swap(a);
         trackEvent("Contact", { source_page, cta: "whatsapp", region: region() });
+        // v62: and a row in the 'WhatsApp taps' tab.
+        sendBeacon("/api/track/wa", { page: source_page, region: region(), utm: attributionLine(readAttribution()) });
         return;
       }
       const cta = ctaFor(href);

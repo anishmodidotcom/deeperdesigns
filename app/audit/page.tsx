@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { REGION_HEADER, regionFor } from "@/lib/region";
 import { AUDIT_NAME_FREE } from "@/lib/offer";
 import AuditView, { AUDIT_DESCRIPTION } from "./AuditView";
 
 // v30: the free audit (replaced /teardown). v52: rebuilt as a sales page.
 // v57 (8 Dec 2026): the page body lives in AuditView, shared with
-// /uae/audit. This address follows the visitor's region; /uae/audit is
-// always the UAE version.
+// /uae/audit. /uae/audit is always the UAE version.
 
 const TITLE = `${AUDIT_NAME_FREE} · Deeper Designs`;
 
@@ -27,14 +24,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: AUDIT_DESCRIPTION, images: ["/brand/og-deeperdesigns.png"] },
 };
 
-export default async function AuditPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ region?: string | string[] }>;
-}) {
-  const sp = await searchParams;
-  const h = await headers();
-  const ae =
-    regionFor(h.get("host"), typeof sp.region === "string" ? sp.region : undefined, h.get(REGION_HEADER)) === "ae";
-  return <AuditView ae={ae} />;
+// v62 (Anish, 10 Dec 2026): /audit is always the India page; /uae/audit
+// is the UAE one. No geo, cookie or ?region switch on this address.
+export default function AuditPage() {
+  return <AuditView ae={false} />;
 }

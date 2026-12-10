@@ -54,6 +54,9 @@ function isRegion(v: string | undefined | null): v is Region {
 }
 
 function pickRegion(request: NextRequest): { region: Region; session: Region | null } {
+  // v62 (Anish, 10 Dec 2026): /audit is always the India page, whatever
+  // the geo, a cookie or ?region says. /uae/audit is the UAE one (below).
+  if (request.nextUrl.pathname === "/audit") return { region: "in", session: null };
   const q = request.nextUrl.searchParams.get("region");
   if (isRegion(q)) return { region: q, session: q };
   const choice = request.cookies.get(REGION_CHOICE_COOKIE)?.value;
@@ -88,7 +91,19 @@ function newSessionId(): string {
   return crypto.randomUUID();
 }
 
+// v62 (10 Dec 2026): a demo link pasted into WhatsApp or LinkedIn with a
+// full stop or bracket after it opens /for/kairus. (a 404). Any /for/<slug>
+// followed by . , ) ! ? (or their encoded forms) goes to /for/<slug>,
+// with the query string kept.
+const TRAILING_PUNCT = /^(\/for\/[a-z0-9-]+?)(?:[.,)!?]|%2[Cc9]|%21|%3[Ff])+\/?$/;
+
 export function proxy(request: NextRequest) {
+  const punct = request.nextUrl.pathname.match(TRAILING_PUNCT);
+  if (punct) {
+    const url = request.nextUrl.clone();
+    url.pathname = punct[1];
+    return NextResponse.redirect(url, 308);
+  }
   const { region, session } = pickRegion(request);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(REGION_HEADER, region);

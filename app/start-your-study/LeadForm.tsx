@@ -13,6 +13,7 @@ import {
   trackCommunityFormStart,
   trackCommunityJoin,
   trackAuditFormStart,
+  trackAuditFormType,
   trackAuditRequest,
   trackPartnerEnquiry,
 } from "@/lib/meta-events";
@@ -129,6 +130,10 @@ function questionFromQuery(): string {
 // <html data-region>.
 function currentRegion(): Region {
   try {
+    // v62 (Anish, 10 Dec 2026): /audit is always the India page and
+    // /uae/audit always the UAE one, whatever else the visitor carries.
+    if (window.location.pathname === "/audit") return "in";
+    if (window.location.pathname.startsWith("/uae/")) return "ae";
     return regionFor(
       window.location.host,
       new URLSearchParams(window.location.search).get("region"),
@@ -233,9 +238,19 @@ export default function LeadForm({
   const [hardFail, setHardFail] = useState(false);
 
   const startFired = useRef(false);
+  const typedFired = useRef(false);
   const codeInputRef = useRef<HTMLInputElement>(null);
 
   const set = (k: keyof Fields, v: string) => {
+    // v62: the first keystroke in the audit form, once per visit.
+    if (variant === "audit" && !typedFired.current && v) {
+      typedFired.current = true;
+      try {
+        trackAuditFormType(currentRegion(), readAttribution() as Record<string, string>);
+      } catch {
+        // analytics must never block the form
+      }
+    }
     setFields((f) => ({ ...f, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
@@ -273,6 +288,7 @@ export default function LeadForm({
         note: fields.note.trim() || undefined,
         source: variant,
         region: currentRegion(),
+        attribution: readAttribution(),
       });
       if (!result.ok) {
         if (result.hard) {
@@ -294,7 +310,7 @@ export default function LeadForm({
           // the teardown and partner variants fire no start event at all
           // rather than borrowing one that would inflate that funnel.
           if (isCommunity) trackCommunityFormStart();
-          else if (variant === "audit") trackAuditFormStart(currentRegion());
+          else if (variant === "audit") trackAuditFormStart(currentRegion(), readAttribution() as Record<string, string>);
           else if (variant === "lead") trackLeadFormStart(fromIndustry());
         } catch {
           // analytics must never block the form
