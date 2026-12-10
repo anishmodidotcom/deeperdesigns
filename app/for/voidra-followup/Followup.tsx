@@ -21,7 +21,7 @@ export default function Followup() {
       <header className="fu-head">
         <div>
           <h1 className="fu-title">Voidra follow-up agent</h1>
-          <p className="fu-sub">It follows up with your buyers and vendors on every open order. You see what needs you.</p>
+          <p className="fu-sub">It follows up with your buyers and vendors on every open order, so you only take the meetings.</p>
         </div>
         <div className="fu-ba">
           <p className="fu-ba-row">
@@ -127,7 +127,7 @@ export default function Followup() {
 
       <footer className="fu-foot">
         <p>
-          It works on top of the CRM you already use, on your own accounts, so the system stays yours. Next: phase 2 connects it to your CRM, and phase 3 is the full operating system for Voidra.
+          It works on top of the CRM you already use, which on its own does not do outreach, on your own accounts, so the system stays yours. Next: phase 2 connects it to your CRM, and phase 3 is the full operating system for Voidra.
         </p>
       </footer>
     </div>
