@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { checkRate, clientKey } from "@/lib/api-guards";
 import { CRM_SHEET_ID } from "@/lib/crm";
 import { notifyRecipients } from "@/lib/notify";
-import { appendValues, isSheetsConfigured, readRange, sheetTitles } from "@/lib/preflight-sheets";
+import { appendValues, isSheetsConfigured, readRange, sheetTitles, writeRanges } from "@/lib/preflight-sheets";
 import { nowIst } from "@/lib/track-log";
 
 // v63 (Anish, 11 Dec 2026): email every new Meta instant-form lead.
@@ -58,6 +58,10 @@ export async function GET(req: Request) {
         else failed.push(id);
       }
     }
+    // v64: a heartbeat, so anyone can see the check is running.
+    await writeRanges(CRM_SHEET_ID, [
+      { range: `'${LOG_TAB}'!F1:G1`, values: [["Last check (IST)", `${nowIst()} (${req.headers.get("user-agent")?.includes("vercel-cron") ? "Vercel cron" : "manual"})`]] },
+    ]);
     return NextResponse.json({ ok: true, tabs: titles.length, emailed, seeded, failed });
   } catch (e) {
     console.error(JSON.stringify({ route: "cron-meta-leads", error: e instanceof Error ? e.message : String(e) }));
