@@ -41,7 +41,8 @@ export default function DemoTracker() {
       .catch(() => {});
 
     const onScroll = () => {
-      const p = scrollPercent();
+      // v65: a step-by-step demo reports its furthest step as the progress.
+      const p = Math.max(scrollPercent(), Number(document.documentElement.dataset.demoProgress ?? 0));
       if (p > maxScroll) maxScroll = p;
     };
     const onClick = (e: Event) => {
@@ -53,6 +54,7 @@ export default function DemoTracker() {
     const close = () => {
       if (closed) return;
       closed = true;
+      onScroll();
       sendBeacon("/api/track/demo", {
         phase: "close",
         slug,
