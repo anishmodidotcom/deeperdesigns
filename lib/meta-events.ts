@@ -276,7 +276,21 @@ function heroHook(): number | undefined {
   return Number.isInteger(n) && n >= 1 && n <= 5 ? n : undefined;
 }
 
+type EarlyPageView = { id: string; path: string; data: CustomData; used?: boolean };
+
 export function trackPageView(): void {
+  // v66: the landing PageView already went out from the pixel stub in the
+  // page head (components/MetaPixel.tsx), before hydration. Send only its
+  // server half, under the same event id, so Meta counts it once.
+  if (typeof window !== "undefined") {
+    const early = (window as unknown as { __ddPV?: EarlyPageView }).__ddPV;
+    if (early && !early.used && early.path === window.location.pathname) {
+      early.used = true;
+      log("PageView", early.id, early.data);
+      void fireServer("PageView", early.id, {}, early.data);
+      return;
+    }
+  }
   // v25.5: this is now the only source of PageView. The base pixel snippet
   // used to fire its own on initial load with no event_id and no server
   // mirror; every PageView now goes browser plus CAPI under one event_id,

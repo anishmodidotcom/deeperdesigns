@@ -80,25 +80,29 @@ export default function MetaPixel({
 
   return (
     <>
-      {/* Stub plus init, defined before anything can fire an event. This is
-          the standard Meta stub with the script injection removed. */}
+      {/* Stub plus init, defined before anything can fire an event.
+          v66 (11 Dec 2026): it also starts loading fbevents.js at once
+          (async, so it never blocks paint) and fires the landing PageView
+          straight away, instead of both waiting for the page's JavaScript
+          to hydrate. On a slow phone that wait was seconds, and an ad click
+          only counts as a landing page view once this PageView goes out.
+          trackPageView() sends the server half under the same event id. */}
       <Script id="meta-pixel-stub" strategy="beforeInteractive">
         {`
 !function(f,b,e,v,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[]}(window,document,'script');
+n.queue=[];var t=b.createElement(e);t.async=!0;t.id='meta-pixel-lib';
+t.src='https://connect.facebook.net/en_US/fbevents.js';
+var s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script');
 fbq('init', '${pixelId}');
 fbq('set', 'autoConfig', false, '${pixelId}');
+try{var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+var d={path:location.pathname};var m=document.cookie.match(/(?:^|;\\s*)dd_hook_n=([0-9]+)/);
+if(m){var h=Number(m[1]);if(h>=1&&h<=5)d.hero_hook=h;}
+fbq('track','PageView',d,{eventID:id});window.__ddPV={id:id,path:location.pathname,data:d};}catch(x){}
         `}
       </Script>
-      {/* The library itself, fetched after hydration so it never blocks
-          paint. It drains whatever the stub queued, in order. */}
-      <Script
-        id="meta-pixel-lib"
-        strategy="afterInteractive"
-        src="https://connect.facebook.net/en_US/fbevents.js"
-      />
       <noscript>
         {/* Raw <img> intentional: noscript is JS-disabled fallback,
             next/image would have nothing to bind to. eslint exception
