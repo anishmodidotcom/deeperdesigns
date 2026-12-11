@@ -7,6 +7,7 @@ import { attributedIndustry } from "@/lib/attribution";
 import { normalizePhone } from "@/lib/phone";
 import { type Region, regionFor } from "@/lib/region";
 import { readAttribution } from "@/lib/ad-attribution";
+import { reportVisit } from "@/components/VisitTracker";
 import {
   trackLeadFormStart,
   trackFormLead,
@@ -247,6 +248,8 @@ export default function LeadForm({
       typedFired.current = true;
       try {
         trackAuditFormType(currentRegion(), readAttribution() as Record<string, string>);
+        // v63: and the 'Form start' time on this visit's 'Site visits' row.
+        reportVisit("form_start");
       } catch {
         // analytics must never block the form
       }

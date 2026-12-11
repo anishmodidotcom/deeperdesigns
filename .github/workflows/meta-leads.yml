@@ -1,0 +1,15 @@
+# v63 (11 Dec 2026): every 5 minutes, email any new Meta instant-form lead
+# found in DD Leads CRM (app/api/cron/meta-leads). Runs on GitHub, so it
+# needs no Vercel plan change. GitHub may delay scheduled runs by a few
+# minutes at busy times.
+name: Meta lead emails
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 60 https://www.deeperdesigns.in/api/cron/meta-leads

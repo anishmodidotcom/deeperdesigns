@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { notifyRecipients } from "@/lib/notify";
 import { checkRate, clientKey, originAllowed } from "@/lib/api-guards";
 import { isIndustrySlug } from "@/lib/industry-slugs";
 import { DEMO_VIEWS_RANGE, appendTrackRow, deviceFrom, nowIst, num, placeFrom, str } from "@/lib/track-log";
@@ -88,7 +89,7 @@ async function sendFirstOpen(slug: string, device: string, place: string, referr
       headers: { "content-type": "application/json", authorization: `Bearer ${process.env.RESEND_API_KEY}` },
       body: JSON.stringify({
         from: process.env.RESEND_FROM ?? "Deeper Designs <no-reply@deeperdesigns.in>",
-        to: [NOTIFY_EMAIL],
+        to: notifyRecipients(NOTIFY_EMAIL),
         subject: `Demo opened: /for/${slug}`,
         text,
       }),

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { trackEvent } from "@/lib/meta-events";
 import { attributionLine, readAttribution } from "@/lib/ad-attribution";
 import { sendBeacon } from "@/lib/beacon";
+import { reportVisit } from "@/components/VisitTracker";
 
 // v53 (Anish, 5 Dec 2026). Two site-wide jobs, done once here so no
 // button or link can be missed.
@@ -68,6 +69,8 @@ export default function RegionWhatsApp() {
         trackEvent("Contact", { source_page, cta: "whatsapp", region: region() });
         // v62: and a row in the 'WhatsApp taps' tab.
         sendBeacon("/api/track/wa", { page: source_page, region: region(), utm: attributionLine(readAttribution()) });
+        // v63: and the 'WhatsApp tap' time on this visit's 'Site visits' row.
+        reportVisit("wa_tap");
         return;
       }
       const cta = ctaFor(href);

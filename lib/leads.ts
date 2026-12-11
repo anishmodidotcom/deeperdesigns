@@ -20,6 +20,7 @@
 // throws: a lead capture failure must never block the form.
 
 import { checkRate } from "@/lib/api-guards";
+import { notifyRecipients } from "@/lib/notify";
 import { CRM_SHEET_ID, ist } from "@/lib/crm";
 import { appendValues, isSheetsConfigured } from "@/lib/preflight-sheets";
 import { type Attribution, attributionLine } from "@/lib/ad-attribution";
@@ -244,7 +245,7 @@ async function sendUnverifiedNotice(lead: Lead): Promise<void> {
     },
     body: JSON.stringify({
       from: process.env.RESEND_FROM ?? "Deeper Designs <no-reply@deeperdesigns.in>",
-      to: [NOTIFY_EMAIL],
+      to: notifyRecipients(NOTIFY_EMAIL),
       reply_to: lead.email,
       subject,
       text,

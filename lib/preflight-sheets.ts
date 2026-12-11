@@ -357,3 +357,61 @@ export async function updateSheetNote(
     { range: `${NOTE_COL}${rowNumber}`, values: [[note]] },
   ]);
 }
+
+// ---------------------------------------------------------------------
+// v63 (11 Dec 2026): small generic helpers for the visit log and the Meta
+// lead notifier. Same service account, same RAW writes.
+
+async function authed(): Promise<string> {
+  const account = readServiceAccount();
+  if (!account) throw new Error("sheets_not_configured");
+  return accessToken(account);
+}
+
+const base = (sheetId: string) => `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}`;
+
+/** Appends one row and returns its 1-based row number. */
+export async function appendRowGetNumber(sheetId: string, range: string, row: (string | number)[]): Promise<number> {
+  const token = await authed();
+  const res = await fetch(
+    `${base(sheetId)}/values/${encodeURIComponent(range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+    {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ values: [row] }),
+    },
+  );
+  if (!res.ok) throw new Error(`sheets_append_${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const body = (await res.json()) as { updates?: { updatedRange?: string } };
+  const m = body.updates?.updatedRange?.match(/![A-Z]+(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+
+export async function readRange(sheetId: string, range: string): Promise<string[][]> {
+  const token = await authed();
+  const res = await fetch(`${base(sheetId)}/values/${encodeURIComponent(range)}`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`sheets_read_${res.status}`);
+  return ((await res.json()) as { values?: string[][] }).values ?? [];
+}
+
+export async function writeRanges(sheetId: string, data: { range: string; values: (string | number)[][] }[]): Promise<void> {
+  const token = await authed();
+  const res = await fetch(`${base(sheetId)}/values:batchUpdate`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({ valueInputOption: "RAW", data }),
+  });
+  if (!res.ok) throw new Error(`sheets_update_${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+
+export async function sheetTitles(sheetId: string): Promise<string[]> {
+  const token = await authed();
+  const res = await fetch(`${base(sheetId)}?fields=sheets.properties.title`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`sheets_meta_${res.status}`);
+  const body = (await res.json()) as { sheets?: { properties?: { title?: string } }[] };
+  return (body.sheets ?? []).map((s) => s.properties?.title ?? "").filter(Boolean);
+}
