@@ -16,6 +16,7 @@ import MetaPageViewOnRouteChange from "@/components/MetaPageViewOnRouteChange";
 import MetaAutoParams from "@/components/MetaAutoParams";
 import AttributionCapture from "@/components/AttributionCapture";
 import EngagementTracker from "@/components/EngagementTracker";
+import VisitTracker from "@/components/VisitTracker";
 import ShowcaseRouteProvider from "@/components/ShowcaseRouteProvider";
 import SiteChrome from "@/components/SiteChrome";
 import { StructuredData, ORGANIZATION_LD } from "@/components/StructuredData";
@@ -184,6 +185,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MetaAutoParams />
           <AttributionCapture />
           <EngagementTracker />
+          <VisitTracker />
           <MetaPageViewOnRouteChange />
         </body>
       </html>

@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { notifyRecipients } from "@/lib/notify";
 import {
   FIELD_MAX,
   LIMITS,
@@ -194,7 +195,7 @@ export async function POST(req: Request) {
           from:
             process.env.RESEND_FROM ??
             "Deeper Designs <no-reply@deeperdesigns.in>",
-          to: [NOTIFY_EMAIL],
+          to: notifyRecipients(NOTIFY_EMAIL),
           reply_to: body.email,
           subject,
           text,
