@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 
 // v40: a figure that counts up once, when it scrolls into view. The
 // server renders the real value, so no script, a still page or a figure
-// already on screen at load all show the true number; only a figure that
-// starts below the fold resets to zero and counts. Integers only.
+// already on screen at load all show the true number. Integers only.
+// v67 (12 Dec 2026): the text of the element is always the real value, so
+// page text, screen readers and search engines never read 0. While it
+// counts, the real digits are drawn transparent and the counting digits
+// are painted over them by CSS (::after, from data-n).
 
 export default function CountUp({ value, ms = 900 }: { value: number; ms?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
+  const [shown, setShown] = useState<number | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -27,7 +30,7 @@ export default function CountUp({ value, ms = 900 }: { value: number; ms?: numbe
         const tick = (now: number) => {
           const p = Math.min(1, (now - t0) / ms);
           const eased = 1 - (1 - p) ** 3;
-          setShown(Math.round(value * eased));
+          setShown(p < 1 ? Math.round(value * eased) : null);
           if (p < 1) raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -42,8 +45,13 @@ export default function CountUp({ value, ms = 900 }: { value: number; ms?: numbe
   }, [value, ms]);
 
   return (
-    <span ref={ref} style={{ fontVariantNumeric: "tabular-nums" }}>
-      {shown}
+    <span
+      ref={ref}
+      className={shown === null ? undefined : "countup-run"}
+      data-n={shown ?? undefined}
+      style={{ fontVariantNumeric: "tabular-nums", position: "relative", display: "inline-block" }}
+    >
+      <span className="countup-real">{value}</span>
     </span>
   );
 }

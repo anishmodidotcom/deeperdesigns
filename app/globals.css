@@ -641,3 +641,8 @@ html[data-region="ae"] .region-opt-ae {
 .region-sep {
   color: var(--fg-dim);
 }
+
+/* v67: CountUp. The real digits stay in the text; while counting they are
+   drawn transparent and the counting digits are painted over them. */
+.countup-run > .countup-real { color: transparent; }
+.countup-run::after { content: attr(data-n); position: absolute; left: 0; top: 0; }
