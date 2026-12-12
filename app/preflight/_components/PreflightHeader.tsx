@@ -48,7 +48,7 @@ export default function PreflightHeader() {
             fontFamily: MONO,
             fontSize: 12,
             letterSpacing: "0.14em",
-            color: "#C8C8C8",
+            color: "#BCBCCA",
           }}
         >
           Deeper Designs →

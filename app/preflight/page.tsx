@@ -85,7 +85,7 @@ const SERIF = "var(--font-instrument-serif), Georgia, serif";
 
 const section = (band: boolean): React.CSSProperties => ({
   padding: "clamp(72px,10vh,132px) clamp(20px,4vw,48px)",
-  background: band ? "#111111" : undefined,
+  background: band ? "#101018" : undefined,
   borderBottom: "1px solid rgba(255,255,255,0.08)",
 });
 
@@ -99,7 +99,7 @@ const eyebrow: React.CSSProperties = {
   fontSize: 12,
   letterSpacing: "0.16em",
   textTransform: "uppercase",
-  color: "#C8C8C8",
+  color: "#BCBCCA",
 };
 
 const h2: React.CSSProperties = {
@@ -115,11 +115,11 @@ const body: React.CSSProperties = {
   margin: 0,
   fontSize: "clamp(16px,1.2vw + 8px,18px)",
   lineHeight: 1.55,
-  color: "#F5F5F5",
+  color: "#F1F1F8",
   textWrap: "pretty",
 };
 
-const bodyMuted: React.CSSProperties = { ...body, color: "#A8A8A8" };
+const bodyMuted: React.CSSProperties = { ...body, color: "#BCBCCA" };
 
 const serif: React.CSSProperties = {
   fontFamily: SERIF,
@@ -128,7 +128,7 @@ const serif: React.CSSProperties = {
 };
 
 function IconSlot({
-  colour = "#7C6CFF",
+  colour = "#B1EF4A",
   top = 2,
   children,
 }: {
@@ -152,7 +152,7 @@ function Src({ source }: { source: { label: string; href: string } }) {
       href={source.href}
       target="_blank"
       rel="noopener noreferrer"
-      style={{ color: "#8A8A8A", textDecoration: "underline", textUnderlineOffset: 3 }}
+      style={{ color: "#9A9AA8", textDecoration: "underline", textUnderlineOffset: 3 }}
     >
       ({source.label})
     </a>
@@ -603,7 +603,7 @@ export default function PreflightPage() {
                 fontSize: 12,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: "#7C6CFF",
+                color: "#B1EF4A",
               }}
             >
               Preflight · September 2026 edition · Launch audit suite for
@@ -628,7 +628,7 @@ export default function PreflightPage() {
                 maxWidth: 620,
                 fontSize: "clamp(17px,1.1vw + 9px,21px)",
                 lineHeight: 1.6,
-                color: "#A8A8A8",
+                color: "#BCBCCA",
                 textWrap: "pretty",
               }}
             >
@@ -653,8 +653,8 @@ export default function PreflightPage() {
                   gap: 10,
                   padding: "16px 30px",
                   borderRadius: 999,
-                  background: "#7C6CFF",
-                  color: "#0A0A0A",
+                  background: "#B1EF4A",
+                  color: "#0B0A10",
                   fontSize: 16,
                   fontWeight: 500,
                 }}
@@ -669,7 +669,7 @@ export default function PreflightPage() {
                   alignItems: "center",
                   gap: 8,
                   fontSize: 16,
-                  color: "#F5F5F5",
+                  color: "#F1F1F8",
                 }}
               >
                 See what&rsquo;s inside <span aria-hidden="true">↓</span>
@@ -678,14 +678,14 @@ export default function PreflightPage() {
               <Link
                 href="/preflight/free"
                 className="pf-link-underline"
-                style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 16, color: "#F5F5F5" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 16, color: "#F1F1F8" }}
               >
                 Or start free with Layer 1
               </Link>
             </div>
             {/* v52: the price where the decision starts, not nine sections
                 down. Same figure as the order form. */}
-            <p style={{ margin: "20px 0 0", fontSize: 15, lineHeight: 1.6, color: "#A8A8A8" }}>
+            <p style={{ margin: "20px 0 0", fontSize: 15, lineHeight: 1.6, color: "#BCBCCA" }}>
               {priceLabel(product.priceInr)}, paid once. All five protocols, the operator kit and twelve months of
               refreshes.{product.internationalCards ? " International cards accepted." : ""}
             </p>
@@ -724,7 +724,7 @@ export default function PreflightPage() {
                       fontSize: 11,
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#6B6B6B",
+                      color: "#7F7F8C",
                     }}
                   >
                     {label}
@@ -750,7 +750,7 @@ export default function PreflightPage() {
               maxWidth: 760,
               fontSize: "clamp(16px,1.2vw + 8px,20px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -784,7 +784,7 @@ export default function PreflightPage() {
               fontSize: 12,
               letterSpacing: "0.04em",
               lineHeight: 1.6,
-              color: "#6B6B6B",
+              color: "#7F7F8C",
               textWrap: "pretty",
             }}
           >
@@ -834,7 +834,7 @@ export default function PreflightPage() {
                 style={{
                   borderRadius: 12,
                   border: "1px solid rgba(255,255,255,0.08)",
-                  background: "#0A0A0B",
+                  background: "#0B0A10",
                   overflow: "hidden",
                 }}
               >
@@ -854,12 +854,12 @@ export default function PreflightPage() {
                       fontSize: 10,
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#6B6B6B",
+                      color: "#7F7F8C",
                     }}
                   >
                     Code review
                   </span>
-                  <span style={{ color: "#5BC48A" }}>
+                  <span style={{ color: "#B1EF4A" }}>
                     <IconTick size={16} />
                   </span>
                 </div>
@@ -871,11 +871,11 @@ export default function PreflightPage() {
                     fontFamily: MONO,
                     fontSize: 11,
                     lineHeight: 1.5,
-                    color: "#A8A8A8",
+                    color: "#BCBCCA",
                   }}
                 >
                   <span>policy &quot;tenant_read&quot; enabled</span>
-                  <span style={{ color: "#6B6B6B" }}>
+                  <span style={{ color: "#7F7F8C" }}>
                     using (auth.uid() is not null)
                   </span>
                   <span>role checks present</span>
@@ -888,7 +888,7 @@ export default function PreflightPage() {
                     fontSize: 10,
                     letterSpacing: "0.14em",
                     textTransform: "uppercase",
-                    color: "#5BC48A",
+                    color: "#B1EF4A",
                   }}
                 >
                   Pass
@@ -899,7 +899,7 @@ export default function PreflightPage() {
                 style={{
                   borderRadius: 12,
                   border: "1px solid rgba(229,132,124,0.45)",
-                  background: "#0A0A0B",
+                  background: "#0B0A10",
                   overflow: "hidden",
                 }}
               >
@@ -919,7 +919,7 @@ export default function PreflightPage() {
                       fontSize: 10,
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#6B6B6B",
+                      color: "#7F7F8C",
                     }}
                   >
                     Live probe
@@ -936,11 +936,11 @@ export default function PreflightPage() {
                     fontFamily: MONO,
                     fontSize: 11,
                     lineHeight: 1.5,
-                    color: "#A8A8A8",
+                    color: "#BCBCCA",
                   }}
                 >
                   <span>GET /api/assets</span>
-                  <span style={{ color: "#6B6B6B" }}>x-tenant-id: other-tenant</span>
+                  <span style={{ color: "#7F7F8C" }}>x-tenant-id: other-tenant</span>
                   <span style={{ color: "#E5847C" }}>OK · 94 rows returned</span>
                 </div>
                 <div
@@ -989,7 +989,7 @@ export default function PreflightPage() {
               maxWidth: 760,
               fontSize: "clamp(16px,1.2vw + 8px,20px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -1012,12 +1012,12 @@ export default function PreflightPage() {
                   padding: "clamp(24px,2.4vw,32px)",
                   borderRadius: 16,
                   border: "1px solid rgba(255,255,255,0.08)",
-                  background: "#161616",
+                  background: "#15151F",
                 }}
               >
                 <span
                   style={{
-                    color: "#7C6CFF",
+                    color: "#B1EF4A",
                     display: "inline-flex",
                     marginBottom: 20,
                   }}
@@ -1040,7 +1040,7 @@ export default function PreflightPage() {
                       {line}
                     </p>
                   ))}
-                  <p style={{ ...body, color: "#F5F3EF", lineHeight: 1.5 }}>
+                  <p style={{ ...body, color: "#F1F1F8", lineHeight: 1.5 }}>
                     {card.close}
                   </p>
                 </div>
@@ -1054,7 +1054,7 @@ export default function PreflightPage() {
               borderTop: "1px solid rgba(255,255,255,0.08)",
               fontSize: "clamp(16px,1.2vw + 8px,18px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
             }}
           >
             Every finding above was made by the protocols in this package, on
@@ -1076,7 +1076,7 @@ export default function PreflightPage() {
               maxWidth: 760,
               fontSize: "clamp(16px,1.2vw + 8px,20px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -1101,7 +1101,7 @@ export default function PreflightPage() {
                   padding: 24,
                   borderRadius: 14,
                   border: "1px solid rgba(255,255,255,0.08)",
-                  background: "#0A0A0B",
+                  background: "#0B0A10",
                 }}
               >
                 <div
@@ -1120,7 +1120,7 @@ export default function PreflightPage() {
                       style={{
                         width: 5,
                         height: `${height}%`,
-                        background: solid ? "#7C6CFF" : "rgba(124,108,255,0.4)",
+                        background: solid ? "#B1EF4A" : "rgba(177, 239, 74,0.4)",
                         borderRadius: 2,
                       }}
                     />
@@ -1133,7 +1133,7 @@ export default function PreflightPage() {
                     fontSize: 13,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "#F5F3EF",
+                    color: "#F1F1F8",
                   }}
                 >
                   {protocol.name}
@@ -1144,7 +1144,7 @@ export default function PreflightPage() {
                     fontFamily: MONO,
                     fontSize: 11,
                     letterSpacing: "0.06em",
-                    color: "#7C6CFF",
+                    color: "#B1EF4A",
                     lineHeight: 1.5,
                   }}
                 >
@@ -1157,7 +1157,7 @@ export default function PreflightPage() {
                       margin: protocol.close ? "0 0 12px" : 0,
                       fontSize: 16,
                       lineHeight: 1.55,
-                      color: "#A8A8A8",
+                      color: "#BCBCCA",
                       textWrap: "pretty",
                     }}
                   >
@@ -1170,7 +1170,7 @@ export default function PreflightPage() {
                       margin: 0,
                       fontSize: 16,
                       lineHeight: 1.55,
-                      color: "#F5F3EF",
+                      color: "#F1F1F8",
                       textWrap: "pretty",
                     }}
                   >
@@ -1188,7 +1188,7 @@ export default function PreflightPage() {
                     borderTop: "1px solid rgba(255,255,255,0.08)",
                     fontSize: 15,
                     lineHeight: 1.5,
-                    color: "#A8A8A8",
+                    color: "#BCBCCA",
                     textWrap: "pretty",
                   }}
                 >
@@ -1214,7 +1214,7 @@ export default function PreflightPage() {
               maxWidth: 760,
               fontSize: "clamp(16px,1.2vw + 8px,20px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -1236,7 +1236,7 @@ export default function PreflightPage() {
             {LAYER_MAP.map((column) => (
               <div
                 key={column.name}
-                style={{ background: "#0A0A0B", padding: "22px 18px" }}
+                style={{ background: "#0B0A10", padding: "22px 18px" }}
               >
                 <h3
                   style={{
@@ -1246,7 +1246,7 @@ export default function PreflightPage() {
                     lineHeight: 1.4,
                     letterSpacing: "0.14em",
                     textTransform: "uppercase",
-                    color: "#7C6CFF",
+                    color: "#B1EF4A",
                     // Two lines' worth, so the one heading that wraps on
                     // desktop does not push its column's first layer out
                     // of line with the other four.
@@ -1265,7 +1265,7 @@ export default function PreflightPage() {
                         fontFamily: MONO,
                         fontSize: 12,
                         lineHeight: 1.45,
-                        color: "#A8A8A8",
+                        color: "#BCBCCA",
                         textWrap: "pretty",
                       }}
                     >
@@ -1284,7 +1284,7 @@ export default function PreflightPage() {
               borderTop: "1px solid rgba(255,255,255,0.08)",
               fontSize: "clamp(16px,1.2vw + 8px,18px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -1318,10 +1318,10 @@ export default function PreflightPage() {
                 >
                   <IconSlot>{point.icon}</IconSlot>
                   <p style={body}>
-                    <span style={{ color: "#F5F3EF", fontWeight: 500 }}>
+                    <span style={{ color: "#F1F1F8", fontWeight: 500 }}>
                       {point.lead}
                     </span>
-                    <span style={{ color: "#A8A8A8" }}>{point.rest}</span>
+                    <span style={{ color: "#BCBCCA" }}>{point.rest}</span>
                   </p>
                 </div>
               ))}
@@ -1356,7 +1356,7 @@ export default function PreflightPage() {
                   padding: "clamp(24px,2.4vw,32px)",
                   borderRadius: 16,
                   border: "1px solid rgba(255,255,255,0.08)",
-                  background: "#0A0A0B",
+                  background: "#0B0A10",
                 }}
               >
                 <div
@@ -1373,7 +1373,7 @@ export default function PreflightPage() {
                       fontFamily: MONO,
                       fontSize: 12,
                       letterSpacing: "0.16em",
-                      color: "#7C6CFF",
+                      color: "#B1EF4A",
                     }}
                   >
                     {step.number}
@@ -1400,7 +1400,7 @@ export default function PreflightPage() {
                         }}
                       />
                     ) : null}
-                    <span style={{ color: "#7C6CFF", display: "inline-flex" }}>
+                    <span style={{ color: "#B1EF4A", display: "inline-flex" }}>
                       {step.icon}
                     </span>
                   </span>
@@ -1438,7 +1438,7 @@ export default function PreflightPage() {
                 fontSize: 11,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: "#6B6B6B",
+                color: "#7F7F8C",
               }}
             >
               Works with:
@@ -1456,16 +1456,16 @@ export default function PreflightPage() {
                 loading="eager"
                 style={{ display: "block", width: 20, height: 20 }}
               />
-              <span style={{ fontSize: 17, color: "#F5F3EF" }}>Claude Code</span>
+              <span style={{ fontSize: 17, color: "#F1F1F8" }}>Claude Code</span>
             </span>
-            <span style={{ color: "#3A3A3A" }} aria-hidden="true">
+            <span style={{ color: "#3A3A48" }} aria-hidden="true">
               ·
             </span>
-            <span style={{ fontSize: 17, color: "#A8A8A8" }}>Cursor</span>
-            <span style={{ color: "#3A3A3A" }} aria-hidden="true">
+            <span style={{ fontSize: 17, color: "#BCBCCA" }}>Cursor</span>
+            <span style={{ color: "#3A3A48" }} aria-hidden="true">
               ·
             </span>
-            <span style={{ fontSize: 17, color: "#A8A8A8" }}>Codex</span>
+            <span style={{ fontSize: 17, color: "#BCBCCA" }}>Codex</span>
           </div>
         </div>
       </section>
@@ -1489,8 +1489,8 @@ export default function PreflightPage() {
               style={{
                 padding: "clamp(24px,2.4vw,36px)",
                 borderRadius: 16,
-                border: "1px solid rgba(124,108,255,0.35)",
-                background: "#161616",
+                border: "1px solid rgba(177, 239, 74,0.35)",
+                background: "#15151F",
               }}
             >
               <p
@@ -1500,7 +1500,7 @@ export default function PreflightPage() {
                   fontSize: 11,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
-                  color: "#7C6CFF",
+                  color: "#B1EF4A",
                 }}
               >
                 A good fit
@@ -1511,7 +1511,7 @@ export default function PreflightPage() {
                     key={line}
                     style={{ display: "flex", gap: 14, alignItems: "flex-start" }}
                   >
-                    <IconSlot colour="#5BC48A" top={3}>
+                    <IconSlot colour="#B1EF4A" top={3}>
                       <IconCheckCircle size={20} />
                     </IconSlot>
                     <p style={body}>{line}</p>
@@ -1525,7 +1525,7 @@ export default function PreflightPage() {
                 padding: "clamp(24px,2.4vw,36px)",
                 borderRadius: 16,
                 border: "1px solid rgba(255,255,255,0.08)",
-                background: "#111111",
+                background: "#101018",
               }}
             >
               <p
@@ -1535,7 +1535,7 @@ export default function PreflightPage() {
                   fontSize: 11,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
-                  color: "#A8A8A8",
+                  color: "#BCBCCA",
                 }}
               >
                 Not a fit
@@ -1572,8 +1572,8 @@ export default function PreflightPage() {
               padding: "clamp(28px,3.5vw,52px)",
               borderRadius: 20,
               border: "1px solid rgba(255,255,255,0.16)",
-              background: "linear-gradient(180deg,#161616,#0F0F10)",
-              boxShadow: "0 0 80px 0 rgba(124,108,255,0.08)",
+              background: "linear-gradient(180deg,#15151F,#0B0A10)",
+              boxShadow: "0 0 80px 0 rgba(177, 239, 74,0.08)",
             }}
           >
             <div
@@ -1588,8 +1588,8 @@ export default function PreflightPage() {
                   key={point.text}
                   style={{ display: "flex", gap: 16, alignItems: "flex-start" }}
                 >
-                  <IconSlot colour="#F5B544">{point.icon}</IconSlot>
-                  <p style={{ ...body, color: "#F5F3EF" }}>{point.text}</p>
+                  <IconSlot colour="#FF6D31">{point.icon}</IconSlot>
+                  <p style={{ ...body, color: "#F1F1F8" }}>{point.text}</p>
                 </div>
               ))}
             </div>
@@ -1611,7 +1611,7 @@ export default function PreflightPage() {
               maxWidth: 760,
               fontSize: "clamp(16px,1.2vw + 8px,20px)",
               lineHeight: 1.6,
-              color: "#A8A8A8",
+              color: "#BCBCCA",
               textWrap: "pretty",
             }}
           >
@@ -1648,8 +1648,8 @@ export default function PreflightPage() {
               gap: 10,
               padding: "16px 30px",
               borderRadius: 999,
-              background: "#7C6CFF",
-              color: "#0A0A0A",
+              background: "#B1EF4A",
+              color: "#0B0A10",
               fontSize: 16,
               fontWeight: 500,
             }}
@@ -1681,12 +1681,12 @@ export default function PreflightPage() {
                   padding: 28,
                   borderRadius: 14,
                   border: "1px solid rgba(255,255,255,0.08)",
-                  background: "#0A0A0B",
+                  background: "#0B0A10",
                 }}
               >
                 <span
                   style={{
-                    color: "#7C6CFF",
+                    color: "#B1EF4A",
                     display: "inline-flex",
                     marginBottom: 20,
                   }}
@@ -1733,7 +1733,7 @@ export default function PreflightPage() {
                   lineHeight: 1,
                   fontWeight: 500,
                   letterSpacing: "-0.02em",
-                  color: "#F5F3EF",
+                  color: "#F1F1F8",
                 }}
               >
                 {priceLabel(product.priceInr)}
@@ -1750,7 +1750,7 @@ export default function PreflightPage() {
                     fontSize: 11,
                     letterSpacing: "0.14em",
                     textTransform: "uppercase",
-                    color: "#6B6B6B",
+                    color: "#7F7F8C",
                   }}
                 >
                   International cards accepted.
@@ -1776,7 +1776,7 @@ export default function PreflightPage() {
                       style={{
                         fontSize: "clamp(16px,1.2vw + 8px,18px)",
                         lineHeight: 1.5,
-                        color: "#F5F5F5",
+                        color: "#F1F1F8",
                       }}
                     >
                       {item}
@@ -1804,7 +1804,7 @@ export default function PreflightPage() {
       <section
         style={{
           padding: "clamp(72px,10vh,132px) clamp(20px,4vw,48px)",
-          background: "#111111",
+          background: "#101018",
         }}
       >
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -1818,7 +1818,7 @@ export default function PreflightPage() {
       <footer
         style={{
           padding: "clamp(48px,6vh,80px) clamp(20px,4vw,48px)",
-          background: "#0A0A0B",
+          background: "#0B0A10",
           borderTop: "1px solid rgba(255,255,255,0.08)",
         }}
       >
@@ -1829,7 +1829,7 @@ export default function PreflightPage() {
               maxWidth: 820,
               fontSize: 16,
               lineHeight: 1.6,
-              color: "#6B6B6B",
+              color: "#7F7F8C",
               textWrap: "pretty",
             }}
           >
@@ -1883,7 +1883,7 @@ export default function PreflightPage() {
               fontSize: 11,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#3A3A3A",
+              color: "#3A3A48",
             }}
           >
             Preflight · Deeper Designs
