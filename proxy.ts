@@ -82,7 +82,11 @@ function withRegionCookies(
 ) {
   const base = { path: "/", sameSite: "lax", httpOnly: false } as const;
   response.cookies.set({ ...base, name: REGION_COOKIE, value: region });
-  if (session) response.cookies.set({ ...base, name: REGION_SESSION_COOKIE, value: session });
+  // v67 (12 Dec 2026): the browsing choice lasts 30 minutes, not "the
+  // browser session". Chrome restores session cookies on restart, so an
+  // India visitor who once opened a UAE page kept getting the UAE home for
+  // days. Every /uae page view renews the 30 minutes.
+  if (session) response.cookies.set({ ...base, name: REGION_SESSION_COOKIE, value: session, maxAge: 30 * 60 });
   if (request.cookies.has(REGION_PICKED_COOKIE)) response.cookies.delete(REGION_PICKED_COOKIE);
   return response;
 }
